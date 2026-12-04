@@ -1,0 +1,11 @@
+{
+  "name": "sediment",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Lokales zweites Gehirn, das sich selbst ordnet",
+  "scripts": {
+    "start": "node server/sediment-server.js",
+    "mcp": "node server/sediment-server.js --mcp"
+  },
+  "engines": { "node": ">=18" }
+}

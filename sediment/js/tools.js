@@ -1,0 +1,26 @@
+/* Werkzeuge der KI. Dieselbe Liste nutzen das KI-Panel (Claude-API) und der MCP-Server (Claude Desktop, Claude Code). */
+(function () {
+  'use strict';
+const TOOLS = [
+    { name: 'suche', description: 'Durchsucht den Datenbestand. Gibt passende Einträge mit id, Titel, Datum, Ordner und Auszug zurück. Datumsangaben als YYYY-MM-DD.', input_schema: { type: 'object', properties: { anfrage: { type: 'string' }, von: { type: 'string' }, bis: { type: 'string' }, ordner: { type: 'string' }, max: { type: 'integer' } }, required: ['anfrage'] } },
+    { name: 'zeige', description: 'Lässt Einträge im Kern aufleuchten und setzt optional den Zeitraum für alle Ansichten. Entweder anfrage (Suchbegriffe; inhaltlich verwandte Einträge werden mit erfasst) oder ids angeben.', input_schema: { type: 'object', properties: { anfrage: { type: 'string' }, ids: { type: 'array', items: { type: 'string' } }, von: { type: 'string' }, bis: { type: 'string' }, beschriftung: { type: 'string', description: 'Kurzer Text für die Anzeige, z. B. "deine Abschlussarbeit, Frühling 2026"' } }, required: ['beschriftung'] } },
+    { name: 'oeffne_ansicht', description: 'Öffnet eine Ansicht der App.', input_schema: { type: 'object', properties: { ansicht: { type: 'string', enum: ['kern', 'notizen', 'zeitachse', 'tabellen', 'akten', 'schreiben', 'hinzufuegen', 'mehr'] }, monat: { type: 'string', description: 'YYYY-MM, setzt den Zeitraum auf diesen Monat' } }, required: ['ansicht'] } },
+    { name: 'lies_eintrag', description: 'Liest einen Eintrag vollständig: Originaltext, Versionen, abgeleitete Schlagwörter und Ordner.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+    { name: 'tabelle', description: 'Öffnet den Tabellen-Baukasten. Eigenschaften: ordner, monat, jahr, wochentag, stunde, quelle, bereich, schlagwort. Formen: zahlen, heatmap, balken, linien, blasen, wellen.', input_schema: { type: 'object', properties: { zeilen: { type: 'string' }, spalten: { type: 'string' }, form: { type: 'string' }, filter_eigenschaft: { type: 'string' }, filter_wert: { type: 'string' } }, required: ['zeilen', 'spalten'] } },
+    { name: 'korrigiere', description: 'Korrigiert den Text eines Eintrags. Das Original bleibt in der Versionsgeschichte erhalten.', input_schema: { type: 'object', properties: { id: { type: 'string' }, neuer_text: { type: 'string' }, grund: { type: 'string' } }, required: ['id', 'neuer_text', 'grund'] } },
+    { name: 'ordner_zusammenlegen', description: 'Legt Ordner "von" in Ordner "nach" zusammen.', input_schema: { type: 'object', properties: { von: { type: 'string' }, nach: { type: 'string' } }, required: ['von', 'nach'] } },
+    { name: 'ordner_umbenennen', description: 'Benennt einen Ordner um.', input_schema: { type: 'object', properties: { ordner: { type: 'string' }, name: { type: 'string' } }, required: ['ordner', 'name'] } },
+    { name: 'ordner_bilden', description: 'Bildet Ordner neu aus den Themen des Datenbestands und sortiert den Eingang ein. Von Hand benannte Ordner bleiben.', input_schema: { type: 'object', properties: {} } },
+    { name: 'einsortieren', description: 'Legt einen Eintrag in einen Ordner. ordner "Eingang" entfernt die Zuordnung.', input_schema: { type: 'object', properties: { id: { type: 'string' }, ordner: { type: 'string' } }, required: ['id', 'ordner'] } },
+    { name: 'nicht_meins', description: 'Markiert einen Eintrag als nicht vom Nutzer. Er verschwindet aus Kern, Suche und Akten.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+    { name: 'quelle_ausschliessen', description: 'Schließt künftig eine ganze Quelle oder eine Rolle aus. quelle: notiz, datei, chatgpt, claude, claude-code. rolle: du oder ki (nur bei Chats).', input_schema: { type: 'object', properties: { quelle: { type: 'string' }, rolle: { type: 'string' } }, required: [] } },
+    { name: 'erste_erwaehnung', description: 'Findet die frühesten Einträge zu einem Begriff.', input_schema: { type: 'object', properties: { anfrage: { type: 'string' } }, required: ['anfrage'] } },
+    { name: 'akte_schreiben', description: 'Schreibt die Zusammenfassung der lebenden Akte eines Ordners. quellen sind die ids der verwendeten Einträge.', input_schema: { type: 'object', properties: { ordner: { type: 'string' }, zusammenfassung: { type: 'string' }, quellen: { type: 'array', items: { type: 'string' } } }, required: ['ordner', 'zusammenfassung', 'quellen'] } },
+    { name: 'bereich_anlegen', description: 'Legt einen Bereich (z. B. Arbeit, Privat) an und ordnet ihm Ordner zu.', input_schema: { type: 'object', properties: { name: { type: 'string' }, ordner: { type: 'array', items: { type: 'string' } } }, required: ['name', 'ordner'] } },
+    { name: 'ueberblick', description: 'Liefert Zahlen zum Datenbestand und die Liste der Ordner.', input_schema: { type: 'object', properties: {} } },
+    { name: 'zuruecksetzen', description: 'Hebt Hervorhebung und Zeitraum auf.', input_schema: { type: 'object', properties: {} } },
+    { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
+  ];
+  if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;
+  else { window.S = window.S || {}; window.S.TOOLS = TOOLS; }
+})();

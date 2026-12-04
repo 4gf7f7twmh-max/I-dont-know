@@ -64,7 +64,7 @@
     $('#spaceSelect').innerHTML = `<option value="">Alle Bereiche</option>` + S.db.spaces.map(s => `<option value="${s.id}" ${ui.space === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
     $$('.nav[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === ui.view));
     const st = S.db.settings;
-    $('#aiStatus').innerHTML = st.apiKey ? `<i class="dot live"></i>Claude bereit` : `<i class="dot"></i>Lokaler Modus`;
+    $('#aiStatus').innerHTML = bridge.connected ? `<i class="dot live"></i>Claude-App verbunden` : st.apiKey ? `<i class="dot live"></i>Claude-API bereit` : `<i class="dot"></i>Lokaler Modus`;
   }
 
   function renderBanner() {
@@ -308,7 +308,32 @@
   }
 
   // ---------- Mehr ----------
+  async function renderConnect() {
+    const box = $('#connectBox');
+    if (!bridge.served) {
+      box.innerHTML = `<p>Sediment ist gerade als Datei geöffnet. Für die Verbindung mit Claude muss es über den kleinen Sediment-Server laufen, weil Claude Desktop und Claude Code nur mit einem lokalen Programm sprechen können.</p>
+        <ol class="steps-list"><li><a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> installieren (ab Version 18).</li>
+        <li>Im Terminal im Sediment-Ordner: <code>node server/sediment-server.js</code></li>
+        <li>Der Browser öffnet <code>http://localhost:4321</code>. Dort kommst du wieder hierher.</li></ol>
+        <p class="hint">Achtung: Der Browser speichert Daten getrennt nach Adresse. Exportiere vorher unter „Sicherung“ und spiel die Datei unter localhost über „Hinzufügen“ wieder ein.</p>`;
+      return;
+    }
+    let info = { script: '/pfad/zu/sediment/server/sediment-server.js' };
+    try { info = await (await fetch('/api/info')).json(); } catch (_) { /* Standard */ }
+    const cfg = JSON.stringify({ mcpServers: { sediment: { command: 'node', args: [info.script, '--mcp'] } } }, null, 2);
+    const cc = `claude mcp add sediment -- node "${info.script}" --mcp`;
+    box.innerHTML = `<p class="state">${bridge.connected ? '<i class="dot live"></i> Diese Seite ist bereit für Claude.' : '<i class="dot"></i> Keine Verbindung zum Server.'}</p>
+      <h4>Claude Desktop</h4>
+      <ol class="steps-list"><li>Claude Desktop öffnen: Einstellungen, Entwickler, Konfiguration bearbeiten.</li><li>Diesen Block in <code>claude_desktop_config.json</code> einfügen (bei vorhandenen Einträgen nur den Teil unter <code>mcpServers</code>):</li></ol>
+      <pre class="cfg" id="cfgDesktop">${esc(cfg)}</pre><button data-act="copy" data-copy="cfgDesktop">Kopieren</button>
+      <ol class="steps-list" start="3"><li>Claude Desktop neu starten. Unter dem Werkzeug-Symbol erscheint „sediment“.</li><li>Im Chat zum Beispiel: „Zeig mir in Sediment alles über meine Masterarbeit aus dem Frühling.“</li></ol>
+      <h4>Claude Code</h4>
+      <pre class="cfg" id="cfgCode">${esc(cc)}</pre><button data-act="copy" data-copy="cfgCode">Kopieren</button>
+      <p class="hint">Beides läuft über dein Claude-Abo (Pro oder Max), es braucht keinen API-Schlüssel. Claude ruft die Werkzeuge auf, diese Seite führt sie aus. Deshalb muss Sediment im Browser offen sein. Ist es zu, öffnet der Server es beim ersten Aufruf. Claude sieht nur, was die Werkzeuge zurückgeben.</p>`;
+  }
+
   function viewMehr() {
+    renderConnect();
     const st = S.db.settings;
     $('#apiKey').value = st.apiKey ? '••••••••' + st.apiKey.slice(-4) : '';
     $('#model').value = st.model;
@@ -355,7 +380,7 @@
     $('#pKi').hidden = ui.panel !== 'ki';
     $('#pEntry').hidden = ui.panel !== 'eintrag';
     const st = S.db.settings;
-    $('#aiMode').textContent = st.apiKey ? `Claude · ${st.model.replace('claude-', '').replace(/-(\d)-(\d)$/, ' $1.$2')}` : 'Lokal, ohne Sprachmodell';
+    $('#aiMode').textContent = (st.apiKey ? `Claude-API · ${st.model.replace('claude-', '').replace(/-(\d)-(\d)$/, ' $1.$2')}` : 'Lokal, ohne Sprachmodell') + (bridge.connected ? ' · Claude-App verbunden' : '');
     if (ui.panel !== 'eintrag') return;
     const e = ui.openId && S.idx.byId.get(ui.openId);
     if (!e || !S.isActive(e)) { $('#pEntry').innerHTML = empty('Wähle einen Eintrag im Kern, in den Notizen oder in der Zeitachse.'); return; }
@@ -472,6 +497,7 @@
       else if (act === 'del-key') { S.setSetting('apiKey', ''); render(); $('#keyMsg').textContent = 'Schlüssel entfernt.'; }
       else if (act === 'ask') sendAI(el.textContent.replace(/[„“]/g, ''));
       else if (act === 'close-entry') S.UI.closeEntry();
+      else if (act === 'copy') { try { await navigator.clipboard.writeText($('#' + ds.copy).textContent); el.textContent = 'Kopiert'; } catch (_) { el.textContent = 'Bitte von Hand kopieren'; } setTimeout(() => { el.textContent = 'Kopieren'; }, 1800); }
     });
 
     document.addEventListener('change', (ev) => {
@@ -537,6 +563,23 @@
   }
   function applyTheme() { document.documentElement.dataset.theme = S.db.settings.theme; }
 
+  // ---------- Verbindung zu Claude Desktop / Claude Code (über den lokalen Server) ----------
+  const bridge = { served: location.protocol.startsWith('http') && /^(localhost|127\.0\.0\.1)$/.test(location.hostname), connected: false };
+  function connectBridge() {
+    if (!bridge.served || !window.EventSource) return;
+    const es = new EventSource('/api/bridge');
+    es.addEventListener('hello', () => { bridge.connected = true; renderSidebar(); renderPanel(); if (ui.view === 'mehr') renderConnect(); });
+    es.onerror = () => { if (bridge.connected) { bridge.connected = false; renderSidebar(); renderPanel(); } };
+    es.addEventListener('call', async (ev) => {
+      const { id, name, input } = JSON.parse(ev.data);
+      const result = S.AI.exec(name, input);
+      addMsg('ki remote', `<div class="via">Claude-App</div><div class="steps"><span>${esc(name.replace(/_/g, ' '))}</span></div>${input && (input.anfrage || input.beschriftung) ? `<p class="muted">${esc(input.beschriftung || input.anfrage)}</p>` : ''}`);
+      renderSidebar(); renderBanner();
+      if (VIEWS[ui.view]) VIEWS[ui.view]();
+      try { await fetch('/api/result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, result }) }); } catch (_) { /* Server weg */ }
+    });
+  }
+
   async function start() {
     await S.load();
     applyTheme();
@@ -544,6 +587,7 @@
     bind();
     S.onChange(() => { S.rebuild(); render(); });
     render();
+    connectBridge();
   }
   start();
 })();

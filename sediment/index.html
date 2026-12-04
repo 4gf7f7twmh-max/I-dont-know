@@ -135,9 +135,14 @@
     <section class="view pad" id="v-mehr">
       <header class="vhead"><h1>Mehr</h1></header>
       <div class="settings">
+        <section class="box wide">
+          <h3>Mit Claude verbinden (Pro oder Max)</h3>
+          <p class="hint">Mit deinem Claude-Abo nutzt du Sediment aus Claude Desktop oder Claude Code heraus. Claude kann dann suchen, Einträge lesen, Ansichten öffnen, Tabellen bauen und korrigieren, und du siehst es hier live.</p>
+          <div id="connectBox"></div>
+        </section>
         <section class="box">
-          <h3>Deine KI</h3>
-          <p class="hint">Ohne Schlüssel versteht die KI einfache deutsche Befehle. Mit einem eigenen Anthropic-API-Schlüssel antwortet Claude und kann frei mit deinem Bestand arbeiten. Der Schlüssel bleibt in diesem Browser. Abgerechnet wird über dein Anthropic-Konto, und Claude sieht nur die Einträge, die es über seine Werkzeuge abruft.</p>
+          <h3>Claude-API (optional)</h3>
+          <p class="hint">Nur für das Chatfeld rechts in dieser App. Ohne Schlüssel versteht es einfache deutsche Befehle. Mit einem eigenen Anthropic-API-Schlüssel (getrennt vom Claude-Abo abgerechnet) antwortet Claude und kann frei mit deinem Bestand arbeiten. Der Schlüssel bleibt in diesem Browser. Abgerechnet wird über dein Anthropic-Konto, und Claude sieht nur die Einträge, die es über seine Werkzeuge abruft.</p>
           <label class="frow"><span>API-Schlüssel</span><input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
           <label class="frow"><span>Modell</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option></select></label>
           <div class="row"><button class="primary" data-act="save-key">Speichern</button><button data-act="del-key">Schlüssel entfernen</button><span id="keyMsg" class="muted"></span></div>
@@ -212,6 +217,7 @@
 <script src="js/importers.js"></script>
 <script src="js/kern.js"></script>
 <script src="js/table.js"></script>
+<script src="js/tools.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/app.js"></script>

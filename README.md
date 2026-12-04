@@ -4,7 +4,37 @@ Ein lokales zweites Gehirn, das sich selbst ordnet. Notizen, Dateien und KI-Gesp
 
 ## Starten
 
-`sediment/index.html` im Browser öffnen. Es braucht keine Installation und keinen Server. Alle Daten liegen in der IndexedDB des Browsers. Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein API-Schlüssel hinterlegt ist, für Anfragen an Claude.
+Einfach: `sediment/index.html` im Browser öffnen. Es braucht keine Installation. Alle Daten liegen in der IndexedDB des Browsers.
+
+Mit Claude-Abo: Node.js (ab 18) installieren und im Ordner `sediment` `node server/sediment-server.js` (oder `npm start`) ausführen. Der Browser öffnet `http://localhost:4321`. Der Server hat keine Abhängigkeiten.
+
+Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein API-Schlüssel hinterlegt ist, für Anfragen an die Claude-API.
+
+## Mit Claude Pro oder Max verbinden
+
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 18 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+
+Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
+
+```json
+{
+  "mcpServers": {
+    "sediment": { "command": "node", "args": ["/PFAD/ZU/sediment/server/sediment-server.js", "--mcp"] }
+  }
+}
+```
+
+Claude Code:
+
+```
+claude mcp add sediment -- node "/PFAD/ZU/sediment/server/sediment-server.js" --mcp
+```
+
+Unter „Mehr“ zeigt die App beides mit dem richtigen Pfad zum Kopieren an.
+
+Ablauf: Claude ruft ein Werkzeug auf, der MCP-Prozess reicht es an den lokalen Server weiter, der schickt es an die geöffnete Sediment-Seite, dort läuft es auf deinen Daten. Ist die Seite zu, öffnet der Server sie. Der Server hört nur auf 127.0.0.1, nimmt API-Anfragen nur vom eigenen Ursprung an und Werkzeugaufrufe nur mit einem Token aus `~/.sediment/bridge-token`.
+
+Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version genutzt hat, exportiert dort eine Sicherung und spielt sie unter `http://localhost:4321` über „Hinzufügen“ ein.
 
 ## Ansichten
 
@@ -32,7 +62,7 @@ Das Panel rechts steuert die App. Ohne API-Schlüssel versteht es einfache deuts
 - „Lass meine Nachrichten aus ChatGPT raus“
 - „Bring meine Akten auf Stand“, „Rückgängig“
 
-Mit einem eigenen Anthropic-API-Schlüssel (unter „Mehr“) antwortet Claude über das offizielle JavaScript-SDK und nutzt dieselben Werkzeuge. Der Schlüssel bleibt im Browser.
+Optional: Mit einem eigenen Anthropic-API-Schlüssel (unter „Mehr“, getrennt vom Abo abgerechnet) antwortet Claude direkt im Chatfeld der App, über das offizielle JavaScript-SDK. Der Schlüssel bleibt im Browser.
 
 ## Datenmodell
 
@@ -45,6 +75,8 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/importers.js`: Importformate
 - `js/kern.js`: 3D-Darstellung
 - `js/table.js`: Tabellen-Baukasten
-- `js/ai.js`: Werkzeuge, lokale Befehle, Claude
+- `js/tools.js`: Werkzeugliste (App und MCP)
+- `js/ai.js`: Ausführung der Werkzeuge, lokale Befehle, Claude-API
+- `server/sediment-server.js`: lokaler Server und MCP-Server
 - `js/demo.js`: Beispieldaten
 - `js/app.js`: Oberfläche
