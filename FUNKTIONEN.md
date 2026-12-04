@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 197 Funktionen dazugekommen (112, 49 und 36 in drei Erweiterungsrunden), Sediment hat damit insgesamt 271. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 236 Funktionen dazugekommen (112, 49, 36 und 39 in vier Erweiterungsrunden), Sediment hat damit insgesamt 310. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -27,6 +27,7 @@ Grundlage ist die Analyse der öffentlichen mindcorpus-Seite aus dem früheren G
 | Versionen, Original unveränderlich | ja | ja |
 | Fingerabdruck / Zeitstempel | ja | SHA-256 lokal, ohne automatische Verankerung |
 | Verbindung mit dem Claude-Abo | ja | über MCP für Claude Desktop und Claude Code |
+| Private Einträge, die die KI nicht sieht | nicht bekannt | ja (neu) |
 | Gehostete Synchronisierung zwischen Geräten | ja | nein |
 | Semantische Einbettungen durch ein Sprachmodell | vermutlich | nein, TF-IDF und Kosinus |
 
@@ -278,6 +279,59 @@ Schmale Bildschirme
 195. Einspaltiges Layout unter 900 Pixel Breite
 196. Leiste mit Menü, Suchen und KI/Eintrag
 197. Eintragsfeld fährt beim Öffnen eines Eintrags aus
+
+## Vierte Erweiterungsrunde (39)
+
+Fundstücke (neue Ansicht)
+198. Ansicht mit drei Reitern
+199. Namen mit Anrede oder Titel (Frau, Herr, Dr., Prof.)
+200. Ausdrückliche @Erwähnungen
+201. Links, nach Website gruppiert
+202. Zitate aus `>`-Zeilen und Text in Anführungszeichen
+203. Klick zeigt die zugehörigen Einträge
+204. Tastenkürzel `g` `f`
+205. Werkzeug `fundstuecke`
+206. Lokale Befehle „Zeig meine Links“, „Namen“, „Zitate“
+
+Private Einträge
+207. Eintrag als privat markieren
+208. Private Einträge sind für Claude (API, Desktop, Code) beim Suchen, Lesen und Ändern unsichtbar
+209. Kennzeichen „privat“ auf der Karte
+210. Operator `ist:privat`
+
+Wiedervorlage
+211. Wiedervorlage morgen, in einer Woche, in einem Monat oder an einem Datum
+212. Hinweis im Kern auf fällige Wiedervorlagen
+213. Operator `ist:wiedervorlage`
+214. Werkzeug `wiedervorlage`
+215. Lokaler Befehl „Wiedervorlage“
+
+Gestaltung, Sprache
+216. Ordnerfarben frei wählen
+217. Ordnerfarben zurücksetzen
+218. Eintrag vorlesen (Sprachausgabe des Browsers)
+219. Diktieren beim Schreiben (Spracherkennung des Browsers, wo verfügbar)
+220. Lesbarkeitswert nach Amstad im Eintrag
+221. Durchschnittliche Satzlänge
+
+Bearbeiten
+222. Ausgewählte Einträge zu einer Notiz zusammenführen (Originale bleiben, ausgeblendet)
+223. Änderungsverlauf der Sitzung
+224. Sprung zurück vor eine bestimmte Änderung
+225. Wiederherstellen per Knopf und Strg Umschalt Z
+226. Werkzeug `wiederherstellen`
+227. Lokaler Befehl „Wiederherstellen“
+228. Notiz aus der Zwischenablage per Knopf
+229. Strg V unter „Hinzufügen“ legt eine Notiz an
+230. Text in die App ziehen legt eine Notiz an
+231. Strg S legt die Notiz beim Schreiben ab
+
+Kern und Zeitachse
+232. Zeitraffer: der Kern füllt sich in zeitlicher Reihenfolge, mit Monatsanzeige
+233. Klickbare Ordnerlegende im Kern
+234. Zeitachse nach Wochen gruppiert
+235. Zeitachse nach Monaten gruppiert
+236. Ordnerverteilung als Balken je Woche oder Monat
 
 ## Schon vorher vorhanden (74)
 

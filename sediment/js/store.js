@@ -17,7 +17,7 @@ window.S = window.S || {};
   });
 
   let db = empty();
-  const undoStack = [];
+  const undoStack = [], redoStack = [];
   const listeners = new Set();
 
   function idb() {
@@ -76,8 +76,9 @@ window.S = window.S || {};
 
   /** Jede Änderung läuft hierüber: Schnappschuss für Rückgängig, dann speichern. */
   function mutate(label, fn) {
-    undoStack.push({ label, snap: JSON.stringify({ ...db, settings: undefined }) });
+    undoStack.push({ label, at: Date.now(), snap: JSON.stringify({ ...db, settings: undefined }) });
     if (undoStack.length > 40) undoStack.shift();
+    redoStack.length = 0;
     const out = fn(db);
     save();
     emit();
@@ -86,11 +87,25 @@ window.S = window.S || {};
   function undo() {
     const last = undoStack.pop();
     if (!last) return null;
+    redoStack.push({ label: last.label, at: Date.now(), snap: JSON.stringify({ ...db, settings: undefined }) });
     const settings = db.settings;
     db = { ...JSON.parse(last.snap), settings };
     save(); emit();
     return last.label;
   }
+  /** Macht das letzte Rückgängig wieder rückgängig. */
+  function redo() {
+    const nx = redoStack.pop();
+    if (!nx) return null;
+    undoStack.push({ label: nx.label, at: Date.now(), snap: JSON.stringify({ ...db, settings: undefined }) });
+    db = { ...JSON.parse(nx.snap), settings: db.settings };
+    save(); emit();
+    return nx.label;
+  }
+  /** Liste der Änderungen, neueste zuerst, und Sprung zurück vor eine bestimmte. */
+  const history = () => undoStack.map((u, i) => ({ i, label: u.label, at: u.at })).reverse();
+  function undoTo(i) { let n = 0; while (undoStack.length > i) { undo(); n++; } return n; }
+  const redoLabel = () => redoStack.length ? redoStack[redoStack.length - 1].label : null;
   function replaceAll(next) { db = { ...empty(), ...next, settings: { ...db.settings, ...(next.settings || {}) } }; save(); emit(); }
   function setSetting(k, v) { db.settings[k] = v; save(); }
 
@@ -111,7 +126,7 @@ window.S = window.S || {};
 
   Object.defineProperty(S, 'db', { get: () => db });
   Object.assign(S, {
-    load, save, mutate, undo, replaceAll, setSetting, uid, makeEntry, current, addVersion, titleOf, ruleMatches,
+    load, save, mutate, undo, redo, history, undoTo, redoLabel, replaceAll, setSetting, uid, makeEntry, current, addVersion, titleOf, ruleMatches,
     undoLabel: () => undoStack.length ? undoStack[undoStack.length - 1].label : null,
     onChange: (f) => listeners.add(f),
     SOURCES: { notiz: 'Notiz', datei: 'Datei', chatgpt: 'ChatGPT', claude: 'Claude', 'claude-code': 'Claude Code', codex: 'Codex', gemini: 'Gemini', ki: 'KI-Notiz' },

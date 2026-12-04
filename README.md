@@ -12,7 +12,7 @@ Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein AP
 
 ## Mit Claude Pro oder Max verbinden
 
-Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 28 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 31 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
 
 Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
 
@@ -46,6 +46,7 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Tabellen: zwei Eigenschaften auf den Achsen (Ordner, Monat, Jahr, Wochentag, Tageszeit, Quelle, Bereich, Schlagwort), eine dritte als Filter, zehn Formen (Zahlen, Wärmebild, Balken, Linien, Blasen, Wellen, Ring, Kacheln, Netz, Rangliste), vier Kennzahlen (Anzahl, Wörter, Wörter je Eintrag, Anteil).
 - Lebende Akten: eine Seite pro Ordner mit Stand, Themen, offenen Fragen und Aufgaben, jeweils mit Quellenangabe. Als Markdown exportierbar.
 - Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, mit Fälligkeit über `@2026-12-10` oder `@10.12.`, dazu offene Fragen.
+- Fundstücke: Namen mit Anrede oder als @Name, Links nach Website, Zitate.
 - Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender.
 - Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, Sediment-Sicherung.
 - Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
@@ -81,6 +82,10 @@ Das Panel rechts steuert die App. Ohne API-Schlüssel versteht es einfache deuts
 
 Optional: Mit einem eigenen Anthropic-API-Schlüssel (unter „Mehr“, getrennt vom Abo abgerechnet) antwortet Claude direkt im Chatfeld der App, über das offizielle JavaScript-SDK. Der Schlüssel bleibt im Browser.
 
+## Private Einträge
+
+Ein Eintrag, den du im Eintragsfeld als „Privat“ markierst, bleibt für Claude unsichtbar: Suche, Lesen und Ändern über die Claude-API, Claude Desktop oder Claude Code finden ihn nicht. Im lokalen Modus und in der App selbst bleibt er normal sichtbar.
+
 ## Datenmodell
 
 Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue Version an. Alles, was die Maschine ableitet (Ordner, Schlagwörter, Akten), liegt getrennt vom Original und ist mit „automatisch“, „von deiner KI“ oder „von dir“ markiert. Jede Änderung lässt sich rückgängig machen.
@@ -101,4 +106,5 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/x-views.js`: Statistik, Kalender, Vorlagen, Duplikate, Schemata, Exporte, Themen
 - `js/x-live.js`: Live-Aufzeichnung, Ordnerabgleich, Sicherung
 - `js/x-graph.js`: Netz-Ansicht, Tabellen-Kennzahl, Tagesziel, Wortwolke, schmale Bildschirme
+- `js/x-finds.js`: Fundstücke, private Einträge, Wiedervorlage, Ordnerfarben, Sprache, Verlauf, Zeitraffer
 - `js/x-more.js`: Aufgaben, Sortierung, Mehrfachauswahl, Versionsvergleich, Erwähnungen, Schreibhilfen

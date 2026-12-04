@@ -99,7 +99,7 @@
     bar.innerHTML = `<b>${sel.size} ausgewählt</b>
       <select id="bulkFolder" aria-label="In Ordner legen"><option value="">In Ordner legen …</option><option value="inbox">Eingang</option>${S.db.folders.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>
       <input id="bulkTag" placeholder="+ Schlagwort" aria-label="Schlagwort für alle">
-      <button data-act="bulk-pin">Anheften</button><button data-act="bulk-show">Im Kern zeigen</button><button data-act="bulk-md">Als Markdown</button><button data-act="bulk-hide">Ausblenden</button><button class="link" data-act="bulk-clear">Auswahl aufheben</button>`;
+      <button data-act="bulk-pin">Anheften</button><button data-act="bulk-show">Im Kern zeigen</button><button data-act="bulk-md">Als Markdown</button><button data-act="bulk-merge">Zusammenführen</button><button data-act="bulk-hide">Ausblenden</button><button class="link" data-act="bulk-clear">Auswahl aufheben</button>`;
     $('#bulkFolder').addEventListener('change', (ev) => {
       const v = ev.target.value; if (!v) return;
       S.mutate(`${sel.size} Einträge einsortiert`, d => sel.forEach(id => { d.derived[id] = { ...(d.derived[id] || {}), folder: v === 'inbox' ? null : v, by: 'du', inboxByUser: v === 'inbox' }; }));

@@ -543,3 +543,31 @@ body.focus-mode .writer { min-height: 70vh; }
 .mobilebar { display: none; position: fixed; z-index: 31; bottom: 14px; left: 50%; transform: translateX(-50%); gap: 8px; background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .mobilebar button { border: 0; background: none; color: var(--ink); padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 13px; }
 .mobilebar button:hover { background: rgba(212,175,55,.12); }
+
+/* ---------- Runde 4: privat, Wiedervorlage, Fundstücke, Kern, Zeitachse ---------- */
+.lock { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--silver); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; }
+.privnote { margin: 8px 0 0; }
+.review { flex-wrap: wrap; gap: 10px; font-size: 12.5px; }
+.review b { font-weight: 500; color: var(--gold); }
+.review .link { font-size: 12px; }
+.review-box { bottom: 52px; }
+.kern-legend { position: absolute; right: 22px; bottom: 70px; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; max-height: 50%; overflow: auto; }
+.kern-legend button { display: flex; gap: 8px; align-items: center; border: 0; background: none; color: var(--ink2); font: inherit; font-size: 12px; cursor: pointer; padding: 2px 4px; }
+.kern-legend button:hover { color: var(--ink); }
+.kern-legend i { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 6px currentColor; }
+.replay-date { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); font: 500 28px var(--serif); color: var(--gold); pointer-events: none; }
+.tlsegs { margin: 0 0 14px; }
+.fbar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 4px 0 10px; gap: 1px; }
+.linkrow { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.linkrow a { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linkrow a:hover { color: var(--gold); }
+.fq { margin: 0 0 14px; padding: 4px 0 4px 18px; border-left: 2px solid var(--hair); font: 400 18px/1.5 var(--serif); color: var(--ink); }
+.fq footer { margin-top: 4px; font: 400 12px var(--sans); }
+.pills .pill { cursor: pointer; background: none; font: inherit; font-size: 12.5px; }
+.pills .pill b { color: var(--gold); font-weight: 500; }
+.fcolors { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; font-size: 13px; color: var(--ink2); }
+.fc { display: flex; align-items: center; gap: 8px; }
+.fc input[type=color] { width: 28px; height: 22px; border: 1px solid var(--line); background: none; padding: 0; cursor: pointer; }
+#histList .frow { gap: 12px; font-size: 13px; }
+#histList .frow span:nth-child(2) { flex: 1; }
+.frow.review > span:first-child { width: 100%; flex: none; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }

@@ -109,7 +109,7 @@
   let kernSig = '';
   function viewKern() {
     const vis = S.visible();
-    const sig = theme() + S.db.settings.palette + S.db.folders.map(f => f.id + f.name).join() + vis.map(e => e.id + S.folderOf(e.id)).join();
+    const sig = theme() + S.db.settings.palette + S.db.folders.map(f => f.id + f.name + (f.color || '')).join() + vis.map(e => e.id + S.folderOf(e.id)).join();
     if (sig !== kernSig) { const d = kernData(); S.Kern.setData(d.pts, d.folders, d.links); kernSig = sig; }
     let lit = ui.lit ? new Set(ui.lit) : null;
     if (ui.folder) lit = new Set(vis.filter(e => S.folderOf(e.id) === ui.folder && (!lit || lit.has(e.id))).map(e => e.id));
@@ -589,7 +589,7 @@
     es.onerror = () => { if (bridge.connected) { bridge.connected = false; renderSidebar(); renderPanel(); } };
     es.addEventListener('call', async (ev) => {
       const { id, name, input } = JSON.parse(ev.data);
-      const result = S.AI.exec(name, input);
+      const result = S.AI.exec(name, input, { extern: true });
       addMsg('ki remote', `<div class="via">Claude-App</div><div class="steps"><span>${esc(name.replace(/_/g, ' '))}</span></div>${input && (input.anfrage || input.beschriftung) ? `<p class="muted">${esc(input.beschriftung || input.anfrage)}</p>` : ''}`);
       renderSidebar(); renderBanner();
       if (VIEWS[ui.view]) VIEWS[ui.view]();

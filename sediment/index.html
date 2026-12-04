@@ -43,6 +43,7 @@
       <button class="nav" data-view="tabellen">Tabellen</button>
       <button class="nav" data-view="akten">Lebende Akten</button>
       <button class="nav" data-view="aufgaben">Aufgaben</button>
+      <button class="nav" data-view="funde">Fundstücke</button>
       <button class="nav" data-view="statistik">Statistik</button>
     </div>
     <div class="navgroup">
@@ -68,9 +69,13 @@
       <div id="tip" class="tip" hidden></div>
       <div id="kernInfo" class="kern-info"></div>
       <div id="todayBox" class="today" hidden></div>
+      <div id="reviewBox" class="today review-box" hidden></div>
+      <div id="kernLegend" class="kern-legend"></div>
+      <div id="replayDate" class="replay-date"></div>
       <div class="kern-tools">
         <button data-act="kern-spin" title="Drehung anhalten">Drehung</button>
         <button data-act="kern-reset">Ansicht zurücksetzen</button>
+        <button data-act="kern-replay">Zeitraffer</button>
         <button data-act="kern-png">Als Bild</button>
       </div>
       <div id="kernEmpty" class="kern-empty" hidden>
@@ -95,7 +100,7 @@
     <section class="view pad" id="v-notizen">
       <header class="vhead"><h1>Notizen</h1><span id="noteMeta" class="meta"></span></header>
       <div class="row searchrow"><input id="noteSearch" type="search" placeholder="Einträge filtern, z. B. ordner:geige nach:2026-03 hat:frage -#entwurf" class="field"><button data-act="save-search" title="Suche in der Seitenleiste speichern">Suche speichern</button><button data-act="entries-csv">CSV</button></div>
-      <details class="ophelp"><summary>Suchoperatoren</summary><p><code>ordner:</code> <code>quelle:</code> <code>bereich:</code> <code>tag:</code> oder <code>#wort</code> <code>titel:</code> <code>vor:2026-05</code> <code>nach:2026</code> <code>am:2026-04-12</code> <code>wörter:&gt;300</code> <code>ist:chat|notiz|datei|angeheftet|bearbeitet|eingang|verknuepft|isoliert</code> <code>hat:version|link|frage|aufgabe|verweis|code|schlagwort</code>. Ein Minus davor kehrt um, Werte mit Leerzeichen in Anführungszeichen.</p></details>
+      <details class="ophelp"><summary>Suchoperatoren</summary><p><code>ordner:</code> <code>quelle:</code> <code>bereich:</code> <code>tag:</code> oder <code>#wort</code> <code>titel:</code> <code>vor:2026-05</code> <code>nach:2026</code> <code>am:2026-04-12</code> <code>wörter:&gt;300</code> <code>ist:chat|notiz|datei|angeheftet|bearbeitet|eingang|verknuepft|isoliert|privat|wiedervorlage</code> <code>hat:version|link|frage|aufgabe|verweis|code|schlagwort</code>. Ein Minus davor kehrt um, Werte mit Leerzeichen in Anführungszeichen.</p></details>
       <div class="row noteopts"><label>Sortierung <select id="noteSort"><option value="neu">Neueste zuerst</option><option value="alt">Älteste zuerst</option><option value="bearbeitet">Zuletzt bearbeitet</option><option value="lang">Längste</option><option value="kurz">Kürzeste</option><option value="titel">Titel A bis Z</option><option value="verknuepft">Am stärksten verknüpft</option></select></label><label><input type="checkbox" id="noteDense"> Kompakt</label><button class="link" data-act="bulk-all">Alle sichtbaren auswählen</button><span class="muted">Strg- oder Umschalt-Klick wählt einzelne aus</span></div>
       <div id="bulkBar" class="bulkbar" hidden></div>
       <div id="noteList" class="cards"></div>
@@ -113,6 +118,7 @@
 
     <section class="view pad" id="v-zeitachse">
       <header class="vhead"><h1>Zeitachse</h1><span class="meta">Die letzten 52 Wochen</span></header>
+      <div id="tlSegs" class="segs tlsegs"></div>
       <div class="heatwrap"><div id="heatMonths" class="heat-months"></div><div id="heat" class="heat"></div></div>
       <div id="timeline"></div>
     </section>
@@ -142,6 +148,13 @@
       <div id="taskOut"></div>
     </section>
 
+    <section class="view pad" id="v-funde">
+      <header class="vhead"><h1>Fundstücke</h1><span id="fundMeta" class="meta"></span></header>
+      <p class="hint">Namen (mit Anrede, Titel oder als @Name), Links und Zitate aus deinen Einträgen. Ein Klick zeigt die Einträge dazu.</p>
+      <div id="fundSegs" class="segs"></div>
+      <div id="fundOut"></div>
+    </section>
+
     <section class="view pad" id="v-statistik">
       <header class="vhead"><h1>Statistik</h1><span class="meta">Bezieht sich auf Bereich und Zeitraum, die gerade gelten</span></header>
       <div id="statOut"></div>
@@ -157,6 +170,7 @@
         <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm" hidden></label>
         <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
         <button data-act="demo">Beispieldaten laden</button>
+        <button data-act="paste">Aus der Zwischenablage</button>
       </div>
       <div id="importLog" class="importlog"></div>
       <div class="sources">
@@ -196,6 +210,16 @@
           <div class="row"><input id="newSpace" placeholder="Neuer Bereich, z. B. Arbeit" class="field small"><button data-act="add-space">Anlegen</button></div>
           <div id="spacesList" class="pills"></div>
           <div id="spaceAdmin"></div>
+        </section>
+        <section class="box">
+          <h3>Änderungsverlauf</h3>
+          <p class="hint">Die letzten 40 Änderungen dieser Sitzung. Ein Sprung macht alles danach rückgängig, „Wiederherstellen“ (Strg Umschalt Z) holt es zurück.</p>
+          <button id="redoBtn" data-act="redo">Wiederherstellen</button>
+          <div id="histList"></div>
+        </section>
+        <section class="box">
+          <h3>Ordnerfarben</h3>
+          <div id="folderColors" class="fcolors"></div>
         </section>
         <section class="box">
           <h3>Schlagwort-Schemata</h3>
@@ -292,6 +316,8 @@
     <span><kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>D</kbd></span><span>Datum einfügen</span>
     <span><kbd>[[</kbd></span><span>Verweis mit Vorschlägen</span>
     <span><kbd>Strg</kbd><kbd>Z</kbd></span><span>Rückgängig</span>
+    <span><kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>Z</kbd></span><span>Wiederherstellen</span>
+    <span><kbd>Strg</kbd><kbd>S</kbd></span><span>Notiz ablegen</span>
     <span><kbd>Strg</kbd><kbd>Enter</kbd></span><span>Notiz ablegen</span>
     <span><kbd>Esc</kbd></span><span>Hervorhebung aufheben, Fenster schließen</span>
   </div>
@@ -314,5 +340,6 @@
 <script src="js/x-live.js"></script>
 <script src="js/x-more.js"></script>
 <script src="js/x-graph.js"></script>
+<script src="js/x-finds.js"></script>
 </body>
 </html>

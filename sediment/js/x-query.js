@@ -29,7 +29,7 @@
           case 'ist':
             t = ({
               chat: (e) => !!e.messages, gespraech: (e) => !!e.messages, notiz: (e) => e.source === 'notiz', datei: (e) => e.source === 'datei',
-              angeheftet: (e) => isPinned(e.id), bearbeitet: (e) => e.versions.length > 0, eingang: (e) => S.folderOf(e.id) === 'inbox',
+              angeheftet: (e) => isPinned(e.id), privat: (e) => S.isPrivate && S.isPrivate(e.id), wiedervorlage: (e) => !!(S.reviewOf && S.reviewOf(e.id)), bearbeitet: (e) => e.versions.length > 0, eingang: (e) => S.folderOf(e.id) === 'inbox',
               verknuepft: (e) => (S.idx.related.get(e.id) || []).length > 0, isoliert: (e) => !(S.idx.related.get(e.id) || []).length,
             })[lv] || null; break;
           case 'hat':
@@ -118,7 +118,7 @@
   S.hooks.ready.push(openFromHash);
 
   // ---------- Befehlspalette ----------
-  const VIEWS = [['kern', 'Kern'], ['netz', 'Netz'], ['notizen', 'Notizen'], ['schreiben', 'Schreiben'], ['zeitachse', 'Zeitachse'], ['tabellen', 'Tabellen'], ['akten', 'Lebende Akten'], ['aufgaben', 'Aufgaben'], ['statistik', 'Statistik'], ['hinzufügen', 'Hinzufügen'], ['mehr', 'Mehr']];
+  const VIEWS = [['kern', 'Kern'], ['netz', 'Netz'], ['notizen', 'Notizen'], ['schreiben', 'Schreiben'], ['zeitachse', 'Zeitachse'], ['tabellen', 'Tabellen'], ['akten', 'Lebende Akten'], ['aufgaben', 'Aufgaben'], ['funde', 'Fundstücke'], ['statistik', 'Statistik'], ['hinzufügen', 'Hinzufügen'], ['mehr', 'Mehr']];
   function commands() {
     const go = (v) => () => { A().ui.view = v; A().render(); };
     const list = VIEWS.map(([v, l]) => ({ label: 'Gehe zu: ' + l, run: go(v), kind: 'Ansicht' }));
@@ -199,7 +199,7 @@
   S.actions['help'] = () => toggleHelp(true);
   S.actions['help-close'] = () => toggleHelp(false);
   let gPending = false, gTimer = null;
-  const GO = { w: 'netz', k: 'kern', n: 'notizen', s: 'schreiben', z: 'zeitachse', t: 'tabellen', a: 'akten', u: 'aufgaben', x: 'statistik', h: 'hinzufügen', m: 'mehr' };
+  const GO = { w: 'netz', k: 'kern', n: 'notizen', s: 'schreiben', z: 'zeitachse', t: 'tabellen', a: 'akten', u: 'aufgaben', f: 'funde', x: 'statistik', h: 'hinzufügen', m: 'mehr' };
   document.addEventListener('keydown', (ev) => {
     if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); ev.stopImmediatePropagation(); openPalette(); return; }
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;

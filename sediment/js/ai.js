@@ -51,6 +51,7 @@
     const res = [];
     const outside = [];
     for (const e of S.visible()) {
+      if (hidden(e)) continue;
       const outOfRange = (from && e.created < from) || (to && e.created >= to);
       if (outOfRange && !erweitern) continue;
       if (fid && S.folderOf(e.id) !== fid.id) continue;
@@ -118,7 +119,7 @@
       S.UI.go(a.ansicht); return { ok: true };
     },
     lies_eintrag: (a) => {
-      const e = S.idx.byId.get(a.id); if (!e) return { fehler: 'Eintrag nicht gefunden' };
+      const e = S.idx.byId.get(a.id); if (!e || hidden(e)) return { fehler: 'Eintrag nicht gefunden' };
       S.UI.openEntry(e.id);
       return { ...brief(e), original: e.original.slice(0, 6000), aktuell: S.textOf(e).slice(0, 6000), versionen: e.versions.map(v => ({ am: isoDay(v.at), von: v.by, grund: v.reason })), schlagwoerter: S.idx.tags.get(e.id), verwandt: (S.idx.related.get(e.id) || []).slice(0, 5).map(r => S.titleOf(S.idx.byId.get(r.id))) };
     },
@@ -129,7 +130,7 @@
       S.UI.setTable(spec); return { ok: true, spec };
     },
     korrigiere: (a) => {
-      const e = S.db.entries.find(x => x.id === a.id); if (!e) return { fehler: 'Eintrag nicht gefunden' };
+      const e = S.db.entries.find(x => x.id === a.id); if (!e || hidden(e)) return { fehler: 'Eintrag nicht gefunden' };
       if (e.messages) return { fehler: 'Chat-Verläufe bleiben unverändert. Lege stattdessen eine Notiz an.' };
       const ok = S.mutate('Korrektur: ' + S.titleOf(e), () => S.addVersion(e, a.neuer_text, 'ki', a.grund));
       S.UI.openEntry(e.id); return { ok, hinweis: 'Ursprünglicher Wortlaut bleibt in der Versionsgeschichte.' };
@@ -153,7 +154,7 @@
     },
     ordner_bilden: () => S.mutate('Ordner bilden', () => S.formFolders()),
     einsortieren: (a) => {
-      const e = S.idx.byId.get(a.id); if (!e) return { fehler: 'Eintrag nicht gefunden' };
+      const e = S.idx.byId.get(a.id); if (!e || hidden(e)) return { fehler: 'Eintrag nicht gefunden' };
       const inbox = /^(eingang|inbox)$/i.test(a.ordner);
       const f = inbox ? null : findFolder(a.ordner);
       if (!inbox && !f) return { fehler: 'Ordner nicht gefunden' };
@@ -161,7 +162,7 @@
       return { ok: true };
     },
     nicht_meins: (a) => {
-      const e = S.db.entries.find(x => x.id === a.id); if (!e) return { fehler: 'Eintrag nicht gefunden' };
+      const e = S.db.entries.find(x => x.id === a.id); if (!e || hidden(e)) return { fehler: 'Eintrag nicht gefunden' };
       S.mutate('Nicht meins: ' + S.titleOf(e), () => { e.excluded = true; });
       S.UI.closeEntry(); return { ok: true };
     },
@@ -202,7 +203,7 @@
     zuruecksetzen: () => { S.UI.clearView(); return { ok: true }; },
     filtern: (a) => {
       const q = S.parseQuery(a.ausdruck || '');
-      let r = q.text ? search({ anfrage: q.text, max: 100000 }) : S.idx.active.slice().sort((x, y) => y.created - x.created);
+      let r = q.text ? search({ anfrage: q.text, max: 100000 }) : S.idx.active.filter(e => !hidden(e)).sort((x, y) => y.created - x.created);
       if (q.test) r = r.filter(q.test);
       if (a.zeigen && r.length) S.UI.show({ ids: r.map(e => e.id), label: a.ausdruck });
       return { anzahl: r.length, eintraege: r.slice(0, a.max || 15).map(brief) };
@@ -215,9 +216,9 @@
       S.UI.openEntry(e.id);
       return { ok: true, id: e.id, titel: S.titleOf(e), ordner: S.folderName(S.folderOf(e.id)) };
     },
-    anheften: (a) => { if (!S.idx.byId.get(a.id)) return { fehler: 'Eintrag nicht gefunden' }; S.togglePin(a.id); return { ok: true, angeheftet: S.isPinned(a.id) }; },
+    anheften: (a) => { if (!S.idx.byId.get(a.id) || hidden(S.idx.byId.get(a.id))) return { fehler: 'Eintrag nicht gefunden' }; S.togglePin(a.id); return { ok: true, angeheftet: S.isPinned(a.id) }; },
     schlagwort_setzen: (a) => {
-      if (!S.idx.byId.get(a.id)) return { fehler: 'Eintrag nicht gefunden' };
+      if (!S.idx.byId.get(a.id) || hidden(S.idx.byId.get(a.id))) return { fehler: 'Eintrag nicht gefunden' };
       const n = (t) => String(t).replace(/^#/, '').toLowerCase().replace(/\s+/g, '-');
       const add = (a.hinzufuegen || []).map(n), del = new Set((a.entfernen || []).map(n));
       let out;
@@ -242,30 +243,50 @@
       const hit = S.idx.active.filter(e => S.schemaOf(sc, e).length).length;
       return { ok: true, abgedeckt: hit, von: S.idx.active.length, prozent: S.idx.active.length ? Math.round(hit / S.idx.active.length * 100) : 0 };
     },
-    duplikate: (a) => ({ paare: S.findDupes(a.schwelle || 0.8).slice(0, 20).map(([x, y, s]) => ({ aehnlichkeit: Math.round(s * 100) / 100, a: brief(x), b: brief(y) })) }),
+    duplikate: (a) => ({ paare: S.findDupes(a.schwelle || 0.8).filter(([x, y]) => !hidden(x) && !hidden(y)).slice(0, 20).map(([x, y, s]) => ({ aehnlichkeit: Math.round(s * 100) / 100, a: brief(x), b: brief(y) })) }),
     aufgaben: (a) => {
       const st = a.status || 'offen', f = a.ordner ? findFolder(a.ordner) : null;
-      const rows = S.idx.active.filter(e => !f || S.folderOf(e.id) === f.id).sort((x, y) => y.created - x.created).flatMap(e => S.tasksOf(e).filter(t => st === 'alle' || (st === 'erledigt') === t.done).map(t => ({ id: e.id, nummer: t.n, aufgabe: t.text, erledigt: t.done, faellig: t.due ? isoDay(t.due) : null, eintrag: S.titleOf(e), ordner: S.folderName(S.folderOf(e.id)) })));
+      const rows = S.idx.active.filter(e => !hidden(e) && (!f || S.folderOf(e.id) === f.id)).sort((x, y) => y.created - x.created).flatMap(e => S.tasksOf(e).filter(t => st === 'alle' || (st === 'erledigt') === t.done).map(t => ({ id: e.id, nummer: t.n, aufgabe: t.text, erledigt: t.done, faellig: t.due ? isoDay(t.due) : null, eintrag: S.titleOf(e), ordner: S.folderName(S.folderOf(e.id)) })));
       S.UI.go('aufgaben');
       return { anzahl: rows.length, aufgaben: rows.slice(0, 60) };
     },
     aufgabe_abhaken: (a) => {
-      const e = S.idx.byId.get(a.id); if (!e) return { fehler: 'Eintrag nicht gefunden' };
+      const e = S.idx.byId.get(a.id); if (!e || hidden(e)) return { fehler: 'Eintrag nicht gefunden' };
       const t = S.tasksOf(e).find(x => x.n === a.nummer); if (!t) return { fehler: 'Aufgabe nicht gefunden' };
       S.toggleTask(e.id, t.n); return { ok: true, aufgabe: t.text, erledigt: !t.done };
     },
+    wiedervorlage: (a) => {
+      if (!a.id) { const r = S.dueReviews().filter(e => !hidden(e)); if (r.length) S.UI.show({ ids: r.map(e => e.id), label: 'Zur Wiedervorlage' }); return { faellig: r.length, eintraege: r.map(e => ({ ...brief(e), am: isoDay(S.reviewOf(e.id)) })) }; }
+      const e = S.idx.byId.get(a.id); if (!e || hidden(e)) return { fehler: 'Eintrag nicht gefunden' };
+      const t = a.datum ? Date.parse(a.datum + 'T08:00:00') : null;
+      if (a.datum && isNaN(t)) return { fehler: 'datum als YYYY-MM-DD' };
+      S.setReview(e.id, t); return { ok: true, titel: S.titleOf(e), wiedervorlage: a.datum || null };
+    },
+    fundstuecke: (a) => {
+      const list = S.idx.active.filter(e => !hidden(e));
+      S.App.ui.fundTab = a.art; S.UI.go('funde');
+      if (a.art === 'links') return { seiten: S.findLinks(list).slice(0, 30).map(([d, us]) => ({ seite: d, links: us.slice(0, 10).map(([u, ids]) => ({ url: u, eintraege: ids.length })) })) };
+      if (a.art === 'zitate') return { zitate: S.findQuotes(list).slice(0, 30).map(x => ({ zitat: x.q.slice(0, 300), eintrag: S.titleOf(x.e), id: x.e.id })) };
+      return { namen: S.findNames(list).slice(0, 50).map(([n, ids]) => ({ name: n, eintraege: ids.length })) };
+    },
+    wiederherstellen: () => { const l = S.redo(); return l ? { ok: true, wiederhergestellt: l } : { fehler: 'Nichts wiederherzustellen' }; },
     heute_vor: () => {
       const md = isoDay(Date.now()).slice(5), y = new Date().getFullYear();
-      const r = S.idx.active.filter(e => isoDay(e.created).slice(5) === md && new Date(e.created).getFullYear() < y);
+      const r = S.idx.active.filter(e => !hidden(e) && isoDay(e.created).slice(5) === md && new Date(e.created).getFullYear() < y);
       if (r.length) S.UI.show({ ids: r.map(e => e.id), label: 'Heute in früheren Jahren' });
       return { anzahl: r.length, eintraege: r.map(brief) };
     },
     rueckgaengig: () => { const l = S.undo(); return l ? { ok: true, rueckgaengig: l } : { fehler: 'Nichts rückgängig zu machen' }; },
   };
 
-  function exec(name, input) {
+  /* Aufrufe von außen (Claude-API, Claude Desktop, Claude Code) sehen keine als privat markierten Einträge. */
+  let extern = false;
+  const hidden = (e) => extern && S.isPrivate && S.isPrivate(e.id);
+  function exec(name, input, opts) {
+    extern = !!(opts && opts.extern);
     try { return run[name] ? run[name](input || {}) : { fehler: 'Unbekanntes Werkzeug ' + name }; }
     catch (err) { return { fehler: err.message }; }
+    finally { extern = false; }
   }
 
   // ---------- Lokaler Modus: deutsche Befehle ohne Sprachmodell ----------
@@ -275,6 +296,9 @@
   function local(textIn, ctx) {
     const t = textIn.trim(), low = t.toLowerCase().replace(/[?!.]+$/, '');
     let m;
+    if (/^(wiederherstellen|redo|doch wieder)$/.test(low)) { const r = run.wiederherstellen(); return r.ok ? `Wiederhergestellt: ${r.wiederhergestellt}.` : 'Es gibt nichts wiederherzustellen.'; }
+    if (/wiedervorlage/.test(low)) { const r = run.wiedervorlage({}); return r.faellig ? `${r.faellig} Einträge sind zur Wiedervorlage fällig und leuchten im Kern.` : 'Heute ist nichts zur Wiedervorlage fällig.'; }
+    if ((m = low.match(/^(?:zeig\w*\s+)?(?:meine\s+|alle\s+)?(namen|personen|links|zitate)$/))) { const art = { personen: 'namen' }[m[1]] || m[1]; run.fundstuecke({ art }); return `Die Fundstücke zeigen ${m[1]}.`; }
     if (/^(rückgängig|undo|mach (das )?rückgängig|zurück)$/.test(low)) { const r = run.rueckgaengig(); return r.ok ? `Rückgängig gemacht: ${r.rueckgaengig}.` : 'Es gibt nichts rückgängig zu machen.'; }
     if (/^(zurücksetzen|alles zeigen|zeig( mir)? alles|ansicht zurücksetzen)$/.test(low)) { run.zuruecksetzen(); return 'Hervorhebung und Zeitraum sind aufgehoben.'; }
     if (/^(statistik|zahlen|wie viel schreibe ich|wie viel habe ich geschrieben)/.test(low)) {
@@ -403,7 +427,7 @@ So arbeitest du:
       }
       const results = uses.map(u => {
         onStep && onStep(u.name, u.input);
-        const out = exec(u.name, u.input);
+        const out = exec(u.name, u.input, { extern: true });
         return { type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(out), is_error: !!out.fehler };
       });
       history.push({ role: 'user', content: results });
