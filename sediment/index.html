@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sediment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar">
+    <div class="brand"><span class="logo"></span>Sediment</div>
+    <button class="nav active" data-view="capture">Erfassen</button>
+    <button class="nav" data-view="timeline">Zeitachse</button>
+    <button class="nav" data-view="topics">Themen</button>
+    <button class="nav" data-view="graph">Graph</button>
+    <button class="nav" data-view="search">Suche</button>
+    <div class="spacer"></div>
+    <div class="stats" id="stats"></div>
+    <button class="nav small" data-view="settings">Daten &amp; Einstellungen</button>
+    <button class="nav small" id="themeToggle">Dunkel / Hell</button>
+  </nav>
+
+  <main id="main">
+    <section class="view active" id="view-capture">
+      <h1>Was beschäftigt dich?</h1>
+      <p class="hint">Einfach schreiben. Erste Zeile wird zum Titel. Sediment vergibt Schlagwörter, verknüpft verwandte Notizen und sortiert sie in Themen. <kbd>Strg</kbd>+<kbd>Enter</kbd> speichert. <code>[[Titel]]</code> verlinkt eine Notiz direkt.</p>
+      <textarea id="captureInput" placeholder="Gedanke, Link, Zitat, Besprechungsnotiz …"></textarea>
+      <div class="row">
+        <button id="saveBtn" class="primary">Ablegen</button>
+        <span class="hint" id="dropHint">Oder .md / .txt-Dateien hierher ziehen</span>
+      </div>
+      <h2>Zuletzt abgelegt</h2>
+      <div id="recentList" class="list"></div>
+    </section>
+
+    <section class="view" id="view-timeline">
+      <h1>Zeitachse</h1>
+      <div id="heatmap"></div>
+      <div id="timelineList"></div>
+    </section>
+
+    <section class="view" id="view-topics">
+      <h1>Themen</h1>
+      <p class="hint">Automatisch gebildet aus den Verknüpfungen zwischen deinen Notizen.</p>
+      <div id="topicGrid"></div>
+    </section>
+
+    <section class="view" id="view-graph">
+      <div class="graph-head"><h1>Graph</h1><span class="hint">Ziehen verschiebt, Mausrad zoomt, Klick öffnet.</span></div>
+      <canvas id="graphCanvas"></canvas>
+    </section>
+
+    <section class="view" id="view-search">
+      <h1>Suche</h1>
+      <input id="searchInput" type="search" placeholder="Wörter, #schlagwort, oder Datum wie 2026-12">
+      <div id="searchResults" class="list"></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <h1>Daten &amp; Einstellungen</h1>
+      <p>Alles liegt lokal in diesem Browser. Nichts verlässt dein Gerät.</p>
+      <div class="row wrap">
+        <button id="exportJson">Export als JSON</button>
+        <button id="exportMd">Export als Markdown</button>
+        <label class="button">JSON importieren<input type="file" id="importJson" accept=".json" hidden></label>
+        <label class="button">Dateien importieren<input type="file" id="importFiles" accept=".md,.txt,.markdown" multiple hidden></label>
+        <button id="loadDemo">Beispieldaten laden</button>
+        <button id="wipe" class="danger">Alles löschen</button>
+      </div>
+      <h2>Verknüpfungsschwelle</h2>
+      <p class="hint">Wie ähnlich zwei Notizen sein müssen, damit Sediment sie automatisch verbindet.</p>
+      <input type="range" id="threshold" min="0.05" max="0.5" step="0.01">
+      <span id="thresholdVal"></span>
+    </section>
+  </main>
+
+  <aside id="detail" class="closed">
+    <div class="detail-head">
+      <span id="detailDate" class="meta"></span>
+      <div>
+        <button id="editBtn" class="ghost">Bearbeiten</button>
+        <button id="deleteBtn" class="ghost danger">Löschen</button>
+        <button id="closeDetail" class="ghost" aria-label="Schließen">×</button>
+      </div>
+    </div>
+    <div id="detailBody"></div>
+    <textarea id="detailEditor" hidden></textarea>
+    <div id="detailTags" class="tags"></div>
+    <h3>Verwandt</h3>
+    <div id="detailRelated" class="list compact"></div>
+    <h3>Verweist hierher</h3>
+    <div id="detailBacklinks" class="list compact"></div>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
