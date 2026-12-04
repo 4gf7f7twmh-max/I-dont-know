@@ -1,98 +1,219 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sediment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e7b0"/><stop offset=".45" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6a1c"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bec4"/><stop offset="1" stop-color="#6d737a"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <div id="app">
-  <nav id="sidebar">
-    <div class="brand"><span class="logo"></span>Sediment</div>
-    <button class="nav active" data-view="capture">Erfassen</button>
-    <button class="nav" data-view="timeline">Zeitachse</button>
-    <button class="nav" data-view="topics">Themen</button>
-    <button class="nav" data-view="graph">Graph</button>
-    <button class="nav" data-view="search">Suche</button>
-    <div class="spacer"></div>
-    <div class="stats" id="stats"></div>
-    <button class="nav small" data-view="settings">Daten &amp; Einstellungen</button>
-    <button class="nav small" id="themeToggle">Dunkel / Hell</button>
+  <!-- Seitenleiste -->
+  <nav id="side">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" class="mark" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="12.5" fill="none" stroke="url(#silverGrad)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="7" fill="none" stroke="url(#goldGrad)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="2.6" fill="url(#goldGrad)"/>
+      </svg>
+      <span class="word">Sediment</span>
+    </div>
+    <label class="ask-side"><input id="sideAsk" placeholder="Fragen oder suchen" autocomplete="off"><kbd>Strg K</kbd></label>
+
+    <div class="navgroup">
+      <button class="nav" data-view="kern">Kern</button>
+      <button class="nav" data-view="notizen">Notizen</button>
+      <button class="nav" data-view="schreiben">Schreiben</button>
+      <button class="nav" data-view="zeitachse">Zeitachse</button>
+      <button class="nav" data-view="tabellen">Tabellen</button>
+      <button class="nav" data-view="akten">Lebende Akten</button>
+    </div>
+    <div class="navgroup">
+      <button class="nav" data-view="hinzufügen">Hinzufügen</button>
+      <button class="nav" data-view="mehr">Mehr</button>
+    </div>
+
+    <div class="status" id="aiStatus"></div>
+
+    <select id="spaceSelect" aria-label="Bereich"></select>
+    <div class="fhead"><span>Ordner</span><b id="folderCount">0</b></div>
+    <div id="folderList" class="folders"></div>
   </nav>
 
+  <!-- Mitte -->
   <main id="main">
-    <section class="view active" id="view-capture">
-      <h1>Was beschäftigt dich?</h1>
-      <p class="hint">Einfach schreiben. Erste Zeile wird zum Titel. Sediment vergibt Schlagwörter, verknüpft verwandte Notizen und sortiert sie in Themen. <kbd>Strg</kbd>+<kbd>Enter</kbd> speichert. <code>[[Titel]]</code> verlinkt eine Notiz direkt.</p>
-      <textarea id="captureInput" placeholder="Gedanke, Link, Zitat, Besprechungsnotiz …"></textarea>
+    <div id="banner" class="empty"></div>
+
+    <section class="view" id="v-kern">
+      <canvas id="kern" aria-label="Der Kern: jeder Punkt ist ein Eintrag"></canvas>
+      <div id="tip" class="tip" hidden></div>
+      <div id="kernInfo" class="kern-info"></div>
+      <div class="kern-tools">
+        <button data-act="kern-spin" title="Drehung anhalten">Drehung</button>
+        <button data-act="kern-reset">Ansicht zurücksetzen</button>
+      </div>
+      <div id="kernEmpty" class="kern-empty" hidden>
+        <h1>Dein Kern ist noch leer.</h1>
+        <p>Schreib eine Notiz, zieh Dateien oder KI-Verläufe herein, oder sieh dir einen Beispielbestand an.</p>
+        <div class="row center"><button class="primary" data-view="hinzufügen">Daten hinzufügen</button><button data-act="demo">Beispieldaten laden</button></div>
+      </div>
+    </section>
+
+    <section class="view pad" id="v-notizen">
+      <header class="vhead"><h1>Notizen</h1><span id="noteMeta" class="meta"></span></header>
+      <input id="noteSearch" type="search" placeholder="Einträge filtern" class="field">
+      <div id="noteList" class="cards"></div>
+    </section>
+
+    <section class="view pad" id="v-schreiben">
+      <header class="vhead"><h1 id="writeHead">Schreiben</h1></header>
+      <p class="hint" id="writeHint"></p>
+      <textarea id="writer" class="writer" placeholder="Ein Gedanke, ein Zitat, eine Besprechung …"></textarea>
+      <div class="row"><button class="primary" id="saveWrite">Ablegen</button><button id="cancelEdit" hidden>Abbrechen</button></div>
+      <h2 class="sub">Zuletzt geschrieben</h2>
+      <div id="recent" class="cards"></div>
+    </section>
+
+    <section class="view pad" id="v-zeitachse">
+      <header class="vhead"><h1>Zeitachse</h1><span class="meta">Die letzten 52 Wochen</span></header>
+      <div class="heatwrap"><div id="heatMonths" class="heat-months"></div><div id="heat" class="heat"></div></div>
+      <div id="timeline"></div>
+    </section>
+
+    <section class="view pad" id="v-tabellen">
+      <header class="vhead"><h1>Tabellen</h1><span id="tMeta" class="meta"></span></header>
+      <div class="tcontrols">
+        <label>Zeilen<select id="tRows"></select></label>
+        <label>Spalten<select id="tCols"></select></label>
+        <label>Filter<select id="tFilterDim"></select></label>
+        <label>Wert<input id="tFilterVal" placeholder="z. B. Claude"></label>
+      </div>
+      <div id="tForms" class="segs"></div>
+      <div id="tOut" class="tout"></div>
+    </section>
+
+    <section class="view pad" id="v-akten">
+      <header class="vhead"><h1>Lebende Akten</h1><span class="meta">Eine Seite pro Ordner, die sich aus deinen Einträgen selbst aktuell hält</span></header>
+      <div id="akten"></div>
+    </section>
+
+    <section class="view pad" id="v-hinzufügen">
+      <header class="vhead"><h1>Hinzufügen</h1></header>
+      <div id="dropzone" class="dropzone" role="button" tabindex="0">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="1"/><path d="M20 11v16M13 20l7 7 7-7" fill="none" stroke="url(#goldGrad)" stroke-width="1.4"/></svg>
+        <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst.</span>
+      </div>
       <div class="row">
-        <button id="saveBtn" class="primary">Ablegen</button>
-        <span class="hint" id="dropHint">Oder .md / .txt-Dateien hierher ziehen</span>
+        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.jsonl,.md,.markdown,.txt" hidden></label>
+        <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
+        <button data-act="demo">Beispieldaten laden</button>
       </div>
-      <h2>Zuletzt abgelegt</h2>
-      <div id="recentList" class="list"></div>
-    </section>
-
-    <section class="view" id="view-timeline">
-      <h1>Zeitachse</h1>
-      <div id="heatmap"></div>
-      <div id="timelineList"></div>
-    </section>
-
-    <section class="view" id="view-topics">
-      <h1>Themen</h1>
-      <p class="hint">Automatisch gebildet aus den Verknüpfungen zwischen deinen Notizen.</p>
-      <div id="topicGrid"></div>
-    </section>
-
-    <section class="view" id="view-graph">
-      <div class="graph-head"><h1>Graph</h1><span class="hint">Ziehen verschiebt, Mausrad zoomt, Klick öffnet.</span></div>
-      <canvas id="graphCanvas"></canvas>
-    </section>
-
-    <section class="view" id="view-search">
-      <h1>Suche</h1>
-      <input id="searchInput" type="search" placeholder="Wörter, #schlagwort, oder Datum wie 2026-12">
-      <div id="searchResults" class="list"></div>
-    </section>
-
-    <section class="view" id="view-settings">
-      <h1>Daten &amp; Einstellungen</h1>
-      <p>Alles liegt lokal in diesem Browser. Nichts verlässt dein Gerät.</p>
-      <div class="row wrap">
-        <button id="exportJson">Export als JSON</button>
-        <button id="exportMd">Export als Markdown</button>
-        <label class="button">JSON importieren<input type="file" id="importJson" accept=".json" hidden></label>
-        <label class="button">Dateien importieren<input type="file" id="importFiles" accept=".md,.txt,.markdown" multiple hidden></label>
-        <button id="loadDemo">Beispieldaten laden</button>
-        <button id="wipe" class="danger">Alles löschen</button>
+      <div id="importLog" class="importlog"></div>
+      <div class="sources">
+        <article><h3>ChatGPT</h3><p>Einstellungen, Datenkontrollen, Daten exportieren. Aus der ZIP-Datei die <code>conversations.json</code> hier ablegen.</p></article>
+        <article><h3>Claude</h3><p>Einstellungen, Datenschutz, Daten exportieren. Aus der ZIP-Datei die <code>conversations.json</code> hier ablegen.</p></article>
+        <article><h3>Claude Code</h3><p>Die Verläufe liegen unter <code>~/.claude/projects/</code> als <code>.jsonl</code>-Dateien. Ordner wählen oder Dateien ablegen.</p></article>
+        <article><h3>Notizen &amp; Obsidian</h3><p>Markdown- und Textdateien, einzeln oder als ganzer Ordner. Das Änderungsdatum der Datei wird zum Datum des Eintrags.</p></article>
       </div>
-      <h2>Verknüpfungsschwelle</h2>
-      <p class="hint">Wie ähnlich zwei Notizen sein müssen, damit Sediment sie automatisch verbindet.</p>
-      <input type="range" id="threshold" min="0.05" max="0.5" step="0.01">
-      <span id="thresholdVal"></span>
+      <p class="hint">Doppelte Importe erkennt Sediment und überspringt sie. Ausschlussregeln unter „Mehr“ gelten schon beim Import.</p>
+    </section>
+
+    <section class="view pad" id="v-mehr">
+      <header class="vhead"><h1>Mehr</h1></header>
+      <div class="settings">
+        <section class="box">
+          <h3>Deine KI</h3>
+          <p class="hint">Ohne Schlüssel versteht die KI einfache deutsche Befehle. Mit einem eigenen Anthropic-API-Schlüssel antwortet Claude und kann frei mit deinem Bestand arbeiten. Der Schlüssel bleibt in diesem Browser. Abgerechnet wird über dein Anthropic-Konto, und Claude sieht nur die Einträge, die es über seine Werkzeuge abruft.</p>
+          <label class="frow"><span>API-Schlüssel</span><input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+          <label class="frow"><span>Modell</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option></select></label>
+          <div class="row"><button class="primary" data-act="save-key">Speichern</button><button data-act="del-key">Schlüssel entfernen</button><span id="keyMsg" class="muted"></span></div>
+        </section>
+        <section class="box">
+          <h3>Aussehen</h3>
+          <label class="frow"><span>Thema</span><select id="themeSel"><option value="dark">Schwarz</option><option value="light">Weiß</option></select></label>
+          <label class="frow"><span>Datenpalette</span><select id="paletteSel"><option value="gold">Gold &amp; Silber</option><option value="platin">Platin</option></select></label>
+          <label class="frow"><span>Verknüpfungsschwelle</span><input type="range" id="threshold" min="0.05" max="0.5" step="0.01"><b id="thresholdVal"></b></label>
+        </section>
+        <section class="box">
+          <h3>Ordner &amp; Bereiche</h3>
+          <div class="row"><input id="newSpace" placeholder="Neuer Bereich, z. B. Arbeit" class="field small"><button data-act="add-space">Anlegen</button></div>
+          <div id="spacesList" class="pills"></div>
+          <div id="spaceAdmin"></div>
+        </section>
+        <section class="box">
+          <h3>Ausschlüsse</h3>
+          <p class="hint">Regeln entstehen, wenn du deiner KI etwa sagst: „Lass meine Nachrichten aus ChatGPT raus.“</p>
+          <div id="rulesList" class="pills"></div>
+          <h4>Als „nicht meins“ markiert</h4>
+          <div id="excludedList"></div>
+        </section>
+        <section class="box">
+          <h3>Fingerabdruck</h3>
+          <p class="hint">Berechnet einen SHA-256-Fingerabdruck aller Originale samt Versionen und speichert ihn mit Datum. Damit lässt sich später zeigen, dass der Bestand an diesem Tag so aussah. Den Wert kannst du bei <a href="https://opentimestamps.org" target="_blank" rel="noopener">opentimestamps.org</a> öffentlich verankern.</p>
+          <button data-act="stamp">Fingerabdruck erstellen</button>
+          <div id="stamps"></div>
+        </section>
+        <section class="box">
+          <h3>Sicherung</h3>
+          <div class="row wrap"><button data-act="export-json">Sicherung als JSON</button><button data-act="export-md">Export als Markdown</button><button class="danger" data-act="wipe">Alles löschen</button></div>
+          <p class="hint">Eine Sicherung spielst du unter „Hinzufügen“ wieder ein. Der API-Schlüssel wird nicht mit exportiert.</p>
+        </section>
+      </div>
     </section>
   </main>
 
-  <aside id="detail" class="closed">
-    <div class="detail-head">
-      <span id="detailDate" class="meta"></span>
-      <div>
-        <button id="editBtn" class="ghost">Bearbeiten</button>
-        <button id="deleteBtn" class="ghost danger">Löschen</button>
-        <button id="closeDetail" class="ghost" aria-label="Schließen">×</button>
+  <!-- Rechts: KI und Eintrag -->
+  <aside id="panel">
+    <div class="ptabs"><button class="ptab" data-panel="ki">Deine KI</button><button class="ptab" data-panel="eintrag">Eintrag</button></div>
+    <div id="pKi" class="pki">
+      <div class="aimode" id="aiMode"></div>
+      <div id="chat" class="chat">
+        <div class="cmsg ki intro">
+          <p>Sag mir, was du sehen oder ändern willst.</p>
+          <div class="examples">
+            <button data-act="ask">Zeig mir alles über die Masterarbeit aus dem Frühling</button>
+            <button data-act="ask">Tabelle Ordner nach Monat als Wellen</button>
+            <button data-act="ask">Öffne die Zeitachse im Oktober</button>
+            <button data-act="ask">Wann habe ich zuerst über Schlickflocken geschrieben?</button>
+            <button data-act="ask">Bilde meine Ordner</button>
+            <button data-act="ask">Lass meine Nachrichten aus ChatGPT raus</button>
+            <button data-act="ask">Bring meine Akten auf Stand</button>
+            <button data-act="ask">Rückgängig</button>
+          </div>
+        </div>
+      </div>
+      <div class="askbar">
+        <textarea id="askInput" rows="2" placeholder="Frag deine KI …"></textarea>
+        <button id="askSend" class="primary" aria-label="Senden">Senden</button>
       </div>
     </div>
-    <div id="detailBody"></div>
-    <textarea id="detailEditor" hidden></textarea>
-    <div id="detailTags" class="tags"></div>
-    <h3>Verwandt</h3>
-    <div id="detailRelated" class="list compact"></div>
-    <h3>Verweist hierher</h3>
-    <div id="detailBacklinks" class="list compact"></div>
+    <div id="pEntry" class="pentry" hidden></div>
   </aside>
 </div>
-<script src="app.js"></script>
+
+<div class="dragveil"><span>Loslassen zum Importieren</span></div>
+
+<script src="js/store.js"></script>
+<script src="js/analyze.js"></script>
+<script src="js/importers.js"></script>
+<script src="js/kern.js"></script>
+<script src="js/table.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
