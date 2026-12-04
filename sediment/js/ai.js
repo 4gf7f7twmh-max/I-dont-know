@@ -125,7 +125,7 @@
     tabelle: (a) => {
       const D = S.Table.DIMS, alias = { projekte: 'ordner', projekt: 'ordner', themen: 'ordner', thema: 'ordner', monate: 'monat', monaten: 'monat', tageszeit: 'stunde', uhrzeit: 'stunde', tage: 'wochentag', wochentage: 'wochentag', quellen: 'quelle', tags: 'schlagwort', schlagwoerter: 'schlagwort', bereiche: 'bereich', jahre: 'jahr', heatmap: 'heatmap', 'wärmebild': 'heatmap' };
       const dim = (x) => { x = (x || '').toLowerCase(); return D[x] ? x : alias[x] || null; };
-      const spec = { rows: dim(a.zeilen) || 'ordner', cols: dim(a.spalten) || 'monat', form: S.Table.FORMS[a.form] ? a.form : (alias[a.form] || 'zahlen'), filterDim: dim(a.filter_eigenschaft), filterValue: a.filter_wert || '' };
+      const spec = { rows: dim(a.zeilen) || 'ordner', cols: dim(a.spalten) || 'monat', form: S.Table.FORMS[a.form] ? a.form : (alias[a.form] || 'zahlen'), filterDim: dim(a.filter_eigenschaft), filterValue: a.filter_wert || '', measure: S.Table.MEASURES[a.kennzahl] ? a.kennzahl : 'anzahl' };
       S.UI.setTable(spec); return { ok: true, spec };
     },
     korrigiere: (a) => {
@@ -245,7 +245,7 @@
     duplikate: (a) => ({ paare: S.findDupes(a.schwelle || 0.8).slice(0, 20).map(([x, y, s]) => ({ aehnlichkeit: Math.round(s * 100) / 100, a: brief(x), b: brief(y) })) }),
     aufgaben: (a) => {
       const st = a.status || 'offen', f = a.ordner ? findFolder(a.ordner) : null;
-      const rows = S.idx.active.filter(e => !f || S.folderOf(e.id) === f.id).sort((x, y) => y.created - x.created).flatMap(e => S.tasksOf(e).filter(t => st === 'alle' || (st === 'erledigt') === t.done).map(t => ({ id: e.id, nummer: t.n, aufgabe: t.text, erledigt: t.done, eintrag: S.titleOf(e), ordner: S.folderName(S.folderOf(e.id)) })));
+      const rows = S.idx.active.filter(e => !f || S.folderOf(e.id) === f.id).sort((x, y) => y.created - x.created).flatMap(e => S.tasksOf(e).filter(t => st === 'alle' || (st === 'erledigt') === t.done).map(t => ({ id: e.id, nummer: t.n, aufgabe: t.text, erledigt: t.done, faellig: t.due ? isoDay(t.due) : null, eintrag: S.titleOf(e), ordner: S.folderName(S.folderOf(e.id)) })));
       S.UI.go('aufgaben');
       return { anzahl: rows.length, aufgaben: rows.slice(0, 60) };
     },
@@ -270,7 +270,7 @@
 
   // ---------- Lokaler Modus: deutsche Befehle ohne Sprachmodell ----------
   const DIMWORDS = { ordner: 'ordner', ordnern: 'ordner', projekt: 'ordner', projekte: 'ordner', projekten: 'ordner', thema: 'ordner', themen: 'ordner', monat: 'monat', monaten: 'monat', monate: 'monat', jahr: 'jahr', jahren: 'jahr', jahre: 'jahr', wochentag: 'wochentag', wochentagen: 'wochentag', tag: 'wochentag', tagen: 'wochentag', uhrzeit: 'stunde', tageszeit: 'stunde', stunde: 'stunde', stunden: 'stunde', quelle: 'quelle', quellen: 'quelle', bereich: 'bereich', bereichen: 'bereich', schlagwort: 'schlagwort', schlagwörtern: 'schlagwort', schlagwörter: 'schlagwort', tags: 'schlagwort' };
-  const FORMWORDS = { wellen: 'wellen', welle: 'wellen', linien: 'linien', linie: 'linien', balken: 'balken', blasen: 'blasen', wärmebild: 'heatmap', heatmap: 'heatmap', zahlen: 'zahlen' };
+  const FORMWORDS = { ring: 'torte', torte: 'torte', kuchen: 'torte', kacheln: 'kacheln', netz: 'radar', radar: 'radar', rangliste: 'rangliste', wellen: 'wellen', welle: 'wellen', linien: 'linien', linie: 'linien', balken: 'balken', blasen: 'blasen', wärmebild: 'heatmap', heatmap: 'heatmap', zahlen: 'zahlen' };
 
   function local(textIn, ctx) {
     const t = textIn.trim(), low = t.toLowerCase().replace(/[?!.]+$/, '');
@@ -287,7 +287,7 @@
     if ((m = t.match(/^(?:neue notiz|notiere|notier|merk dir)[:\s]+([\s\S]+)/i))) { const r = run.neue_notiz({ text: m[1].trim() }); return `Notiert: „${r.titel}“, abgelegt in ${r.ordner}.`; }
     if (/^(heft\w*|pinn\w*)\b.*\ban$|^(anheften|lösen)$/.test(low)) { if (!ctx.openId) return 'Öffne zuerst den Eintrag, den du anheften willst.'; const r = run.anheften({ id: ctx.openId }); return r.angeheftet ? 'Angeheftet. Er steht jetzt oben in der Seitenleiste.' : 'Gelöst.'; }
     if ((m = low.match(/^(?:filter\w*|finde)\s+(.*\b(?:ordner|quelle|bereich|tag|titel|vor|nach|am|ist|hat|wörter):.*)$/))) { const r = run.filtern({ ausdruck: m[1], zeigen: true }); return r.anzahl ? `${r.anzahl} Einträge passen und leuchten im Kern.` : 'Kein Eintrag passt zu diesem Filter.'; }
-    if ((m = low.match(/tabelle\s+(?:der |von |mit )?(\w+)\s+(?:nach|pro|je|gegen|über)\s+(\w+)(?:.*?\b(wellen?|linien?|balken|blasen|wärmebild|heatmap|zahlen)\b)?/))) {
+    if ((m = low.match(/tabelle\s+(?:der |von |mit )?(\w+)\s+(?:nach|pro|je|gegen|über)\s+(\w+)(?:.*?\b(wellen?|linien?|balken|blasen|wärmebild|heatmap|zahlen|ring|torte|kuchen|kacheln|netz|radar|rangliste)\b)?/))) {
       const rows = DIMWORDS[m[1]], cols = DIMWORDS[m[2]];
       if (rows && cols) { run.tabelle({ zeilen: rows, spalten: cols, form: FORMWORDS[m[3]] || 'zahlen' }); return `Der Tabellen-Baukasten zeigt ${S.Table.DIMS[rows].label} nach ${S.Table.DIMS[cols].label}.`; }
     }

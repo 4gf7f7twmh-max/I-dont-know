@@ -15,7 +15,11 @@
     bereich: { label: 'Bereich', of: e => [S.spaceName(S.spaceOf(e.id))] },
     schlagwort: { label: 'Schlagwort', of: e => { const t = S.idx.tags.get(e.id); return t ? [...t.manual.map(x => '#' + x), ...t.auto.slice(0, 2)] : []; } },
   };
-  const FORMS = { zahlen: 'Zahlen', heatmap: 'Wärmebild', balken: 'Balken', linien: 'Linien', blasen: 'Blasen', wellen: 'Wellen' };
+  const FORMS = { zahlen: 'Zahlen', heatmap: 'Wärmebild', balken: 'Balken', linien: 'Linien', blasen: 'Blasen', wellen: 'Wellen', torte: 'Ring', kacheln: 'Kacheln', radar: 'Netz', rangliste: 'Rangliste' };
+  /** Was in einer Zelle gezählt wird. */
+  const MEASURES = { anzahl: 'Anzahl Einträge', woerter: 'Wörter', schnitt: 'Wörter je Eintrag', anteil: 'Anteil an der Spalte (%)' };
+  const wc = new Map();
+  const wordsOf = (e) => { const k = e.id + ':' + e.versions.length; if (!wc.has(k)) wc.set(k, (S.textOf(e).match(/\S+/g) || []).length); return wc.get(k); };
 
   function compute(entries, spec) {
     const rd = DIMS[spec.rows], cd = DIMS[spec.cols];
@@ -39,10 +43,21 @@
       return ks;
     };
     const rows = keys(rd, rc), cols = keys(cd, cc);
-    const val = (r, c) => (cells.get(r + '\u0000' + c) || []).length;
+    const byId = new Map(list.map(e => [e.id, e]));
+    const count = (r, c) => (cells.get(r + '\u0000' + c) || []).length;
+    const colSum = new Map(cols.map(c => [c, rows.reduce((a, r) => a + count(r, c), 0)]));
+    const m = spec.measure || 'anzahl';
+    const val = (r, c) => {
+      const ids = cells.get(r + '\u0000' + c) || [];
+      if (!ids.length) return 0;
+      if (m === 'woerter') return ids.reduce((a, id) => a + wordsOf(byId.get(id)), 0);
+      if (m === 'schnitt') return Math.round(ids.reduce((a, id) => a + wordsOf(byId.get(id)), 0) / ids.length);
+      if (m === 'anteil') return Math.round(ids.length / (colSum.get(c) || 1) * 100);
+      return ids.length;
+    };
     const ids = (r, c) => cells.get(r + '\u0000' + c) || [];
     let max = 0; rows.forEach(r => cols.forEach(c => max = Math.max(max, val(r, c))));
-    return { rows, cols, val, ids, max, rd, cd, n: list.length };
+    return { rows, cols, val, ids, max, rd, cd, n: list.length, measure: m };
   }
 
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -64,6 +79,62 @@
     }
 
     const W = Math.max(320, el.clientWidth || 700), H = 380, L = 54, R = 16, T = 18, B = 46;
+    const rowTot = (r) => t.cols.reduce((a, c) => a + t.val(r, c), 0);
+    const bindSeg = () => el.querySelectorAll('.seg').forEach(s => s.addEventListener('click', () => {
+      const r = s.dataset.r, c = s.dataset.c;
+      const ids = c != null ? t.ids(r, c) : t.cols.flatMap(cc => t.ids(r, cc));
+      onCell([...new Set(ids)], c != null ? `${fr(t.rd, r)} · ${fr(t.cd, c)}` : fr(t.rd, r));
+    }));
+    const legendOf = () => `<div class="legend">${t.rows.map((r, i) => `<span><i style="background:${colors[i]}"></i>${esc(fr(t.rd, r))}</span>`).join('')}</div>`;
+    if (spec.form === 'rangliste') {
+      const cellsL = []; t.rows.forEach((r, ri) => t.cols.forEach(c => { const v = t.val(r, c); if (v) cellsL.push({ r, c, v, ri }); }));
+      cellsL.sort((a, b) => b.v - a.v);
+      const mx = cellsL.length ? cellsL[0].v : 1;
+      el.innerHTML = `<div class="rank">${cellsL.slice(0, 40).map((x, i) => `<button class="seg rk" data-r="${esc(x.r)}" data-c="${esc(x.c)}"><span class="rn">${i + 1}</span><span class="rl">${esc(fr(t.rd, x.r))} · ${esc(fr(t.cd, x.c))}</span><span class="rb"><i style="width:${(x.v / mx * 100).toFixed(1)}%;background:${colors[x.ri]}"></i></span><b>${x.v}</b></button>`).join('')}</div>`;
+      bindSeg(); return t;
+    }
+    if (spec.form === 'torte') {
+      const tots = t.rows.map(rowTot), sum = tots.reduce((a, b) => a + b, 0) || 1;
+      const cx = W / 2, cy = H / 2, ro = Math.min(W, H) / 2 - 20, ri2 = ro * 0.58;
+      let a0 = -Math.PI / 2, body = '';
+      t.rows.forEach((r, i) => {
+        const a1 = a0 + tots[i] / sum * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+        const p = (a, rr) => `${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`;
+        if (tots[i]) body += `<path class="seg" data-r="${esc(r)}" fill="${colors[i]}" d="M${p(a0, ro)}A${ro},${ro} 0 ${big} 1 ${p(a1 - 0.0001, ro)}L${p(a1 - 0.0001, ri2)}A${ri2},${ri2} 0 ${big} 0 ${p(a0, ri2)}Z"><title>${esc(fr(t.rd, r))}: ${tots[i]} (${Math.round(tots[i] / sum * 100)} %)</title></path>`;
+        a0 = a1;
+      });
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="chart">${body}<text x="${cx}" y="${cy + 8}" text-anchor="middle" class="donut-n">${sum}</text></svg>${legendOf()}`;
+      bindSeg(); return t;
+    }
+    if (spec.form === 'kacheln') {
+      // Zeilen als Streifen nach ihrem Anteil, darin die Spalten als Kacheln
+      const tots = t.rows.map(rowTot), sum = tots.reduce((a, b) => a + b, 0) || 1;
+      let x = 0, body = '';
+      t.rows.forEach((r, i) => {
+        const w = tots[i] / sum * W; let y = 0;
+        t.cols.forEach(c => {
+          const v = t.val(r, c); if (!v) return;
+          const h = v / (tots[i] || 1) * H;
+          body += `<g class="seg" data-r="${esc(r)}" data-c="${esc(c)}"><rect x="${(x + 1).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="${Math.max(0, w - 2).toFixed(1)}" height="${Math.max(0, h - 2).toFixed(1)}" fill="${colors[i]}" fill-opacity="${(0.45 + 0.55 * v / t.max).toFixed(2)}"/>${w > 60 && h > 18 ? `<text x="${(x + 6).toFixed(1)}" y="${(y + 15).toFixed(1)}" class="tile">${esc(fr(t.cd, c))} ${v}</text>` : ''}<title>${esc(fr(t.rd, r))} · ${esc(fr(t.cd, c))}: ${v}</title></g>`;
+          y += h;
+        });
+        x += w;
+      });
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="chart">${body}</svg>${legendOf()}`;
+      bindSeg(); return t;
+    }
+    if (spec.form === 'radar') {
+      const n = t.cols.length, cx = W / 2, cy = H / 2 + 6, rr = Math.min(W, H) / 2 - 42;
+      const ang = (i) => -Math.PI / 2 + i / n * Math.PI * 2;
+      let body = [0.25, 0.5, 0.75, 1].map(k => `<polygon class="grid-ring" points="${t.cols.map((c, i) => `${(cx + Math.cos(ang(i)) * rr * k).toFixed(1)},${(cy + Math.sin(ang(i)) * rr * k).toFixed(1)}`).join(' ')}"/>`).join('');
+      body += t.cols.map((c, i) => `<line class="axis" x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(ang(i)) * rr).toFixed(1)}" y2="${(cy + Math.sin(ang(i)) * rr).toFixed(1)}"/><text class="ax" text-anchor="middle" x="${(cx + Math.cos(ang(i)) * (rr + 16)).toFixed(1)}" y="${(cy + Math.sin(ang(i)) * (rr + 16) + 4).toFixed(1)}">${esc(fr(t.cd, c)).slice(0, 12)}</text>`).join('');
+      t.rows.forEach((r, ri) => {
+        const pts = t.cols.map((c, i) => { const k = t.val(r, c) / (t.max || 1); return `${(cx + Math.cos(ang(i)) * rr * k).toFixed(1)},${(cy + Math.sin(ang(i)) * rr * k).toFixed(1)}`; }).join(' ');
+        body += `<polygon class="seg" data-r="${esc(r)}" points="${pts}" fill="${colors[ri]}" fill-opacity="0.18" stroke="${colors[ri]}" stroke-width="1.6"><title>${esc(fr(t.rd, r))}</title></polygon>`;
+      });
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="chart">${body}</svg>${legendOf()}`;
+      bindSeg(); return t;
+    }
     const iw = W - L - R, ih = H - T - B;
     const xAt = (i) => L + (t.cols.length === 1 ? iw / 2 : i * iw / (t.cols.length - 1));
     const step = Math.max(1, Math.ceil(t.cols.length / Math.floor(iw / 56)));
@@ -131,5 +202,5 @@
     return t;
   }
 
-  S.Table = { DIMS, FORMS, render, compute };
+  S.Table = { DIMS, FORMS, MEASURES, render, compute };
 })();

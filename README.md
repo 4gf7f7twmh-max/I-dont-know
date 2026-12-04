@@ -39,12 +39,13 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 ## Ansichten
 
 - Kern: jeder Eintrag ist ein Punkt. Die Richtung zeigt den Ordner, der Abstand zur Mitte das Alter (innen alt, außen neu). KI-Gespräche kreisen als Ring. Ziehen dreht, Mausrad zoomt, Klick öffnet.
-- Notizen: alle Einträge mit Filter.
+- Netz: alle Einträge als Kräftegraph, verbunden nach Ähnlichkeit oder nur über [[Verweise]].
+- Notizen: alle Einträge mit Filter, sieben Sortierungen, Mehrfachauswahl.
 - Schreiben: neue Notiz oder neue Version einer bestehenden.
 - Zeitachse: Aktivität der letzten 52 Wochen, darunter die Einträge nach Tagen.
-- Tabellen: zwei Eigenschaften auf den Achsen (Ordner, Monat, Jahr, Wochentag, Tageszeit, Quelle, Bereich, Schlagwort), eine dritte als Filter, sechs Formen (Zahlen, Wärmebild, Balken, Linien, Blasen, Wellen).
+- Tabellen: zwei Eigenschaften auf den Achsen (Ordner, Monat, Jahr, Wochentag, Tageszeit, Quelle, Bereich, Schlagwort), eine dritte als Filter, zehn Formen (Zahlen, Wärmebild, Balken, Linien, Blasen, Wellen, Ring, Kacheln, Netz, Rangliste), vier Kennzahlen (Anzahl, Wörter, Wörter je Eintrag, Anteil).
 - Lebende Akten: eine Seite pro Ordner mit Stand, Themen, offenen Fragen und Aufgaben, jeweils mit Quellenangabe. Als Markdown exportierbar.
-- Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, dazu offene Fragen.
+- Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, mit Fälligkeit über `@2026-12-10` oder `@10.12.`, dazu offene Fragen.
 - Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender.
 - Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, Sediment-Sicherung.
 - Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
@@ -99,4 +100,5 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/x-query.js`: Suchoperatoren, gespeicherte Suchen, Anheften, eigene Schlagwörter, Befehlspalette, Tastenkürzel
 - `js/x-views.js`: Statistik, Kalender, Vorlagen, Duplikate, Schemata, Exporte, Themen
 - `js/x-live.js`: Live-Aufzeichnung, Ordnerabgleich, Sicherung
+- `js/x-graph.js`: Netz-Ansicht, Tabellen-Kennzahl, Tagesziel, Wortwolke, schmale Bildschirme
 - `js/x-more.js`: Aufgaben, Sortierung, Mehrfachauswahl, Versionsvergleich, Erwähnungen, Schreibhilfen

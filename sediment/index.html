@@ -36,6 +36,7 @@
 
     <div class="navgroup">
       <button class="nav" data-view="kern">Kern</button>
+      <button class="nav" data-view="netz">Netz</button>
       <button class="nav" data-view="notizen">Notizen</button>
       <button class="nav" data-view="schreiben">Schreiben</button>
       <button class="nav" data-view="zeitachse">Zeitachse</button>
@@ -79,6 +80,18 @@
       </div>
     </section>
 
+    <section class="view" id="v-netz">
+      <canvas id="net" aria-label="Netz: Einträge und ihre Verbindungen"></canvas>
+      <div class="net-head"><h1>Netz</h1><span id="netMeta" class="meta"></span></div>
+      <div class="net-tools">
+        <label>Verbindung ab <input type="range" id="netMin" min="0.1" max="0.8" step="0.05"> <b id="netMinVal"></b></label>
+        <label><input type="checkbox" id="netLinks"> nur [[Verweise]]</label>
+        <label><input type="checkbox" id="netLabels"> Titel zeigen</label>
+        <button data-act="net-reset">Neu anordnen</button><button data-act="net-png">Als Bild</button>
+      </div>
+      <p class="net-hint">Ziehen verschiebt, Mausrad zoomt, Klick öffnet. Ein Ordner in der Seitenleiste grenzt das Netz ein.</p>
+    </section>
+
     <section class="view pad" id="v-notizen">
       <header class="vhead"><h1>Notizen</h1><span id="noteMeta" class="meta"></span></header>
       <div class="row searchrow"><input id="noteSearch" type="search" placeholder="Einträge filtern, z. B. ordner:geige nach:2026-03 hat:frage -#entwurf" class="field"><button data-act="save-search" title="Suche in der Seitenleiste speichern">Suche speichern</button><button data-act="entries-csv">CSV</button></div>
@@ -91,6 +104,7 @@
     <section class="view pad" id="v-schreiben">
       <header class="vhead"><h1 id="writeHead">Schreiben</h1></header>
       <p class="hint" id="writeHint"></p>
+      <div id="goalBox" class="goalbox"></div>
       <textarea id="writer" class="writer" placeholder="Ein Gedanke, ein Zitat, eine Besprechung …"></textarea>
       <div class="row"><button class="primary" id="saveWrite">Ablegen</button><button id="cancelEdit" hidden>Abbrechen</button></div>
       <h2 class="sub">Zuletzt geschrieben</h2>
@@ -110,6 +124,7 @@
         <label>Spalten<select id="tCols"></select></label>
         <label>Filter<select id="tFilterDim"></select></label>
         <label>Wert<input id="tFilterVal" placeholder="z. B. Claude"></label>
+        <label>Kennzahl<select id="tMeasure"></select></label>
       </div>
       <div class="row"><div id="tForms" class="segs"></div><button data-act="table-swap">Achsen tauschen</button><button data-act="table-csv">Als CSV</button></div>
       <div id="tOut" class="tout"></div>
@@ -255,6 +270,7 @@
   </aside>
 </div>
 
+<div class="mobilebar"><button data-act="m-side">Menü</button><button data-act="m-search">Suchen</button><button data-act="m-panel">KI und Eintrag</button></div>
 <div id="palette" class="overlay" hidden><div class="pal" role="dialog" aria-label="Befehlspalette">
   <input id="palIn" placeholder="Suchen, &gt; für Befehle, ? um die KI zu fragen" autocomplete="off">
   <div id="palList" class="pallist"></div>
@@ -297,5 +313,6 @@
 <script src="js/x-views.js"></script>
 <script src="js/x-live.js"></script>
 <script src="js/x-more.js"></script>
+<script src="js/x-graph.js"></script>
 </body>
 </html>

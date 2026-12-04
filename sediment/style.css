@@ -491,3 +491,55 @@ body.focus-mode .writer { min-height: 70vh; }
 }
 .noteopts select, .bulkbar select, .settings select:not([class]) { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 2px; padding: 6px 8px; font: inherit; font-size: 13px; outline: none; }
 .noteopts select:focus, .bulkbar select:focus { border-color: var(--hair); }
+
+/* ---------- Netz ---------- */
+#v-netz { position: relative; }
+#net { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+.net-head { position: absolute; left: 32px; top: 22px; display: flex; gap: 16px; align-items: baseline; pointer-events: none; }
+.net-head h1 { font: 500 40px var(--serif); margin: 0; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.net-tools { position: absolute; right: 22px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12.5px; color: var(--ink2); background: color-mix(in srgb, var(--panel) 85%, transparent); padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; }
+.net-tools input[type=range] { width: 110px; accent-color: var(--gold); vertical-align: middle; }
+.net-tools b { font-weight: 400; color: var(--gold); }
+.net-hint { position: absolute; left: 32px; bottom: 18px; font-size: 12px; color: var(--muted); margin: 0; pointer-events: none; }
+
+/* ---------- Tabellen: neue Formen ---------- */
+.rank { display: grid; gap: 4px; }
+.rk { display: grid; grid-template-columns: 30px 260px 1fr 52px; gap: 12px; align-items: center; border: 0; background: none; color: var(--ink2); font: inherit; font-size: 13px; text-align: left; padding: 5px 0; cursor: pointer; border-bottom: 1px solid var(--line); }
+.rk .rn { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rk .rl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk .rb { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.rk .rb i { display: block; height: 100%; }
+.rk b { font-weight: 400; text-align: right; color: var(--ink); }
+.rk:hover { color: var(--ink); }
+.chart .donut-n { font: 500 40px var(--serif); fill: var(--gold); }
+.chart .tile { font-size: 11px; fill: var(--bg); pointer-events: none; }
+.chart .grid-ring { fill: none; stroke: var(--line); }
+.chart g.seg, .chart .seg { cursor: pointer; }
+
+/* ---------- Aufgaben: Fälligkeit ---------- */
+.due { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); margin-right: 6px; }
+.due.soon { border-color: var(--hair); color: var(--gold); }
+.due.over { background: rgba(212,175,55,.16); border-color: var(--gold); color: var(--ink); }
+
+/* ---------- Tagesziel, Wortwolke ---------- */
+.goalbox { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.goal { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.goal .cov { margin: 0; }
+.cloud { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 6px 0 14px; }
+.cloud button { border: 0; background: none; color: var(--ink); font-family: var(--serif); cursor: pointer; padding: 0; line-height: 1.2; }
+.cloud button:hover { color: var(--gold); }
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 900px) {
+  #app { grid-template-columns: 1fr !important; }
+  #side { position: fixed; z-index: 30; left: 0; top: 0; bottom: 0; width: 260px; transform: translateX(-100%); transition: transform .2s; }
+  body.side-open #side { transform: none; box-shadow: 0 0 60px rgba(0,0,0,.6); }
+  #panel { position: fixed; z-index: 30; right: 0; top: 0; bottom: 0; width: min(420px, 92vw); transform: translateX(100%); transition: transform .2s; }
+  body.panel-open #panel { transform: none; box-shadow: 0 0 60px rgba(0,0,0,.6); }
+  .mobilebar { display: flex !important; }
+  .net-tools { left: 12px; right: 12px; bottom: 74px; }
+  .net-hint { display: none; }
+}
+.mobilebar { display: none; position: fixed; z-index: 31; bottom: 14px; left: 50%; transform: translateX(-50%); gap: 8px; background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.mobilebar button { border: 0; background: none; color: var(--ink); padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 13px; }
+.mobilebar button:hover { background: rgba(212,175,55,.12); }

@@ -11,9 +11,27 @@
   function tasksOf(e) {
     if (e.messages) return [];
     const out = []; let n = 0;
-    S.current(e).split('\n').forEach((l, line) => { const m = l.match(TASK); if (m) out.push({ n: n++, line, done: m[2] !== ' ', text: m[3] }); });
+    S.current(e).split('\n').forEach((l, line) => { const m = l.match(TASK); if (m) out.push({ n: n++, line, done: m[2] !== ' ', text: m[3], due: dueOf(m[3], e.created) }); });
     return out;
   }
+  /** Fälligkeit aus „@2026-12-10“, „@10.12.2026“ oder „@10.12.“ (Jahr des Eintrags, bei Vergangenheit das folgende). */
+  function dueOf(text, created) {
+    let m = text.match(/@(\d{4})-(\d\d)-(\d\d)\b/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+    m = text.match(/@(\d{1,2})\.(\d{1,2})\.(\d{4})?/);
+    if (!m) return null;
+    let y = m[3] ? +m[3] : new Date(created).getFullYear();
+    let t = new Date(y, +m[2] - 1, +m[1]).getTime();
+    if (!m[3] && t < created - 864e5) t = new Date(y + 1, +m[2] - 1, +m[1]).getTime();
+    return t;
+  }
+  S.dueOf = dueOf;
+  const dueLabel = (t) => {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    const days = Math.round((t - d0.getTime()) / 864e5);
+    const txt = days === 0 ? 'heute' : days === 1 ? 'morgen' : days === -1 ? 'gestern' : days < 0 ? `seit ${-days} Tagen` : days < 14 ? `in ${days} Tagen` : new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
+    return `<span class="due ${days < 0 ? 'over' : days <= 2 ? 'soon' : ''}">${txt}</span>`;
+  };
   S.tasksOf = tasksOf;
   /** Hakt die n-te Aufgabe ab oder wieder auf. Legt eine neue Version an. */
   S.toggleTask = (id, n) => {
@@ -37,14 +55,20 @@
       html = rows.slice(0, 300).map(r => `<div class="task"><span class="qmark">?</span><span class="tt">${esc(r.q)}</span><button class="link" data-id="${r.e.id}">${esc(S.titleOf(r.e))} · ${fmtDate(r.e.created)}</button></div>`).join('');
     } else {
       const groups = new Map();
-      list.forEach(e => tasksOf(e).forEach(t => {
+      const d0 = new Date(); d0.setHours(0, 0, 0, 0); const horizon = d0.getTime() + 8 * 864e5;
+      if (mode === 'faellig') {
+        const rows = list.flatMap(e => tasksOf(e).filter(t => !t.done && t.due != null && t.due < horizon).map(t => ({ e, t }))).sort((a, b) => a.t.due - b.t.due);
+        count = rows.length;
+        html = rows.map(({ e, t }) => `<label class="task"><input type="checkbox" data-act="task-toggle" data-eid="${e.id}" data-n="${t.n}"><span class="tt">${dueLabel(t.due)} ${esc(t.text)}</span><button class="link" data-id="${e.id}">${esc(S.titleOf(e))}</button></label>`).join('');
+      }
+      if (mode !== 'faellig') list.forEach(e => tasksOf(e).forEach(t => {
         if (mode === 'offen' && t.done) return; if (mode === 'erledigt' && !t.done) return;
         const f = S.folderOf(e.id); if (!groups.has(f)) groups.set(f, []); groups.get(f).push({ e, t }); count++;
       }));
-      html = [...groups].sort((a, b) => b[1].length - a[1].length).map(([f, rows]) => `<h2 class="sub"><i class="dotc" style="background:${S.folderColor(f)}"></i>${esc(S.folderName(f))} <small>${rows.length}</small></h2>` +
-        rows.sort((a, b) => b.e.created - a.e.created).map(({ e, t }) => `<label class="task ${t.done ? 'done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} data-act="task-toggle" data-eid="${e.id}" data-n="${t.n}"><span class="tt">${esc(t.text)}</span><button class="link" data-id="${e.id}">${esc(S.titleOf(e))} · ${fmtDate(e.created)}</button></label>`).join('')).join('');
+      if (mode !== 'faellig') html = [...groups].sort((a, b) => b[1].length - a[1].length).map(([f, rows]) => `<h2 class="sub"><i class="dotc" style="background:${S.folderColor(f)}"></i>${esc(S.folderName(f))} <small>${rows.length}</small></h2>` +
+        rows.sort((a, b) => b.e.created - a.e.created).map(({ e, t }) => `<label class="task ${t.done ? 'done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} data-act="task-toggle" data-eid="${e.id}" data-n="${t.n}"><span class="tt">${t.due != null && !t.done ? dueLabel(t.due) + ' ' : ''}${esc(t.text)}</span><button class="link" data-id="${e.id}">${esc(S.titleOf(e))} · ${fmtDate(e.created)}</button></label>`).join('')).join('');
     }
-    $('#taskSegs').innerHTML = [['offen', 'Offen'], ['erledigt', 'Erledigt'], ['alle', 'Alle Aufgaben'], ['fragen', 'Offene Fragen']].map(([k, l]) => `<button class="seg-btn ${mode === k ? 'on' : ''}" data-act="task-mode" data-m="${k}">${l}</button>`).join('');
+    $('#taskSegs').innerHTML = [['offen', 'Offen'], ['faellig', 'Fällig und überfällig'], ['erledigt', 'Erledigt'], ['alle', 'Alle Aufgaben'], ['fragen', 'Offene Fragen']].map(([k, l]) => `<button class="seg-btn ${mode === k ? 'on' : ''}" data-act="task-mode" data-m="${k}">${l}</button>`).join('');
     $('#taskMeta').textContent = `${num(count)} ${mode === 'fragen' ? 'Fragen' : 'Aufgaben'}`;
     $('#taskOut').innerHTML = html || `<div class="empty">${mode === 'fragen' ? 'Keine Fragen in deinen Notizen.' : 'Keine Aufgaben. Schreib <code>- [ ] …</code> in eine Notiz.'}</div>`;
   }

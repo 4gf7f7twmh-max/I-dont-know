@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 161 Funktionen dazugekommen (112 in der ersten, 49 in der zweiten Erweiterungsrunde), Sediment hat damit insgesamt 235. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 197 Funktionen dazugekommen (112, 49 und 36 in drei Erweiterungsrunden), Sediment hat damit insgesamt 271. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -13,7 +13,9 @@ Grundlage ist die Analyse der öffentlichen mindcorpus-Seite aus dem früheren G
 | Import ChatGPT, Claude, Claude Code, Markdown | ja | ja |
 | Import Codex-CLI | nicht bekannt | ja (neu) |
 | Import Gemini, Evernote, Day One, Roam, Kindle, OPML, CSV, HTML | nicht bekannt | ja (neu) |
-| Aufgabenübersicht aus allen Notizen | nicht bekannt | ja (neu) |
+| Aufgabenübersicht aus allen Notizen | nicht bekannt | ja, mit Fälligkeiten (neu) |
+| Netz-Ansicht (Graph) | nicht bekannt | ja (neu) |
+| Bedienung auf dem Telefon | nicht bekannt | schmales Layout mit ausfahrbaren Flächen (neu) |
 | Live-Aufzeichnung laufender KI-Sitzungen | ja („Record Live“) | ja, Claude Code und Codex (neu) |
 | Abgleich mit Obsidian-Ordner | ja | ja, in beide Richtungen (neu) |
 | 3D-Kern | ja | ja |
@@ -228,6 +230,54 @@ Schreiben
 
 Tabellen
 161. Achsen tauschen
+
+## Dritte Erweiterungsrunde (36)
+
+Tabellen
+162. Form Ring
+163. Form Kacheln
+164. Form Netz (Radar)
+165. Form Rangliste
+166. Kennzahl Wörter
+167. Kennzahl Wörter je Eintrag
+168. Kennzahl Anteil an der Spalte in Prozent
+169. Werkzeug `tabelle` kennt Kennzahlen und neue Formen
+170. Lokale Befehle für die neuen Formen („… als Ring“)
+
+Netz (neue Ansicht)
+171. Kräftegraph aller sichtbaren Einträge, Farbe nach Ordner
+172. Punktgröße nach Zahl der Verbindungen
+173. Regler für die Mindestähnlichkeit
+174. Nur [[Verweise]] zeigen
+175. Titel ein- und ausblenden
+176. Überfahren hebt Nachbarn und deren Titel hervor
+177. Punkte ziehen
+178. Verschieben und Zoomen
+179. Klick öffnet den Eintrag
+180. Ordner in der Seitenleiste grenzt das Netz ein
+181. Was die KI zeigt, leuchtet auch im Netz
+182. Neu anordnen
+183. Netz als PNG
+184. Tastenkürzel `g` `w`
+185. `oeffne_ansicht` kennt das Netz
+
+Aufgaben
+186. Fälligkeit mit `@2026-12-10`
+187. Fälligkeit mit `@10.12.` oder `@10.12.2026`
+188. Liste „Fällig und überfällig“ für die nächsten sieben Tage, nach Datum sortiert
+189. Kennzeichen „seit 2 Tagen“, „heute“, „morgen“, „in 5 Tagen“
+190. Werkzeug `aufgaben` liefert die Fälligkeit mit
+
+Schreiben und Statistik
+191. Tagesziel in Wörtern mit Fortschrittsbalken
+192. Bearbeitungen von heute zählen mit ihrem Zuwachs
+193. Wortwolke der häufigsten Schlagwörter
+194. Klick auf ein Wort filtert die Notizen
+
+Schmale Bildschirme
+195. Einspaltiges Layout unter 900 Pixel Breite
+196. Leiste mit Menü, Suchen und KI/Eintrag
+197. Eintragsfeld fährt beim Öffnen eines Eintrags aus
 
 ## Schon vorher vorhanden (74)
 
