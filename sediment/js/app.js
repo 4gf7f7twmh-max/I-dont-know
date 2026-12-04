@@ -154,7 +154,7 @@
       list = list.filter(e => hits.has(e.id));
       terms = S.tokens(pq.text);
     }
-    list.sort((a, b) => b.created - a.created);
+    list.sort((S.sorters || {})[ui.noteSort] || ((a, b) => b.created - a.created));
     $('#noteMeta').textContent = `${num(list.length)} Einträge`;
     $('#noteList').innerHTML = list.length ? list.slice(0, ui.noteLimit).map(e => card(e, { terms })).join('') + (list.length > ui.noteLimit ? `<button class="more" data-act="more">Weitere ${num(Math.min(120, list.length - ui.noteLimit))} anzeigen</button>` : '') : empty('Keine Einträge für diese Auswahl.');
   }

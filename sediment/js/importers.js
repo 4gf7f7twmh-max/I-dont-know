@@ -60,6 +60,84 @@
     });
   }
 
+  // ---------- Weitere Formate ----------
+  const stripHtml = (h) => String(h || '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|h\d|li|tr)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\n{3,}/g, '\n\n').trim();
+  /** Google Takeout „Meine Aktivitäten“ für Gemini: jede Anfrage mit Antwort als ein kurzes Gespräch. */
+  function fromGemini(arr) {
+    return arr.filter(x => /gemini|bard/i.test(x.header || '') && x.title).map((x, i) => {
+      const q = x.title.replace(/^(Prompted|Eingegebener Prompt:?|Gefragt:?)\s*/i, '').trim();
+      const a = stripHtml((x.safeHtmlItem || []).map(h => h.html).join('\n'));
+      const at = Date.parse(x.time) || Date.now();
+      const messages = [{ role: 'du', text: q, at }, ...(a ? [{ role: 'ki', text: a, at }] : [])];
+      return { source: 'gemini', thread: 'gemini:' + (x.time || i) + ':' + q.slice(0, 40), title: q.split('\n')[0].slice(0, 70), created: at, messages };
+    });
+  }
+  /** Evernote-Export (.enex) */
+  function fromEnex(xml) {
+    const out = [];
+    xml.replace(/<note>([\s\S]*?)<\/note>/g, (m, n) => {
+      const g = (tag) => { const r = n.match(new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`)); return r ? r[1] : ''; };
+      const title = stripHtml(g('title')), body = stripHtml(g('content').replace(/^<!\[CDATA\[|\]\]>$/g, ''));
+      const c = g('created').match(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)/);
+      const tags = [...n.matchAll(/<tag>([^<]+)<\/tag>/g)].map(t => '#' + t[1].trim().toLowerCase().replace(/\s+/g, '-'));
+      out.push({ text: `# ${title || 'Evernote-Notiz'}\n${body}${tags.length ? '\n\n' + tags.join(' ') : ''}`, created: c ? Date.UTC(+c[1], +c[2] - 1, +c[3], +c[4], +c[5], +c[6]) : Date.now(), key: 'enex:' + title + ':' + g('created') });
+      return m;
+    });
+    return out;
+  }
+  /** Day One JSON-Export */
+  const fromDayOne = (data) => data.entries.map(x => ({ text: (x.text || '').replace(/\\([.\-!()#*_[\]])/g, '$1') + ((x.tags || []).length ? '\n\n' + x.tags.map(t => '#' + t.toLowerCase().replace(/\s+/g, '-')).join(' ') : ''), created: Date.parse(x.creationDate) || Date.now(), key: 'dayone:' + (x.uuid || x.creationDate) }));
+  /** Roam Research JSON: Seiten mit verschachtelten Blöcken */
+  function fromRoam(arr) {
+    const walk = (ch, d) => (ch || []).map(b => '  '.repeat(d) + '- ' + (b.string || '') + '\n' + walk(b.children, d + 1)).join('');
+    return arr.filter(p => p.title && p.children).map(p => ({ text: `# ${p.title}\n${walk(p.children, 0).trim()}`, created: p['create-time'] || p['edit-time'] || Date.now(), key: 'roam:' + p.title }));
+  }
+  /** Kindle „My Clippings.txt“: Markierungen nach Buch gebündelt */
+  function fromKindle(text) {
+    const books = new Map();
+    text.split(/^==========\s*$/m).forEach(block => {
+      const ls = block.trim().split(/\r?\n/); if (ls.length < 3) return;
+      const book = ls[0].replace(/^﻿/, '').trim(), meta = ls[1], quote = ls.slice(2).join('\n').trim();
+      if (!quote) return;
+      const dm = meta.match(/(?:Added on|Hinzugefügt am)\s+(.*)$/i);
+      if (!books.has(book)) books.set(book, { quotes: [], at: dm ? Date.parse(dm[1].replace(/^\w+,\s*/, '')) || Date.now() : Date.now() });
+      books.get(book).quotes.push(quote);
+    });
+    return [...books].map(([b, v]) => ({ text: `# ${b}\n${v.quotes.map(q => '> ' + q.replace(/\n/g, '\n> ')).join('\n\n')}\n\n#kindle`, created: v.at, key: 'kindle:' + b + ':' + v.quotes.length }));
+  }
+  /** OPML-Gliederung */
+  function fromOpml(xml) {
+    const title = (xml.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Gliederung';
+    let depth = 0, out = '';
+    xml.replace(/<outline\b([^>]*?)(\/?)>|<\/outline>/g, (m, attrs, self) => {
+      if (m === '</outline>') { depth--; return m; }
+      const t = (attrs.match(/\btext="([^"]*)"/) || [])[1] || '';
+      out += '  '.repeat(Math.max(0, depth)) + '- ' + stripHtml(t) + '\n';
+      if (!self) depth++;
+      return m;
+    });
+    return [{ text: `# ${stripHtml(title)}\n${out.trim()}`, created: Date.now(), key: 'opml:' + title + ':' + out.length }];
+  }
+  /** CSV mit Kopfzeile: Spalte für Text (text, inhalt, notiz, body, content), optional Datum und Titel */
+  function parseCsv(t) {
+    const rows = []; let row = [], cell = '', q = false;
+    const sep = (t.split('\n')[0].match(/;/g) || []).length > (t.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"' && t[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true; else if (c === sep) { row.push(cell); cell = ''; } else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function fromCsv(text) {
+    const rows = parseCsv(text.replace(/^﻿/, '')); if (rows.length < 2) return [];
+    const h = rows[0].map(x => x.trim().toLowerCase());
+    const ti = h.findIndex(x => /^(text|inhalt|notiz|body|content|note)$/.test(x)), di = h.findIndex(x => /^(datum|date|created|erstellt|zeit|time)$/.test(x)), hi = h.findIndex(x => /^(titel|title|name|betreff|subject)$/.test(x));
+    if (ti < 0) return null;
+    return rows.slice(1).filter(r => (r[ti] || '').trim()).map((r, i) => ({ text: (hi >= 0 && r[hi] ? `# ${r[hi].trim()}\n` : '') + r[ti].trim(), created: (di >= 0 && Date.parse(r[di])) || Date.now() - i, key: 'csv:' + (r[hi] || '') + ':' + (r[di] || i) + ':' + r[ti].length }));
+  }
   /** Codex-CLI-Sitzungen (~/.codex/sessions/…/rollout-*.jsonl): neueres Format mit payload, älteres direkt. */
   function fromCodex(lines, fileName) {
     let id = null, cwd = null, start = null;
@@ -109,6 +187,13 @@
       log.added++; note(S.SOURCES[c.source]);
     };
 
+    const addNote = (n, kind) => {
+      if (fileKeys.has(n.key)) { log.skipped++; return; }
+      fileKeys.add(n.key);
+      if (!n.text.trim()) return;
+      fresh.push(S.makeEntry({ text: n.text.trim(), created: n.created, source: 'datei', file: n.key }));
+      log.added++; note(kind);
+    };
     for (const f of files) {
       const name = f.webkitRelativePath || f.name;
       try {
@@ -117,13 +202,25 @@
           (isCodex(name, lines) ? fromCodex(lines, name) : fromClaudeCode(lines, name)).forEach(addChat);
         } else if (/\.json$/i.test(name)) {
           const data = JSON.parse(await f.text());
+          if (data && Array.isArray(data.entries) && data.entries.length && data.entries[0].creationDate && !data.entries[0].original) { fromDayOne(data).forEach(n => addNote(n, 'Day One')); continue; }
           if (data && (Array.isArray(data.entries) || Array.isArray(data.notes))) {
             const r = restoreBackup(data); log.added += r; note('Sicherung'); continue;
           }
           const arr = Array.isArray(data) ? data : [];
           if (arr.length && arr[0].mapping) fromChatGPT(arr).forEach(addChat);
           else if (arr.length && arr[0].chat_messages) fromClaude(arr).forEach(addChat);
+          else if (arr.length && arr.some(x => x && x.header && x.time)) fromGemini(arr).forEach(addChat);
+          else if (arr.length && arr[0].title && Array.isArray(arr[0].children)) fromRoam(arr).forEach(n => addNote(n, 'Roam'));
           else log.errors.push(`${name}: unbekanntes JSON-Format`);
+        } else if (/\.enex$/i.test(name)) { fromEnex(await f.text()).forEach(n => addNote(n, 'Evernote'));
+        } else if (/\.opml$/i.test(name)) { fromOpml(await f.text()).forEach(n => addNote(n, 'OPML'));
+        } else if (/\.csv$/i.test(name)) {
+          const r = fromCsv(await f.text());
+          if (!r) log.errors.push(`${name}: keine Spalte „text“, „inhalt“ oder „notiz“ gefunden`); else r.forEach(n => addNote(n, 'CSV'));
+        } else if (/\.html?$/i.test(name)) {
+          const h = await f.text(), title = stripHtml((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '') || f.name.replace(/\.\w+$/, '');
+          addNote({ text: `# ${title}\n${stripHtml((h.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [, h])[1])}`, created: f.lastModified, key: `${name}|${f.size}|${f.lastModified}` }, 'HTML');
+        } else if (/clippings\.txt$/i.test(name)) { fromKindle(await f.text()).forEach(n => addNote(n, 'Kindle'));
         } else if (/\.(md|markdown|txt)$/i.test(name)) {
           const key = `${name}|${f.size}|${f.lastModified}`;
           if (fileKeys.has(key)) { log.skipped++; continue; }

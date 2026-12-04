@@ -243,6 +243,17 @@
       return { ok: true, abgedeckt: hit, von: S.idx.active.length, prozent: S.idx.active.length ? Math.round(hit / S.idx.active.length * 100) : 0 };
     },
     duplikate: (a) => ({ paare: S.findDupes(a.schwelle || 0.8).slice(0, 20).map(([x, y, s]) => ({ aehnlichkeit: Math.round(s * 100) / 100, a: brief(x), b: brief(y) })) }),
+    aufgaben: (a) => {
+      const st = a.status || 'offen', f = a.ordner ? findFolder(a.ordner) : null;
+      const rows = S.idx.active.filter(e => !f || S.folderOf(e.id) === f.id).sort((x, y) => y.created - x.created).flatMap(e => S.tasksOf(e).filter(t => st === 'alle' || (st === 'erledigt') === t.done).map(t => ({ id: e.id, nummer: t.n, aufgabe: t.text, erledigt: t.done, eintrag: S.titleOf(e), ordner: S.folderName(S.folderOf(e.id)) })));
+      S.UI.go('aufgaben');
+      return { anzahl: rows.length, aufgaben: rows.slice(0, 60) };
+    },
+    aufgabe_abhaken: (a) => {
+      const e = S.idx.byId.get(a.id); if (!e) return { fehler: 'Eintrag nicht gefunden' };
+      const t = S.tasksOf(e).find(x => x.n === a.nummer); if (!t) return { fehler: 'Aufgabe nicht gefunden' };
+      S.toggleTask(e.id, t.n); return { ok: true, aufgabe: t.text, erledigt: !t.done };
+    },
     heute_vor: () => {
       const md = isoDay(Date.now()).slice(5), y = new Date().getFullYear();
       const r = S.idx.active.filter(e => isoDay(e.created).slice(5) === md && new Date(e.created).getFullYear() < y);
@@ -270,6 +281,7 @@
       const r = run.statistik(); S.UI.go('statistik');
       return `${r.eintraege} Einträge mit zusammen ${r.woerter.toLocaleString('de-DE')} Wörtern an ${r.aktive_tage} Tagen. Die längste Serie war ${r.laengste_serie_tage} Tage. Die Statistik ist offen.`;
     }
+    if (/^(was ist offen|offene aufgaben|aufgaben|meine aufgaben|todos?)$/.test(low)) { const r = run.aufgaben({ status: 'offen' }); return r.anzahl ? `${r.anzahl} offene Aufgaben, die neueste: „${r.aufgaben[0].aufgabe}“. Die Aufgabenansicht ist offen.` : 'Keine offenen Aufgaben.'; }
     if (/heute vor|an diesem tag|vor einem jahr/.test(low)) { const r = run.heute_vor(); return r.anzahl ? `${r.anzahl} Einträge vom heutigen Tag aus früheren Jahren leuchten im Kern.` : 'An diesem Kalendertag gibt es in früheren Jahren keine Einträge.'; }
     if (/duplikat|doppelt/.test(low)) { const r = run.duplikate({}); S.UI.go('mehr'); if (S.actions['find-dupes']) setTimeout(() => S.actions['find-dupes'](), 0); return r.paare.length ? `${r.paare.length} ähnliche Paare gefunden, das ähnlichste: „${r.paare[0].a.titel}“ und „${r.paare[0].b.titel}“. Die Liste steht unter „Mehr“.` : 'Keine Duplikate gefunden.'; }
     if ((m = t.match(/^(?:neue notiz|notiere|notier|merk dir)[:\s]+([\s\S]+)/i))) { const r = run.neue_notiz({ text: m[1].trim() }); return `Notiert: „${r.titel}“, abgelegt in ${r.ordner}.`; }

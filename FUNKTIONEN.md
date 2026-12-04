@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung hat diese Runde 112 Funktionen hinzugefügt, Sediment hat damit insgesamt 186. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 161 Funktionen dazugekommen (112 in der ersten, 49 in der zweiten Erweiterungsrunde), Sediment hat damit insgesamt 235. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -12,6 +12,8 @@ Grundlage ist die Analyse der öffentlichen mindcorpus-Seite aus dem früheren G
 |---|---|---|
 | Import ChatGPT, Claude, Claude Code, Markdown | ja | ja |
 | Import Codex-CLI | nicht bekannt | ja (neu) |
+| Import Gemini, Evernote, Day One, Roam, Kindle, OPML, CSV, HTML | nicht bekannt | ja (neu) |
+| Aufgabenübersicht aus allen Notizen | nicht bekannt | ja (neu) |
 | Live-Aufzeichnung laufender KI-Sitzungen | ja („Record Live“) | ja, Claude Code und Codex (neu) |
 | Abgleich mit Obsidian-Ordner | ja | ja, in beide Richtungen (neu) |
 | 3D-Kern | ja | ja |
@@ -163,6 +165,69 @@ Für Claude (MCP und KI-Feld) und lokalen Modus
 110. Neue Werkzeuge `statistik`, `schema_anlegen`, `duplikate`, `heute_vor`
 111. `oeffne_ansicht` kennt die Statistik
 112. Lokale Befehle ohne Claude: Statistik, Heute vor einem Jahr, Duplikate, „Notiere: …“, „Hefte das an“, „filter ordner:… hat:…“
+
+## Zweite Erweiterungsrunde (49)
+
+Import
+113. Gemini aus Google Takeout („Meine Aktivitäten“), Anfrage und Antwort als Gespräch
+114. Evernote (.enex) mit Titel, Datum und Schlagwörtern
+115. Day One (JSON) mit Schlagwörtern
+116. Roam Research (JSON) mit verschachtelten Blöcken
+117. Kindle „My Clippings.txt“, Markierungen nach Buch gebündelt
+118. OPML-Gliederungen
+119. CSV mit Kopfzeile, Trennzeichen und Spalten werden erkannt
+120. HTML-Seiten, ohne Skripte und Stile
+
+Aufgaben
+121. Neue Ansicht „Aufgaben“, gruppiert nach Ordner
+122. Filter offen, erledigt, alle
+123. Abhaken in der Übersicht legt eine neue Version an
+124. Offene Fragen aus allen Notizen gesammelt
+125. Aufgaben im geöffneten Eintrag abhakbar
+126. Werkzeug `aufgaben` für Claude
+127. Werkzeug `aufgabe_abhaken` für Claude
+128. Lokaler Befehl „Was ist offen“
+129. Tastenkürzel `g` `u`
+
+Notizen
+130. Sortierung neueste zuerst
+131. Sortierung älteste zuerst
+132. Sortierung zuletzt bearbeitet
+133. Sortierung längste
+134. Sortierung kürzeste
+135. Sortierung Titel A bis Z
+136. Sortierung am stärksten verknüpft
+137. Kompaktansicht
+138. Mehrfachauswahl mit Strg- oder Umschalt-Klick
+139. Alle sichtbaren auswählen
+140. Auswahl in einen Ordner legen
+141. Schlagwort für die ganze Auswahl
+142. Auswahl anheften
+143. Auswahl im Kern zeigen
+144. Auswahl als Markdown herunterladen
+145. Auswahl ausblenden
+
+Eintrag
+146. Wörter und Lesezeit im Kopf
+147. Gliederung aus den Überschriften
+148. Wortweiser Versionsvergleich mit Zählung
+149. Unverlinkte Erwähnungen des Titels in anderen Einträgen
+150. Erwähnung mit einem Klick verlinken (neue Version)
+151. Eintrag als Markdown herunterladen
+152. Als neue Notiz kopieren
+153. Drucken nur des Eintrags
+
+Schreiben
+154. Vorschau
+155. Fokusmodus
+156. Datum einfügen, auch mit Strg Umschalt D
+157. Aufgabe einfügen
+158. Vorschläge beim Tippen von `[[`, mit Pfeiltasten und Enter
+159. Fett mit Strg B
+160. Kursiv mit Strg I
+
+Tabellen
+161. Achsen tauschen
 
 ## Schon vorher vorhanden (74)
 

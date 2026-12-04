@@ -12,7 +12,7 @@ Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein AP
 
 ## Mit Claude Pro oder Max verbinden
 
-Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 26 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 28 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
 
 Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
 
@@ -44,8 +44,9 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Zeitachse: Aktivität der letzten 52 Wochen, darunter die Einträge nach Tagen.
 - Tabellen: zwei Eigenschaften auf den Achsen (Ordner, Monat, Jahr, Wochentag, Tageszeit, Quelle, Bereich, Schlagwort), eine dritte als Filter, sechs Formen (Zahlen, Wärmebild, Balken, Linien, Blasen, Wellen).
 - Lebende Akten: eine Seite pro Ordner mit Stand, Themen, offenen Fragen und Aufgaben, jeweils mit Quellenangabe. Als Markdown exportierbar.
+- Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, dazu offene Fragen.
 - Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender.
-- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code-Verläufe (`.jsonl`), Markdown/Text einzeln oder als Ordner, Sediment-Sicherung.
+- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, Sediment-Sicherung.
 - Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
 
 ## Suchen und Tastatur
@@ -98,3 +99,4 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/x-query.js`: Suchoperatoren, gespeicherte Suchen, Anheften, eigene Schlagwörter, Befehlspalette, Tastenkürzel
 - `js/x-views.js`: Statistik, Kalender, Vorlagen, Duplikate, Schemata, Exporte, Themen
 - `js/x-live.js`: Live-Aufzeichnung, Ordnerabgleich, Sicherung
+- `js/x-more.js`: Aufgaben, Sortierung, Mehrfachauswahl, Versionsvergleich, Erwähnungen, Schreibhilfen

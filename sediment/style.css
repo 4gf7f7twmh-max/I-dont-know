@@ -439,3 +439,55 @@ pre.cfg { background: var(--bg2); border: 1px solid var(--line); border-left: 2p
 .dupe .link { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dupe small { color: var(--muted); }
 #liveBox h4 { margin: 16px 0 8px; }
+
+/* ---------- Aufgaben ---------- */
+.task { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink); cursor: pointer; }
+.task.done .tt { color: var(--muted); text-decoration: line-through; }
+.task .link { font-size: 12px; color: var(--muted); text-align: right; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task input, .tli input { accent-color: var(--gold); }
+.qmark { color: var(--gold); font: 500 18px var(--serif); text-align: center; }
+.dotc { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+h2.sub small { color: var(--muted); font: 400 13px var(--sans); margin-left: 6px; }
+.tli { list-style: none; margin-left: -18px; }
+
+/* ---------- Notizen: Optionen, Auswahl, Kompakt ---------- */
+.noteopts { gap: 18px; align-items: center; font-size: 13px; color: var(--ink2); margin-bottom: 12px; flex-wrap: wrap; }
+.noteopts select { margin-left: 6px; }
+.bulkbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; margin-bottom: 12px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; font-size: 13px; }
+.bulkbar b { color: var(--gold); font-weight: 500; margin-right: 6px; }
+.bulkbar input { background: none; border: 0; border-bottom: 1px dashed var(--line); color: var(--ink); font: inherit; width: 120px; }
+.card.picked { outline: 1px solid var(--gold); background: rgba(212,175,55,.06); }
+body.dense .card p, body.dense .card .tags { display: none; }
+body.dense .card { padding-top: 10px; padding-bottom: 10px; }
+
+/* ---------- Eintrag: Kennzahlen, Gliederung, Vergleich ---------- */
+.estat { margin-left: auto; color: var(--muted); font-size: 12px; }
+.outline { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid var(--hair); padding: 4px 0 4px 12px; margin: 6px 0 14px; font-size: 13px; color: var(--ink2); }
+.outline .lbl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.outline .ol3 { padding-left: 12px; } .outline .ol4 { padding-left: 24px; }
+.diffhead { font-size: 12.5px; color: var(--muted); margin: 10px 0 6px; }
+.diff { white-space: pre-wrap; font-size: 13.5px; line-height: 1.6; padding: 12px; border: 1px solid var(--line); border-radius: 3px; }
+ins { background: rgba(212,175,55,.22); color: var(--ink); text-decoration: none; }
+del { background: rgba(192,198,204,.16); color: var(--muted); }
+.rel button.link { font-size: 12px; margin-left: auto; }
+
+/* ---------- Schreiben: Vorschau, Vorschläge, Fokus ---------- */
+.wpreview { border: 1px solid var(--line); padding: 16px 20px; margin-top: 10px; border-radius: 3px; }
+#v-schreiben { position: relative; }
+.wsuggest { display: flex; flex-direction: column; max-width: 420px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; margin-top: 4px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.wsuggest button { border: 0; background: none; color: var(--ink2); text-align: left; padding: 7px 12px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.wsuggest button.on, .wsuggest button:hover { background: rgba(212,175,55,.12); color: var(--ink); }
+body.focus-mode #side, body.focus-mode #panel, body.focus-mode #banner, body.focus-mode #v-schreiben .sub, body.focus-mode #recent { display: none !important; }
+body.focus-mode #app { grid-template-columns: 1fr !important; }
+body.focus-mode #v-schreiben { max-width: 780px; margin: 0 auto; }
+body.focus-mode .writer { min-height: 70vh; }
+
+/* ---------- Druck ---------- */
+@media print {
+  body.print-entry #side, body.print-entry #main, body.print-entry .ptabs, body.print-entry #pKi, body.print-entry .eactions, body.print-entry .derived { display: none !important; }
+  body.print-entry #app { display: block; }
+  body.print-entry #panel { position: static; width: auto; border: 0; background: #fff; color: #000; }
+  body.print-entry #pEntry { display: block !important; }
+}
+.noteopts select, .bulkbar select, .settings select:not([class]) { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 2px; padding: 6px 8px; font: inherit; font-size: 13px; outline: none; }
+.noteopts select:focus, .bulkbar select:focus { border-color: var(--hair); }
