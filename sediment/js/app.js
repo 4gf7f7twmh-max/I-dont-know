@@ -363,24 +363,39 @@
   // ---------- Rechtes Panel ----------
   function md(text) {
     const lines = esc(text).split('\n');
-    let html = '', list = false, code = false;
+    let html = '', list = null, code = false, quote = false, table = null;
     const inline = (s) => s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+      .replace(/~~([^~]+)~~/g, '<s>$1</s>').replace(/==([^=]+)==/g, '<mark>$1</mark>')
+      .replace(/!\[([^\]]*)\]\(((?:https?:\/\/|data:image\/(?:png|jpeg|gif|webp);base64,)[^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
       .replace(/\[\[([^\]]+)\]\]/g, (m, t) => `<a class="wl ${S.idx.byTitle.has(t.trim().toLowerCase()) ? '' : 'missing'}" data-title="${t.trim()}">${t}</a>`)
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/(^|\s)(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
       .replace(/(^|\s)#([\wäöüß-]{2,})/gi, '$1<span class="tag own" data-tag="$2">#$2</span>');
+    const close = () => {
+      if (list) { html += `</${list}>`; list = null; }
+      if (quote) { html += '</blockquote>'; quote = false; }
+      if (table) { html += `<div class="scroll"><table class="mdt"><thead><tr>${table[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${table.slice(1).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; table = null; }
+    };
     for (const l of lines) {
-      if (l.startsWith('```')) { html += code ? '</pre>' : '<pre>'; code = !code; continue; }
+      if (l.startsWith('```')) { close(); html += code ? '</pre>' : '<pre>'; code = !code; continue; }
       if (code) { html += l + '\n'; continue; }
-      const li = l.match(/^\s*[-*]\s+(.*)/);
-      if (li) { if (!list) { html += '<ul>'; list = true; } html += `<li>${inline(li[1])}</li>`; continue; }
-      if (list) { html += '</ul>'; list = false; }
-      const h = l.match(/^(#{1,3})\s+(.*)/);
-      if (h) html += `<h${h[1].length + 2}>${inline(h[2])}</h${h[1].length + 2}>`;
+      if (/^\s*\|.*\|\s*$/.test(l)) {
+        if (/^\s*\|[\s:|-]+\|\s*$/.test(l)) continue;
+        if (!table) { close(); table = []; }
+        table.push(l.trim().slice(1, -1).split('|').map(c => c.trim())); continue;
+      }
+      const li = l.match(/^\s*[-*]\s+(.*)/), oli = l.match(/^\s*\d+[.)]\s+(.*)/), q = l.match(/^&gt;\s?(.*)/);
+      if (li || oli) { const tag = li ? 'ul' : 'ol'; if (list !== tag) { close(); html += `<${tag}>`; list = tag; } html += `<li>${inline((li || oli)[1])}</li>`; continue; }
+      if (q) { if (!quote) { close(); html += '<blockquote>'; quote = true; } html += `<p>${inline(q[1])}</p>`; continue; }
+      close();
+      const h = l.match(/^(#{1,4})\s+(.*)/);
+      if (h) html += `<h${Math.min(6, h[1].length + 2)}>${inline(h[2])}</h${Math.min(6, h[1].length + 2)}>`;
+      else if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) html += '<hr>';
       else if (l.trim()) html += `<p>${inline(l)}</p>`;
     }
-    return html + (list ? '</ul>' : '') + (code ? '</pre>' : '');
+    close();
+    return html + (code ? '</pre>' : '');
   }
 
   function renderPanel() {

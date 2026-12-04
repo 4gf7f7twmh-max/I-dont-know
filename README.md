@@ -48,7 +48,7 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, mit Fälligkeit über `@2026-12-10` oder `@10.12.`, dazu offene Fragen.
 - Fundstücke: Namen mit Anrede oder als @Name, Links nach Website, Zitate.
 - Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender.
-- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, Sediment-Sicherung.
+- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, ZIP-Archive mit all dem, Sediment-Sicherung (auch verschlüsselt).
 - Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
 
 ## Suchen und Tastatur
@@ -82,6 +82,10 @@ Das Panel rechts steuert die App. Ohne API-Schlüssel versteht es einfache deuts
 
 Optional: Mit einem eigenen Anthropic-API-Schlüssel (unter „Mehr“, getrennt vom Abo abgerechnet) antwortet Claude direkt im Chatfeld der App, über das offizielle JavaScript-SDK. Der Schlüssel bleibt im Browser.
 
+## Sperre und Verschlüsselung
+
+Unter „Mehr“ lässt sich eine PIN setzen, die die Oberfläche sperrt, auch automatisch nach einer Weile ohne Eingabe. Die PIN verschlüsselt die Daten im Browser nicht. Eine Kopie, die ohne Passwort niemand lesen kann, ist die verschlüsselte Sicherung (AES-256-GCM, Schlüssel per PBKDF2 aus dem Passwort). Sie wird unter „Hinzufügen“ wieder eingespielt.
+
 ## Private Einträge
 
 Ein Eintrag, den du im Eintragsfeld als „Privat“ markierst, bleibt für Claude unsichtbar: Suche, Lesen und Ändern über die Claude-API, Claude Desktop oder Claude Code finden ihn nicht. Im lokalen Modus und in der App selbst bleibt er normal sichtbar.
@@ -107,4 +111,5 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/x-live.js`: Live-Aufzeichnung, Ordnerabgleich, Sicherung
 - `js/x-graph.js`: Netz-Ansicht, Tabellen-Kennzahl, Tagesziel, Wortwolke, schmale Bildschirme
 - `js/x-finds.js`: Fundstücke, private Einträge, Wiedervorlage, Ordnerfarben, Sprache, Verlauf, Zeitraffer
+- `js/x-secure.js`: ZIP, verschlüsselte Sicherung, PIN-Sperre, Bilder, Schnellfilter, Akte-Erweiterungen
 - `js/x-more.js`: Aufgaben, Sortierung, Mehrfachauswahl, Versionsvergleich, Erwähnungen, Schreibhilfen

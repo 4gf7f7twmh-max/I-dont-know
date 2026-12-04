@@ -164,6 +164,7 @@
       const onlyCmd = q.startsWith('>'), qq = onlyCmd ? q.slice(1).trim() : q;
       const cmds = commands().map(c => ({ ...c, s: qq ? fuzzy(qq, c.label) : 1 })).filter(c => c.s >= 0).sort((a, b) => b.s - a.s);
       items = cmds.slice(0, qq ? 6 : 9);
+      if (!qq && S.recentSearches) items = [...S.recentSearches().slice(0, 5).map(r => ({ label: r, kind: 'Zuletzt', run: () => { A().ui.noteQuery = r; $('#noteSearch').value = r; A().ui.view = 'notizen'; A().render(); } })), ...items];
       if (!onlyCmd && qq) {
         const pq = S.parseQuery(qq);
         let hits = pq.text ? S.AI.search({ anfrage: pq.text, max: 40 }) : S.visible().slice().sort((a, b) => b.created - a.created);
@@ -175,7 +176,7 @@
     pal = { items, sel: 0 };
     $('#palList').innerHTML = items.map((it, i) => `<button class="palitem ${i === 0 ? 'on' : ''}" data-pi="${i}"><span class="k">${esc(it.kind)}</span><span class="l">${esc(it.label)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>${it.keys ? `<kbd>${esc(it.keys)}</kbd>` : ''}</button>`).join('') || '<div class="empty">Nichts gefunden.</div>';
   }
-  function runPal(i) { const it = pal.items[i]; if (!it) return; closePalette(); it.run(); }
+  function runPal(i) { const it = pal.items[i]; if (!it) return; const q = $('#palIn').value.trim(); if (q && !q.startsWith('>') && S.rememberSearch) S.rememberSearch(q.replace(/^\?/, '')); closePalette(); it.run(); }
   S.hooks.ready.push(() => {
     const inp = $('#palIn');
     inp.addEventListener('input', renderPalette);

@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 236 Funktionen dazugekommen (112, 49, 36 und 39 in vier Erweiterungsrunden), Sediment hat damit insgesamt 310. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 265 Funktionen dazugekommen (112, 49, 36, 39 und 29 in fünf Erweiterungsrunden), Sediment hat damit insgesamt 339. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -28,6 +28,7 @@ Grundlage ist die Analyse der öffentlichen mindcorpus-Seite aus dem früheren G
 | Fingerabdruck / Zeitstempel | ja | SHA-256 lokal, ohne automatische Verankerung |
 | Verbindung mit dem Claude-Abo | ja | über MCP für Claude Desktop und Claude Code |
 | Private Einträge, die die KI nicht sieht | nicht bekannt | ja (neu) |
+| Verschlüsselte Sicherung, App-Sperre | nicht bekannt | ja (neu) |
 | Gehostete Synchronisierung zwischen Geräten | ja | nein |
 | Semantische Einbettungen durch ein Sprachmodell | vermutlich | nein, TF-IDF und Kosinus |
 
@@ -332,6 +333,47 @@ Kern und Zeitachse
 234. Zeitachse nach Wochen gruppiert
 235. Zeitachse nach Monaten gruppiert
 236. Ordnerverteilung als Balken je Woche oder Monat
+
+## Fünfte Erweiterungsrunde (29)
+
+Import und Export
+237. ZIP-Import, etwa der Export von ChatGPT oder Claude direkt als ZIP (gespeichert und Deflate)
+238. ZIP-Export: jeder Eintrag als Markdown-Datei mit Kopfdaten, in Ordnern nach Sediment-Ordner
+239. Verschlüsselte Sicherung herunterladen (AES-256-GCM, PBKDF2 mit 250 000 Runden)
+240. Verschlüsselte Sicherung einspielen, mit Passwortabfrage
+
+Sperre und Hinweise
+241. App-Sperre mit PIN (nur die Oberfläche, die Daten im Browser bleiben unverschlüsselt)
+242. Automatische Sperre nach 5, 15 oder 60 Minuten ohne Eingabe
+243. Sofort sperren per Knopf oder Strg Umschalt L
+244. Sperre gilt auch nach dem Neuladen
+245. Benachrichtigung über fällige Aufgaben und Wiedervorlagen, einmal am Tag
+
+Markdown und Bilder
+246. Bilder in Einträgen anzeigen (Links und eingebettete Bilder)
+247. Bild beim Schreiben mit Strg V einfügen
+248. Bild in das Schreibfeld ziehen
+249. Bild über einen Knopf wählen, auf höchstens 1200 Pixel verkleinert
+250. Nummerierte Listen
+251. Zitatblöcke
+252. Tabellen
+253. Durchgestrichen mit `~~`
+254. Markierung mit `==`
+255. Trennlinie
+
+Suchen und Lesen
+256. Zehn Schnellfilter über der Notizenliste (heute, diese Woche, mit Aufgaben, Gespräche usw.)
+257. Tippfehlertolerante Suche („Sauerteik“ findet „Sauerteig“)
+258. Zuletzt gesuchte Begriffe in der Befehlspalette
+259. Vorschau eines [[Verweises]] beim Überfahren
+
+Akten und Statistik
+260. Verlauf der Akte als Monatsbalken
+261. Personen in der Akte
+262. Quellen im Netz in der Akte
+263. Akte drucken
+264. Jahre im Vergleich mit Monatsraster
+265. Rechtschreibprüfung im Schreibfeld umschaltbar
 
 ## Schon vorher vorhanden (74)
 

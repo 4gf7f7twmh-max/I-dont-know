@@ -43,8 +43,30 @@
   }
 
   // ---------- Werkzeuge ----------
+  /** Tippfehler: ein Suchwort, das im Bestand nicht vorkommt, wird durch das nächstliegende häufige Wort ersetzt
+      (höchstens ein Fehler bis 7 Buchstaben, zwei ab 8). */
+  function editDist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+      if (best > max) return max + 1; prev = cur;
+    }
+    return prev[b.length];
+  }
+  const fixCache = new Map();
+  function fixWord(w) {
+    const df = S.idx.df; if (!df || w.length < 5 || df.has(w)) return w;
+    const key = w + ':' + S.idx.N; if (fixCache.has(key)) return fixCache.get(key);
+    const max = w.length >= 8 ? 2 : 1; let best = w, bd = max + 1, bf = 0;
+    for (const [v, f] of df) { if (Math.abs(v.length - w.length) > max) continue; const d = editDist(w, v, max); if (d < bd || (d === bd && f > bf)) { bd = d; best = v; bf = f; } }
+    fixCache.set(key, best); return best;
+  }
+  S.fixWord = fixWord;
+
   function search({ anfrage = '', von, bis, ordner, max = 50, erweitern = false }) {
-    const words = S.tokens(anfrage);
+    const words = S.tokens(anfrage).map(fixWord);
     const raw = anfrage.toLowerCase().trim();
     const from = von ? Date.parse(von) : null, to = bis ? Date.parse(bis) : null;
     const fid = ordner ? findFolder(ordner) : null;

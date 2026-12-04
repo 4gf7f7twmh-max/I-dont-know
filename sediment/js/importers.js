@@ -194,6 +194,14 @@
       fresh.push(S.makeEntry({ text: n.text.trim(), created: n.created, source: 'datei', file: n.key }));
       log.added++; note(kind);
     };
+    if (S.unzip) {
+      const out = [];
+      for (const f of files) {
+        if (!/\.zip$/i.test(f.name)) { out.push(f); continue; }
+        try { out.push(...(await S.unzip(f))); note('ZIP'); } catch (err) { log.errors.push(`${f.name}: ${err.message}`); }
+      }
+      files = out;
+    }
     for (const f of files) {
       const name = f.webkitRelativePath || f.name;
       try {
@@ -202,6 +210,12 @@
           (isCodex(name, lines) ? fromCodex(lines, name) : fromClaudeCode(lines, name)).forEach(addChat);
         } else if (/\.json$/i.test(name)) {
           const data = JSON.parse(await f.text());
+          if (data && data.sediment_encrypted) {
+            if (!S.decryptBackup) { log.errors.push(`${name}: verschlüsselte Sicherung, Entschlüsselung nicht verfügbar`); continue; }
+            try { const plain = await S.decryptBackup(data); log.added += restoreBackup(plain); note('verschlüsselte Sicherung'); }
+            catch (err) { log.errors.push(`${name}: ${err.message}`); }
+            continue;
+          }
           if (data && Array.isArray(data.entries) && data.entries.length && data.entries[0].creationDate && !data.entries[0].original) { fromDayOne(data).forEach(n => addNote(n, 'Day One')); continue; }
           if (data && (Array.isArray(data.entries) || Array.isArray(data.notes))) {
             const r = restoreBackup(data); log.added += r; note('Sicherung'); continue;

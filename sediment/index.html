@@ -101,6 +101,7 @@
       <header class="vhead"><h1>Notizen</h1><span id="noteMeta" class="meta"></span></header>
       <div class="row searchrow"><input id="noteSearch" type="search" placeholder="Einträge filtern, z. B. ordner:geige nach:2026-03 hat:frage -#entwurf" class="field"><button data-act="save-search" title="Suche in der Seitenleiste speichern">Suche speichern</button><button data-act="entries-csv">CSV</button></div>
       <details class="ophelp"><summary>Suchoperatoren</summary><p><code>ordner:</code> <code>quelle:</code> <code>bereich:</code> <code>tag:</code> oder <code>#wort</code> <code>titel:</code> <code>vor:2026-05</code> <code>nach:2026</code> <code>am:2026-04-12</code> <code>wörter:&gt;300</code> <code>ist:chat|notiz|datei|angeheftet|bearbeitet|eingang|verknuepft|isoliert|privat|wiedervorlage</code> <code>hat:version|link|frage|aufgabe|verweis|code|schlagwort</code>. Ein Minus davor kehrt um, Werte mit Leerzeichen in Anführungszeichen.</p></details>
+      <div id="quickF" class="quickf"></div>
       <div class="row noteopts"><label>Sortierung <select id="noteSort"><option value="neu">Neueste zuerst</option><option value="alt">Älteste zuerst</option><option value="bearbeitet">Zuletzt bearbeitet</option><option value="lang">Längste</option><option value="kurz">Kürzeste</option><option value="titel">Titel A bis Z</option><option value="verknuepft">Am stärksten verknüpft</option></select></label><label><input type="checkbox" id="noteDense"> Kompakt</label><button class="link" data-act="bulk-all">Alle sichtbaren auswählen</button><span class="muted">Strg- oder Umschalt-Klick wählt einzelne aus</span></div>
       <div id="bulkBar" class="bulkbar" hidden></div>
       <div id="noteList" class="cards"></div>
@@ -164,10 +165,10 @@
       <header class="vhead"><h1>Hinzufügen</h1></header>
       <div id="dropzone" class="dropzone" role="button" tabindex="0">
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="1"/><path d="M20 11v16M13 20l7 7 7-7" fill="none" stroke="url(#goldGrad)" stroke-width="1.4"/></svg>
-        <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst.</span>
+        <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst, auch in ZIP-Archiven.</span>
       </div>
       <div class="row">
-        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm" hidden></label>
+        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.zip" hidden></label>
         <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
         <button data-act="demo">Beispieldaten laden</button>
         <button data-act="paste">Aus der Zwischenablage</button>
@@ -212,6 +213,18 @@
           <div id="spaceAdmin"></div>
         </section>
         <section class="box">
+          <h3>Sperre und Verschlüsselung</h3>
+          <p class="hint">Die PIN sperrt die Oberfläche, etwa wenn andere an deinen Rechner gehen. Sie verschlüsselt nicht die Daten im Browser. Für eine Kopie, die niemand ohne Passwort lesen kann, gibt es die verschlüsselte Sicherung (AES-256-GCM, Schlüssel aus dem Passwort per PBKDF2).</p>
+          <p id="pinState" class="muted"></p>
+          <div class="row wrap"><input id="pinIn" class="field small" type="password" inputmode="numeric" placeholder="Neue PIN, 4 bis 12 Ziffern" autocomplete="off"><button data-act="pin-set">PIN setzen</button><button id="pinDel" data-act="pin-del">PIN entfernen</button><button id="lockNow" data-act="lock-now">Jetzt sperren</button><span id="pinMsg" class="muted"></span></div>
+          <label class="frow"><span>Automatisch sperren</span><select id="lockMin"><option value="0">nie</option><option value="5">nach 5 Minuten</option><option value="15">nach 15 Minuten</option><option value="60">nach einer Stunde</option></select></label>
+          <h4>Verschlüsselte Sicherung</h4>
+          <div class="row wrap"><input id="encPw" class="field small" type="password" placeholder="Passwort, mindestens 8 Zeichen" autocomplete="new-password"><button data-act="export-enc">Verschlüsselt herunterladen</button><span id="encMsg" class="muted"></span></div>
+          <p class="hint">Einspielen unter „Hinzufügen“, Sediment fragt dann nach dem Passwort.</p>
+          <h4>Benachrichtigungen</h4>
+          <div class="row"><button data-act="notify-on">Fällige Aufgaben und Wiedervorlagen melden</button><span id="notifyMsg" class="muted"></span></div>
+        </section>
+        <section class="box">
           <h3>Änderungsverlauf</h3>
           <p class="hint">Die letzten 40 Änderungen dieser Sitzung. Ein Sprung macht alles danach rückgängig, „Wiederherstellen“ (Strg Umschalt Z) holt es zurück.</p>
           <button id="redoBtn" data-act="redo">Wiederherstellen</button>
@@ -241,7 +254,7 @@
         </section>
         <section class="box">
           <h3>Weitere Exporte</h3>
-          <div class="row wrap"><button data-act="entries-csv">Einträge als CSV</button><button data-act="table-csv">Aktuelle Tabelle als CSV</button><button data-act="ics">Kalenderdatei (.ics)</button><button data-act="kern-png">Kern als PNG</button></div>
+          <div class="row wrap"><button data-act="entries-csv">Einträge als CSV</button><button data-act="table-csv">Aktuelle Tabelle als CSV</button><button data-act="zip-export">Alles als ZIP (Markdown-Ordner)</button><button data-act="ics">Kalenderdatei (.ics)</button><button data-act="kern-png">Kern als PNG</button></div>
         </section>
         <section class="box">
           <h3>Ausschlüsse</h3>
@@ -294,6 +307,8 @@
   </aside>
 </div>
 
+<div id="lock" class="overlay lock" hidden><div class="pal lockbox"><svg viewBox="0 0 40 40" class="mark" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="1.4"/><circle cx="20" cy="20" r="7" fill="none" stroke="url(#goldGrad)" stroke-width="1"/><circle cx="20" cy="20" r="2.6" fill="url(#goldGrad)"/></svg><h3>Sediment ist gesperrt</h3><input id="lockIn" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off"><button id="lockGo" class="primary">Entsperren</button><p id="lockMsg" class="muted"></p></div></div>
+<div id="wlTip" class="wltip" hidden></div>
 <div class="mobilebar"><button data-act="m-side">Menü</button><button data-act="m-search">Suchen</button><button data-act="m-panel">KI und Eintrag</button></div>
 <div id="palette" class="overlay" hidden><div class="pal" role="dialog" aria-label="Befehlspalette">
   <input id="palIn" placeholder="Suchen, &gt; für Befehle, ? um die KI zu fragen" autocomplete="off">
@@ -319,6 +334,7 @@
     <span><kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>Z</kbd></span><span>Wiederherstellen</span>
     <span><kbd>Strg</kbd><kbd>S</kbd></span><span>Notiz ablegen</span>
     <span><kbd>Strg</kbd><kbd>Enter</kbd></span><span>Notiz ablegen</span>
+    <span><kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>L</kbd></span><span>Sperren (wenn eine PIN gesetzt ist)</span>
     <span><kbd>Esc</kbd></span><span>Hervorhebung aufheben, Fenster schließen</span>
   </div>
   <button data-act="help-close">Schließen</button>
@@ -341,5 +357,6 @@
 <script src="js/x-more.js"></script>
 <script src="js/x-graph.js"></script>
 <script src="js/x-finds.js"></script>
+<script src="js/x-secure.js"></script>
 </body>
 </html>

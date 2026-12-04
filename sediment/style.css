@@ -571,3 +571,41 @@ body.focus-mode .writer { min-height: 70vh; }
 #histList .frow { gap: 12px; font-size: 13px; }
 #histList .frow span:nth-child(2) { flex: 1; }
 .frow.review > span:first-child { width: 100%; flex: none; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Runde 5: Markdown, Sperre, Vorschau, Schnellfilter, Akte, Jahre ---------- */
+.prose img, .wpreview img { max-width: 100%; border: 1px solid var(--line); border-radius: 3px; margin: 6px 0; }
+.prose blockquote, .wpreview blockquote { margin: 8px 0; padding-left: 14px; border-left: 2px solid var(--hair); color: var(--ink2); }
+.prose mark, .wpreview mark { background: rgba(212,175,55,.3); color: var(--ink); padding: 0 2px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.mdt { border-collapse: collapse; font-size: 13.5px; margin: 8px 0; }
+.mdt th, .mdt td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; }
+.mdt th { color: var(--gold); font-weight: 500; }
+.lock { background: var(--bg); backdrop-filter: none; z-index: 100; align-items: center; padding: 0; }
+body.locked #app { visibility: hidden; }
+.lockbox { width: 320px; padding: 34px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.lockbox .mark { width: 54px; height: 54px; }
+.lockbox h3 { font: 500 24px var(--serif); margin: 0; }
+#lockIn { width: 100%; text-align: center; letter-spacing: .4em; font-size: 22px; background: none; border: 0; border-bottom: 1px solid var(--hair); color: var(--ink); padding: 8px; outline: none; }
+.wltip { position: fixed; z-index: 60; width: 330px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; padding: 12px 14px; box-shadow: 0 16px 40px rgba(0,0,0,.5); font-size: 12.5px; pointer-events: none; }
+.wltip b { display: block; font: 500 17px var(--serif); color: var(--ink); }
+.wltip span { color: var(--muted); font-size: 11.5px; }
+.wltip p { margin: 6px 0 0; color: var(--ink2); line-height: 1.5; }
+.quickf { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.qf { border: 1px solid var(--line); background: none; color: var(--ink2); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 12px; cursor: pointer; }
+.qf:hover { color: var(--ink); border-color: var(--hair); }
+.qf.on { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,.08); }
+.akte-extra { margin: 6px 0 18px; }
+.mbars { display: flex; align-items: flex-end; gap: 2px; height: 52px; }
+.mbars i { flex: 1; background: var(--gold-grad); border-radius: 1px; min-width: 3px; }
+.mbars-l { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.ycmp { display: grid; gap: 6px; }
+.yrow { display: grid; grid-template-columns: 50px 210px 1fr; gap: 12px; align-items: center; font-size: 13px; color: var(--ink2); }
+.yrow b { font: 500 18px var(--serif); color: var(--ink); }
+.ym { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.ym i { height: 18px; border-radius: 2px; background: rgba(212,175,55,var(--a)); outline: 1px solid var(--line); }
+.ym.lbl span { font-size: 10px; color: var(--muted); text-align: center; }
+@media print {
+  body.print-akte #side, body.print-akte #panel, body.print-akte #banner, body.print-akte .akte-extra button { display: none !important; }
+  body.print-akte #app { display: block; }
+  body.print-akte .view:not(#v-akten) { display: none !important; }
+}
