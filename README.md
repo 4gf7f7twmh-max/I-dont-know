@@ -12,7 +12,7 @@ Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein AP
 
 ## Mit Claude Pro oder Max verbinden
 
-Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 18 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 26 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
 
 Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
 
@@ -43,9 +43,22 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Schreiben: neue Notiz oder neue Version einer bestehenden.
 - Zeitachse: Aktivität der letzten 52 Wochen, darunter die Einträge nach Tagen.
 - Tabellen: zwei Eigenschaften auf den Achsen (Ordner, Monat, Jahr, Wochentag, Tageszeit, Quelle, Bereich, Schlagwort), eine dritte als Filter, sechs Formen (Zahlen, Wärmebild, Balken, Linien, Blasen, Wellen).
-- Lebende Akten: eine Seite pro Ordner mit Stand, Themen, offenen Fragen und Aufgaben, jeweils mit Quellenangabe.
+- Lebende Akten: eine Seite pro Ordner mit Stand, Themen, offenen Fragen und Aufgaben, jeweils mit Quellenangabe. Als Markdown exportierbar.
+- Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender.
 - Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code-Verläufe (`.jsonl`), Markdown/Text einzeln oder als Ordner, Sediment-Sicherung.
-- Mehr: API-Schlüssel und Modell, Thema (Schwarz/Weiß), Palette, Ordner und Bereiche, Ausschlussregeln, SHA-256-Fingerabdruck, Export.
+- Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
+
+## Suchen und Tastatur
+
+Strg K (Cmd K) öffnet die Befehlspalette. Das Filterfeld unter „Notizen“ und die Palette verstehen Operatoren, etwa `ordner:geige nach:2026-03 hat:frage -ist:chat` oder `#sauerteig wörter:>200`. Suchen lassen sich in der Seitenleiste speichern. `?` zeigt alle Tastenkürzel. Die vollständige Liste steht in [FUNKTIONEN.md](FUNKTIONEN.md).
+
+## Live-Aufzeichnung, Ordnerabgleich, Sicherung
+
+Nur wenn Sediment mit `npm start` läuft. Unter „Mehr“:
+
+- Live-Aufzeichnung beobachtet `~/.claude/projects` und `~/.codex/sessions` alle drei Sekunden. Neue Sitzungen kommen als Eintrag dazu, laufende werden ergänzt.
+- Ordnerabgleich schreibt jede Notiz als Markdown-Datei mit `sediment_id` in einen Ordner unterhalb deines Benutzerordners, etwa einen Obsidian-Tresor. Änderungen dort werden zu neuen Versionen, neue Dateien zu neuen Einträgen. Gelöschte Dateien löschen nichts in Sediment.
+- Einmal am Tag wird eine Sicherung nach `~/.sediment/backups` geschrieben, die letzten 14 bleiben.
 
 ## Deine KI
 
@@ -61,6 +74,8 @@ Das Panel rechts steuert die App. Ohne API-Schlüssel versteht es einfache deuts
 - „Es sollte 400 heißen, nicht 4.000“ (bei geöffnetem Eintrag)
 - „Lass meine Nachrichten aus ChatGPT raus“
 - „Bring meine Akten auf Stand“, „Rückgängig“
+- „Statistik“, „Heute vor einem Jahr“, „Finde Duplikate“
+- „Notiere: …“, „Hefte das an“, „filter ordner:geige hat:frage“
 
 Optional: Mit einem eigenen Anthropic-API-Schlüssel (unter „Mehr“, getrennt vom Abo abgerechnet) antwortet Claude direkt im Chatfeld der App, über das offizielle JavaScript-SDK. Der Schlüssel bleibt im Browser.
 
@@ -80,3 +95,6 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `server/sediment-server.js`: lokaler Server und MCP-Server
 - `js/demo.js`: Beispieldaten
 - `js/app.js`: Oberfläche
+- `js/x-query.js`: Suchoperatoren, gespeicherte Suchen, Anheften, eigene Schlagwörter, Befehlspalette, Tastenkürzel
+- `js/x-views.js`: Statistik, Kalender, Vorlagen, Duplikate, Schemata, Exporte, Themen
+- `js/x-live.js`: Live-Aufzeichnung, Ordnerabgleich, Sicherung

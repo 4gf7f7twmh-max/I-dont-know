@@ -62,7 +62,7 @@ a about above after again all also am an and any are as at be because been befor
       norm = Math.sqrt(norm) || 1;
       for (const [w, x] of v) v.set(w, x / norm);
       vec.set(e.id, v);
-      const man = manualTags(textOf(e));
+      const man = [...new Set([...manualTags(textOf(e)), ...((db.derived[e.id] || {}).userTags || [])])];
       const auto = [...v.entries()]
         .map(([w, x]) => [w, x * (df.get(w) > 1 && df.get(w) < N * 0.6 ? 1.6 : 1)])
         .sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(w => !man.includes(w)).slice(0, 4);

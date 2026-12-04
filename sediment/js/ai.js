@@ -200,6 +200,55 @@
       zeitraum: S.idx.active.length ? [isoDay(Math.min(...S.idx.active.map(e => e.created))), isoDay(Math.max(...S.idx.active.map(e => e.created)))] : null,
     }),
     zuruecksetzen: () => { S.UI.clearView(); return { ok: true }; },
+    filtern: (a) => {
+      const q = S.parseQuery(a.ausdruck || '');
+      let r = q.text ? search({ anfrage: q.text, max: 100000 }) : S.idx.active.slice().sort((x, y) => y.created - x.created);
+      if (q.test) r = r.filter(q.test);
+      if (a.zeigen && r.length) S.UI.show({ ids: r.map(e => e.id), label: a.ausdruck });
+      return { anzahl: r.length, eintraege: r.slice(0, a.max || 15).map(brief) };
+    },
+    neue_notiz: (a) => {
+      const text = String(a.text || '').trim(); if (!text) return { fehler: 'text fehlt' };
+      const e = S.makeEntry({ text, source: 'notiz' });
+      const tags = (a.schlagwoerter || []).map(t => String(t).replace(/^#/, '').toLowerCase().replace(/\s+/g, '-')).filter(Boolean);
+      S.mutate('Neue Notiz', d => { d.entries.push(e); if (tags.length) d.derived[e.id] = { ...(d.derived[e.id] || {}), userTags: tags }; });
+      S.UI.openEntry(e.id);
+      return { ok: true, id: e.id, titel: S.titleOf(e), ordner: S.folderName(S.folderOf(e.id)) };
+    },
+    anheften: (a) => { if (!S.idx.byId.get(a.id)) return { fehler: 'Eintrag nicht gefunden' }; S.togglePin(a.id); return { ok: true, angeheftet: S.isPinned(a.id) }; },
+    schlagwort_setzen: (a) => {
+      if (!S.idx.byId.get(a.id)) return { fehler: 'Eintrag nicht gefunden' };
+      const n = (t) => String(t).replace(/^#/, '').toLowerCase().replace(/\s+/g, '-');
+      const add = (a.hinzufuegen || []).map(n), del = new Set((a.entfernen || []).map(n));
+      let out;
+      S.mutate('Schlagwörter', d => { const x = d.derived[a.id] = d.derived[a.id] || {}; out = x.userTags = [...new Set([...(x.userTags || []), ...add])].filter(t => !del.has(t)); });
+      return { ok: true, eigene_schlagwoerter: out };
+    },
+    statistik: () => {
+      const L = S.idx.active, wd = Array(7).fill(0), hr = Array(24).fill(0), mon = {};
+      let w = 0; const days = new Set();
+      L.forEach(e => { const d = new Date(e.created); w += (S.textOf(e).match(/\S+/g) || []).length; days.add(isoDay(e.created)); wd[(d.getDay() + 6) % 7]++; hr[d.getHours()]++; const m = isoDay(e.created).slice(0, 7); mon[m] = (mon[m] || 0) + 1; });
+      const ks = [...days].sort(); let best = 0, cur = 0, prev = null;
+      ks.forEach(k => { const t = Date.parse(k + 'T12:00:00'); cur = prev && Math.round((t - prev) / 864e5) === 1 ? cur + 1 : 1; best = Math.max(best, cur); prev = t; });
+      return { eintraege: L.length, woerter: w, woerter_je_eintrag: L.length ? Math.round(w / L.length) : 0, aktive_tage: days.size, laengste_serie_tage: best,
+        wochentage: Object.fromEntries(['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((k, i) => [k, wd[i]])), stunden: hr, pro_monat: mon,
+        bearbeitet: L.filter(e => e.versions.length).length, angeheftet: (S.db.pins || []).length };
+    },
+    schema_anlegen: (a) => {
+      const values = (a.werte || []).map(v => String(v).replace(/^#/, '').toLowerCase().replace(/\s+/g, '-')).filter(Boolean);
+      if (!a.name || !values.length) return { fehler: 'name und werte angeben' };
+      const sc = { id: S.uid('sc'), name: a.name, values };
+      S.mutate('Schema: ' + a.name, d => { d.schemas = d.schemas || []; d.schemas.push(sc); });
+      const hit = S.idx.active.filter(e => S.schemaOf(sc, e).length).length;
+      return { ok: true, abgedeckt: hit, von: S.idx.active.length, prozent: S.idx.active.length ? Math.round(hit / S.idx.active.length * 100) : 0 };
+    },
+    duplikate: (a) => ({ paare: S.findDupes(a.schwelle || 0.8).slice(0, 20).map(([x, y, s]) => ({ aehnlichkeit: Math.round(s * 100) / 100, a: brief(x), b: brief(y) })) }),
+    heute_vor: () => {
+      const md = isoDay(Date.now()).slice(5), y = new Date().getFullYear();
+      const r = S.idx.active.filter(e => isoDay(e.created).slice(5) === md && new Date(e.created).getFullYear() < y);
+      if (r.length) S.UI.show({ ids: r.map(e => e.id), label: 'Heute in früheren Jahren' });
+      return { anzahl: r.length, eintraege: r.map(brief) };
+    },
     rueckgaengig: () => { const l = S.undo(); return l ? { ok: true, rueckgaengig: l } : { fehler: 'Nichts rückgängig zu machen' }; },
   };
 
@@ -217,6 +266,15 @@
     let m;
     if (/^(rückgängig|undo|mach (das )?rückgängig|zurück)$/.test(low)) { const r = run.rueckgaengig(); return r.ok ? `Rückgängig gemacht: ${r.rueckgaengig}.` : 'Es gibt nichts rückgängig zu machen.'; }
     if (/^(zurücksetzen|alles zeigen|zeig( mir)? alles|ansicht zurücksetzen)$/.test(low)) { run.zuruecksetzen(); return 'Hervorhebung und Zeitraum sind aufgehoben.'; }
+    if (/^(statistik|zahlen|wie viel schreibe ich|wie viel habe ich geschrieben)/.test(low)) {
+      const r = run.statistik(); S.UI.go('statistik');
+      return `${r.eintraege} Einträge mit zusammen ${r.woerter.toLocaleString('de-DE')} Wörtern an ${r.aktive_tage} Tagen. Die längste Serie war ${r.laengste_serie_tage} Tage. Die Statistik ist offen.`;
+    }
+    if (/heute vor|an diesem tag|vor einem jahr/.test(low)) { const r = run.heute_vor(); return r.anzahl ? `${r.anzahl} Einträge vom heutigen Tag aus früheren Jahren leuchten im Kern.` : 'An diesem Kalendertag gibt es in früheren Jahren keine Einträge.'; }
+    if (/duplikat|doppelt/.test(low)) { const r = run.duplikate({}); S.UI.go('mehr'); if (S.actions['find-dupes']) setTimeout(() => S.actions['find-dupes'](), 0); return r.paare.length ? `${r.paare.length} ähnliche Paare gefunden, das ähnlichste: „${r.paare[0].a.titel}“ und „${r.paare[0].b.titel}“. Die Liste steht unter „Mehr“.` : 'Keine Duplikate gefunden.'; }
+    if ((m = t.match(/^(?:neue notiz|notiere|notier|merk dir)[:\s]+([\s\S]+)/i))) { const r = run.neue_notiz({ text: m[1].trim() }); return `Notiert: „${r.titel}“, abgelegt in ${r.ordner}.`; }
+    if (/^(heft\w*|pinn\w*)\b.*\ban$|^(anheften|lösen)$/.test(low)) { if (!ctx.openId) return 'Öffne zuerst den Eintrag, den du anheften willst.'; const r = run.anheften({ id: ctx.openId }); return r.angeheftet ? 'Angeheftet. Er steht jetzt oben in der Seitenleiste.' : 'Gelöst.'; }
+    if ((m = low.match(/^(?:filter\w*|finde)\s+(.*\b(?:ordner|quelle|bereich|tag|titel|vor|nach|am|ist|hat|wörter):.*)$/))) { const r = run.filtern({ ausdruck: m[1], zeigen: true }); return r.anzahl ? `${r.anzahl} Einträge passen und leuchten im Kern.` : 'Kein Eintrag passt zu diesem Filter.'; }
     if ((m = low.match(/tabelle\s+(?:der |von |mit )?(\w+)\s+(?:nach|pro|je|gegen|über)\s+(\w+)(?:.*?\b(wellen?|linien?|balken|blasen|wärmebild|heatmap|zahlen)\b)?/))) {
       const rows = DIMWORDS[m[1]], cols = DIMWORDS[m[2]];
       if (rows && cols) { run.tabelle({ zeilen: rows, spalten: cols, form: FORMWORDS[m[3]] || 'zahlen' }); return `Der Tabellen-Baukasten zeigt ${S.Table.DIMS[rows].label} nach ${S.Table.DIMS[cols].label}.`; }

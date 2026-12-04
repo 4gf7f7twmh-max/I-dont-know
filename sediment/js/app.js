@@ -1,6 +1,9 @@
 /* Oberfläche: Ansichten, Seitenleiste, Eintragsdetails, KI-Panel. */
 (() => {
   'use strict';
+  S.hooks = S.hooks || { sidebar: [], entryPanel: [], afterRender: [], cardBadge: [], ready: [] };
+  S.actions = S.actions || {};
+  const runHooks = (k, ...a) => (S.hooks[k] || []).forEach(f => { try { f(...a); } catch (err) { console.error(k, err); } });
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,6 +19,7 @@
   };
   const INBOX_COLOR = { dark: '#6a6d73', light: '#a4a7ad' };
   const theme = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  S.PAL = PAL;
   S.colorAt = (i) => { const p = (PAL[S.db.settings.palette] || PAL.gold)[theme()]; return p[i % p.length]; };
   S.folderName = (id) => id === 'inbox' ? 'Eingang' : (S.db.folders.find(f => f.id === id) || {}).name || 'Eingang';
   S.folderColor = (id) => { const i = S.db.folders.findIndex(f => f.id === id); return i < 0 ? INBOX_COLOR[theme()] : S.colorAt(i); };
@@ -65,6 +69,7 @@
     $$('.nav[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === ui.view));
     const st = S.db.settings;
     $('#aiStatus').innerHTML = bridge.connected ? `<i class="dot live"></i>Claude-App verbunden` : st.apiKey ? `<i class="dot live"></i>Claude-API bereit` : `<i class="dot"></i>Lokaler Modus`;
+    runHooks('sidebar');
   }
 
   function renderBanner() {
@@ -87,6 +92,7 @@
     if (f) f();
     if (ui.view === 'kern') S.Kern.start(); else S.Kern.stop();
     renderPanel();
+    runHooks('afterRender');
   }
 
   // ---------- Kern ----------
@@ -130,7 +136,7 @@
   function card(e, o = {}) {
     const f = S.folderOf(e.id), t = S.idx.tags.get(e.id) || { manual: [], auto: [] };
     return `<article class="card ${ui.openId === e.id ? 'sel' : ''}" data-id="${e.id}">
-      <div class="card-top"><span class="chip" style="--c:${S.folderColor(f)}">${esc(S.folderName(f))}</span><span class="src">${esc(S.SOURCES[e.source])}</span><span class="date">${o.time ? fmtTime(e.created) : fmtDate(e.created)}</span></div>
+      <div class="card-top"><span class="chip" style="--c:${S.folderColor(f)}">${esc(S.folderName(f))}</span><span class="src">${esc(S.SOURCES[e.source])}</span>${(S.hooks.cardBadge || []).map(f => f(e)).join('')}<span class="date">${o.time ? fmtTime(e.created) : fmtDate(e.created)}</span></div>
       <h3>${esc(S.titleOf(e))}</h3>
       ${o.compact ? '' : `<p>${snippet(e, o.terms)}</p>
       <div class="tags">${t.manual.map(x => `<span class="tag own" data-tag="${esc(x)}">#${esc(x)}</span>`).join('')}${t.auto.slice(0, 3).map(x => `<span class="tag" data-tag="${esc(x)}">${esc(x)}</span>`).join('')}${e.versions.length ? `<span class="tag ver">${e.versions.length} Version${e.versions.length > 1 ? 'en' : ''}</span>` : ''}</div>`}
@@ -141,10 +147,12 @@
     if (ui.lit) list = list.filter(e => ui.lit.has(e.id));
     if (ui.folder) list = list.filter(e => S.folderOf(e.id) === ui.folder);
     let terms = null;
-    if (ui.noteQuery.trim()) {
-      const hits = new Set(S.AI.search({ anfrage: ui.noteQuery, max: 100000 }).map(e => e.id));
+    const pq = S.parseQuery ? S.parseQuery(ui.noteQuery) : { text: ui.noteQuery, test: null };
+    if (pq.test) list = list.filter(pq.test);
+    if (pq.text.trim()) {
+      const hits = new Set(S.AI.search({ anfrage: pq.text, max: 100000 }).map(e => e.id));
       list = list.filter(e => hits.has(e.id));
-      terms = S.tokens(ui.noteQuery);
+      terms = S.tokens(pq.text);
     }
     list.sort((a, b) => b.created - a.created);
     $('#noteMeta').textContent = `${num(list.length)} Einträge`;
@@ -304,7 +312,7 @@
     $('#importLog').innerHTML = '<p class="muted">Lese Dateien …</p>';
     const log = await S.importFiles(files);
     const kinds = Object.entries(log.kinds).map(([k, n]) => `${n} × ${k}`).join(', ');
-    $('#importLog').innerHTML = `<p><b>${num(log.added)}</b> neue Einträge${kinds ? ` (${esc(kinds)})` : ''}. ${log.skipped ? `${num(log.skipped)} schon vorhanden oder ausgeschlossen.` : ''}</p>${log.errors.map(e => `<p class="err">${esc(e)}</p>`).join('')}`;
+    $('#importLog').innerHTML = `<p><b>${num(log.added)}</b> neue Einträge${kinds ? ` (${esc(kinds)})` : ''}. ${log.updated ? `${num(log.updated)} Verläufe ergänzt. ` : ""}${log.skipped ? `${num(log.skipped)} schon vorhanden oder ausgeschlossen.` : ''}</p>${log.errors.map(e => `<p class="err">${esc(e)}</p>`).join('')}`;
   }
 
   // ---------- Mehr ----------
@@ -409,6 +417,7 @@
       </ol><div id="verView"></div></section>
       <section><h4>Verwandt</h4>${rel.map(r => `<a class="rel" data-id="${r.id}"><span>${esc(S.titleOf(S.idx.byId.get(r.id)))}</span><small>${r.explicit ? 'Link' : Math.round(Math.min(1, r.s) * 100) + ' %'}</small></a>`).join('') || '<p class="muted">Noch nichts Verwandtes.</p>'}</section>
       ${bl.length ? `<section><h4>Verweist hierher</h4>${bl.map(id => `<a class="rel" data-id="${id}"><span>${esc(S.titleOf(S.idx.byId.get(id)))}</span></a>`).join('')}</section>` : ''}`;
+    runHooks('entryPanel', e, $('#pEntry'));
   }
 
   function addMsg(role, html) {
@@ -497,6 +506,7 @@
       else if (act === 'del-key') { S.setSetting('apiKey', ''); render(); $('#keyMsg').textContent = 'Schlüssel entfernt.'; }
       else if (act === 'ask') sendAI(el.textContent.replace(/[„“]/g, ''));
       else if (act === 'close-entry') S.UI.closeEntry();
+      else if (S.actions[act]) S.actions[act](el, ds, ev);
       else if (act === 'copy') { try { await navigator.clipboard.writeText($('#' + ds.copy).textContent); el.textContent = 'Kopiert'; } catch (_) { el.textContent = 'Bitte von Hand kopieren'; } setTimeout(() => { el.textContent = 'Kopieren'; }, 1800); }
     });
 
@@ -561,13 +571,20 @@
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
-  function applyTheme() { document.documentElement.dataset.theme = S.db.settings.theme; }
+  function applyTheme() {
+    const t = S.db.settings.theme || 'dark';
+    document.documentElement.dataset.theme = ['light', 'elfenbein', 'perle'].includes(t) ? 'light' : 'dark';
+    document.documentElement.dataset.variant = t;
+    document.documentElement.style.zoom = (S.db.settings.fontScale || 100) / 100;
+  }
 
   // ---------- Verbindung zu Claude Desktop / Claude Code (über den lokalen Server) ----------
   const bridge = { served: location.protocol.startsWith('http') && /^(localhost|127\.0\.0\.1)$/.test(location.hostname), connected: false };
   function connectBridge() {
     if (!bridge.served || !window.EventSource) return;
     const es = new EventSource('/api/bridge');
+    bridge.source = es;
+    runHooks('bridge', es);
     es.addEventListener('hello', () => { bridge.connected = true; renderSidebar(); renderPanel(); if (ui.view === 'mehr') renderConnect(); });
     es.onerror = () => { if (bridge.connected) { bridge.connected = false; renderSidebar(); renderPanel(); } };
     es.addEventListener('call', async (ev) => {
@@ -588,6 +605,9 @@
     S.onChange(() => { S.rebuild(); render(); });
     render();
     connectBridge();
+    runHooks('ready');
   }
-  start();
+  S.App = { ui, render, VIEWS, card, esc, md, sendAI, addMsg, renderPanel, renderSidebar, renderBanner, shown, fmtDate, fmtLong, fmtTime, dayKey, num, empty, bridge, download, applyTheme: () => applyTheme(), theme };
+  // Erst starten, wenn auch die Erweiterungen (x-*.js) geladen sind.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

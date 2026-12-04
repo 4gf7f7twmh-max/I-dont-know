@@ -114,6 +114,6 @@ window.S = window.S || {};
     load, save, mutate, undo, replaceAll, setSetting, uid, makeEntry, current, addVersion, titleOf, ruleMatches,
     undoLabel: () => undoStack.length ? undoStack[undoStack.length - 1].label : null,
     onChange: (f) => listeners.add(f),
-    SOURCES: { notiz: 'Notiz', datei: 'Datei', chatgpt: 'ChatGPT', claude: 'Claude', 'claude-code': 'Claude Code', ki: 'KI-Notiz' },
+    SOURCES: { notiz: 'Notiz', datei: 'Datei', chatgpt: 'ChatGPT', claude: 'Claude', 'claude-code': 'Claude Code', codex: 'Codex', ki: 'KI-Notiz' },
   });
 })();

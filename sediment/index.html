@@ -41,6 +41,7 @@
       <button class="nav" data-view="zeitachse">Zeitachse</button>
       <button class="nav" data-view="tabellen">Tabellen</button>
       <button class="nav" data-view="akten">Lebende Akten</button>
+      <button class="nav" data-view="statistik">Statistik</button>
     </div>
     <div class="navgroup">
       <button class="nav" data-view="hinzufügen">Hinzufügen</button>
@@ -52,6 +53,8 @@
     <select id="spaceSelect" aria-label="Bereich"></select>
     <div class="fhead"><span>Ordner</span><b id="folderCount">0</b></div>
     <div id="folderList" class="folders"></div>
+    <div id="sideExtra" class="folders"></div>
+    <div class="sidefoot"><button class="link" data-act="help">Tastenkürzel</button><button class="link" data-act="random">Zufall</button><button class="link" data-act="daily">Tagesnotiz</button></div>
   </nav>
 
   <!-- Mitte -->
@@ -62,9 +65,11 @@
       <canvas id="kern" aria-label="Der Kern: jeder Punkt ist ein Eintrag"></canvas>
       <div id="tip" class="tip" hidden></div>
       <div id="kernInfo" class="kern-info"></div>
+      <div id="todayBox" class="today" hidden></div>
       <div class="kern-tools">
         <button data-act="kern-spin" title="Drehung anhalten">Drehung</button>
         <button data-act="kern-reset">Ansicht zurücksetzen</button>
+        <button data-act="kern-png">Als Bild</button>
       </div>
       <div id="kernEmpty" class="kern-empty" hidden>
         <h1>Dein Kern ist noch leer.</h1>
@@ -75,7 +80,8 @@
 
     <section class="view pad" id="v-notizen">
       <header class="vhead"><h1>Notizen</h1><span id="noteMeta" class="meta"></span></header>
-      <input id="noteSearch" type="search" placeholder="Einträge filtern" class="field">
+      <div class="row searchrow"><input id="noteSearch" type="search" placeholder="Einträge filtern, z. B. ordner:geige nach:2026-03 hat:frage -#entwurf" class="field"><button data-act="save-search" title="Suche in der Seitenleiste speichern">Suche speichern</button><button data-act="entries-csv">CSV</button></div>
+      <details class="ophelp"><summary>Suchoperatoren</summary><p><code>ordner:</code> <code>quelle:</code> <code>bereich:</code> <code>tag:</code> oder <code>#wort</code> <code>titel:</code> <code>vor:2026-05</code> <code>nach:2026</code> <code>am:2026-04-12</code> <code>wörter:&gt;300</code> <code>ist:chat|notiz|datei|angeheftet|bearbeitet|eingang|verknuepft|isoliert</code> <code>hat:version|link|frage|aufgabe|verweis|code|schlagwort</code>. Ein Minus davor kehrt um, Werte mit Leerzeichen in Anführungszeichen.</p></details>
       <div id="noteList" class="cards"></div>
     </section>
 
@@ -102,13 +108,18 @@
         <label>Filter<select id="tFilterDim"></select></label>
         <label>Wert<input id="tFilterVal" placeholder="z. B. Claude"></label>
       </div>
-      <div id="tForms" class="segs"></div>
+      <div class="row"><div id="tForms" class="segs"></div><button data-act="table-csv">Als CSV</button></div>
       <div id="tOut" class="tout"></div>
     </section>
 
     <section class="view pad" id="v-akten">
       <header class="vhead"><h1>Lebende Akten</h1><span class="meta">Eine Seite pro Ordner, die sich aus deinen Einträgen selbst aktuell hält</span></header>
       <div id="akten"></div>
+    </section>
+
+    <section class="view pad" id="v-statistik">
+      <header class="vhead"><h1>Statistik</h1><span class="meta">Bezieht sich auf Bereich und Zeitraum, die gerade gelten</span></header>
+      <div id="statOut"></div>
     </section>
 
     <section class="view pad" id="v-hinzufügen">
@@ -151,6 +162,8 @@
           <h3>Aussehen</h3>
           <label class="frow"><span>Thema</span><select id="themeSel"><option value="dark">Schwarz</option><option value="light">Weiß</option></select></label>
           <label class="frow"><span>Datenpalette</span><select id="paletteSel"><option value="gold">Gold &amp; Silber</option><option value="platin">Platin</option></select></label>
+          <label class="frow"><span>Schriftgröße</span><input type="range" id="fontScale" min="80" max="130" step="5"><b id="fontScaleVal"></b></label>
+          <label class="frow"><span>Weniger Bewegung</span><input type="checkbox" id="reduceMotion"></label>
           <label class="frow"><span>Verknüpfungsschwelle</span><input type="range" id="threshold" min="0.05" max="0.5" step="0.01"><b id="thresholdVal"></b></label>
         </section>
         <section class="box">
@@ -158,6 +171,28 @@
           <div class="row"><input id="newSpace" placeholder="Neuer Bereich, z. B. Arbeit" class="field small"><button data-act="add-space">Anlegen</button></div>
           <div id="spacesList" class="pills"></div>
           <div id="spaceAdmin"></div>
+        </section>
+        <section class="box">
+          <h3>Schlagwort-Schemata</h3>
+          <p class="hint">Ein Schema fasst Schlagwörter zu einer Eigenschaft zusammen, etwa Status: offen, laufend, erledigt. Sediment zeigt, wie viele Einträge einen Wert tragen, und bietet jedes Schema als Tabellenachse an.</p>
+          <div class="row wrap"><input id="schemaName" class="field small" placeholder="Name, z. B. Status"><input id="schemaVals" class="field small" placeholder="Werte, durch Komma getrennt"><button data-act="schema-add">Anlegen</button><span id="schemaMsg" class="muted"></span></div>
+          <div id="schemaList"></div>
+        </section>
+        <section class="box">
+          <h3>Duplikate</h3>
+          <p class="hint">Sucht wortgleiche und sehr ähnliche Einträge. Ausblenden setzt nur eine Markierung, das Original bleibt erhalten.</p>
+          <label class="frow"><span>Ähnlichkeit ab</span><select id="dupeMin"><option value="0.95">95 %</option><option value="0.85">85 %</option><option value="0.8" selected>80 %</option><option value="0.7">70 %</option></select></label>
+          <button data-act="find-dupes">Duplikate suchen</button>
+          <div id="dupeOut"></div>
+        </section>
+        <section class="box">
+          <h3>Live und Abgleich</h3>
+          <p class="hint">Nur wenn Sediment über den lokalen Server läuft (<code>npm start</code>). Die Live-Aufzeichnung beobachtet <code>~/.claude/projects</code> und <code>~/.codex/sessions</code> und übernimmt neue und wachsende Verläufe sofort. Der Ordnerabgleich schreibt jede Notiz als Markdown-Datei in einen Ordner (etwa einen Obsidian-Tresor) und übernimmt dort gemachte Änderungen als neue Version.</p>
+          <div id="liveBox"></div>
+        </section>
+        <section class="box">
+          <h3>Weitere Exporte</h3>
+          <div class="row wrap"><button data-act="entries-csv">Einträge als CSV</button><button data-act="table-csv">Aktuelle Tabelle als CSV</button><button data-act="ics">Kalenderdatei (.ics)</button><button data-act="kern-png">Kern als PNG</button></div>
         </section>
         <section class="box">
           <h3>Ausschlüsse</h3>
@@ -210,6 +245,30 @@
   </aside>
 </div>
 
+<div id="palette" class="overlay" hidden><div class="pal" role="dialog" aria-label="Befehlspalette">
+  <input id="palIn" placeholder="Suchen, &gt; für Befehle, ? um die KI zu fragen" autocomplete="off">
+  <div id="palList" class="pallist"></div>
+  <div class="palfoot"><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>Enter</kbd> öffnen</span><span><kbd>Esc</kbd> schließen</span></div>
+</div></div>
+<div id="help" class="overlay" hidden><div class="pal helpbox" role="dialog" aria-label="Tastenkürzel">
+  <h3>Tastenkürzel</h3>
+  <div class="keys">
+    <span><kbd>Strg</kbd><kbd>K</kbd></span><span>Befehlspalette</span>
+    <span><kbd>/</kbd></span><span>Notizen filtern</span>
+    <span><kbd>n</kbd></span><span>Neue Notiz</span>
+    <span><kbd>d</kbd></span><span>Tagesnotiz</span>
+    <span><kbd>r</kbd></span><span>Zufälliger Eintrag</span>
+    <span><kbd>j</kbd> <kbd>k</kbd></span><span>Nächster, vorheriger Eintrag</span>
+    <span><kbd>p</kbd></span><span>Offenen Eintrag anheften</span>
+    <span><kbd>e</kbd></span><span>Offenen Eintrag bearbeiten</span>
+    <span><kbd>g</kbd> dann <kbd>k n s z t a x h m</kbd></span><span>Kern, Notizen, Schreiben, Zeitachse, Tabellen, Akten, Statistik, Hinzufügen, Mehr</span>
+    <span><kbd>Strg</kbd><kbd>Z</kbd></span><span>Rückgängig</span>
+    <span><kbd>Strg</kbd><kbd>Enter</kbd></span><span>Notiz ablegen</span>
+    <span><kbd>Esc</kbd></span><span>Hervorhebung aufheben, Fenster schließen</span>
+  </div>
+  <button data-act="help-close">Schließen</button>
+</div></div>
+
 <div class="dragveil"><span>Loslassen zum Importieren</span></div>
 
 <script src="js/store.js"></script>
@@ -221,5 +280,8 @@
 <script src="js/ai.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/app.js"></script>
+<script src="js/x-query.js"></script>
+<script src="js/x-views.js"></script>
+<script src="js/x-live.js"></script>
 </body>
 </html>

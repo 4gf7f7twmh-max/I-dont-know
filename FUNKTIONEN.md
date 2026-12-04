@@ -1,0 +1,169 @@
+# Sediment: Funktionsliste und Vergleich mit mindcorpus
+
+Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
+
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung hat diese Runde 112 Funktionen hinzugefügt, Sediment hat damit insgesamt 186. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+
+## Vergleich mit mindcorpus
+
+Grundlage ist die Analyse der öffentlichen mindcorpus-Seite aus dem früheren Gesprächsteil. Interne Details von mindcorpus kenne ich nicht.
+
+| Bereich | mindcorpus | Sediment |
+|---|---|---|
+| Import ChatGPT, Claude, Claude Code, Markdown | ja | ja |
+| Import Codex-CLI | nicht bekannt | ja (neu) |
+| Live-Aufzeichnung laufender KI-Sitzungen | ja („Record Live“) | ja, Claude Code und Codex (neu) |
+| Abgleich mit Obsidian-Ordner | ja | ja, in beide Richtungen (neu) |
+| 3D-Kern | ja | ja |
+| Tabellen mit mehreren Formen | ja | ja, 6 Formen, plus CSV-Export (neu) |
+| Lebende Akten | ja | ja, plus Markdown-Export (neu) |
+| Schlagwort-Schemata mit Abdeckung | ja | ja (neu) |
+| Themen und Paletten | 6 Themen, 7 Paletten | 7 Themen, 7 Paletten (neu) |
+| Befehlspalette, Suche mit Strg K | ja | ja, mit Operatoren (neu) |
+| Versionen, Original unveränderlich | ja | ja |
+| Fingerabdruck / Zeitstempel | ja | SHA-256 lokal, ohne automatische Verankerung |
+| Verbindung mit dem Claude-Abo | ja | über MCP für Claude Desktop und Claude Code |
+| Gehostete Synchronisierung zwischen Geräten | ja | nein |
+| Semantische Einbettungen durch ein Sprachmodell | vermutlich | nein, TF-IDF und Kosinus |
+
+Wo Sediment schwächer ist: keine Synchronisierung zwischen Geräten, Verknüpfungen nur auf Wortebene, der Fingerabdruck wird nicht automatisch bei OpenTimestamps verankert, und der echte Betrieb mit Claude Desktop ist nur mit einem simulierten MCP-Client getestet.
+
+## Neu in dieser Runde (112)
+
+Suche und Navigation
+1. Suchoperator `ordner:`
+2. Suchoperator `quelle:`
+3. Suchoperator `bereich:`
+4. Suchoperator `tag:` und `#wort`
+5. Suchoperator `titel:`
+6. Suchoperator `vor:` (Jahr, Monat oder Tag)
+7. Suchoperator `nach:` / `seit:`
+8. Suchoperator `am:`
+9. Suchoperator `wörter:` mit `>`, `<`, `>=`, `<=`
+10. Operator `ist:chat`
+11. Operator `ist:notiz`
+12. Operator `ist:datei`
+13. Operator `ist:angeheftet`
+14. Operator `ist:bearbeitet`
+15. Operator `ist:eingang`
+16. Operator `ist:verknuepft`
+17. Operator `ist:isoliert`
+18. Operator `hat:version`
+19. Operator `hat:link`
+20. Operator `hat:frage`
+21. Operator `hat:aufgabe`
+22. Operator `hat:verweis`
+23. Operator `hat:code`
+24. Operator `hat:schlagwort`
+25. Verneinung jedes Operators mit Minus
+26. Werte mit Leerzeichen in Anführungszeichen
+27. Hilfe zu den Operatoren unter dem Filterfeld
+28. Gespeicherte Suchen in der Seitenleiste
+29. Gespeicherte Suche löschen
+30. Befehlspalette mit Strg K oder Cmd K
+31. Unscharfe Suche über Befehle, Ansichten, Ordner und gespeicherte Suchen
+32. Einträge direkt in der Palette finden, mit Operatoren
+33. Präfix `>` nur für Befehle
+34. Präfix `?` fragt die KI
+35. Palette mit Pfeiltasten und Enter bedienen
+36. Direktlink auf einen Eintrag (`#e-<id>`), öffnet ihn beim Laden
+
+Tastenkürzel
+37. `g` und Buchstabe springt zu einer der neun Ansichten
+38. `n` neue Notiz
+39. `/` Filterfeld
+40. `d` Tagesnotiz
+41. `r` zufälliger Eintrag
+42. `j` / `k` und Pfeiltasten: nächster und vorheriger Eintrag in der Liste
+43. `p` offenen Eintrag anheften
+44. `e` offenen Eintrag bearbeiten
+45. `?` Übersicht der Tastenkürzel
+46. `Esc` schließt Palette und Hilfe
+
+Einträge
+47. Anheften und Lösen
+48. Abschnitt „Angeheftet“ in der Seitenleiste
+49. Markierung angehefteter Einträge auf Karten
+50. Eigene Schlagwörter im Eintrag hinzufügen
+51. Eigene Schlagwörter entfernen
+52. Eigene Schlagwörter fließen in Ordnerbildung und Suche ein
+53. Eintrag als Markdown mit Kopfdaten kopieren
+54. Direktlink kopieren
+
+Statistik (neue Ansicht)
+55. Kennzahlen: Einträge, Wörter, Wörter je Eintrag, aktive Tage
+56. Aktuelle Serie und längste Serie in Tagen
+57. Gespräche, Nachrichten, bearbeitete Einträge, Anteil verknüpfter Einträge, Lesezeit
+58. Satz mit stärkstem Wochentag und stärkster Uhrzeit
+59. Verlaufskurve Einträge pro Monat
+60. Balken nach Ordner, Klick filtert
+61. Balken nach Quelle, Klick lässt aufleuchten
+62. Balken nach Wochentag
+63. Häufigste Schlagwörter, Klick filtert
+64. Tageszeit-Wärmeband über 24 Stunden
+65. Jahreskalender mit zwölf Monaten und Wärmefarbe je Tag
+66. Jahreswahl im Kalender
+67. Klick auf einen Kalendertag setzt den Zeitraum auf diesen Tag
+68. Am stärksten verknüpfte Einträge
+69. Längste Einträge
+
+Schreiben
+70. Vorlage Besprechung
+71. Vorlage Idee
+72. Vorlage Lesenotiz
+73. Vorlage Entscheidung
+74. Vorlage Wochenrückblick
+75. Vorlage Tagebuch
+76. Tagesnotiz: legt die Notiz des Tages an oder öffnet sie
+77. Wörter, Zeichen und Lesezeit beim Schreiben
+78. Entwurf wird im Browser gehalten und nach dem Neuladen wiederhergestellt
+79. Listen, Aufgaben, Nummerierung und Zitate werden mit Enter fortgesetzt
+80. Leere Listenzeile beendet die Liste
+81. Tab rückt ein
+
+Rückblick
+82. „Heute vor einem Jahr und früher“ im Kern
+83. Zufälliger Eintrag
+
+Ordnung
+84. Duplikatsuche: wortgleich und ähnlich, mit Schwelle
+85. Duplikat ausblenden (Original bleibt)
+86. Schlagwort-Schemata anlegen und löschen
+87. Abdeckung je Schema in Prozent
+88. Einträge ohne Schemawert anzeigen
+89. Jedes Schema als Tabellenachse
+
+Exporte
+90. Tabelle als CSV
+91. Alle sichtbaren Einträge als CSV
+92. Kalenderdatei (.ics) mit einem Termin pro Eintrag
+93. Kern als PNG
+94. Lebende Akte als Markdown
+
+Aussehen
+95. Themen Onyx, Graphit, Mitternacht, Elfenbein, Perle (zusätzlich zu Schwarz und Weiß)
+96. Paletten Bernstein, Champagner, Mondstein, Bronze, Monochrom (zusätzlich zu Gold und Platin)
+97. Schriftgröße 80 bis 130 Prozent
+98. Weniger Bewegung, auch automatisch nach Systemeinstellung
+
+Live, Abgleich, Sicherung (mit `npm start`)
+99. Live-Aufzeichnung von `~/.claude/projects`
+100. Live-Aufzeichnung von `~/.codex/sessions`
+101. Wachsende Verläufe werden ergänzt statt doppelt angelegt
+102. Vorhandene Verläufe einmal komplett einlesen
+103. Import des Codex-CLI-Formats (auch per Datei)
+104. Ordnerabgleich: jede Notiz als Markdown mit `sediment_id` in Unterordnern nach Ordnername
+105. Änderungen im Ordner werden zu neuen Versionen
+106. Neue Markdown-Dateien im Ordner werden übernommen
+107. Tägliche Sicherung nach `~/.sediment/backups`, die letzten 14 bleiben
+108. Sicherung von Hand auslösen
+
+Für Claude (MCP und KI-Feld) und lokalen Modus
+109. Neue Werkzeuge `filtern`, `neue_notiz`, `anheften`, `schlagwort_setzen`
+110. Neue Werkzeuge `statistik`, `schema_anlegen`, `duplikate`, `heute_vor`
+111. `oeffne_ansicht` kennt die Statistik
+112. Lokale Befehle ohne Claude: Statistik, Heute vor einem Jahr, Duplikate, „Notiere: …“, „Hefte das an“, „filter ordner:… hat:…“
+
+## Schon vorher vorhanden (74)
+
+Import: ChatGPT, Claude, Claude Code, Markdown und Text, ganze Ordner, Ziehen und Ablegen, Erkennung doppelter Importe, Einspielen einer Sicherung (8). Speicherung in IndexedDB, Rückgängig über alle Änderungen, unveränderliches Original mit Versionsgeschichte, Wiederherstellen alter Versionen (4). Analyse: Schlagwörter deutsch und englisch, Verwandtschaft per Kosinus, Wiki-Verweise und Rückverweise, automatische Ordnerbildung, Ordnernamen, automatisches Einsortieren, Verknüpfungsschwelle (7). Kern: 3D-Punktwolke, Richtung nach Ordner, Abstand nach Alter, Ring für Gespräche, Drehen, Zoomen, Auto-Drehung, Hover, Klick öffnet, Aufleuchten (10). Ansichten Notizen, Schreiben, Zeitachse mit 52-Wochen-Wärmebild, Tabellen, Lebende Akten, Hinzufügen, Mehr (7). Tabellen: 8 Achsen, 6 Formen, Filter, Klick auf Zelle lässt aufleuchten (16). Akten: Auszug, Begriffe, offene Fragen, Aufgaben, Quellen, Aktualisieren (6). Bereiche anlegen und zuordnen, Ordner umbenennen, zusammenlegen, auflösen, Ausschlussregeln, „nicht meins“ (6). KI: lokaler Befehlsparser mit Zeiträumen, Claude-API mit Werkzeugen, 18 Werkzeuge, MCP-Server, Brücke zum Browser (5). Fingerabdruck, JSON- und Markdown-Export (3). Schwarz-Weiß-Gestaltung mit Gold und Silber, zwei Themen (2).
