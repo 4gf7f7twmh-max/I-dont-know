@@ -10,7 +10,7 @@
   // ---------- Bestandscheck ----------
   S.brokenLinks = () => {
     const out = new Map();
-    S.idx.active.forEach(e => { if (e.messages) return; (S.current(e).match(/\[\[([^\]]+)\]\]/g) || []).forEach(m => { const t = m.slice(2, -2).trim(); if (S.idx.byTitle.has(t.toLowerCase())) return; if (!out.has(t)) out.set(t, new Set()); out.get(t).add(e.id); }); });
+    S.idx.active.forEach(e => { if (e.messages) return; (S.current(e).match(/\[\[([^\]]+)\]\]/g) || []).forEach(m => { const t = m.slice(2, -2).split('#')[0].trim(); if (!t || S.idx.byTitle.has(t.toLowerCase())) return; if (!out.has(t)) out.set(t, new Set()); out.get(t).add(e.id); }); });
     return [...out].map(([t, ids]) => ({ titel: t, von: [...ids] })).sort((a, b) => b.von.length - a.von.length);
   };
   S.shortNotes = (max = 5) => S.idx.active.filter(e => !e.messages && words(S.current(e).replace(/^#[^\n]*\n?/, '')) < max);

@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 455 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25 und 29 in zwölf Erweiterungsrunden), Sediment hat damit insgesamt 529. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 479 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29 und 24 in dreizehn Erweiterungsrunden), Sediment hat damit insgesamt 553. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -684,6 +684,46 @@ Lokale Befehle
 453. „Später lesen“
 454. „Was wollte ich lesen?“
 455. „Was steht demnächst an?“
+
+## Dreizehnte Erweiterungsrunde (24)
+
+Verweise
+456. Einbetten mit `![[Titel]]`: der andere Eintrag erscheint als Kasten im Text
+457. Einbetten eines Abschnitts mit `![[Titel#Überschrift]]`
+458. Verweis auf einen Abschnitt `[[Titel#Überschrift]]` öffnet den Eintrag und springt zur Überschrift, fehlende Abschnitte sind markiert; der Bestandscheck zählt sie nicht als Verweis ins Leere
+
+Rechnen und Summen
+459. Rechnen beim Tippen: `19,99*3=` ergänzt das Ergebnis, mit Klammern, Potenz und Prozent, ohne `eval`
+460. Summe aller Beträge (€, EUR) im Eintrag
+461. Summe aller Zeitangaben (1:30 h, 2 h, 45 min) im Eintrag
+462. Beträge je Monat in der Statistik
+
+Schreiben
+463. Schreibanstoß: 30 eigene Fragen als Einstieg
+464. Aufräumen: Leerzeichen am Zeilenende, mehrfache Leerzeilen, fremde Aufzählungszeichen
+465. Markierte Zeilen sortieren (Überschrift bleibt oben, Zahlen in natürlicher Reihenfolge)
+466. Doppelte Zeilen entfernen
+467. Liste umschalten: Zeilen, Aufzählung, nummerierte Liste
+
+Einträge
+468. Suche im Eintrag mit Markierung und Sprung von Treffer zu Treffer (bei längeren Notizen)
+469. Als Zitat kopieren: markierter Text oder erster Absatz mit Quelle `[[Titel]]` und Datum
+470. Eintrag als eigenständige HTML-Datei
+
+Übersichten
+471. Geschriebene Wörter der letzten 30 Tage als Balken, Bearbeitungen mit ihrem Zuwachs
+472. Zufälliger Eintrag aus einem Ordner (in der Akte)
+
+KI-Werkzeuge (jetzt 54)
+473. rechnen
+474. summen
+475. schreibanstoss
+476. abschnitt
+
+Lokale Befehle
+477. „Rechne 19,99 * 3“ und „Was ist 2^8?“
+478. „Summe“ für den offenen Eintrag
+479. „Schreibanstoß“
 
 ## Schon vorher vorhanden (74)
 

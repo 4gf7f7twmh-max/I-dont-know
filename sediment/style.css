@@ -842,3 +842,18 @@ dl.gloss dt { margin-top: 6px; } dl.gloss dd { margin: 0 0 4px 14px; color: var(
 .fnav span { flex: 1; } .fnav span:last-child { text-align: right; }
 .later { color: var(--silver, #c0c0c0); margin-left: 4px; }
 .eactions button.on { border-color: var(--gold); color: var(--gold); }
+
+/* ---------- Runde 13 ---------- */
+figure.embed { margin: 14px 0; padding: 10px 14px 4px; border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: 4px; background: rgba(255,255,255,.02); }
+figure.embed figcaption { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+figure.embed figcaption a { color: var(--gold); cursor: pointer; }
+a.wl.nosec { text-decoration-style: dotted; opacity: .75; }
+.prose .flash { animation: secflash 1.6s ease-out; }
+@keyframes secflash { 0% { background: rgba(212,175,55,.35); } 100% { background: transparent; } }
+.sums { margin: 10px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; color: var(--muted); }
+.sums b { color: var(--gold); font-weight: 600; }
+.notefind { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.notefind .field { max-width: 240px; padding: 6px 10px; font-size: 13px; }
+mark.nf { background: rgba(192,192,192,.35); color: inherit; } mark.nf.cur { background: var(--gold); color: #0b0b0b; }
+.wbars { height: 110px; }
+#lineMsg { font-size: 12px; margin-left: 6px; align-self: center; }

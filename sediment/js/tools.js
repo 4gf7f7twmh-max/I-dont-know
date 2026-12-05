@@ -51,6 +51,10 @@ const TOOLS = [
     { name: 'ordnerstatistik', description: 'Je Ordner: Anzahl Einträge, Wörter, Wörter je Eintrag und letzte Aktivität.', input_schema: { type: 'object', properties: {} } },
     { name: 'spaeter_lesen', description: 'Ohne id: Liste der für später vorgemerkten Einträge. Mit id: vormerken, mit aktion "gelesen" wieder entfernen.', input_schema: { type: 'object', properties: { id: { type: 'string' }, aktion: { type: 'string', enum: ['merken', 'gelesen'] } } } },
     { name: 'demnaechst', description: 'Was in den nächsten Tagen ansteht: fällige Aufgaben, im Text erwähnte Daten und Wiedervorlagen.', input_schema: { type: 'object', properties: { tage: { type: 'number', description: 'Zeitraum in Tagen, Standard 30' } } } },
+    { name: 'rechnen', description: 'Rechnet einen Ausdruck aus: Grundrechenarten, Klammern, ^ für Potenz, % für Prozent, Komma oder Punkt als Dezimalzeichen.', input_schema: { type: 'object', properties: { ausdruck: { type: 'string' } }, required: ['ausdruck'] } },
+    { name: 'summen', description: 'Summiert alle Beträge (€, EUR) und Zeitangaben (1:30 h, 2 h, 45 min) in einem Eintrag.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+    { name: 'schreibanstoss', description: 'Eine zufällige Frage als Einstieg zum Schreiben.', input_schema: { type: 'object', properties: {} } },
+    { name: 'abschnitt', description: 'Liefert den Abschnitt eines Eintrags unter einer Überschrift (bis zur nächsten gleich hohen). Eintrag per id oder titel.', input_schema: { type: 'object', properties: { id: { type: 'string' }, titel: { type: 'string' }, ueberschrift: { type: 'string' } }, required: ['ueberschrift'] } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;
