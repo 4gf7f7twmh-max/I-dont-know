@@ -1,3 +1,1043 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Myzel</title></head>
-<body><script>const SCHLUESSEL = '__MYZEL_SCHLUESSEL__';</script></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myzel</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --hg: #f6f6f9; --flaeche: #ffffff; --flaeche2: #eef0f5; --rand: #dcdfe8; --text: #1b1e27; --leise: #646b7d;
+  --akzent: #3c6fd8; --akzent-weich: #e3ebfb; --gut: #2f8a57; --warn: #b26a00; --schlecht: #c0392b; --schatten: 0 6px 24px rgba(20,25,40,.12);
+  color-scheme: light;
+}
+:root.dunkel {
+  --hg: #0f1117; --flaeche: #171a22; --flaeche2: #1f2330; --rand: #2b3040; --text: #e4e7ef; --leise: #8e95a8;
+  --akzent: #6d9bff; --akzent-weich: #1e2a45; --gut: #5cc48a; --warn: #e3a64a; --schlecht: #ef6b5b; --schatten: 0 8px 28px rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--hg); color: var(--text); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: var(--flaeche2); border: 1px solid var(--rand); border-radius: 7px; padding: 5px 11px; cursor: pointer; }
+button:hover { border-color: var(--akzent); }
+button.primaer { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+button.klein { padding: 2px 8px; font-size: 12px; }
+button.gefahr { color: var(--schlecht); }
+button:disabled { opacity: .5; cursor: default; }
+input[type=text], input[type=search], input:not([type]), select, textarea { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 7px; padding: 6px 9px; }
+textarea { width: 100%; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--akzent-weich); border-color: var(--akzent); }
+a { color: var(--akzent); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+pre { background: var(--flaeche2); padding: 10px 12px; border-radius: 8px; overflow: auto; }
+.leise { color: var(--leise); }
+.klein { font-size: 12px; }
+.zeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.spalte { display: flex; flex-direction: column; gap: 8px; }
+.wachsen { flex: 1; min-width: 0; }
+.versteckt { display: none !important; }
+.karte { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px; padding: 12px 14px; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li { padding: 6px 8px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.liste li:hover, .liste li.aktiv { background: var(--akzent-weich); }
+.marke { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 11px; background: var(--flaeche2); border: 1px solid var(--rand); color: var(--leise); white-space: nowrap; }
+.marke.gut { color: var(--gut); border-color: currentColor; }
+.marke.warn { color: var(--warn); border-color: currentColor; }
+.marke.schlecht { color: var(--schlecht); border-color: currentColor; }
+table.tabelle { border-collapse: collapse; width: 100%; }
+table.tabelle th, table.tabelle td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rand); vertical-align: top; }
+table.tabelle th { font-weight: 600; color: var(--leise); font-size: 12px; position: sticky; top: 0; background: var(--flaeche); }
+
+#kopf { height: 46px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--rand); background: var(--flaeche); }
+#kopf .logo { font-weight: 700; letter-spacing: .3px; margin-right: 8px; display: flex; align-items: center; gap: 6px; }
+#reiter { display: flex; gap: 2px; overflow-x: auto; }
+#reiter button { background: none; border: none; border-radius: 7px; padding: 6px 10px; color: var(--leise); white-space: nowrap; }
+#reiter button.aktiv { background: var(--akzent-weich); color: var(--text); }
+#reiter button kbd { font-size: 10px; opacity: .55; margin-left: 4px; font-family: inherit; }
+#projektwahl { margin-left: auto; max-width: 180px; flex-shrink: 0; }
+main { position: absolute; top: 46px; left: 0; right: 0; bottom: 0; }
+.ansicht { position: absolute; inset: 0; display: none; }
+.ansicht.aktiv { display: flex; }
+.seitenleiste { width: 280px; border-right: 1px solid var(--rand); background: var(--flaeche); overflow: auto; padding: 10px; flex-shrink: 0; }
+.inhalt { flex: 1; overflow: auto; padding: 16px 20px; min-width: 0; }
+.leiste { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--rand); background: var(--flaeche); flex-wrap: wrap; }
+
+#meldungen { position: fixed; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 8px; z-index: 50; }
+.meldung { background: var(--flaeche); border: 1px solid var(--rand); border-left: 4px solid var(--akzent); box-shadow: var(--schatten); border-radius: 8px; padding: 9px 13px; max-width: 420px; }
+.meldung.fehler { border-left-color: var(--schlecht); }
+
+.md { line-height: 1.65; max-width: 820px; }
+.md h1, .md h2, .md h3 { line-height: 1.25; margin: 1.2em 0 .5em; }
+.md h1:first-child { margin-top: 0; }
+.md img { max-width: 100%; border-radius: 6px; }
+.md blockquote { border-left: 3px solid var(--rand); margin: 0; padding: 2px 14px; color: var(--leise); }
+.md table { border-collapse: collapse; } .md td, .md th { border: 1px solid var(--rand); padding: 4px 8px; }
+.md a.wikilink { text-decoration: none; border-bottom: 1px dashed var(--akzent); }
+.md a.wikilink.platzhalter { color: var(--leise); border-bottom-color: var(--leise); }
+.md a.tag { text-decoration: none; background: var(--akzent-weich); padding: 0 5px; border-radius: 5px; font-size: .92em; }
+.md .callout { border: 1px solid var(--rand); border-left: 4px solid var(--akzent); border-radius: 7px; padding: 8px 12px; margin: .8em 0; background: var(--flaeche2); }
+.md .callout-titel { font-weight: 600; }
+.md .callout-warning, .md .callout-caution { border-left-color: var(--warn); }
+.md .einbettung { color: var(--leise); font-style: italic; }
+.md li.aufgabe { list-style: none; margin-left: -1.2em; }
+.md li.erledigt { color: var(--leise); text-decoration: line-through; }
+.md .block-id { color: var(--leise); font-size: 11px; }
+
+/* Netz */
+#netz-flaeche { position: relative; flex: 1; overflow: hidden; }
+#netz-canvas, #graph-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.schwebend { position: absolute; z-index: 3; background: color-mix(in srgb, var(--flaeche) 88%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--rand); border-radius: 10px; padding: 8px 10px; }
+#netz-tafel { position: absolute; top: 0; right: 0; bottom: 0; pointer-events: none; z-index: 4; }
+.tafel-karte { position: absolute; top: 10px; bottom: 10px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 12px; box-shadow: var(--schatten); overflow: auto; padding: 14px 16px; pointer-events: auto; }
+.tafel-karte .schliessen { position: sticky; top: 0; float: right; }
+#netz-hinweis { left: 12px; bottom: 12px; font-size: 12px; color: var(--leise); }
+#netz-tooltip, #graph-tooltip { position: absolute; z-index: 5; pointer-events: none; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 6px; padding: 3px 8px; font-size: 12px; box-shadow: var(--schatten); display: none; max-width: 340px; }
+
+/* Fragen */
+#fragen-verlauf .antwort { margin-bottom: 14px; }
+#fragen-verlauf .frage-text { font-weight: 600; margin-bottom: 6px; }
+.laeuft::after { content: ' …'; animation: puls 1s infinite; }
+@keyframes puls { 50% { opacity: .3; } }
+
+/* Notizen */
+#notiz-baum li { padding: 3px 6px; font-size: 13px; }
+#notiz-baum .ordner { font-weight: 600; color: var(--leise); cursor: default; margin-top: 6px; }
+#notiz-baum .ordner:hover { background: none; }
+#notiz-bereich { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#notiz-arbeitsflaeche { flex: 1; display: flex; min-height: 0; }
+#notiz-editor { flex: 1; min-width: 0; overflow: auto; background: var(--flaeche); }
+#notiz-vorschau { flex: 1; min-width: 0; overflow: auto; padding: 16px 22px; border-left: 1px solid var(--rand); }
+#notiz-rechts { width: 250px; border-left: 1px solid var(--rand); overflow: auto; padding: 10px; background: var(--flaeche); font-size: 13px; }
+#notiz-editor textarea { border: none; height: 100%; min-height: 400px; padding: 16px 18px; background: transparent; font-family: inherit; line-height: 1.6; border-radius: 0; }
+.cm-wikilink { color: var(--akzent); }
+.cm-tag { color: var(--gut); }
+.cm-editor { height: 100%; }
+.cm-editor.cm-focused { outline: none; }
+
+/* Canvas */
+#canvas-flaeche { position: relative; flex: 1; overflow: hidden; background-image: radial-gradient(var(--rand) 1px, transparent 1px); background-size: 22px 22px; cursor: grab; }
+#canvas-welt { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cv-knoten { position: absolute; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px; padding: 8px 10px; overflow: auto; box-shadow: 0 2px 8px rgba(0,0,0,.08); cursor: move; font-size: 13px; }
+.cv-knoten.gruppe { background: color-mix(in srgb, var(--akzent) 6%, transparent); border-style: dashed; cursor: default; padding: 0; }
+.cv-knoten.gruppe > .cv-titel { position: absolute; top: -22px; left: 4px; font-weight: 600; color: var(--leise); }
+.cv-knoten.gewaehlt { outline: 2px solid var(--akzent); }
+#canvas-kanten { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+/* Palette */
+#palette { position: fixed; inset: 0; background: rgba(10,12,20,.35); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; z-index: 60; }
+#palette .kasten { width: min(640px, 92vw); background: var(--flaeche); border: 1px solid var(--rand); border-radius: 12px; box-shadow: var(--schatten); overflow: hidden; }
+#palette input { width: 100%; border: none; border-bottom: 1px solid var(--rand); border-radius: 0; padding: 13px 16px; font-size: 16px; outline: none; }
+#palette ul { max-height: 50vh; overflow: auto; padding: 6px; }
+#palette li b { color: var(--akzent); }
+dialog { background: var(--flaeche); color: var(--text); border: 1px solid var(--rand); border-radius: 12px; box-shadow: var(--schatten); max-width: min(720px, 94vw); }
+dialog::backdrop { background: rgba(10,12,20,.35); }
+</style>
+</head>
+<body>
+<header id="kopf">
+  <div class="logo"><svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2"><path d="M16 11V3M16 21v8M11 16H3M21 16h8M12.5 12.5 7 7M19.5 19.5 25 25M19.5 12.5 25 7M12.5 19.5 7 25"/></g></svg>Myzel</div>
+  <nav id="reiter">
+    <button data-ansicht="netz" data-taste="1">Netz<kbd>⌘1</kbd></button>
+    <button data-ansicht="fragen" data-taste="2">Fragen<kbd>⌘2</kbd></button>
+    <button data-ansicht="notizen" data-taste="3">Notizen<kbd>⌘3</kbd></button>
+    <button data-ansicht="graph" data-taste="4">Graph<kbd>⌘4</kbd></button>
+    <button data-ansicht="canvas" data-taste="5">Canvas<kbd>⌘5</kbd></button>
+    <button data-ansicht="ansichten" data-taste="6">Ansichten<kbd>⌘6</kbd></button>
+    <button data-ansicht="gedaechtnis" data-taste="7">Gedächtnis<kbd>⌘7</kbd></button>
+    <button data-ansicht="agenten" data-taste="8">Agenten<kbd>⌘8</kbd></button>
+    <button data-ansicht="pflege" data-taste="9">Pflege<kbd>⌘9</kbd></button>
+    <button data-ansicht="erweiterungen">Erweiterungen</button>
+    <button data-ansicht="einstellungen" data-taste=",">Einstellungen<kbd>⌘,</kbd></button>
+  </nav>
+  <select id="projektwahl" title="Projekt (gilt für alles)"><option value="">Alle Projekte</option></select>
+  <button id="thema-schalter" class="klein" title="Hell/Dunkel" style="flex-shrink:0">◐</button>
+</header>
+<main>
+  <section class="ansicht" id="ansicht-netz">
+    <div id="netz-flaeche">
+      <canvas id="netz-canvas"></canvas>
+      <canvas id="netz-beschriftung" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></canvas>
+      <div class="schwebend zeile" style="left:12px;top:12px">
+        <input id="netz-suche" type="search" placeholder="Im Netz suchen …" style="width:220px">
+        <select id="netz-art"><option value="">Alle Arten</option><option>fakt</option><option>kontext</option><option>recherche</option><option>ergebnis</option><option>aufgabe</option><option>notiz</option></select>
+        <button id="netz-alles" class="klein">Alles zeigen</button>
+        <button id="netz-neu" class="klein" title="Hierarchie neu ableiten">Gruppen neu</button>
+        <span id="netz-stufe" class="marke"></span>
+      </div>
+      <div id="netz-hinweis" class="schwebend"></div>
+      <div id="netz-tooltip"></div>
+      <div id="netz-tafel"></div>
+    </div>
+  </section>
+
+  <section class="ansicht" id="ansicht-fragen">
+    <div class="inhalt spalte" style="max-width:980px;margin:0 auto;width:100%">
+      <div class="karte spalte">
+        <textarea id="frage-text" rows="4" placeholder="Frage oder Aufgabe an die Agenten … (⌘↵ zum Senden)"></textarea>
+        <div class="zeile">
+          <select id="frage-agent"><option value="">Automatisch wählen</option></select>
+          <select id="frage-rolle"><option value="">Keine Rolle</option></select>
+          <select id="frage-ablauf"><option value="">Eine Antwort</option><option value="zerlegen">Zerlegen (Planer + Schritte)</option><option value="rat">Rat (mehrere Agenten + Richter)</option></select>
+          <label class="zeile klein"><input type="checkbox" id="frage-privat"> privat</label>
+          <label class="zeile klein"><input type="checkbox" id="frage-neu"> neu fragen</label>
+          <span class="wachsen"></span>
+          <button id="frage-senden" class="primaer">Fragen</button>
+        </div>
+        <div id="frage-manuell" class="spalte versteckt">
+          <div class="klein leise">Agent „manuell“: Prompt kopieren, in der Web-Oberfläche stellen, Antwort hier einfügen.</div>
+          <div class="zeile"><button id="frage-prompt-kopieren" class="klein">Prompt mit Vorwissen kopieren</button></div>
+          <textarea id="frage-antwort" rows="5" placeholder="Antwort hier einfügen"></textarea>
+        </div>
+        <details><summary class="klein leise">Vorwissen zu dieser Frage</summary><div id="frage-vorwissen" class="klein"></div></details>
+      </div>
+      <div id="fragen-verlauf"></div>
+    </div>
+  </section>
+
+  <section class="ansicht" id="ansicht-notizen">
+    <aside class="seitenleiste spalte">
+      <div class="zeile"><input id="notiz-filter" type="search" class="wachsen" placeholder="Notizen filtern …"><button id="notiz-neu-knopf" class="klein" title="Neue Notiz">＋</button></div>
+      <div class="zeile"><button id="notiz-tages" class="klein">Tagesnotiz</button><button id="notiz-vorlage" class="klein">Aus Vorlage</button><button id="notiz-abgleich" class="klein" title="Vault neu einlesen">↻</button></div>
+      <div id="notiz-favoriten"></div>
+      <ul id="notiz-baum" class="liste"></ul>
+    </aside>
+    <div id="notiz-bereich">
+      <div class="leiste">
+        <strong id="notiz-titel" class="wachsen">Keine Notiz geöffnet</strong>
+        <span id="notiz-stand" class="klein leise"></span>
+        <select id="notiz-modus"><option value="geteilt">Bearbeiten + Vorschau</option><option value="bearbeiten">Bearbeiten</option><option value="lesen">Lesen</option></select>
+        <button id="notiz-favorit" class="klein" title="Favorit">☆</button>
+        <button id="notiz-speichern" class="klein primaer">Speichern</button>
+        <button id="notiz-umbenennen" class="klein">Umbenennen</button>
+        <button id="notiz-loeschen" class="klein gefahr">Löschen</button>
+      </div>
+      <div id="notiz-arbeitsflaeche">
+        <div id="notiz-editor"></div>
+        <div id="notiz-vorschau" class="md"></div>
+        <aside id="notiz-rechts">
+          <div class="leise klein">Gliederung</div><ul id="notiz-gliederung" class="liste klein"></ul>
+          <div class="leise klein" style="margin-top:10px">Rückverweise</div><ul id="notiz-backlinks" class="liste klein"></ul>
+          <div class="leise klein" style="margin-top:10px">Versionen</div><ul id="notiz-versionen" class="liste klein"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="ansicht" id="ansicht-graph">
+    <div id="graph-flaeche" style="position:relative;flex:1;overflow:hidden">
+      <canvas id="graph-canvas"></canvas>
+      <div class="schwebend zeile" style="left:12px;top:12px">
+        <input id="graph-suche" type="search" placeholder="Notiz hervorheben …" style="width:200px">
+        <label class="zeile klein"><input type="checkbox" id="graph-tags"> Tags</label>
+        <label class="zeile klein"><input type="checkbox" id="graph-platzhalter" checked> Platzhalter</label>
+        <label class="zeile klein"><input type="checkbox" id="graph-anhaenge"> Anhänge</label>
+        <button id="graph-alles" class="klein">Alles zeigen</button>
+        <span id="graph-info" class="klein leise"></span>
+      </div>
+      <div id="graph-tooltip"></div>
+    </div>
+  </section>
+
+  <section class="ansicht" id="ansicht-canvas">
+    <aside class="seitenleiste spalte">
+      <div class="zeile"><button id="canvas-neu" class="klein">＋ Neues Canvas</button><button id="canvas-ki" class="klein">KI-Canvas</button></div>
+      <ul id="canvas-liste" class="liste"></ul>
+      <div class="leise klein">Versionen</div>
+      <ul id="canvas-versionen" class="liste klein"></ul>
+    </aside>
+    <div class="spalte wachsen" style="gap:0">
+      <div class="leiste">
+        <strong id="canvas-titel" class="wachsen">Kein Canvas geöffnet</strong>
+        <button id="canvas-text" class="klein">＋ Text</button>
+        <button id="canvas-notiz" class="klein">＋ Notiz</button>
+        <button id="canvas-link" class="klein">＋ Link</button>
+        <button id="canvas-verbinden" class="klein" title="Zwei Knoten nacheinander anklicken">Verbinden</button>
+        <button id="canvas-entfernen" class="klein gefahr">Entfernen</button>
+        <button id="canvas-speichern" class="klein primaer">Speichern</button>
+      </div>
+      <div id="canvas-flaeche"><div id="canvas-welt"><svg id="canvas-kanten" width="1" height="1"></svg></div></div>
+    </div>
+  </section>
+
+  <section class="ansicht" id="ansicht-ansichten">
+    <aside class="seitenleiste spalte">
+      <button id="ansicht-neu" class="klein">＋ Neue Ansicht</button>
+      <ul id="ansichten-liste" class="liste"></ul>
+    </aside>
+    <div class="inhalt spalte">
+      <div class="zeile"><strong id="ansicht-titel" class="wachsen">Keine Ansicht geöffnet</strong><select id="ansicht-wahl"></select><button id="ansicht-bearbeiten" class="klein">YAML bearbeiten</button></div>
+      <div id="ansicht-fehler" class="klein" style="color:var(--schlecht)"></div>
+      <div id="ansicht-tabelle" style="overflow:auto"></div>
+      <div id="ansicht-yaml" class="spalte versteckt"><textarea id="ansicht-text" rows="16" spellcheck="false" style="font-family:ui-monospace,monospace"></textarea><div class="zeile"><button id="ansicht-yaml-speichern" class="primaer klein">Speichern</button></div></div>
+    </div>
+  </section>
+
+  <section class="ansicht" id="ansicht-gedaechtnis"><div class="inhalt" id="gedaechtnis-inhalt"></div></section>
+  <section class="ansicht" id="ansicht-agenten"><div class="inhalt" id="agenten-inhalt"></div></section>
+  <section class="ansicht" id="ansicht-pflege"><div class="inhalt" id="pflege-inhalt"></div></section>
+  <section class="ansicht" id="ansicht-erweiterungen"><div class="inhalt" id="erweiterung-inhalt"></div></section>
+  <section class="ansicht" id="ansicht-einstellungen"><div class="inhalt" id="einstellungen-inhalt"></div></section>
+</main>
+<div id="meldungen"></div>
+<div id="palette" class="versteckt"><div class="kasten"><input id="palette-eingabe" placeholder="Notiz öffnen oder Befehl … (> für Befehle)"><ul id="palette-liste" class="liste"></ul></div></div>
+
+<script>/*__EDITOR__*/</script>
+<script>
+'use strict';
+const SCHLUESSEL = '__MYZEL_SCHLUESSEL__';
+const VERSION = '__MYZEL_VERSION__';
+
+/*__MARKDOWN_ANSICHT__*/
+/*__PALETTE_LOGIK__*/
+/*__GRAPH_LOGIK__*/
+/*__UNIVERSUM_LOGIK__*/
+/*__UNIVERSUM_GL__*/
+/*__TAFEL_LOGIK__*/
+
+// ---------- Grundlagen ----------
+const $ = (s, w = document) => w.querySelector(s);
+const $$ = (s, w = document) => [...w.querySelectorAll(s)];
+const esc = maskiere;
+const zustand = { ansicht: null, projekt: localStorage.getItem('myzel-projekt') || '', dunkel: false, notizen: [], notizIndex: new Map(), geladen: new Set() };
+
+async function api(pfad, { methode = 'GET', koerper, roh, typ } = {}) {
+  const kopf = { 'x-myzel-schluessel': SCHLUESSEL };
+  let body;
+  if (roh !== undefined) { body = roh; kopf['content-type'] = typ || 'application/octet-stream'; }
+  else if (koerper !== undefined) { body = JSON.stringify(koerper); kopf['content-type'] = 'application/json'; }
+  const r = await fetch(pfad, { method: methode, headers: kopf, body });
+  if (r.status === 204) return null;
+  const text = await r.text();
+  let daten = null;
+  try { daten = text ? JSON.parse(text) : null; } catch { daten = text; }
+  if (!r.ok) { const f = new Error(daten?.fehler || `HTTP ${r.status}`); f.status = r.status; f.daten = daten; throw f; }
+  return daten;
+}
+const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== undefined && v !== null && v !== '') p.set(k, v); const s = p.toString(); return s ? `?${s}` : ''; };
+
+function melde(text, art = '') {
+  const d = document.createElement('div');
+  d.className = `meldung ${art}`;
+  d.textContent = text;
+  $('#meldungen').append(d);
+  setTimeout(() => d.remove(), art === 'fehler' ? 7000 : 3500);
+}
+const fehler = (e) => { console.warn(e); melde(e.message || String(e), 'fehler'); };
+const zeitText = (iso) => (iso ? new Date(iso).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '');
+function h(tag, attr = {}, ...kinder) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'html') el.innerHTML = v;
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kinder.flat()) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return el;
+}
+function fragen(text, wert = '') { return new Promise((ok) => { const d = h('dialog', {}, h('form', { method: 'dialog', class: 'spalte', style: 'min-width:360px' }, h('div', {}, text), h('input', { name: 'w', value: wert, autofocus: true }), h('div', { class: 'zeile' }, h('span', { class: 'wachsen' }), h('button', { value: '' }, 'Abbrechen'), h('button', { class: 'primaer', value: 'ok' }, 'OK')))); document.body.append(d); d.addEventListener('close', () => { ok(d.returnValue === 'ok' ? d.querySelector('input').value : null); d.remove(); }); d.showModal(); }); }
+function bestaetigen(text) { return new Promise((ok) => { const d = h('dialog', {}, h('form', { method: 'dialog', class: 'spalte' }, h('div', {}, text), h('div', { class: 'zeile' }, h('span', { class: 'wachsen' }), h('button', { value: '' }, 'Abbrechen'), h('button', { class: 'primaer', value: 'ok' }, 'OK')))); document.body.append(d); d.addEventListener('close', () => { ok(d.returnValue === 'ok'); d.remove(); }); d.showModal(); }); }
+function anhangUrlFuer(ziel) { return `/api/anhang/url${qs({ ziel })}`; }
+const anhangCache = new Map();
+async function anhangUrlLaden(ziel) {
+  if (anhangCache.has(ziel)) return anhangCache.get(ziel);
+  try { const r = await api(anhangUrlFuer(ziel)); anhangCache.set(ziel, r.url); return r.url; } catch { anhangCache.set(ziel, null); return null; }
+}
+/** Markdown rendern, danach Bilder/Medien über signierte URLs nachladen. */
+function zeigeMarkdown(el, text) {
+  const ziele = new Set();
+  el.innerHTML = markdownZuHtml(text, {
+    anhangUrl: (z) => { ziele.add(z); return anhangCache.get(z) || `data:,${encodeURIComponent(z)}`; },
+    linkVorhanden: (z) => zustand.notizIndex.has(z.toLowerCase()) || zustand.notizIndex.size === 0,
+  });
+  for (const z of ziele) if (!anhangCache.has(z)) anhangUrlLaden(z).then((u) => { if (u) for (const m of el.querySelectorAll('img,audio,video,a.anhang')) { const a = m.tagName === 'A' ? 'href' : 'src'; if (decodeURIComponent((m.getAttribute(a) || '').replace(/^data:,/, '')) === z) m.setAttribute(a, u); } });
+}
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest('a.wikilink, a.tag, span.einbettung');
+  if (!a) return;
+  ev.preventDefault();
+  if (a.classList.contains('tag')) { wechsle('notizen'); $('#notiz-filter').value = `#${a.dataset.tag}`; notizBaumZeigen(); return; }
+  oeffneNotiz(a.dataset.ziel.split('#')[0]);
+});
+
+const ui = { api, qs, h, $, $$, esc, melde, fehler, zeitText, fragen, bestaetigen, zustand, zeigeMarkdown };
+
+// ---------- Reiter und Tastenkürzel ----------
+const laden = {};
+function wechsle(name) {
+  if (!$(`#ansicht-${name}`)) return;
+  zustand.ansicht = name;
+  for (const s of $$('.ansicht')) s.classList.toggle('aktiv', s.id === `ansicht-${name}`);
+  for (const b of $$('#reiter button')) b.classList.toggle('aktiv', b.dataset.ansicht === name);
+  history.replaceState(null, '', `#${name}`);
+  const f = laden[name];
+  if (f) Promise.resolve(f(!zustand.geladen.has(name))).catch(fehler);
+  zustand.geladen.add(name);
+}
+for (const b of $$('#reiter button')) b.addEventListener('click', () => wechsle(b.dataset.ansicht));
+document.addEventListener('keydown', (ev) => {
+  const mod = ev.metaKey || ev.ctrlKey;
+  if (mod && !ev.altKey) {
+    const b = $$('#reiter button').find((x) => x.dataset.taste === ev.key);
+    if (b) { ev.preventDefault(); wechsle(b.dataset.ansicht); return; }
+    if (ev.key === 'k' || ev.key === 'p' || ev.key === 'o') { ev.preventDefault(); paletteOeffnen(ev.key === 'p' ? '>' : ''); return; }
+  }
+  if (ev.key === 'Escape' && !$('#palette').classList.contains('versteckt')) paletteSchliessen();
+});
+
+// ---------- Hell / Dunkel ----------
+function themaSetzen(dunkel) { zustand.dunkel = dunkel; document.documentElement.classList.toggle('dunkel', dunkel); for (const f of themaBeobachter) f(); }
+const themaBeobachter = [];
+const gespeichertesThema = localStorage.getItem('myzel-thema');
+const systemDunkel = matchMedia('(prefers-color-scheme: dark)');
+themaSetzen(gespeichertesThema ? gespeichertesThema === 'dunkel' : systemDunkel.matches);
+systemDunkel.addEventListener('change', (e) => { if (!localStorage.getItem('myzel-thema')) themaSetzen(e.matches); });
+$('#thema-schalter').addEventListener('click', () => { const d = !zustand.dunkel; localStorage.setItem('myzel-thema', d ? 'dunkel' : 'hell'); themaSetzen(d); });
+
+// ---------- Projekt ----------
+async function projekteLaden() {
+  const liste = await api('/api/projekte');
+  const s = $('#projektwahl');
+  s.replaceChildren(h('option', { value: '' }, 'Alle Projekte'), ...liste.map((p) => h('option', { value: p.projekt }, `${p.projekt} (${p.anzahl})`)));
+  s.value = zustand.projekt;
+}
+$('#projektwahl').addEventListener('change', (e) => {
+  zustand.projekt = e.target.value;
+  localStorage.setItem('myzel-projekt', zustand.projekt);
+  zustand.geladen.clear();
+  wechsle(zustand.ansicht);
+});
+
+// ---------- Palette (⌘K Notizen, ⌘P Befehle) ----------
+const BEFEHLE = [
+  { titel: 'Neue Notiz', aus: () => notizNeu() },
+  { titel: 'Tagesnotiz öffnen', aus: () => tagesnotiz() },
+  { titel: 'Frage stellen', aus: () => { wechsle('fragen'); $('#frage-text').focus(); } },
+  { titel: 'Hell/Dunkel umschalten', aus: () => $('#thema-schalter').click() },
+  { titel: 'Vault neu einlesen', aus: () => api('/api/abgleichen', { methode: 'POST' }).then(() => { melde('Vault abgeglichen'); notizenLaden(); }) },
+  { titel: 'Sicherung erstellen', aus: () => api('/api/sicherung', { methode: 'POST' }).then((r) => melde(`Sicherung: ${r.pfad}`)) },
+  ...$$('#reiter button').map((b) => ({ titel: `Gehe zu ${b.firstChild.textContent}`, aus: () => wechsle(b.dataset.ansicht) })),
+];
+function paletteOeffnen(start = '') { $('#palette').classList.remove('versteckt'); const i = $('#palette-eingabe'); i.value = start; i.focus(); paletteFiltern(); if (!zustand.notizen.length) notizenLaden().then(paletteFiltern); }
+function paletteSchliessen() { $('#palette').classList.add('versteckt'); }
+let paletteTreffer = [], paletteWahl = 0;
+function paletteFiltern() {
+  const e = $('#palette-eingabe').value;
+  paletteTreffer = e.startsWith('>') ? sucheInListe(e.slice(1).trim(), BEFEHLE).map((b) => ({ ...b, befehl: true }))
+    : sucheInListe(e, zustand.notizen, { max: 40 }).map((n) => ({ titel: n.titel, pfad: n.pfad, aus: () => oeffneNotiz(n.id) }));
+  if (!e.startsWith('>') && e.trim() && !paletteTreffer.some((t) => t.titel.toLowerCase() === e.trim().toLowerCase())) paletteTreffer.push({ titel: `Neue Notiz „${e.trim()}“`, aus: () => notizNeu(e.trim()) });
+  paletteWahl = 0;
+  $('#palette-liste').replaceChildren(...paletteTreffer.map((t, i) => h('li', { class: i === 0 ? 'aktiv' : '', onclick: () => { paletteSchliessen(); t.aus(); } }, h('span', { html: markiere(e.replace(/^>/, '').trim(), t.titel) }), t.pfad ? h('span', { class: 'leise klein wachsen', style: 'text-align:right' }, t.pfad) : null)));
+}
+$('#palette-eingabe').addEventListener('input', paletteFiltern);
+$('#palette-eingabe').addEventListener('keydown', (ev) => {
+  const lis = $$('#palette-liste li');
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); paletteWahl = (paletteWahl + (ev.key === 'ArrowDown' ? 1 : -1) + lis.length) % Math.max(1, lis.length); lis.forEach((l, i) => l.classList.toggle('aktiv', i === paletteWahl)); lis[paletteWahl]?.scrollIntoView({ block: 'nearest' }); }
+  if (ev.key === 'Enter' && paletteTreffer[paletteWahl]) { paletteSchliessen(); paletteTreffer[paletteWahl].aus(); }
+});
+$('#palette').addEventListener('click', (e) => { if (e.target.id === 'palette') paletteSchliessen(); });
+
+// ---------- Netz ⌘1 (nur lesend) ----------
+const netz = { daten: null, lagen: null, kamera: { x: 0, y: 0, skala: 0.25 }, ziel: null, renderer: null, elemente: null, auswahl: null, tafel: [], hover: null };
+function netzGroesse() { const c = $('#netz-canvas'); const r = c.getBoundingClientRect(); const dpr = devicePixelRatio || 1; if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); } return r; }
+laden.netz = async () => {
+  const daten = await api(`/api/netz${qs({ projekt: zustand.projekt, art: $('#netz-art').value })}`);
+  netz.daten = daten;
+  netz.lagen = universumLagen(daten);
+  const c = $('#netz-canvas');
+  if (!netz.renderer) {
+    try { netz.renderer = UniversumGL.moeglich(c) ? new UniversumGL(c) : new Universum2D(c); } catch (e) { console.warn('WebGL2 nicht nutzbar, Rückfall auf Canvas-2D', e); netz.renderer = new Universum2D(c); }
+  }
+  if (!zustand.geladen.has('netz-kamera')) { netzAllesZeigen(false); zustand.geladen.add('netz-kamera'); }
+  $('#netz-hinweis').textContent = `${daten.knoten.length} Einträge, ${daten.faeden.length} Fäden${daten.gruppen ? `, ${daten.gruppen.bereiche.length} Bereiche, ${daten.gruppen.themen.length} Themen` : ' (noch keine Gruppen)'}${daten.gekappt ? ' · gekappt' : ''} · ${netz.renderer instanceof UniversumGL ? 'WebGL2' : 'Canvas-2D'}`;
+  netzZeichnen();
+};
+function netzAllesZeigen(weich = true) {
+  const r = netzGroesse();
+  const pts = [...(netz.lagen?.bereiche.size ? netz.lagen.bereiche.values() : netz.lagen?.eintraege.values() || [])];
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const p of pts) { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
+  if (!Number.isFinite(minX)) { minX = minY = -200; maxX = maxY = 200; }
+  const ziel = { x: (minX + maxX) / 2, y: (minY + maxY) / 2, skala: Math.min(2, Math.max(0.05, Math.min(r.width / (maxX - minX + 400), r.height / (maxY - minY + 400)))) };
+  netzFliegen(ziel, weich);
+}
+function netzFliegen(ziel, weich = true) {
+  if (!weich) { netz.kamera = ziel; netzZeichnen(); return; }
+  const start = { ...netz.kamera }, t0 = performance.now();
+  const schritt = (t) => { const f = Math.min(1, (t - t0) / UEBERGANG_MS); netz.kamera = mische(start, ziel, f); netzZeichnen(); if (f < 1) requestAnimationFrame(schritt); };
+  requestAnimationFrame(schritt);
+}
+function netzZeichnen() {
+  if (!netz.daten || zustand.ansicht !== 'netz') return;
+  const r = netzGroesse();
+  const stufe = zoomStufe(netz.kamera.skala);
+  netz.elemente = sichtbareElemente(netz.daten, netz.lagen, stufe);
+  const s = $('#netz-suche').value.trim().toLowerCase();
+  // Gruppen haben eine Mindestgröße auf dem Bildschirm, damit sie bei jeder Zoomstufe anklickbar bleiben.
+  for (const p of netz.elemente.punkte) if (p.ebene !== 'eintrag') p.r = Math.max(p.r, (p.ebene === 'bereich' ? 16 : 10) / netz.kamera.skala);
+  if (s) for (const p of netz.elemente.punkte) if (!String(p.titel).toLowerCase().includes(s)) p.hell *= 0.15;
+  netz.renderer.zeichne({ ...netz.elemente, kamera: netz.kamera, breite: r.width, hoehe: r.height, dunkel: zustand.dunkel, auswahl: netz.auswahl });
+  netzBeschriften(r, s);
+  $('#netz-stufe').textContent = { weit: 'Bereiche', mittel: 'Themen', nah: 'Einträge' }[stufe];
+}
+function netzBeschriften(r, suche) {
+  const c = $('#netz-beschriftung'), dpr = devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, r.width, r.height);
+  const k = netz.kamera;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  const belegt = [];
+  const punkte = [...netz.elemente.punkte].sort((a, b) => b.r - a.r);
+  for (const p of punkte) {
+    const gruppe = p.ebene !== 'eintrag';
+    const wichtig = p.id === netz.auswahl || p.id === netz.hover || (suche && String(p.titel).toLowerCase().includes(suche));
+    if (!gruppe && !wichtig && k.skala < 2.2) continue;
+    const x = (p.x - k.x) * k.skala + r.width / 2, y = (p.y - k.y) * k.skala + r.height / 2 + p.r * k.skala + 4;
+    if (x < -100 || x > r.width + 100 || y < -20 || y > r.height + 20) continue;
+    ctx.font = `${gruppe ? 600 : 400} ${p.ebene === 'bereich' ? 14 : 12}px system-ui, sans-serif`;
+    const text = String(p.titel).length > 42 ? `${String(p.titel).slice(0, 40)}…` : String(p.titel);
+    const b = ctx.measureText(text).width;
+    const kasten = [x - b / 2 - 3, y - 2, x + b / 2 + 3, y + 16];
+    if (!wichtig && belegt.some((q) => kasten[0] < q[2] && kasten[2] > q[0] && kasten[1] < q[3] && kasten[3] > q[1])) continue;
+    belegt.push(kasten);
+    ctx.fillStyle = zustand.dunkel ? 'rgba(10,12,18,.65)' : 'rgba(255,255,255,.75)';
+    ctx.fillRect(kasten[0], kasten[1], kasten[2] - kasten[0], kasten[3] - kasten[1]);
+    ctx.fillStyle = zustand.dunkel ? (gruppe ? '#e4e7ef' : '#b8bfd0') : (gruppe ? '#1b1e27' : '#444b5c');
+    ctx.fillText(text, x, y);
+  }
+}
+themaBeobachter.push(() => netzZeichnen());
+function netzPunktBei(ev) {
+  if (!netz.elemente) return null;
+  const r = $('#netz-canvas').getBoundingClientRect();
+  const x = (ev.clientX - r.left - r.width / 2) / netz.kamera.skala + netz.kamera.x, y = (ev.clientY - r.top - r.height / 2) / netz.kamera.skala + netz.kamera.y;
+  let best = null, bd = Infinity;
+  for (const p of netz.elemente.punkte) { const d = Math.hypot(p.x - x, p.y - y); const grenze = Math.max(p.r * 1.5, 7 / netz.kamera.skala); if (d < grenze && d < bd) { best = p; bd = d; } }
+  return best;
+}
+(() => {
+  const c = $('#netz-canvas');
+  let ziehen = null;
+  c.addEventListener('pointerdown', (e) => { ziehen = { x: e.clientX, y: e.clientY, k: { ...netz.kamera }, bewegt: false }; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', (e) => {
+    if (ziehen) {
+      const dx = e.clientX - ziehen.x, dy = e.clientY - ziehen.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) ziehen.bewegt = true;
+      netz.kamera = { ...ziehen.k, x: ziehen.k.x - dx / netz.kamera.skala, y: ziehen.k.y - dy / netz.kamera.skala };
+      netzZeichnen(); return;
+    }
+    const p = netzPunktBei(e), t = $('#netz-tooltip');
+    if ((p?.id || null) !== netz.hover) { netz.hover = p?.id || null; if (!ziehen) requestAnimationFrame(netzZeichnen); }
+    if (p) { const r = c.getBoundingClientRect(); t.style.display = 'block'; t.style.left = `${e.clientX - r.left + 12}px`; t.style.top = `${e.clientY - r.top + 12}px`; t.textContent = p.titel; c.style.cursor = 'pointer'; }
+    else { t.style.display = 'none'; c.style.cursor = 'grab'; }
+  });
+  c.addEventListener('pointerup', (e) => {
+    const war = ziehen; ziehen = null;
+    if (war?.bewegt) return;
+    const p = netzPunktBei(e);
+    if (!p) return;
+    if (p.ebene === 'bereich' || p.ebene === 'thema') netzFliegen(kameraAufGruppe(netz.lagen, p));
+    else { netz.auswahl = p.id; netzTafelOeffnen(p.id); netzZeichnen(); }
+  });
+  c.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = c.getBoundingClientRect();
+    const mx = e.clientX - r.left - r.width / 2, my = e.clientY - r.top - r.height / 2;
+    const vor = { x: mx / netz.kamera.skala + netz.kamera.x, y: my / netz.kamera.skala + netz.kamera.y };
+    const skala = Math.min(12, Math.max(0.03, netz.kamera.skala * Math.exp(-e.deltaY * 0.0015)));
+    netz.kamera = { skala, x: vor.x - mx / skala, y: vor.y - my / skala };
+    netzZeichnen();
+  }, { passive: false });
+  addEventListener('resize', () => { netzZeichnen(); graphZeichnen(); });
+  $('#netz-suche').addEventListener('input', netzZeichnen);
+  $('#netz-art').addEventListener('change', () => laden.netz());
+  $('#netz-alles').addEventListener('click', () => netzAllesZeigen());
+  $('#netz-neu').addEventListener('click', async () => { const r = await api('/api/hierarchie', { methode: 'POST', koerper: { erzwingen: true } }); melde(r.neu ? `${r.bereiche} Bereiche, ${r.themen} Themen` : 'Gruppen unverändert'); laden.netz(); });
+})();
+async function netzTafelOeffnen(id) {
+  netz.tafel = tafelOeffnen(netz.tafel, id);
+  await netzTafelZeigen();
+}
+async function netzTafelZeigen() {
+  const box = $('#netz-tafel');
+  const breite = Math.min(innerWidth * 0.5, 1100);
+  box.style.width = `${breite}px`;
+  const layout = tafelLayout(netz.tafel, breite);
+  const karten = await Promise.all(layout.map(async (l) => {
+    const e = await api(`/api/eintrag/${encodeURIComponent(l.id)}`).catch(() => null);
+    const k = h('div', { class: 'tafel-karte', style: `left:${l.x}px;width:${l.breite}px;z-index:${l.vorn ? 2 : 1}` });
+    k.append(h('button', { class: 'klein schliessen', onclick: () => { netz.tafel = tafelSchliessen(netz.tafel, l.id); netzTafelZeigen(); } }, '×'));
+    if (!e) { k.append('Eintrag nicht gefunden'); return k; }
+    k.append(h('div', { class: 'klein leise' }, `${e.art} · ${e.projekt} · ${e.quelle} · ${zeitText(e.geaendert_am)}`));
+    k.append(h('h2', { style: 'margin:.3em 0' }, e.titel));
+    const md = h('div', { class: 'md' }); zeigeMarkdown(md, e.inhalt || ''); k.append(md);
+    if (e.pfad) k.append(h('p', {}, h('button', { class: 'klein', onclick: () => oeffneNotiz(e.id) }, 'Als Notiz öffnen')));
+    if (e.verknuepfungen?.length) {
+      k.append(h('div', { class: 'leise klein', style: 'margin-top:10px' }, 'Verknüpft'));
+      k.append(h('ul', { class: 'liste klein' }, e.verknuepfungen.filter((v) => v.mit).map((v) => h('li', { onclick: () => { netz.auswahl = v.mit.id; netz.tafel = tafelOeffnen(netz.tafel, v.mit.id, { neben: l.id }); netzTafelZeigen(); netzZeichnen(); } }, h('span', { class: 'marke' }, v.beziehung), v.mit.titel))));
+    }
+    return k;
+  }));
+  box.replaceChildren(...karten);
+}
+
+// ---------- Fragen ⌘2 ----------
+laden.fragen = async (erstmals) => {
+  if (!erstmals) return;
+  const [agenten, rollen] = await Promise.all([api('/api/agenten'), api('/api/rollen')]);
+  $('#frage-agent').replaceChildren(h('option', { value: '' }, 'Automatisch wählen'), ...agenten.filter((a) => a.aktiv !== false).map((a) => h('option', { value: a.name }, `${a.name}${a.verfuegbar ? '' : ' (fehlt)'}${a.sperre ? ' (gesperrt)' : ''}`)));
+  $('#frage-rolle').replaceChildren(h('option', { value: '' }, 'Keine Rolle'), ...rollen.map((r) => h('option', { value: r.name }, `${r.name} → ${r.agent}`)));
+};
+$('#frage-agent').addEventListener('change', (e) => $('#frage-manuell').classList.toggle('versteckt', e.target.value !== 'manuell'));
+let vorwissenZeit;
+$('#frage-text').addEventListener('input', () => {
+  clearTimeout(vorwissenZeit);
+  vorwissenZeit = setTimeout(async () => {
+    const t = $('#frage-text').value.trim();
+    if (t.length < 8) { $('#frage-vorwissen').textContent = ''; return; }
+    const r = await api(`/api/vorwissen${qs({ aufgabe: t, projekt: zustand.projekt })}`).catch(() => null);
+    const liste = Array.isArray(r) ? r : r?.eintraege || r?.vorwissen || [];
+    $('#frage-vorwissen').replaceChildren(...(liste.length ? liste.map((e) => h('div', {}, h('span', { class: 'marke' }, e.art), ' ', e.titel)) : [h('span', { class: 'leise' }, 'Nichts Passendes im Gedächtnis.')]));
+  }, 500);
+});
+$('#frage-text').addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); frageSenden(); } });
+$('#frage-senden').addEventListener('click', () => frageSenden());
+$('#frage-prompt-kopieren').addEventListener('click', async () => {
+  const t = $('#frage-text').value.trim();
+  const r = await api(`/api/vorwissen${qs({ aufgabe: t, projekt: zustand.projekt })}`).catch(() => null);
+  const liste = Array.isArray(r) ? r : r?.eintraege || [];
+  const prompt = `${liste.length ? `Vorwissen aus Myzel:\n${liste.map((e) => `- ${e.titel}: ${String(e.inhalt || '').slice(0, 400)}`).join('\n')}\n\n` : ''}Aufgabe:\n${t}`;
+  await navigator.clipboard.writeText(prompt).then(() => melde('Prompt kopiert'), () => melde('Kopieren nicht erlaubt', 'fehler'));
+});
+async function frageSenden() {
+  const aufgabe = $('#frage-text').value.trim();
+  if (!aufgabe) return;
+  const koerper = { aufgabe, agent: $('#frage-agent').value || null, rolle: $('#frage-rolle').value || null, ablauf: $('#frage-ablauf').value || null, privat: $('#frage-privat').checked, neu: $('#frage-neu').checked, projekt: zustand.projekt || undefined };
+  if (koerper.agent === 'manuell') koerper.antwort = $('#frage-antwort').value;
+  const karte = h('div', { class: 'karte antwort' }, h('div', { class: 'frage-text' }, aufgabe), h('div', { class: 'leise laeuft' }, 'Läuft'));
+  $('#fragen-verlauf').prepend(karte);
+  $('#frage-text').value = '';
+  try {
+    const a = await api('/api/frage', { methode: 'POST', koerper });
+    const abbrechen = h('button', { class: 'klein', onclick: () => api(`/api/auftrag/${a.id}/abbrechen`, { methode: 'POST' }) }, 'Abbrechen');
+    karte.lastChild.after(abbrechen);
+    let stand;
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 1000 * (stand ? 1 : 0.15)));
+      stand = await api(`/api/auftrag/${a.id}`);
+      if (stand.schritte?.length) karte.children[1].textContent = `Läuft: ${stand.schritte.at(-1).schritt || ''}`;
+      if (stand.status !== 'laeuft') break;
+    }
+    abbrechen.remove();
+    karte.children[1].remove();
+    if (stand.status !== 'fertig') { karte.append(h('div', { style: 'color:var(--schlecht)' }, stand.fehler || stand.status)); return; }
+    const r = stand.ergebnis || {};
+    const text = r.text || r.ergebnis?.inhalt || r.urteil?.inhalt || '';
+    const md = h('div', { class: 'md' }); zeigeMarkdown(md, text);
+    karte.append(h('div', { class: 'klein leise' }, r.ausGedaechtnis ? 'Aus dem Gedächtnis' : `Antwort von ${r.agent || stand.art}${r.modell ? ` (${r.modell})` : ''}`), md);
+    if (r.quellen?.length) karte.append(h('details', {}, h('summary', { class: 'klein leise' }, `${r.quellen.length} Quellen aus dem Vorwissen`), h('ul', { class: 'liste klein' }, r.quellen.map((q) => h('li', { onclick: () => { wechsle('netz'); netzTafelOeffnen(q.id); } }, h('span', { class: 'marke' }, q.art), q.titel, q.genannt ? h('span', { class: 'marke gut' }, 'genannt') : null)))));
+    if (r.versuche?.length) karte.append(h('div', { class: 'klein leise' }, `Versuche: ${r.versuche.map((v) => `${v.agent}${v.fehler ? ` (${v.fehler})` : ''}`).join(', ')}`));
+  } catch (e) { karte.children[1].textContent = e.message; karte.children[1].className = ''; karte.children[1].style.color = 'var(--schlecht)'; }
+}
+
+// ---------- Notizen ⌘3 ----------
+const notiz = { aktuell: null, editor: null, geaendert: false, modus: localStorage.getItem('myzel-notizmodus') || 'geteilt' };
+async function notizenLaden() {
+  zustand.notizen = await api(`/api/notizen${qs({ projekt: zustand.projekt })}`);
+  zustand.notizIndex = new Map();
+  for (const n of zustand.notizen) { zustand.notizIndex.set(n.titel.toLowerCase(), n); zustand.notizIndex.set(n.pfad.toLowerCase().replace(/\.md$/, ''), n); for (const a of n.aliase || []) zustand.notizIndex.set(String(a).toLowerCase(), n); }
+  notizBaumZeigen();
+}
+function notizBaumZeigen() {
+  const f = $('#notiz-filter').value.trim();
+  let liste = zustand.notizen;
+  if (f.startsWith('#')) liste = liste.filter((n) => (n.tags || []).some((t) => t.toLowerCase().startsWith(f.slice(1).toLowerCase())));
+  else if (f) liste = sucheInListe(f, liste, { max: 300, schluessel: (n) => `${n.titel} ${n.pfad}` });
+  else liste = [...liste].sort((a, b) => a.pfad.localeCompare(b.pfad, 'de'));
+  const items = [];
+  let ordner = null;
+  for (const n of liste) {
+    const o = n.pfad.includes('/') ? n.pfad.slice(0, n.pfad.lastIndexOf('/')) : '';
+    if (!f && o !== ordner) { ordner = o; if (o) items.push(h('li', { class: 'ordner' }, `${o}/`)); }
+    items.push(h('li', { class: notiz.aktuell?.id === n.id ? 'aktiv' : '', 'data-id': n.id, onclick: () => oeffneNotiz(n.id), style: !f && o ? 'padding-left:16px' : '' }, n.titel));
+  }
+  $('#notiz-baum').replaceChildren(...items);
+}
+laden.notizen = async (erstmals) => {
+  if (erstmals) notizEditorBauen();
+  await notizenLaden();
+  if (erstmals) {
+    const fav = await api('/api/favoriten').catch(() => []);
+    $('#notiz-favoriten').replaceChildren(...(fav.length ? [h('div', { class: 'leise klein' }, 'Favoriten'), h('ul', { class: 'liste klein' }, fav.map((x) => h('li', { onclick: () => oeffneNotiz(x.id) }, '★ ', x.titel)))] : []));
+    if (!notiz.aktuell && zustand.notizen.length) {
+      const verlauf = await api('/api/verlauf').catch(() => []);
+      if (verlauf[0]) oeffneNotiz(verlauf[0].id).catch(() => {});
+    }
+  }
+};
+function notizEditorBauen() {
+  const el = $('#notiz-editor');
+  const quellen = {
+    notizen: async (e) => sucheInListe(e, zustand.notizen, { max: 20 }),
+    tags: async (e) => [...new Set(zustand.notizen.flatMap((n) => n.tags || []))].filter((t) => t.toLowerCase().startsWith(e.toLowerCase())).slice(0, 20),
+  };
+  const beiAenderung = (text) => { notiz.geaendert = true; $('#notiz-stand').textContent = 'ungespeichert'; vorschauPlanen(text); };
+  if (globalThis.MyzelEditor) notiz.editor = MyzelEditor.erstelleEditor(el, { beiAenderung, beiSpeichern: notizSpeichern, quellen });
+  else {
+    const ta = h('textarea', { spellcheck: 'true' });
+    ta.addEventListener('input', () => beiAenderung(ta.value));
+    ta.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); notizSpeichern(); } });
+    el.append(ta);
+    notiz.editor = { get text() { return ta.value; }, setzeText(t) { ta.value = t; }, einfuegen(t) { ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, 'end'); beiAenderung(ta.value); }, fokus() { ta.focus(); } };
+  }
+  zustand.editorEinfuegen = (t) => notiz.editor.einfuegen(t);
+  $('#notiz-modus').value = notiz.modus;
+  notizModus();
+}
+let vorschauZeit;
+function vorschauPlanen(text) { clearTimeout(vorschauZeit); vorschauZeit = setTimeout(() => notizVorschau(text), 200); }
+function notizVorschau(text = notiz.editor?.text || '') {
+  if (notiz.modus !== 'bearbeiten') zeigeMarkdown($('#notiz-vorschau'), text);
+  $('#notiz-gliederung').replaceChildren(...gliederung(text).map((g) => h('li', { style: `padding-left:${(g.ebene - 1) * 10 + 6}px`, onclick: () => document.getElementById(g.id)?.scrollIntoView({ behavior: 'smooth' }) }, g.text)));
+}
+function notizModus() {
+  notiz.modus = $('#notiz-modus').value;
+  localStorage.setItem('myzel-notizmodus', notiz.modus);
+  $('#notiz-editor').classList.toggle('versteckt', notiz.modus === 'lesen');
+  $('#notiz-vorschau').classList.toggle('versteckt', notiz.modus === 'bearbeiten');
+  notizVorschau();
+}
+$('#notiz-modus').addEventListener('change', notizModus);
+async function oeffneNotiz(ref) {
+  if (notiz.geaendert && notiz.aktuell && !(await bestaetigen(`„${notiz.aktuell.titel}“ hat ungespeicherte Änderungen. Verwerfen?`))) return;
+  if (zustand.ansicht !== 'notizen') { wechsle('notizen'); await new Promise((r) => setTimeout(r, 0)); }
+  if (!notiz.editor) notizEditorBauen();
+  let n;
+  try { n = await api(`/api/notiz${qs({ ref })}`); }
+  catch (e) { if (e.status === 404 && typeof ref === 'string' && !ref.startsWith('e_') && await bestaetigen(`„${ref}“ gibt es noch nicht. Anlegen?`)) return notizNeu(ref); throw e; }
+  notiz.aktuell = n; notiz.geaendert = false;
+  notiz.editor.setzeText(n.text);
+  notiz.geaendert = false;
+  $('#notiz-titel').textContent = n.titel;
+  $('#notiz-stand').textContent = `${n.pfad} · ${zeitText(n.geaendert_am)}`;
+  notizVorschau(n.text);
+  $('#notiz-backlinks').replaceChildren(...(n.backlinks.length ? n.backlinks.map((b) => h('li', { onclick: () => oeffneNotiz(b.id) }, b.titel)) : [h('li', { class: 'leise' }, 'Keine')]));
+  const versionen = await api(`/api/notiz/versionen${qs({ ref: n.id })}`).catch(() => []);
+  $('#notiz-versionen').replaceChildren(...versionen.slice(0, 30).map((v) => h('li', { title: v.grund || '', onclick: () => versionZeigen(v) }, `v${v.version} · ${zeitText(v.zeit)}`, h('span', { class: 'marke' }, v.herkunft))));
+  const fav = await api('/api/favoriten').catch(() => []);
+  $('#notiz-favorit').textContent = fav.some((f) => f.id === n.id) ? '★' : '☆';
+  notizBaumZeigen();
+}
+async function versionZeigen(v) {
+  const voll = await api(`/api/notiz/version/${v.id}`);
+  const md = h('div', { class: 'md', style: 'max-height:60vh;overflow:auto' }); zeigeMarkdown(md, voll.text || '');
+  const d = h('dialog', {}, h('div', { class: 'zeile' }, h('strong', { class: 'wachsen' }, `Version ${v.version} (${zeitText(v.zeit)}, ${v.herkunft})`), h('button', { class: 'klein', onclick: () => { notiz.editor.setzeText(voll.text); notiz.geaendert = true; $('#notiz-stand').textContent = 'ungespeichert (aus Version)'; d.close(); } }, 'In den Editor übernehmen'), h('button', { class: 'klein', onclick: () => d.close() }, 'Schließen')), md);
+  document.body.append(d); d.addEventListener('close', () => d.remove()); d.showModal();
+}
+async function notizSpeichern() {
+  if (!notiz.aktuell) return;
+  try {
+    const r = await api('/api/notiz', { methode: 'PUT', koerper: { ref: notiz.aktuell.id, text: notiz.editor.text, basis_rev: notiz.aktuell.rev } });
+    notiz.aktuell = { ...notiz.aktuell, ...r }; notiz.geaendert = false;
+    $('#notiz-stand').textContent = `gespeichert ${new Date().toLocaleTimeString('de-DE')}`;
+    if (r.titel !== $('#notiz-titel').textContent) { $('#notiz-titel').textContent = r.titel; notizenLaden(); }
+  } catch (e) {
+    if (e.status === 409) {
+      const d = e.daten || {};
+      if (await bestaetigen('Die Notiz wurde inzwischen woanders geändert (z. B. in Obsidian oder von einem Agenten). Trotzdem mit deinem Text überschreiben? Die andere Fassung bleibt als Version erhalten.')) {
+        notiz.aktuell.rev = d.aktuelle_rev; return notizSpeichern();
+      }
+    } else fehler(e);
+  }
+}
+$('#notiz-speichern').addEventListener('click', notizSpeichern);
+async function notizNeu(titel) {
+  titel = titel || await fragen('Titel der neuen Notiz');
+  if (!titel) return;
+  const n = await api('/api/notiz', { methode: 'POST', koerper: { titel, koerper: '' } });
+  await notizenLaden();
+  await oeffneNotiz(n.id);
+  notiz.editor.fokus?.();
+}
+$('#notiz-neu-knopf').addEventListener('click', () => notizNeu().catch(fehler));
+$('#notiz-filter').addEventListener('input', notizBaumZeigen);
+$('#notiz-abgleich').addEventListener('click', async () => { await api('/api/abgleichen', { methode: 'POST' }); await notizenLaden(); melde('Vault abgeglichen'); });
+$('#notiz-umbenennen').addEventListener('click', async () => {
+  if (!notiz.aktuell) return;
+  const neu = await fragen('Neuer Pfad (Links werden angepasst)', notiz.aktuell.pfad);
+  if (!neu || neu === notiz.aktuell.pfad) return;
+  const r = await api('/api/notiz/umbenennen', { methode: 'POST', koerper: { ref: notiz.aktuell.id, pfad: neu } }).catch(fehler);
+  if (r) { notiz.geaendert = false; await notizenLaden(); oeffneNotiz(r.id); }
+});
+$('#notiz-loeschen').addEventListener('click', async () => {
+  if (!notiz.aktuell || !(await bestaetigen(`„${notiz.aktuell.titel}“ in den Papierkorb (.trash) verschieben?`))) return;
+  await api(`/api/notiz${qs({ ref: notiz.aktuell.id })}`, { methode: 'DELETE' });
+  notiz.aktuell = null; notiz.geaendert = false; notiz.editor.setzeText(''); $('#notiz-titel').textContent = 'Keine Notiz geöffnet';
+  notizenLaden();
+});
+$('#notiz-favorit').addEventListener('click', async () => {
+  if (!notiz.aktuell) return;
+  const an = $('#notiz-favorit').textContent === '☆';
+  await api('/api/favoriten', { methode: 'POST', koerper: { id: notiz.aktuell.id, an } });
+  $('#notiz-favorit').textContent = an ? '★' : '☆';
+  zustand.geladen.delete('notizen');
+});
+async function tagesnotiz() { const n = await api('/api/tagesnotiz', { methode: 'POST', koerper: {} }); await notizenLaden(); oeffneNotiz(n.id); }
+$('#notiz-tages').addEventListener('click', () => tagesnotiz().catch(fehler));
+$('#notiz-vorlage').addEventListener('click', async () => {
+  const vorlagen = await api('/api/vorlagen');
+  if (!vorlagen.length) { melde('Keine Vorlagen im Ordner „Vorlagen“'); return; }
+  const wahl = h('select', {}, vorlagen.map((v) => h('option', { value: v.id }, v.titel)));
+  const titel = h('input', { placeholder: 'Titel' });
+  const d = h('dialog', {}, h('form', { method: 'dialog', class: 'spalte' }, h('strong', {}, 'Notiz aus Vorlage'), wahl, titel, h('div', { class: 'zeile' }, h('span', { class: 'wachsen' }), h('button', { value: '' }, 'Abbrechen'), h('button', { class: 'primaer', value: 'ok' }, 'Anlegen'))));
+  document.body.append(d);
+  d.addEventListener('close', async () => { if (d.returnValue === 'ok' && titel.value) { const n = await api('/api/vorlage', { methode: 'POST', koerper: { vorlage: wahl.value, titel: titel.value } }).catch(fehler); if (n) { await notizenLaden(); oeffneNotiz(n.id); } } d.remove(); });
+  d.showModal();
+});
+// Bilder einfügen: hochladen als Anhang, Link einsetzen
+$('#notiz-editor').addEventListener('paste', async (e) => {
+  const dateien = [...(e.clipboardData?.files || [])];
+  if (!dateien.length) return;
+  e.preventDefault();
+  for (const f of dateien) {
+    const name = f.name && f.name !== 'image.png' ? f.name : `Bild ${new Date().toISOString().replace(/[:.]/g, '-')}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`;
+    const r = await api(`/api/anhang${qs({ name })}`, { methode: 'POST', roh: await f.arrayBuffer(), typ: f.type }).catch(fehler);
+    if (r) notiz.editor.einfuegen(`${r.link}\n`);
+  }
+});
+addEventListener('beforeunload', (e) => { if (notiz.geaendert) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------- Graph ⌘4 (nur lesend) ----------
+const graph = { daten: null, layout: null, kamera: null, auswahl: null, hover: null };
+function graphGroesse() { const c = $('#graph-canvas'); const r = c.getBoundingClientRect(); const dpr = devicePixelRatio || 1; if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); } return { r, dpr }; }
+laden.graph = async () => {
+  const d = await api(`/api/graph${qs({ projekt: zustand.projekt, tags: $('#graph-tags').checked ? 1 : '', platzhalter: $('#graph-platzhalter').checked ? 1 : 0, anhaenge: $('#graph-anhaenge').checked ? 1 : '' })}`);
+  graph.daten = d;
+  const cluster = gruppenAlsCluster(d.gruppen, d.knoten);
+  graph.layout = kosmosLayout(d.knoten, d.kanten, { cluster, schritte: d.knoten.length > 3000 ? 15 : 60 });
+  const { r } = graphGroesse();
+  graph.kamera = kameraFuer(rahmen(graph.layout.lage), r.width, r.height);
+  $('#graph-info').textContent = `${d.knoten.filter((k) => k.art === 'notiz').length} Notizen, ${d.kanten.length} Kanten${cluster ? '' : ' · Gruppen: Notbehelf (Louvain)'}`;
+  graphZeichnen();
+};
+function graphZeichnen() {
+  if (!graph.daten || zustand.ansicht !== 'graph') return;
+  const { r, dpr } = graphGroesse();
+  const ctx = $('#graph-canvas').getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  zeichneGraph(ctx, { knoten: graph.daten.knoten, kanten: graph.daten.kanten, lage: graph.layout.lage, cluster: graph.layout.cluster, zentren: graph.layout.zentren, kamera: graph.kamera, breite: r.width, hoehe: r.height, dunkel: zustand.dunkel, auswahl: graph.auswahl, hover: graph.hover, suche: $('#graph-suche').value });
+}
+themaBeobachter.push(() => graphZeichnen());
+(() => {
+  const c = $('#graph-canvas');
+  let ziehen = null;
+  const punkt = (e) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  c.addEventListener('pointerdown', (e) => { ziehen = { p: punkt(e), k: { ...graph.kamera }, bewegt: false }; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', (e) => {
+    if (!graph.daten) return;
+    const p = punkt(e);
+    if (ziehen) { const dx = p.x - ziehen.p.x, dy = p.y - ziehen.p.y; if (Math.abs(dx) + Math.abs(dy) > 3) ziehen.bewegt = true; graph.kamera = { ...ziehen.k, x: ziehen.k.x - dx / graph.kamera.skala, y: ziehen.k.y - dy / graph.kamera.skala }; graphZeichnen(); return; }
+    const { r } = graphGroesse();
+    const k = trefferBei(p, graph.daten.knoten, graph.layout.lage, graph.kamera, r.width, r.height);
+    const neu = k?.id || null;
+    const t = $('#graph-tooltip');
+    if (k) { t.style.display = 'block'; t.style.left = `${p.x + 12}px`; t.style.top = `${p.y + 12}px`; t.textContent = `${k.titel}${graph.layout.cluster?.get(k.id)?.name ? ` · ${graph.layout.cluster.get(k.id).name}` : ''}`; } else t.style.display = 'none';
+    c.style.cursor = k ? 'pointer' : 'grab';
+    if (neu !== graph.hover) { graph.hover = neu; graphZeichnen(); }
+  });
+  c.addEventListener('pointerup', (e) => {
+    const war = ziehen; ziehen = null;
+    if (war?.bewegt || !graph.daten) return;
+    const { r } = graphGroesse();
+    const k = trefferBei(punkt(e), graph.daten.knoten, graph.layout.lage, graph.kamera, r.width, r.height);
+    if (!k) { graph.auswahl = null; graphZeichnen(); return; }
+    if (graph.auswahl === k.id && k.art === 'notiz') { oeffneNotiz(k.id); return; }
+    if (k.art === 'platzhalter') { oeffneNotiz(k.titel); return; }
+    graph.auswahl = k.id; graphZeichnen();
+  });
+  c.addEventListener('dblclick', (e) => { const { r } = graphGroesse(); const k = graph.daten && trefferBei(punkt(e), graph.daten.knoten, graph.layout.lage, graph.kamera, r.width, r.height); if (k?.art === 'notiz') oeffneNotiz(k.id); });
+  c.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (!graph.kamera) return;
+    const p = punkt(e), { r } = graphGroesse();
+    const vor = bildZuWelt(p, graph.kamera, r.width, r.height);
+    const skala = Math.min(8, Math.max(0.02, graph.kamera.skala * Math.exp(-e.deltaY * 0.0015)));
+    graph.kamera = { skala, x: vor.x - (p.x - r.width / 2) / skala, y: vor.y - (p.y - r.height / 2) / skala };
+    graphZeichnen();
+  }, { passive: false });
+  for (const id of ['#graph-tags', '#graph-platzhalter', '#graph-anhaenge']) $(id).addEventListener('change', () => laden.graph());
+  $('#graph-suche').addEventListener('input', graphZeichnen);
+  $('#graph-alles').addEventListener('click', () => { const { r } = graphGroesse(); graph.kamera = kameraFuer(rahmen(graph.layout.lage), r.width, r.height); graphZeichnen(); });
+})();
+
+// ---------- Canvas ⌘5 ----------
+const cv = { pfad: null, daten: null, kamera: { x: 0, y: 0, skala: 1 }, gewaehlt: null, verbinden: null, geaendert: false };
+laden.canvas = async () => {
+  const liste = await api('/api/canvas');
+  $('#canvas-liste').replaceChildren(...(liste.length ? liste.map((c) => h('li', { class: c.pfad === cv.pfad ? 'aktiv' : '', onclick: () => canvasOeffnen(c.pfad) }, c.pfad.replace(/\.canvas$/, ''))) : [h('li', { class: 'leise' }, 'Noch kein Canvas')]));
+};
+async function canvasOeffnen(pfad) {
+  if (cv.geaendert && !(await bestaetigen('Ungespeicherte Änderungen verwerfen?'))) return;
+  const r = await api(`/api/canvas/datei${qs({ pfad })}`);
+  Object.assign(cv, { pfad: r.pfad, daten: r.daten, gewaehlt: null, verbinden: null, geaendert: false });
+  $('#canvas-titel').textContent = r.pfad;
+  const xs = r.daten.nodes.map((n) => n.x), ys = r.daten.nodes.map((n) => n.y);
+  cv.kamera = { x: xs.length ? -Math.min(...xs) + 40 : 40, y: ys.length ? -Math.min(...ys) + 40 : 40, skala: 1 };
+  canvasZeichnen();
+  laden.canvas();
+  const v = await api(`/api/canvas/versionen${qs({ pfad: r.pfad })}`).catch(() => []);
+  $('#canvas-versionen').replaceChildren(...v.map((x) => h('li', { onclick: async () => { if (await bestaetigen(`Version ${x.nummer} wiederherstellen? Der jetzige Stand bleibt als Version erhalten.`)) { await api('/api/canvas/wiederherstellen', { methode: 'POST', koerper: { pfad: cv.pfad, version: x.id } }); cv.geaendert = false; canvasOeffnen(cv.pfad); } } }, `v${x.nummer} · ${zeitText(x.zeit)} · ${x.knoten ?? '?'} Knoten`, h('span', { class: 'marke' }, x.herkunft))));
+}
+function canvasZeichnen() {
+  const welt = $('#canvas-welt');
+  welt.style.transform = `translate(${cv.kamera.x * cv.kamera.skala}px, ${cv.kamera.y * cv.kamera.skala}px) scale(${cv.kamera.skala})`;
+  for (const k of $$('.cv-knoten', welt)) k.remove();
+  if (!cv.daten) return;
+  const sortiert = [...cv.daten.nodes].sort((a, b) => (a.type === 'group' ? -1 : 0) - (b.type === 'group' ? -1 : 0));
+  for (const n of sortiert) {
+    const el = h('div', { class: `cv-knoten${n.type === 'group' ? ' gruppe' : ''}${cv.gewaehlt === n.id ? ' gewaehlt' : ''}`, style: `left:${n.x}px;top:${n.y}px;width:${n.width}px;height:${n.height}px;${n.color && /^#/.test(n.color) ? `border-color:${n.color}` : ''}`, 'data-id': n.id });
+    if (n.type === 'text') { const md = h('div', { class: 'md' }); zeigeMarkdown(md, n.text || ''); el.append(md); el.addEventListener('dblclick', async () => { const t = await fragen('Text', n.text); if (t != null) { n.text = t; cv.geaendert = true; canvasZeichnen(); } }); }
+    else if (n.type === 'file') { el.append(h('div', { class: 'klein leise' }, n.file), h('div', { class: 'md' })); el.addEventListener('dblclick', () => oeffneNotiz(n.file.replace(/\.md$/, ''))); api(`/api/notiz${qs({ ref: n.file })}`).then((x) => zeigeMarkdown(el.lastChild, x.koerper.slice(0, 1500))).catch(() => { el.lastChild.textContent = 'Datei fehlt'; }); }
+    else if (n.type === 'link') el.append(h('a', { href: /^https?:/i.test(n.url) ? n.url : '#', target: '_blank', rel: 'noopener noreferrer' }, n.url));
+    else el.append(h('div', { class: 'cv-titel' }, n.label || 'Gruppe'));
+    el.addEventListener('pointerdown', (e) => canvasZiehen(e, n));
+    welt.append(el);
+  }
+  const svg = $('#canvas-kanten');
+  const mitte = (n, seite) => ({ top: [n.x + n.width / 2, n.y], bottom: [n.x + n.width / 2, n.y + n.height], left: [n.x, n.y + n.height / 2], right: [n.x + n.width, n.y + n.height / 2] }[seite] || [n.x + n.width / 2, n.y + n.height / 2]);
+  const idx = new Map(cv.daten.nodes.map((n) => [n.id, n]));
+  svg.innerHTML = '<defs><marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>' + cv.daten.edges.map((e) => {
+    const a = idx.get(e.fromNode), b = idx.get(e.toNode);
+    if (!a || !b) return '';
+    const [x1, y1] = mitte(a, e.fromSide), [x2, y2] = mitte(b, e.toSide);
+    return `<g style="color:var(--leise)"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.5" marker-end="url(#pfeil)"/>${e.label ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 4}" fill="currentColor" font-size="12" text-anchor="middle">${esc(e.label)}</text>` : ''}</g>`;
+  }).join('');
+}
+function canvasZiehen(e, n) {
+  e.stopPropagation();
+  if (cv.verbinden) {
+    if (cv.verbinden === true) { cv.verbinden = n.id; melde('Jetzt das Ziel anklicken'); return; }
+    if (cv.verbinden !== n.id) { cv.daten.edges.push({ id: Math.random().toString(16).slice(2, 18), fromNode: cv.verbinden, toNode: n.id }); cv.geaendert = true; }
+    cv.verbinden = null; canvasZeichnen(); return;
+  }
+  cv.gewaehlt = n.id;
+  const start = { x: e.clientX, y: e.clientY, nx: n.x, ny: n.y };
+  const kinder = n.type === 'group' ? cv.daten.nodes.filter((k) => k !== n && k.x >= n.x && k.y >= n.y && k.x + k.width <= n.x + n.width && k.y + k.height <= n.y + n.height).map((k) => ({ k, x: k.x, y: k.y })) : [];
+  const bewegen = (ev) => {
+    const dx = (ev.clientX - start.x) / cv.kamera.skala, dy = (ev.clientY - start.y) / cv.kamera.skala;
+    n.x = Math.round(start.nx + dx); n.y = Math.round(start.ny + dy);
+    for (const c of kinder) { c.k.x = Math.round(c.x + dx); c.k.y = Math.round(c.y + dy); }
+    cv.geaendert = true; canvasZeichnen();
+  };
+  const ende = () => { removeEventListener('pointermove', bewegen); removeEventListener('pointerup', ende); canvasZeichnen(); };
+  addEventListener('pointermove', bewegen); addEventListener('pointerup', ende);
+}
+(() => {
+  const f = $('#canvas-flaeche');
+  f.addEventListener('pointerdown', (e) => {
+    if (e.target !== f && e.target.id !== 'canvas-welt') return;
+    cv.gewaehlt = null;
+    const start = { x: e.clientX, y: e.clientY, k: { ...cv.kamera } };
+    const bewegen = (ev) => { cv.kamera = { ...start.k, x: start.k.x + (ev.clientX - start.x) / cv.kamera.skala, y: start.k.y + (ev.clientY - start.y) / cv.kamera.skala }; canvasZeichnen(); };
+    const ende = () => { removeEventListener('pointermove', bewegen); removeEventListener('pointerup', ende); };
+    addEventListener('pointermove', bewegen); addEventListener('pointerup', ende);
+  });
+  f.addEventListener('wheel', (e) => { e.preventDefault(); const r = f.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top; const alt = cv.kamera.skala; const skala = Math.min(3, Math.max(0.15, alt * Math.exp(-e.deltaY * 0.0015))); cv.kamera = { skala, x: cv.kamera.x + mx / skala - mx / alt, y: cv.kamera.y + my / skala - my / alt }; canvasZeichnen(); }, { passive: false });
+  const mitteWelt = () => { const r = f.getBoundingClientRect(); return { x: Math.round(r.width / 2 / cv.kamera.skala - cv.kamera.x - 130), y: Math.round(r.height / 2 / cv.kamera.skala - cv.kamera.y - 40) }; };
+  const neuerKnoten = (k) => { if (!cv.daten) { melde('Erst ein Canvas öffnen'); return; } cv.daten.nodes.push({ id: Math.random().toString(16).slice(2, 18), width: 260, height: 100, ...mitteWelt(), ...k }); cv.geaendert = true; canvasZeichnen(); };
+  $('#canvas-text').addEventListener('click', async () => { const t = await fragen('Text (Markdown)'); if (t) neuerKnoten({ type: 'text', text: t }); });
+  $('#canvas-notiz').addEventListener('click', async () => { const t = await fragen('Notiz (Titel oder Pfad)'); if (!t) return; const n = zustand.notizIndex.get(t.toLowerCase()) || (await api(`/api/notiz${qs({ ref: t })}`).catch(() => null)); if (!n) { melde('Notiz nicht gefunden', 'fehler'); return; } neuerKnoten({ type: 'file', file: n.pfad, width: 320, height: 200 }); });
+  $('#canvas-link').addEventListener('click', async () => { const u = await fragen('Adresse (https://…)'); if (u) neuerKnoten({ type: 'link', url: u, height: 60 }); });
+  $('#canvas-verbinden').addEventListener('click', () => { cv.verbinden = true; melde('Start-Knoten anklicken'); });
+  $('#canvas-entfernen').addEventListener('click', () => { if (!cv.gewaehlt) return; cv.daten.nodes = cv.daten.nodes.filter((n) => n.id !== cv.gewaehlt); cv.daten.edges = cv.daten.edges.filter((e) => e.fromNode !== cv.gewaehlt && e.toNode !== cv.gewaehlt); cv.gewaehlt = null; cv.geaendert = true; canvasZeichnen(); });
+  $('#canvas-speichern').addEventListener('click', async () => { if (!cv.pfad) return; await api('/api/canvas/datei', { methode: 'PUT', koerper: { pfad: cv.pfad, daten: cv.daten } }); cv.geaendert = false; melde('Canvas gespeichert'); canvasOeffnen(cv.pfad); });
+  $('#canvas-neu').addEventListener('click', async () => { const p = await fragen('Name des Canvas'); if (!p) return; const r = await api('/api/canvas', { methode: 'POST', koerper: { pfad: p } }).catch(fehler); if (r) canvasOeffnen(r.pfad); });
+  $('#canvas-ki').addEventListener('click', async () => { const t = await fragen('Thema für das KI-Canvas'); if (!t) return; const r = await api('/api/pflege/canvas', { methode: 'POST', koerper: { thema: t } }).catch(fehler); if (r) canvasOeffnen(r.pfad); });
+})();
+
+// ---------- Ansichten ⌘6 ----------
+const ansicht = { pfad: null };
+laden.ansichten = async () => {
+  const liste = await api('/api/ansichten');
+  $('#ansichten-liste').replaceChildren(...(liste.length ? liste.map((b) => h('li', { class: b.pfad === ansicht.pfad ? 'aktiv' : '', onclick: () => ansichtOeffnen(b.pfad) }, b.pfad.replace(/\.base$/, ''))) : [h('li', { class: 'leise' }, 'Noch keine Ansicht (.base)')]));
+};
+async function ansichtOeffnen(pfad, name) {
+  const r = await api(`/api/ansicht${qs({ pfad, ansicht: name })}`);
+  ansicht.pfad = pfad;
+  $('#ansicht-titel').textContent = pfad;
+  $('#ansicht-wahl').replaceChildren(...r.ansichten.map((n) => h('option', { value: n, selected: n === r.ansicht.name }, n)));
+  $('#ansicht-fehler').textContent = r.fehler.join(' · ');
+  const wert = (v) => (v == null ? '' : Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : typeof v === 'boolean' ? (v ? '✓' : '') : String(v));
+  $('#ansicht-tabelle').replaceChildren(h('table', { class: 'tabelle' }, h('thead', {}, h('tr', {}, r.spalten.map((s) => h('th', {}, s.name)))), h('tbody', {}, r.zeilen.map((z) => h('tr', {}, r.spalten.map((s, i) => h('td', {}, i === 0 ? h('a', { href: '#', onclick: (e) => { e.preventDefault(); oeffneNotiz(z.id); } }, wert(z.werte[s.id])) : wert(z.werte[s.id]))))))), h('div', { class: 'klein leise', style: 'margin-top:6px' }, `${r.zeilen.length} Zeilen`));
+  laden.ansichten();
+}
+$('#ansicht-wahl').addEventListener('change', (e) => ansichtOeffnen(ansicht.pfad, e.target.value));
+$('#ansicht-bearbeiten').addEventListener('click', async () => { if (!ansicht.pfad) return; const r = await api(`/api/ansicht/text${qs({ pfad: ansicht.pfad })}`); $('#ansicht-text').value = r.text; $('#ansicht-yaml').classList.toggle('versteckt'); });
+$('#ansicht-yaml-speichern').addEventListener('click', async () => { await api('/api/ansicht', { methode: 'PUT', koerper: { pfad: ansicht.pfad, text: $('#ansicht-text').value } }).catch(fehler); $('#ansicht-yaml').classList.add('versteckt'); ansichtOeffnen(ansicht.pfad); });
+$('#ansicht-neu').addEventListener('click', async () => { const p = await fragen('Name der neuen Ansicht'); if (!p) return; const r = await api('/api/ansicht', { methode: 'POST', koerper: { pfad: p } }).catch(fehler); if (r) ansichtOeffnen(r.pfad); });
+
+// ---------- Agenten ⌘8 ----------
+laden.agenten = async () => {
+  const [agenten, nutzung, rollen] = await Promise.all([api('/api/agenten'), api('/api/nutzung'), api('/api/rollen')]);
+  const nutz = new Map(nutzung.nutzung.map((n) => [n.agent, n]));
+  $('#agenten-inhalt').replaceChildren(
+    h('h2', {}, 'Agenten'),
+    h('table', { class: 'tabelle' }, h('thead', {}, h('tr', {}, ['Agent', 'Typ', 'Zustand', `Nutzung (${nutzung.stunden} h)`, 'Stärken', ''].map((t) => h('th', {}, t)))),
+      h('tbody', {}, agenten.map((a) => h('tr', {},
+        h('td', {}, h('strong', {}, a.name), h('div', { class: 'klein leise' }, a.beschreibung || '')),
+        h('td', {}, a.typ),
+        h('td', {}, a.aktiv === false ? h('span', { class: 'marke' }, 'aus') : a.sperre ? h('span', { class: 'marke warn', title: a.sperre.grund || '' }, `gesperrt bis ${zeitText(a.sperre.bis)}`) : a.verfuegbar ? h('span', { class: 'marke gut' }, 'bereit') : h('span', { class: 'marke schlecht' }, 'fehlt')),
+        h('td', {}, nutz.get(a.name) ? `${nutz.get(a.name).aufrufe} Aufrufe, ${nutz.get(a.name).erfolge || 0} ok` : '–'),
+        h('td', { class: 'klein' }, (a.staerken || []).join(', ')),
+        h('td', {}, a.sperre ? h('button', { class: 'klein', onclick: async () => { await api(`/api/agenten/${encodeURIComponent(a.name)}/entsperren`, { methode: 'POST' }); laden.agenten(); } }, 'Entsperren') : null))))),
+    h('h2', {}, 'Rollen'),
+    h('table', { class: 'tabelle' }, h('tbody', {}, rollen.map((r) => h('tr', {}, h('td', {}, h('strong', {}, r.name)), h('td', {}, r.agent), h('td', { class: 'klein' }, r.anweisung))))),
+    h('p', { class: 'klein leise' }, 'Anmelden bei den CLIs macht der Mensch selbst (claude, CODEX_HOME=… codex login, agy). Rollen und Agenten ändern sich in den Einstellungen.'),
+  );
+};
+
+// ---------- Einstellungen ⌘, ----------
+laden.einstellungen = async () => {
+  const [k, status, org] = await Promise.all([api('/api/konfiguration'), api('/api/status'), api('/api/organisation')]);
+  const ta = h('textarea', { rows: 18, spellcheck: 'false', style: 'font-family:ui-monospace,monospace' }, JSON.stringify(k.eigene, null, 2));
+  const orgFeld = (name, wert) => h('label', { class: 'spalte klein' }, name, h('input', { 'data-feld': name, value: wert ?? '' }));
+  const orgBox = h('div', { class: 'zeile' }, orgFeld('tagesOrdner', org.tagesOrdner), orgFeld('tagesFormat', org.tagesFormat), orgFeld('tagesVorlage', org.tagesVorlage), orgFeld('vorlagenOrdner', org.vorlagenOrdner));
+  $('#einstellungen-inhalt').replaceChildren(
+    h('h2', {}, 'Zustand'),
+    h('div', { class: 'karte klein spalte' },
+      h('div', {}, `Myzel ${status.version} · Rolle ${status.rolle} · Vault ${status.vault}`),
+      h('div', {}, `${status.statistik.gesamt ?? ''} Einträge · ${status.notizen?.notizen ?? 0} Notizen · Vektoren ${status.vektor.vektoren}/${status.vektor.eintraege} (${status.vektor.modell}${status.vektor.lokal ? ', lokal' : ''})`),
+      h('div', {}, `Lokales Modell: ${status.ki.verfuegbar ? `bereit (${status.ki.modell})` : 'nicht erreichbar'}${status.vektor.ersatzFuer ? ` · ${status.vektor.ersatzFuer} fehlt, Trigramm-Vektoren als Ersatz` : ''}`),
+      status.meldungen?.length ? h('div', { style: 'color:var(--warn)' }, status.meldungen.join(' · ')) : null),
+    h('h2', {}, 'Tagesnotizen und Vorlagen'),
+    orgBox,
+    h('div', { class: 'zeile', style: 'margin-top:8px' }, h('button', { class: 'klein', onclick: async () => { const neu = Object.fromEntries($$('[data-feld]', orgBox).map((i) => [i.dataset.feld, i.value || null])); await api('/api/organisation', { methode: 'PUT', koerper: neu }); melde('Gespeichert'); } }, 'Speichern'), h('button', { class: 'klein', onclick: async () => { await api('/api/organisation/obsidian', { methode: 'POST' }); laden.einstellungen(); } }, 'Aus Obsidian übernehmen')),
+    h('h2', {}, 'Eigene Konfiguration (config.json)'),
+    h('p', { class: 'klein leise' }, 'Nur Abweichungen vom Standard. null entfernt einen Agenten oder eine Rolle. Nach dem Speichern startet Myzel neu.'),
+    ta,
+    h('div', { class: 'zeile', style: 'margin-top:8px' }, h('button', { class: 'primaer', onclick: async () => { let eigene; try { eigene = JSON.parse(ta.value); } catch (e) { fehler(new Error(`Kein gültiges JSON: ${e.message}`)); return; } await api('/api/konfiguration', { methode: 'PUT', koerper: { eigene } }); melde('Gespeichert, Myzel neu gestartet'); zustand.geladen.clear(); } }, 'Speichern und neu starten')),
+    h('details', {}, h('summary', { class: 'klein leise' }, 'Wirksame Konfiguration'), h('pre', {}, JSON.stringify(k.wirksam, null, 2))),
+  );
+};
+
+/*__ORGANISATION_UI__*/
+/*__GEDAECHTNIS_UI__*/
+/*__PFLEGE_UI__*/
+/*__ERWEITERUNG_UI__*/
+
+laden.gedaechtnis = (erstmals) => gedaechtnisAnsicht(ui, erstmals, { oeffneNotiz, netzTafelOeffnen: (id) => { wechsle('netz'); netzTafelOeffnen(id); } });
+laden.pflege = (erstmals) => pflegeAnsicht(ui, erstmals, { oeffneNotiz, canvasOeffnen: (p) => { wechsle('canvas'); canvasOeffnen(p); } });
+laden.erweiterungen = (erstmals) => erweiterungAnsicht(ui, erstmals);
+organisationEinrichten(ui, { oeffneNotiz, notizenLaden });
+
+// ---------- Start ----------
+addEventListener('hashchange', () => { const n = location.hash.slice(1); if (n && n !== zustand.ansicht) wechsle(n); });
+projekteLaden().catch(fehler);
+wechsle((location.hash || '#netz').slice(1) || 'netz');
+</script>
+</body>
+</html>

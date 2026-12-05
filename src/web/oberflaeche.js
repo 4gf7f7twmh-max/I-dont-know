@@ -15,6 +15,7 @@ export const PLATZHALTER = {
   '/*__UNIVERSUM_GL__*/': 'universum-gl.js',
   '/*__ORGANISATION_UI__*/': 'oberflaeche-organisation.js',
   '/*__GEDAECHTNIS_UI__*/': 'oberflaeche-gedaechtnis.js',
+  '/*__PFLEGE_UI__*/': 'oberflaeche-pflege.js',
   '/*__ERWEITERUNG_UI__*/': 'oberflaeche-erweiterung.js',
   '/*__EDITOR__*/': 'editor-bundle.js',
 };
