@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 319 Funktionen dazugekommen (112, 49, 36, 39, 29, 27 und 27 in sieben Erweiterungsrunden), Sediment hat damit insgesamt 393. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 346 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27 und 27 in acht Erweiterungsrunden), Sediment hat damit insgesamt 420. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -458,6 +458,51 @@ Lokale Befehle
 
 Bedienung
 319. Tastenkürzel g b, g l, g c für Tafel, Lernkarten und Kalender, dazu Einträge in der Befehlspalette
+
+## Achte Erweiterungsrunde (27)
+
+Import
+320. Readwise (CSV), eine Notiz je Buch mit allen Markierungen und eigenen Anmerkungen
+321. Anki-Textexport (Tab-getrennt), wird zu einer Notiz mit Lernkarten-Zeilen
+322. Notion-Export: Kennungen aus Dateinamen entfernt, Links zwischen Seiten werden [[Verweise]]
+323. Obsidian Canvas (.canvas): Textkarten, Dateien, Links und Verbindungen
+324. Simplenote (notes.json)
+325. Jupyter-Notebooks (.ipynb): Markdown als Text, Code als Codeblock
+
+Gewohnheiten (im Kalender)
+326. Gewohnheit anlegen
+327. Abhaken im 30-Tage-Raster, auch rückwirkend
+328. Aktuelle Serie und Zahl der Tage in den letzten 30
+329. Gewohnheit löschen
+
+Einträge
+330. Notiz an den Überschriften „##“ in einzelne Notizen aufteilen, das Original wird Inhaltsverzeichnis
+331. Markierten Text als eigene Notiz auslagern, an seiner Stelle steht ein [[Verweis]]
+332. Lesemodus im Vollbild mit Serifenschrift, Schriftgröße und Lesefortschritt
+333. Eintrag oder markierten Text als Bild (PNG) in Schwarz und Gold
+
+Schreiben
+334. Variablen in Vorlagen: {datum} {wochentag} {uhrzeit} {kw} {monat} {jahr} {gestern} {morgen}
+335. Schreibmaschinenmodus: die aktuelle Zeile bleibt in der Mitte
+336. Fokusdauer wählbar (15 bis 90 Minuten)
+
+Lernkarten
+337. Lernstatistik: heute und insgesamt, Anteil gewusster Karten
+338. Export für Anki (Tab-getrennt mit Schlagwort je Notiz)
+339. Fällige Lernkarten in der täglichen Benachrichtigung
+
+Statistik
+340. Die längsten Schreibpausen mit Datum
+341. Wortschatz: Zahl verschiedener Wörter und neue Wörter je Monat
+
+KI-Werkzeuge (jetzt 39)
+342. gewohnheiten
+343. gewohnheit_abhaken
+344. aufteilen
+
+Lokale Befehle
+345. „Gewohnheiten“
+346. „Hake Laufen ab“
 
 ## Schon vorher vorhanden (74)
 

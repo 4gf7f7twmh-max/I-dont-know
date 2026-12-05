@@ -22,7 +22,7 @@
       const t = dv.getUint16(p + 12, true), d = dv.getUint16(p + 14, true);
       const name = dec.decode(buf.subarray(p + 46, p + 46 + nlen));
       p += 46 + nlen + xlen + clen;
-      if (name.endsWith('/') || !/\.(json|jsonl|js|md|markdown|txt|enex|opml|csv|ics|html?)$/i.test(name) || /(^|\/)(__MACOSX|\.)/.test(name)) continue;
+      if (name.endsWith('/') || !/\.(json|jsonl|js|md|markdown|txt|enex|opml|csv|ics|canvas|ipynb|html?)$/i.test(name) || /(^|\/)(__MACOSX|\.)/.test(name)) continue;
       const lh = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
       const raw = buf.subarray(lh, lh + csize);
       let data;
@@ -206,8 +206,9 @@
     const reviews = S.dueReviews ? S.dueReviews().length : 0;
     const d0 = new Date(); d0.setHours(23, 59, 59, 999);
     const tasks = S.tasksOf ? S.idx.active.flatMap(e => S.tasksOf(e)).filter(t => !t.done && t.due != null && t.due <= d0.getTime()).length : 0;
-    if (!reviews && !tasks) return;
-    new Notification('Sediment', { body: [tasks ? `${tasks} Aufgaben fällig` : '', reviews ? `${reviews} zur Wiedervorlage` : ''].filter(Boolean).join(', ') });
+    const cards = S.dueCards ? S.dueCards().length : 0;
+    if (!reviews && !tasks && !cards) return;
+    new Notification('Sediment', { body: [tasks ? `${tasks} Aufgaben fällig` : '', reviews ? `${reviews} zur Wiedervorlage` : '', cards ? `${cards} Lernkarten` : ''].filter(Boolean).join(', ') });
     S.setSetting('lastNotify', k);
   }
   S.actions['notify-on'] = async () => {

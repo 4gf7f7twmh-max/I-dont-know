@@ -205,6 +205,39 @@
     });
     return out;
   }
+  /** Readwise-Export (CSV mit Highlight und Book Title): eine Notiz je Buch mit allen Markierungen */
+  function fromReadwise(rows) {
+    const h = rows[0].map(x => x.trim().toLowerCase()), col = (n) => h.indexOf(n);
+    const hi = col('highlight'), bi = col('book title'), ai = col('book author'), ni = col('note'), di = col('highlighted at');
+    const books = new Map();
+    rows.slice(1).filter(r => (r[hi] || '').trim()).forEach(r => { const k = r[bi] || 'Ohne Titel'; if (!books.has(k)) books.set(k, { au: r[ai] || '', hs: [] }); books.get(k).hs.push({ t: r[hi].trim(), n: (r[ni] || '').trim(), d: Date.parse(r[di]) || 0 }); });
+    return [...books].map(([b, x]) => ({ text: `# ${b}${x.au ? '\nvon ' + x.au : ''}\n\n${x.hs.map(y => `> ${y.t.replace(/\n/g, '\n> ')}${y.n ? '\n\n' + y.n : ''}`).join('\n\n')}\n\n#readwise`, created: Math.min(...x.hs.map(y => y.d || Date.now())), key: 'rw:' + b + ':' + x.hs.length }));
+  }
+  /** Anki-Export als Text (Vorderseite<Tab>Rückseite): wird zu einer Notiz mit Lernkarten-Zeilen */
+  function fromAnki(text, name) {
+    const ls = text.split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#'));
+    const cards = ls.map(l => l.split('\t')).filter(c => c.length >= 2 && c[0].trim() && c[1].trim()).map(c => `${stripHtml(c[0]).replace(/\s+/g, ' ').trim()} :: ${stripHtml(c[1]).replace(/\s+/g, ' ').trim()}`);
+    return cards.length ? [{ text: `# Anki: ${name}\n${cards.join('\n')}\n\n#lernkarten`, created: Date.now(), key: 'anki:' + name + ':' + cards.length }] : [];
+  }
+  const isAnki = (t) => { const ls = t.split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')); return /^#separator:tab/im.test(t) || (ls.length >= 2 && ls.filter(l => /^[^\t]+\t[^\t]+/.test(l)).length / ls.length >= 0.8); };
+  /** Simplenote (notes.json mit activeNotes) */
+  const fromSimplenote = (data) => (data.activeNotes || []).filter(n => n.content && n.content.trim()).map(n => { const first = n.content.trim().split('\n')[0]; return { text: `${/^#/.test(first) ? '' : '# ' + first.slice(0, 80) + '\n'}${n.content.trim()}${(n.tags || []).length ? '\n\n' + n.tags.map(t => '#' + String(t).toLowerCase().replace(/\s+/g, '-')).join(' ') : ''}`, created: Date.parse(n.creationDate) || Date.now(), key: 'sn:' + (n.id || first) }; });
+  /** Obsidian Canvas (.canvas): Textkarten, Links und Dateien einer Leinwand als eine Notiz */
+  function fromCanvas(data, name) {
+    const ns = (data.nodes || []).slice().sort((a, b) => (a.y - b.y) || (a.x - b.x));
+    const label = (n) => n.type === 'text' ? n.text.split('\n')[0].replace(/^#+\s*/, '').slice(0, 60) : n.type === 'file' ? n.file : n.url || n.label || n.id;
+    const byId = new Map(ns.map(n => [n.id, n]));
+    const parts = ns.map(n => n.type === 'text' ? n.text.trim() : n.type === 'file' ? `[[${String(n.file).replace(/\.md$/, '').split('/').pop()}]]` : n.type === 'link' ? n.url : n.type === 'group' ? `## ${n.label || 'Gruppe'}` : '').filter(Boolean);
+    const edges = (data.edges || []).map(e => byId.has(e.fromNode) && byId.has(e.toNode) ? `- ${label(byId.get(e.fromNode))} → ${label(byId.get(e.toNode))}${e.label ? ' (' + e.label + ')' : ''}` : '').filter(Boolean);
+    return { text: `# Canvas: ${name}\n${parts.join('\n\n')}${edges.length ? '\n\n## Verbindungen\n' + edges.join('\n') : ''}`, created: Date.now(), key: 'canvas:' + name + ':' + ns.length };
+  }
+  /** Jupyter-Notebook (.ipynb): Markdown-Zellen als Text, Code-Zellen als Codeblock */
+  function fromNotebook(data, name) {
+    const lang = (data.metadata && data.metadata.kernelspec && data.metadata.kernelspec.language) || (data.metadata && data.metadata.language_info && data.metadata.language_info.name) || '';
+    const src = (c) => Array.isArray(c.source) ? c.source.join('') : String(c.source || '');
+    const body = (data.cells || []).map(c => c.cell_type === 'markdown' ? src(c).trim() : c.cell_type === 'code' && src(c).trim() ? '```' + lang + '\n' + src(c).trim() + '\n```' : '').filter(Boolean).join('\n\n');
+    return { text: `${/^#\s/.test(body) ? '' : '# ' + name + '\n'}${body}`, created: Date.now(), key: 'nb:' + name + ':' + body.length };
+  }
   /** Codex-CLI-Sitzungen (~/.codex/sessions/…/rollout-*.jsonl): neueres Format mit payload, älteres direkt. */
   function fromCodex(lines, fileName) {
     let id = null, cwd = null, start = null;
@@ -283,6 +316,7 @@
           (isCodex(name, lines) ? fromCodex(lines, name) : fromClaudeCode(lines, name)).forEach(addChat);
         } else if (/\.json$/i.test(name)) {
           const data = JSON.parse(await f.text());
+          if (data && Array.isArray(data.activeNotes)) { fromSimplenote(data).forEach(n => addNote(n, 'Simplenote')); continue; }
           if (data && data.orderedItems) { fromMastodon(data).forEach(n => addNote(n, 'Mastodon')); continue; }
           if (data && (data.chats || (data.messages && data.type && data.id))) { fromTelegram(data).forEach(addChat); continue; }
           if (data && !Array.isArray(data) && (data.textContent !== undefined || data.listContent) && (data.userEditedTimestampUsec || data.createdTimestampUsec)) { addNote(fromKeep(data, name), 'Google Keep'); continue; }
@@ -305,8 +339,12 @@
         } else if (/\.enex$/i.test(name)) { fromEnex(await f.text()).forEach(n => addNote(n, 'Evernote'));
         } else if (/\.opml$/i.test(name)) { fromOpml(await f.text()).forEach(n => addNote(n, 'OPML'));
         } else if (/\.csv$/i.test(name)) {
-          const r = fromCsv(await f.text());
+          const txt = await f.text(), rows = parseCsv(txt.replace(/^\ufeff/, ''));
+          if (rows.length > 1 && rows[0].some(x => /^highlight$/i.test(x.trim())) && rows[0].some(x => /^book title$/i.test(x.trim()))) { fromReadwise(rows).forEach(n => addNote(n, 'Readwise')); continue; }
+          const r = fromCsv(txt);
           if (!r) log.errors.push(`${name}: keine Spalte „text“, „inhalt“ oder „notiz“ gefunden`); else r.forEach(n => addNote(n, 'CSV'));
+        } else if (/\.canvas$/i.test(name)) { addNote(fromCanvas(JSON.parse(await f.text()), f.name.replace(/\.canvas$/i, '')), 'Canvas');
+        } else if (/\.ipynb$/i.test(name)) { addNote(fromNotebook(JSON.parse(await f.text()), f.name.replace(/\.ipynb$/i, '')), 'Jupyter');
         } else if (/\.ics$/i.test(name)) { fromIcs(await f.text()).forEach(n => addNote(n, 'Kalender'));
         } else if (/\.html?$/i.test(name) && /NETSCAPE-Bookmark-file/i.test(await f.slice(0, 400).text())) { fromBookmarks(await f.text()).forEach(n => addNote(n, 'Lesezeichen'));
         } else if (/\.html?$/i.test(name)) {
@@ -318,11 +356,15 @@
           if (fileKeys.has(key)) { log.skipped++; continue; }
           fileKeys.add(key);
           let text = (await f.text()).replace(/^---\n[\s\S]*?\n---\n/, '');
-          const base = f.name.replace(/\.\w+$/, '');
+          if (/\.txt$/i.test(name) && isAnki(text)) { fileKeys.delete(key); fromAnki(text, f.name.replace(/\.txt$/i, '')).forEach(n => addNote(n, 'Anki')); continue; }
+          // Notion hängt eine 32-stellige Kennung an Dateinamen und Links: weg damit, Links zwischen Seiten werden [[Verweise]]
+          const notion = /\s[0-9a-f]{32}\.md$/i.test(f.name);
+          const base = f.name.replace(/\.\w+$/, '').replace(/\s[0-9a-f]{32}$/i, '');
+          if (notion) { text = text.replace(/\[([^\]]+)\]\((?!https?:)[^)]*?%20[0-9a-f]{32}\.md\)/gi, '[[$1]]'); }
           if (!/^\s*#/.test(text)) text = `# ${base}\n${text}`;
           if (!text.trim()) continue;
           fresh.push(S.makeEntry({ text: text.trim(), created: f.lastModified, source: 'datei', file: key }));
-          log.added++; note('Datei');
+          log.added++; note(notion ? 'Notion' : 'Datei');
         }
       } catch (err) { log.errors.push(`${name}: ${err.message}`); }
     }

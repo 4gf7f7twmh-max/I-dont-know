@@ -676,3 +676,28 @@ nav.outline .jump:hover { color: var(--gold); }
 .srctx ins { color: var(--gold); text-decoration: none; }
 @media (max-width: 700px) { .cday { height: 54px; padding: 4px; } .cday .cn { right: 4px; bottom: 4px; min-width: 18px; height: 18px; font-size: 10px; } }
 .cday .cm i { display: block; flex: 0 0 7px; max-width: 7px; padding: 0; }
+
+/* Runde 8: Gewohnheiten, Lesemodus, Schreibmaschine, Statistik */
+.habit { margin: 10px 0 16px; max-width: 900px; }
+.hhead { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; font-size: 14px; }
+.hhead b { font-weight: 500; }
+.hhead .muted { font-size: 12px; }
+.hgrid { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; }
+.hd { height: 22px; border: 1px solid var(--hair); background: var(--panel); border-radius: 3px; cursor: pointer; padding: 0; }
+.hd.on { background: var(--gold-grad, var(--gold)); border-color: var(--gold); }
+.hd.now { outline: 1px solid var(--silver); outline-offset: 1px; }
+#habitNew { flex: 1; max-width: 420px; }
+#readMode { position: fixed; inset: 0; z-index: 80; background: var(--bg); overflow-y: auto; outline: none; }
+.rm-bar { position: sticky; top: 0; display: flex; gap: 8px; justify-content: flex-end; align-items: center; padding: 12px 24px; background: linear-gradient(var(--bg) 70%, transparent); font-size: 13px; color: var(--muted); }
+.rm-bar span { margin-right: auto; }
+.rm-body { max-width: 680px; margin: 20px auto 120px; padding: 0 24px; font-family: Georgia, 'Times New Roman', serif; font-size: calc(var(--rs, 20) * 1px); line-height: 1.7; }
+.rm-body h1 { font-weight: 400; color: var(--gold); font-size: 2em; line-height: 1.2; }
+.rm-body .rm-ki { color: var(--silver); }
+.rm-prog { position: fixed; left: 0; right: 0; bottom: 0; height: 2px; background: var(--hair); }
+.rm-prog i { display: block; height: 100%; width: 0; background: var(--gold); }
+.writer.tw { padding-bottom: 45vh; }
+[data-act="typewriter"].on { border-color: var(--gold); color: var(--gold); }
+#focusMins { padding: 4px 6px; }
+.spark.vocab { height: 70px; }
+.gaps .frow b { min-width: 80px; color: var(--gold); font-weight: 500; }
+#learnStats { margin-top: 10px; font-size: 13px; }

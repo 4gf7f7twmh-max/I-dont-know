@@ -163,12 +163,16 @@
       <p class="hint">Jede Zeile „Frage :: Antwort“ in einer Notiz ist eine Karte. Bewertest du sie, legt Sediment die nächste Wiederholung fest.</p>
       <div id="learnOut"></div>
       <div id="learnForecast" class="forecast"></div>
+      <p id="learnStats" class="muted center"></p>
+      <div class="row center"><button data-act="anki-export">Für Anki exportieren</button></div>
     </section>
 
     <section class="view pad" id="v-kalender">
       <header class="vhead"><h1 id="calTitle">Kalender</h1><div class="row"><button data-act="cal-prev" title="Vormonat">‹</button><button data-act="cal-today">Heute</button><button data-act="cal-next" title="Nächster Monat">›</button><button data-act="week-review">Wochenrückblick</button></div></header>
       <div id="calGrid" class="calgrid"></div>
       <div id="calDay"></div>
+      <h2 class="sub">Gewohnheiten</h2>
+      <div id="habits"></div>
     </section>
 
     <section class="view pad" id="v-funde">
@@ -190,7 +194,7 @@
         <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst, auch in ZIP-Archiven.</span>
       </div>
       <div class="row">
-        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.ics,.zip" hidden></label>
+        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.ics,.canvas,.ipynb,.zip" hidden></label>
         <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
         <button data-act="demo">Beispieldaten laden</button>
         <button data-act="paste">Aus der Zwischenablage</button>
@@ -400,5 +404,6 @@
 <script src="js/x-secure.js"></script>
 <script src="js/x-learn.js"></script>
 <script src="js/x-plan.js"></script>
+<script src="js/x-daily.js"></script>
 </body>
 </html>

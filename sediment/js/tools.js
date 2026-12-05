@@ -37,6 +37,9 @@ const TOOLS = [
     { name: 'stimmung', description: 'Stimmungsverlauf aus Zeilen wie „Stimmung: 4“ (Skala 1 bis 5): Tageswerte und Durchschnitt.', input_schema: { type: 'object', properties: {} } },
     { name: 'kurzfassung', description: 'Die zentralsten Sätze eines Eintrags, ohne Sprachmodell aus dem Text gezogen.', input_schema: { type: 'object', properties: { id: { type: 'string' }, saetze: { type: 'number' } }, required: ['id'] } },
     { name: 'wochenrueckblick', description: 'Legt eine Notiz mit dem Rückblick auf die letzten sieben Tage an: Einträge, Wörter, Ordner, Themen, erledigte Aufgaben, Stimmung.', input_schema: { type: 'object', properties: {} } },
+    { name: 'gewohnheiten', description: 'Listet die Gewohnheiten mit aktueller Serie, Stand heute und Zahl der Tage in den letzten 30.', input_schema: { type: 'object', properties: {} } },
+    { name: 'gewohnheit_abhaken', description: 'Hakt eine Gewohnheit für heute oder für datum (YYYY-MM-DD) ab. anlegen: true legt sie an, falls es sie nicht gibt.', input_schema: { type: 'object', properties: { name: { type: 'string' }, datum: { type: 'string' }, anlegen: { type: 'boolean' } }, required: ['name'] } },
+    { name: 'aufteilen', description: 'Teilt eine Notiz an ihren Überschriften „## …“ in einzelne Notizen. Die Originalnotiz wird zum Inhaltsverzeichnis mit [[Verweisen]], ihr alter Text bleibt in der Versionsgeschichte.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;

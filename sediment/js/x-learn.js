@@ -70,6 +70,7 @@
         s.reps++; s.ease = Math.max(1.3, s.ease + [0, -0.15, 0, 0.15][g]);
         s.interval = s.reps === 1 ? [0, 1, 1, 3][g] : s.reps === 2 ? [0, 3, 6, 8][g] : Math.round(s.interval * s.ease * [0, 0.8, 1, 1.3][g]);
       }
+      const k = A().dayKey(Date.now()); d.cardLog = d.cardLog || {}; const lg = d.cardLog[k] = d.cardLog[k] || { n: 0, ok: 0 }; lg.n++; if (g >= 2) lg.ok++;
       s.due = g === 0 ? Date.now() : Date.now() + s.interval * 864e5; s.last = Date.now();
       d.cards[c.id] = s;
     });
@@ -79,6 +80,8 @@
     const { esc, num } = A(), all = cards(), due = dueCards();
     const learned = all.filter(c => stateOf(c.id) && stateOf(c.id).reps > 0).length;
     $('#learnMeta').textContent = `${num(all.length)} Karten, ${num(due.length)} fällig, ${num(learned)} gelernt${A().ui.folder ? ' im Ordner ' + S.folderName(A().ui.folder) : ''}`;
+    const lg = S.db.cardLog || {}, td = lg[A().dayKey(Date.now())], tot = Object.values(lg).reduce((a, x) => [a[0] + x.n, a[1] + x.ok], [0, 0]);
+    $('#learnStats').innerHTML = tot[0] ? `Heute ${td ? td.n : 0} wiederholt${td && td.n ? `, ${Math.round(td.ok / td.n * 100)} % gewusst` : ''}. Insgesamt ${num(tot[0])} Wiederholungen an ${Object.keys(lg).length} Tagen, ${Math.round(tot[1] / tot[0] * 100)} % mit „Gut“ oder „Leicht“.` : '';
     const fc = S.cardForecast(); $('#learnForecast').innerHTML = fc.some(x => x[1]) ? `<span class="lbl">Nächste 7 Tage</span>${fc.map(([d, n]) => `<span class="fc"><i style="height:${Math.min(40, n * 6)}px"></i><small>${d}</small><b>${n}</b></span>`).join('')}` : '';
     if (!L.queue.length || !L.queue.every(c => due.some(d => d.id === c.id))) { L.queue = due.slice().sort(() => Math.random() - 0.5); L.shown = false; }
     const c = L.queue[0];
@@ -89,6 +92,11 @@
       <p class="muted">${L.queue.length} in dieser Runde</p></div>`;
   }
   function nextDue() { const ds = cards().map(c => stateOf(c.id)).filter(Boolean).map(s => s.due).filter(t => t > Date.now()); if (!ds.length) return 'bald'; return new Date(Math.min(...ds)).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  S.actions['anki-export'] = () => {
+    const cs = cards(); if (!cs.length) return;
+    const clean = (t) => String(t).replace(/[\t\n]+/g, ' ');
+    A().download(`sediment-lernkarten-${A().dayKey(Date.now())}.txt`, '#separator:tab\n#html:false\n' + cs.map(c => `${clean(c.q)}\t${clean(c.a)}\t${clean(S.titleOf(S.idx.byId.get(c.eid))).replace(/\s+/g, '_')}`).join('\n') + '\n', 'text/plain');
+  };
   S.actions['reveal'] = () => { L.shown = true; viewLernen(); };
   S.actions['grade'] = (el, ds) => { const c = L.queue.shift(); L.shown = false; if (+ds.g === 0) L.queue.push(c); grade(c, +ds.g); };
   document.addEventListener('keydown', (ev) => {
@@ -145,12 +153,13 @@
   }
 
   // ---------- Fokus-Timer ----------
-  const F = { end: 0, timer: null, mins: 25 };
+  const F = { end: 0, timer: null, get mins() { return S.db.settings.focusMins || 25; } };
+  const fLabel = () => `Fokus ${F.mins} min`;
   function fokusTick() {
     const b = $('[data-act="fokus"]'); if (!b) return;
     const left = F.end - Date.now();
     if (left <= 0) {
-      clearInterval(F.timer); F.timer = null; b.textContent = 'Fokus 25 min'; b.classList.remove('on');
+      clearInterval(F.timer); F.timer = null; b.textContent = fLabel(); b.classList.remove('on');
       const k = A().dayKey(Date.now()), log = { ...(S.db.settings.focusLog || {}) }; log[k] = (log[k] || 0) + F.mins; S.setSetting('focusLog', log);
       try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; g.gain.value = 0.08; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4); } catch (_) { /* kein Ton */ }
       if ('Notification' in window && Notification.permission === 'granted') new Notification('Sediment', { body: `${F.mins} Minuten Fokus geschafft.` });
@@ -160,7 +169,7 @@
     b.textContent = `Fokus ${m}:${String(s).padStart(2, '0')}, abbrechen`;
   }
   S.actions['fokus'] = (el) => {
-    if (F.timer) { clearInterval(F.timer); F.timer = null; el.textContent = 'Fokus 25 min'; el.classList.remove('on'); return; }
+    if (F.timer) { clearInterval(F.timer); F.timer = null; el.textContent = fLabel(); el.classList.remove('on'); return; }
     F.end = Date.now() + F.mins * 60000; F.timer = setInterval(fokusTick, 1000); el.classList.add('on'); fokusTick();
   };
   function renderFocusLog() {
@@ -213,7 +222,8 @@
       const sc = S.db.schemas.find(x => x.id === A().ui.board), v = col.dataset.col;
       S.setSchemaValue(sc, id, v === '(ohne)' ? null : v);
     }, true);
-    const wt = $('#wTools'); if (wt) wt.insertAdjacentHTML('beforeend', '<button class="seg-btn" data-act="fokus">Fokus 25 min</button>');
+    const wt = $('#wTools'); if (wt) wt.insertAdjacentHTML('beforeend', `<button class="seg-btn" data-act="fokus">${fLabel()}</button><select id="focusMins" class="seg-btn" title="Dauer des Fokus">${[15, 25, 45, 60, 90].map(m => `<option value="${m}" ${m === F.mins ? 'selected' : ''}>${m} min</option>`).join('')}</select>`);
+    $('#focusMins').addEventListener('change', (ev) => { S.setSetting('focusMins', +ev.target.value); if (!F.timer) $('[data-act="fokus"]').textContent = fLabel(); });
     const w = $('#writer');
     w.insertAdjacentHTML('afterend', '<div id="wSimilar" class="wsimilar"></div><div id="focusLog" class="wcount"></div>');
     let st = null; w.addEventListener('input', () => { clearTimeout(st); st = setTimeout(renderSimilar, 500); });
