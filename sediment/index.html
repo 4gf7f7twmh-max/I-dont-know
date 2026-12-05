@@ -60,7 +60,7 @@
     <div class="fhead"><span>Ordner</span><b id="folderCount">0</b></div>
     <div id="folderList" class="folders"></div>
     <div id="sideExtra" class="folders"></div>
-    <div class="sidefoot"><button class="link" data-act="help">Tastenkürzel</button><button class="link" data-act="random">Zufall</button><button class="link" data-act="daily">Tagesnotiz</button></div>
+    <div class="sidefoot"><button class="link" data-act="help">Tastenkürzel</button><button class="link" data-act="random">Zufall</button><button class="link" data-act="daily">Tagesnotiz</button><button class="link" data-act="quick-note" title="Alt+N">Schnellnotiz</button></div>
   </nav>
 
   <!-- Mitte -->
@@ -164,11 +164,12 @@
       <div id="learnOut"></div>
       <div id="learnForecast" class="forecast"></div>
       <p id="learnStats" class="muted center"></p>
+      <p id="learnSusp" class="muted center"></p>
       <div class="row center"><button data-act="anki-export">Für Anki exportieren</button></div>
     </section>
 
     <section class="view pad" id="v-kalender">
-      <header class="vhead"><h1 id="calTitle">Kalender</h1><div class="row"><button data-act="cal-prev" title="Vormonat">‹</button><button data-act="cal-today">Heute</button><button data-act="cal-next" title="Nächster Monat">›</button><button data-act="week-review">Wochenrückblick</button></div></header>
+      <header class="vhead"><h1 id="calTitle">Kalender</h1><div class="row"><button data-act="cal-prev" title="Zurück">‹</button><button data-act="cal-today">Heute</button><button data-act="cal-next" title="Weiter">›</button><button class="seg-btn" data-act="cal-mode" data-m="monat">Monat</button><button class="seg-btn" data-act="cal-mode" data-m="woche">Woche</button><button data-act="week-review">Wochenrückblick</button></div></header>
       <div id="calGrid" class="calgrid"></div>
       <div id="calDay"></div>
       <h2 class="sub">Gewohnheiten</h2>
@@ -194,7 +195,7 @@
         <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst, auch in ZIP-Archiven.</span>
       </div>
       <div class="row">
-        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.ics,.canvas,.ipynb,.zip" hidden></label>
+        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.ics,.canvas,.ipynb,.srt,.vtt,.eml,.vcf,.zip" hidden></label>
         <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
         <button data-act="demo">Beispieldaten laden</button>
         <button data-act="paste">Aus der Zwischenablage</button>
@@ -229,6 +230,7 @@
           <p class="hint">Eine einzige HTML-Seite mit Inhaltsverzeichnis, lesbar ohne Sediment. Oder ein Ordner als ZIP mit Markdown-Dateien.</p>
           <div class="row wrap"><button data-act="html-export">Als HTML-Seite</button></div>
           <div class="row wrap"><select id="fzSel" class="field"></select><button data-act="folder-zip">Ordner als ZIP</button></div>
+          <div class="row wrap"><button data-act="export-public">JSON ohne private Einträge</button><label><input type="checkbox" id="pubNoArch"> auch ohne Archiv</label><span id="pubMsg" class="muted"></span></div>
         </section>
         <section class="box">
           <h3>Eigene Schlagwörter</h3>
@@ -405,5 +407,6 @@
 <script src="js/x-learn.js"></script>
 <script src="js/x-plan.js"></script>
 <script src="js/x-daily.js"></script>
+<script src="js/x-mark.js"></script>
 </body>
 </html>

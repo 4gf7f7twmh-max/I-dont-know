@@ -238,6 +238,74 @@
     const body = (data.cells || []).map(c => c.cell_type === 'markdown' ? src(c).trim() : c.cell_type === 'code' && src(c).trim() ? '```' + lang + '\n' + src(c).trim() + '\n```' : '').filter(Boolean).join('\n\n');
     return { text: `${/^#\s/.test(body) ? '' : '# ' + name + '\n'}${body}`, created: Date.now(), key: 'nb:' + name + ':' + body.length };
   }
+  /** Pocket-Export (ril_export.html): eine Notiz je Liste (ungelesen, archiviert) */
+  function fromPocket(html) {
+    const out = [];
+    html.replace(/<h1>([^<]*)<\/h1>\s*<ul>([\s\S]*?)<\/ul>/gi, (m, h, ul) => {
+      const items = [...ul.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*time_added="(\d+)"[^>]*(?:tags="([^"]*)")?[^>]*>([\s\S]*?)<\/a>/gi)].map(x => ({ u: x[1], t: +x[2] * 1000, tags: (x[3] || '').split(',').filter(Boolean), title: stripHtml(x[4]) || x[1] }));
+      if (items.length) out.push({ text: `# Pocket: ${stripHtml(h)}\n${items.map(i => `- [${i.title.replace(/[[\]]/g, '')}](${i.u})${i.tags.length ? ' ' + i.tags.map(t => '#' + t.replace(/\s+/g, '-')).join(' ') : ''}`).join('\n')}\n\n#pocket`, created: Math.min(...items.map(i => i.t || Date.now())), key: 'pocket:' + h + ':' + items.length });
+      return m;
+    });
+    return out;
+  }
+  /** Goodreads-Bibliothek (CSV): je Buch eine Notiz mit Bewertung, Lesedatum und Rezension */
+  function fromGoodreads(rows) {
+    const h = rows[0].map(x => x.trim().toLowerCase()), c = (n) => h.indexOf(n);
+    const T = c('title'), Au = c('author'), R = c('my rating'), D = c('date read'), Ad = c('date added'), Rv = c('my review'), Sh = c('exclusive shelf');
+    return rows.slice(1).filter(r => (r[T] || '').trim()).map(r => {
+      const stars = +(r[R] || 0), d = Date.parse((r[D] || r[Ad] || '').replace(/\//g, '-')) || Date.now();
+      const shelf = { read: 'gelesen', 'to-read': 'will ich lesen', 'currently-reading': 'lese ich gerade' }[(r[Sh] || '').trim()] || (r[Sh] || '').trim();
+      return { text: `# ${r[T].trim()}\nvon ${(r[Au] || 'unbekannt').trim()}${stars ? '\nBewertung: ' + '★'.repeat(stars) + '☆'.repeat(5 - stars) : ''}${shelf ? '\nRegal: ' + shelf : ''}${(r[Rv] || '').trim() ? '\n\n' + stripHtml(r[Rv].replace(/<br\s*\/?>/gi, '\n')) : ''}\n\n#buch`, created: d, key: 'gr:' + r[T] + ':' + (r[Au] || '') };
+    });
+  }
+  /** Untertitel und Transkripte (.srt, .vtt): Zeitstempel weg, Text zu Absätzen */
+  function fromSubtitles(text, name) {
+    const lines = text.replace(/\r/g, '').split('\n').filter(l => l.trim() && !/^WEBVTT|^NOTE\b|^\d+$|-->|^(Kind|Language):/.test(l.trim())).map(l => l.replace(/<[^>]+>/g, '').trim());
+    const dedup = lines.filter((l, i) => l !== lines[i - 1]);
+    const paras = []; let cur = '';
+    dedup.forEach(l => { cur += (cur ? ' ' : '') + l; if (/[.!?…]$/.test(l) && cur.length > 300) { paras.push(cur); cur = ''; } });
+    if (cur) paras.push(cur);
+    return { text: `# ${name}\n${paras.join('\n\n')}\n\n#transkript`, created: Date.now(), key: 'sub:' + name + ':' + text.length };
+  }
+  /** E-Mail (.eml): Betreff, Absender, Datum, Textteil */
+  function fromEml(raw, name) {
+    const [head, ...rest] = raw.replace(/\r/g, '').split(/\n\n/); const H = head.replace(/\n[ \t]+/g, ' ');
+    const hv = (k) => { const m = H.match(new RegExp('^' + k + ':\\s*(.*)$', 'im')); return m ? decodeWord(m[1].trim()) : ''; };
+    let body = rest.join('\n\n');
+    const bm = (H.match(/boundary="?([^";\n]+)"?/i) || [])[1];
+    const decode = (part, hdr) => {
+      if (/quoted-printable/i.test(hdr)) { part = part.replace(/=\n/g, ''); const bytes = []; for (let i = 0; i < part.length; i++) { if (part[i] === '=' && /^[0-9A-F]{2}$/i.test(part.substr(i + 1, 2))) { bytes.push(parseInt(part.substr(i + 1, 2), 16)); i += 2; } else bytes.push(...new TextEncoder().encode(part[i])); } part = new TextDecoder().decode(new Uint8Array(bytes)); }
+      else if (/base64/i.test(hdr)) { try { part = new TextDecoder().decode(Uint8Array.from(atob(part.replace(/\s+/g, '')), ch => ch.charCodeAt(0))); } catch (_) { /* bleibt */ } }
+      return /text\/html/i.test(hdr) ? stripHtml(part) : part;
+    };
+    if (bm) {
+      const parts = body.split('--' + bm).map(x => x.replace(/^\n/, '')).filter(x => x.trim() && !x.startsWith('--'));
+      const pick = parts.find(x => /content-type:\s*text\/plain/i.test(x.split('\n\n')[0])) || parts.find(x => /content-type:\s*text\/html/i.test(x.split('\n\n')[0])) || '';
+      const [ph, ...pb] = pick.split('\n\n'); body = decode(pb.join('\n\n'), ph);
+    } else body = decode(body, H);
+    return { text: `# ${hv('Subject') || name}\nVon: ${hv('From')}${hv('To') ? '\nAn: ' + hv('To') : ''}\n\n${body.trim()}\n\n#email`, created: Date.parse(hv('Date')) || Date.now(), key: 'eml:' + (hv('Message-ID') || name) };
+  }
+  /** RFC-2047-Kodierung in Kopfzeilen (=?UTF-8?B?…?= und =?UTF-8?Q?…?=) */
+  function decodeWord(s) {
+    return s.replace(/=\?([\w-]+)\?([BQ])\?([^?]*)\?=/gi, (m, cs, enc, txt) => {
+      try {
+        const bytes = enc.toUpperCase() === 'B' ? Uint8Array.from(atob(txt), c => c.charCodeAt(0)) : new Uint8Array(txt.replace(/_/g, ' ').replace(/=([0-9A-F]{2})/gi, (x, h) => String.fromCharCode(parseInt(h, 16))).split('').map(c => c.charCodeAt(0)));
+        return new TextDecoder(cs).decode(bytes);
+      } catch (_) { return txt; }
+    }).replace(/\?=\s+=\?/g, '');
+  }
+  /** Kontakte (.vcf): je Kontakt eine Notiz */
+  function fromVcf(text) {
+    const un = text.replace(/\r?\n[ \t]/g, '');
+    return (un.match(/BEGIN:VCARD[\s\S]*?END:VCARD/gi) || []).map(c => {
+      const all = (k) => [...c.matchAll(new RegExp('^' + k + '(?:;[^:\\n]*)?:(.*)$', 'gim'))].map(m => m[1].replace(/\\([,;\\])/g, '$1').replace(/\\n/gi, ' ').trim()).filter(Boolean);
+      const fn = all('FN')[0] || (all('N')[0] || '').split(';').slice(0, 2).reverse().join(' ').trim() || 'Kontakt';
+      const rows = [['Organisation', all('ORG').map(x => x.replace(/;/g, ', '))], ['Telefon', all('TEL')], ['E-Mail', all('EMAIL')], ['Adresse', all('ADR').map(a => a.split(';').filter(Boolean).join(', '))], ['Geburtstag', all('BDAY')], ['Notiz', all('NOTE')]].filter(r => r[1].length);
+      return { text: `# ${fn}\n${rows.map(([k, v]) => `${k}: ${v.join(', ')}`).join('\n')}\n\n#kontakt`, created: Date.now(), key: 'vcf:' + fn + ':' + (all('UID')[0] || all('TEL')[0] || '') };
+    });
+  }
+  /** Datum aus Dateinamen wie Obsidian- und Logseq-Tagesnotizen: 2024-01-31.md, 2024_01_31.md */
+  S.dateFromName = (n) => { const m = String(n).match(/(?:^|\/)(\d{4})[-_.](\d{2})[-_.](\d{2})(?:\.\w+)?$/); if (!m) return null; const t = new Date(+m[1], +m[2] - 1, +m[3], 12).getTime(); return isNaN(t) ? null : t; };
   /** Codex-CLI-Sitzungen (~/.codex/sessions/…/rollout-*.jsonl): neueres Format mit payload, älteres direkt. */
   function fromCodex(lines, fileName) {
     let id = null, cwd = null, start = null;
@@ -340,12 +408,17 @@
         } else if (/\.opml$/i.test(name)) { fromOpml(await f.text()).forEach(n => addNote(n, 'OPML'));
         } else if (/\.csv$/i.test(name)) {
           const txt = await f.text(), rows = parseCsv(txt.replace(/^\ufeff/, ''));
+          if (rows.length > 1 && rows[0].some(x => /^my rating$/i.test(x.trim())) && rows[0].some(x => /^title$/i.test(x.trim()))) { fromGoodreads(rows).forEach(n => addNote(n, 'Goodreads')); continue; }
           if (rows.length > 1 && rows[0].some(x => /^highlight$/i.test(x.trim())) && rows[0].some(x => /^book title$/i.test(x.trim()))) { fromReadwise(rows).forEach(n => addNote(n, 'Readwise')); continue; }
           const r = fromCsv(txt);
           if (!r) log.errors.push(`${name}: keine Spalte „text“, „inhalt“ oder „notiz“ gefunden`); else r.forEach(n => addNote(n, 'CSV'));
         } else if (/\.canvas$/i.test(name)) { addNote(fromCanvas(JSON.parse(await f.text()), f.name.replace(/\.canvas$/i, '')), 'Canvas');
         } else if (/\.ipynb$/i.test(name)) { addNote(fromNotebook(JSON.parse(await f.text()), f.name.replace(/\.ipynb$/i, '')), 'Jupyter');
+        } else if (/\.(srt|vtt)$/i.test(name)) { addNote(fromSubtitles(await f.text(), f.name.replace(/\.\w+$/, '')), 'Untertitel');
+        } else if (/\.eml$/i.test(name)) { addNote(fromEml(await f.text(), f.name.replace(/\.eml$/i, '')), 'E-Mail');
+        } else if (/\.vcf$/i.test(name)) { fromVcf(await f.text()).forEach(n => addNote(n, 'Kontakte'));
         } else if (/\.ics$/i.test(name)) { fromIcs(await f.text()).forEach(n => addNote(n, 'Kalender'));
+        } else if (/\.html?$/i.test(name) && /<title>\s*Pocket Export/i.test(await f.slice(0, 600).text())) { fromPocket(await f.text()).forEach(n => addNote(n, 'Pocket'));
         } else if (/\.html?$/i.test(name) && /NETSCAPE-Bookmark-file/i.test(await f.slice(0, 400).text())) { fromBookmarks(await f.text()).forEach(n => addNote(n, 'Lesezeichen'));
         } else if (/\.html?$/i.test(name)) {
           const h = await f.text(), title = stripHtml((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '') || f.name.replace(/\.\w+$/, '');
@@ -363,7 +436,7 @@
           if (notion) { text = text.replace(/\[([^\]]+)\]\((?!https?:)[^)]*?%20[0-9a-f]{32}\.md\)/gi, '[[$1]]'); }
           if (!/^\s*#/.test(text)) text = `# ${base}\n${text}`;
           if (!text.trim()) continue;
-          fresh.push(S.makeEntry({ text: text.trim(), created: f.lastModified, source: 'datei', file: key }));
+          fresh.push(S.makeEntry({ text: text.trim(), created: S.dateFromName(name) || f.lastModified, source: 'datei', file: key }));
           log.added++; note(notion ? 'Notion' : 'Datei');
         }
       } catch (err) { log.errors.push(`${name}: ${err.message}`); }

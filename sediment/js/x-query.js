@@ -26,10 +26,12 @@
           case 'nach': case 'seit': { const d = day(v.length === 7 ? v + '-01' : v.length === 4 ? v + '-01-01' : v); t = (e) => d != null && e.created >= d; break; }
           case 'am': case 'datum': t = (e) => A().dayKey(e.created).startsWith(v); break;
           case 'wörter': case 'woerter': { const m2 = v.match(/^([<>]=?)?(\d+)$/); if (m2) { const n = +m2[2], op = m2[1] || '>='; t = (e) => { const w = S.textOf(e).split(/\s+/).length; return op === '>' ? w > n : op === '<' ? w < n : op === '<=' ? w <= n : w >= n; }; } break; }
+          case 'farbe': t = (e) => !!(S.colorOf && S.colorOf(e.id) === lv); break;
           case 'ist':
             t = ({
               chat: (e) => !!e.messages, gespraech: (e) => !!e.messages, notiz: (e) => e.source === 'notiz', datei: (e) => e.source === 'datei',
               angeheftet: (e) => isPinned(e.id), privat: (e) => S.isPrivate && S.isPrivate(e.id), wiedervorlage: (e) => !!(S.reviewOf && S.reviewOf(e.id)), bearbeitet: (e) => e.versions.length > 0, eingang: (e) => S.folderOf(e.id) === 'inbox',
+              archiviert: (e) => !!(S.isArchived && S.isArchived(e.id)), markiert: (e) => !!(S.colorOf && S.colorOf(e.id)),
               verknuepft: (e) => (S.idx.related.get(e.id) || []).length > 0, isoliert: (e) => !(S.idx.related.get(e.id) || []).length,
             })[lv] || null; break;
           case 'hat':

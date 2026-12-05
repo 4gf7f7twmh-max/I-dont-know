@@ -17,8 +17,19 @@
     });
     return by;
   }
+  function viewWoche(by) {
+    const { esc, dayKey } = A(), base = new Date(C.wk || Date.now()); base.setHours(12, 0, 0, 0); base.setDate(base.getDate() - (base.getDay() + 6) % 7);
+    const days = Array.from({ length: 7 }, (_, i) => new Date(base.getTime() + i * 864e5)), today = dayKey(Date.now());
+    $('#calTitle').textContent = `Woche ${S.fillVars ? S.fillVars('{kw}', days[3]) : ''}, ${days[0].toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })} bis ${days[6].toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    $('#calGrid').innerHTML = days.map(d => { const k = dayKey(d.getTime()), x = by.get(k) || { ids: [], due: 0, rev: 0 };
+      return `<div class="wcol${k === today ? ' ctoday' : ''}"><header>${d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric' })}${x.due ? ` <i class="due" title="${x.due} fällige Aufgaben"></i>` : ''}${x.rev ? ' <i class="rev"></i>' : ''}</header>${x.ids.map(id => { const e = S.idx.byId.get(id); return `<button class="witem" data-id="${id}"><small>${new Date(e.created).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</small> ${esc(S.titleOf(e))}</button>`; }).join('') || '<span class="muted">nichts</span>'}</div>`; }).join('');
+    $('#calGrid').classList.add('week'); $('#calDay').innerHTML = '';
+  }
   function viewKalender() {
     const { esc, dayKey, card } = A(), by = marks();
+    document.querySelectorAll('[data-act="cal-mode"]').forEach(b => b.classList.toggle('on', b.dataset.m === (C.mode || 'monat')));
+    if (C.mode === 'woche') return viewWoche(by);
+    $('#calGrid').classList.remove('week');
     $('#calTitle').textContent = `${MON[C.m]} ${C.y}`;
     const first = new Date(C.y, C.m, 1), lead = (first.getDay() + 6) % 7, days = new Date(C.y, C.m + 1, 0).getDate(), today = dayKey(Date.now());
     let h = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="cwd">${d}</div>`).join('') + '<div class="cday out"></div>'.repeat(lead);
@@ -30,9 +41,10 @@
     const sel = C.day && by.get(C.day);
     $('#calDay').innerHTML = C.day ? `<h2 class="sub">${new Date(C.day + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>${sel && sel.ids.length ? `<div class="cards">${sel.ids.map(id => card(S.idx.byId.get(id))).join('')}</div>` : '<p class="muted">An diesem Tag ist nichts entstanden.</p>'}${sel && (sel.due || sel.rev) ? `<p class="muted">${[sel.due && sel.due + ' fällige Aufgaben', sel.rev && sel.rev + ' Wiedervorlagen'].filter(Boolean).join(', ')}</p>` : ''}` : `<p class="muted">${esc('Tag anklicken, um seine Einträge zu sehen. Gold: Anzahl, Punkt rot: fällige Aufgaben, Punkt silber: Wiedervorlagen.')}</p>`;
   }
-  S.actions['cal-prev'] = () => { if (--C.m < 0) { C.m = 11; C.y--; } viewKalender(); };
-  S.actions['cal-next'] = () => { if (++C.m > 11) { C.m = 0; C.y++; } viewKalender(); };
-  S.actions['cal-today'] = () => { const d = new Date(); C.y = d.getFullYear(); C.m = d.getMonth(); C.day = A().dayKey(Date.now()); viewKalender(); };
+  S.actions['cal-prev'] = () => { if (C.mode === 'woche') { C.wk = (C.wk || Date.now()) - 7 * 864e5; return viewKalender(); } if (--C.m < 0) { C.m = 11; C.y--; } viewKalender(); };
+  S.actions['cal-next'] = () => { if (C.mode === 'woche') { C.wk = (C.wk || Date.now()) + 7 * 864e5; return viewKalender(); } if (++C.m > 11) { C.m = 0; C.y++; } viewKalender(); };
+  S.actions['cal-mode'] = (el, ds) => { C.mode = ds.m; if (ds.m === 'woche' && !C.wk) C.wk = Date.now(); viewKalender(); };
+  S.actions['cal-today'] = () => { const d = new Date(); C.y = d.getFullYear(); C.m = d.getMonth(); C.day = A().dayKey(Date.now()); C.wk = Date.now(); viewKalender(); };
   S.actions['cal-day'] = (el, ds) => { C.day = C.day === ds.k ? null : ds.k; viewKalender(); };
 
   // ---------- Gliederung anklickbar ----------

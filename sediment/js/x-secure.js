@@ -22,7 +22,7 @@
       const t = dv.getUint16(p + 12, true), d = dv.getUint16(p + 14, true);
       const name = dec.decode(buf.subarray(p + 46, p + 46 + nlen));
       p += 46 + nlen + xlen + clen;
-      if (name.endsWith('/') || !/\.(json|jsonl|js|md|markdown|txt|enex|opml|csv|ics|canvas|ipynb|html?)$/i.test(name) || /(^|\/)(__MACOSX|\.)/.test(name)) continue;
+      if (name.endsWith('/') || !/\.(json|jsonl|js|md|markdown|txt|enex|opml|csv|ics|canvas|ipynb|srt|vtt|eml|vcf|html?)$/i.test(name) || /(^|\/)(__MACOSX|\.)/.test(name)) continue;
       const lh = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
       const raw = buf.subarray(lh, lh + csize);
       let data;

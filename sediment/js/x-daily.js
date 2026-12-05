@@ -14,13 +14,17 @@
     while (h.days[dk(t)]) { n++; t -= 864e5; }
     return n;
   };
+  /** Abgehakte Tage in der laufenden Woche (ab Montag). */
+  S.habitWeek = (h) => { const d = new Date(); d.setHours(12, 0, 0, 0); const n = (d.getDay() + 6) % 7; let c = 0; for (let i = 0; i <= n; i++) if (h.days[dk(d.getTime() - i * 864e5)]) c++; return c; };
+  S.actions['habit-goal'] = (el, ds) => { const h = habits().find(x => x.id === ds.h); const v = prompt(`Wie oft pro Woche „${h.name}“? (0 entfernt das Ziel)`, h.goal || 3); if (v === null) return; const n = Math.min(7, Math.max(0, parseInt(v, 10) || 0)); S.mutate('Wochenziel', d => { d.habits.find(x => x.id === ds.h).goal = n || undefined; }); };
   S.toggleHabit = (id, key) => S.mutate('Gewohnheit', d => { const h = (d.habits || []).find(x => x.id === id); if (!h) return; if (h.days[key]) delete h.days[key]; else h.days[key] = 1; });
   function renderHabits() {
     const box = $('#habits'); if (!box) return;
     const { esc } = A(), days = Array.from({ length: 30 }, (_, i) => Date.now() - (29 - i) * 864e5);
     box.innerHTML = habits().map(h => {
       const n30 = days.filter(t => h.days[dk(t)]).length;
-      return `<div class="habit"><div class="hhead"><b>${esc(h.name)}</b><span class="muted">Serie ${S.habitStreak(h)} ${S.habitStreak(h) === 1 ? 'Tag' : 'Tage'}, ${n30} von 30</span><button class="link" data-act="habit-del" data-h="${h.id}">löschen</button></div>
+      const wk = S.habitWeek(h), goal = h.goal ? ` · diese Woche ${wk} von ${h.goal}${wk >= h.goal ? ' ✓' : ''}` : '';
+      return `<div class="habit"><div class="hhead"><b>${esc(h.name)}</b><span class="muted">Serie ${S.habitStreak(h)} ${S.habitStreak(h) === 1 ? 'Tag' : 'Tage'}, ${n30} von 30${goal}</span><button class="link" data-act="habit-goal" data-h="${h.id}">${h.goal ? 'Ziel ändern' : 'Wochenziel'}</button><button class="link" data-act="habit-del" data-h="${h.id}">löschen</button></div>
         <div class="hgrid">${days.map(t => `<button class="hd${h.days[dk(t)] ? ' on' : ''}${dk(t) === dk(Date.now()) ? ' now' : ''}" data-act="habit-tick" data-h="${h.id}" data-k="${dk(t)}" title="${new Date(t).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })}"></button>`).join('')}</div></div>`;
     }).join('') + `<div class="row"><input id="habitNew" class="field" placeholder="Neue Gewohnheit, etwa Laufen oder 20 Seiten lesen"><button data-act="habit-add">Anlegen</button></div>`;
   }

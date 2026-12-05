@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 346 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27 und 27 in acht Erweiterungsrunden), Sediment hat damit insgesamt 420. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 375 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27 und 29 in neun Erweiterungsrunden), Sediment hat damit insgesamt 449. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -503,6 +503,53 @@ KI-Werkzeuge (jetzt 39)
 Lokale Befehle
 345. „Gewohnheiten“
 346. „Hake Laufen ab“
+
+## Neunte Erweiterungsrunde (29)
+
+Import
+347. Pocket-Export (ril_export.html), eine Notiz je Liste mit Schlagwörtern
+348. Goodreads-Bibliothek (CSV): je Buch Bewertung, Regal, Lesedatum, Rezension
+349. Untertitel und Transkripte (.srt, .vtt) als Fließtext
+350. E-Mails (.eml) mit MIME-Teilen, Base64, Quoted-Printable und kodierten Betreffzeilen
+351. Kontakte (.vcf), je Kontakt eine Notiz
+352. Datum aus Dateinamen wie bei Obsidian- und Logseq-Tagesnotizen (2024-03-15.md, 2024_03_15.md)
+
+Ordnen
+353. Archivieren: Eintrag verschwindet aus Kern, Ansichten und Suche, bleibt erhalten
+354. Archiv durchsuchen mit ist:archiviert
+355. Farbmarkierung in sechs Farben
+356. Filter farbe:rot und ist:markiert
+
+Einträge und Markdown
+357. Schnellnotiz von überall mit Alt+N
+358. Zitat des Tages aus dem eigenen Bestand im Kern
+359. Wortzahl je Version als Balken
+360. Aufgabenstand auf den Karten (etwa 2/5)
+361. Fußnoten [^1] mit Sprung zur Anmerkung
+362. Hinweiskästen > [!warning], [!tip], [!note] und weitere
+363. Knopf zum Kopieren von Codeblöcken
+
+Tafel, Kalender, Statistik
+364. Höchstzahl je Spalte auf der Tafel, Überschreitung rot markiert
+365. Wochenansicht im Kalender mit Uhrzeit und Titel je Eintrag
+366. Typische Wörter je Jahr
+367. Länge der Notizen im Verlauf (Wörter im Schnitt je Monat)
+
+Lernen und Gewohnheiten
+368. Umgekehrte Lernkarten mit „:::“ (beide Richtungen)
+369. Karten aussetzen und wieder aufnehmen
+370. Wochenziel für Gewohnheiten (x-mal pro Woche)
+
+Datenschutz
+371. JSON-Export ohne private (und auf Wunsch ohne archivierte) Einträge, ohne Schlüssel und PIN
+
+KI-Werkzeuge (jetzt 41)
+372. archivieren
+373. markieren
+
+Lokale Befehle
+374. „Archiviere das“
+375. „Markiere das blau“
 
 ## Schon vorher vorhanden (74)
 

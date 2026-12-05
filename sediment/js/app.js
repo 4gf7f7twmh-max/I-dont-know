@@ -371,15 +371,18 @@
       .replace(/\[\[([^\]]+)\]\]/g, (m, t) => `<a class="wl ${S.idx.byTitle.has(t.trim().toLowerCase()) ? '' : 'missing'}" data-title="${t.trim()}">${t}</a>`)
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/(^|\s)(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
-      .replace(/(^|\s)#([\wäöüß-]{2,})/gi, '$1<span class="tag own" data-tag="$2">#$2</span>');
+      .replace(/(^|\s)#([\wäöüß-]{2,})/gi, '$1<span class="tag own" data-tag="$2">#$2</span>')
+      .replace(/\[\^([\w-]{1,20})\](?!:)/g, (m, k) => { if (!fnOrder.includes(k)) fnOrder.push(k); const n = fnOrder.indexOf(k) + 1; return `<sup class="fnref"><a data-fn="${n}">${n}</a></sup>`; });
+    const fnOrder = [], fnDefs = {};
     const close = () => {
       if (list) { html += `</${list}>`; list = null; }
       if (quote) { html += '</blockquote>'; quote = false; }
       if (table) { html += `<div class="scroll"><table class="mdt"><thead><tr>${table[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${table.slice(1).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; table = null; }
     };
     for (const l of lines) {
-      if (l.startsWith('```')) { close(); html += code ? '</pre>' : '<pre>'; code = !code; continue; }
+      if (l.startsWith('```')) { close(); html += code ? '</pre></div>' : '<div class="codeb"><button class="copy" data-act="code-copy" title="Code kopieren">Kopieren</button><pre>'; code = !code; continue; }
       if (code) { html += l + '\n'; continue; }
+      const fd = l.match(/^\[\^([\w-]{1,20})\]:\s*(.*)/); if (fd) { fnDefs[fd[1]] = fd[2]; continue; }
       if (/^\s*\|.*\|\s*$/.test(l)) {
         if (/^\s*\|[\s:|-]+\|\s*$/.test(l)) continue;
         if (!table) { close(); table = []; }
@@ -387,7 +390,11 @@
       }
       const li = l.match(/^\s*[-*]\s+(.*)/), oli = l.match(/^\s*\d+[.)]\s+(.*)/), q = l.match(/^&gt;\s?(.*)/);
       if (li || oli) { const tag = li ? 'ul' : 'ol'; if (list !== tag) { close(); html += `<${tag}>`; list = tag; } html += `<li>${inline((li || oli)[1])}</li>`; continue; }
-      if (q) { if (!quote) { close(); html += '<blockquote>'; quote = true; } html += `<p>${inline(q[1])}</p>`; continue; }
+      if (q) {
+        const co = !quote && q[1].match(/^\[!(\w+)\]\s*(.*)/);
+        if (co) { close(); const k = co[1].toLowerCase(), lbl = { note: 'Hinweis', hinweis: 'Hinweis', tip: 'Tipp', tipp: 'Tipp', warning: 'Achtung', achtung: 'Achtung', important: 'Wichtig', wichtig: 'Wichtig', question: 'Frage', frage: 'Frage', quote: 'Zitat', info: 'Info' }[k] || co[1]; html += `<blockquote class="callout c-${esc(k)}"><p class="ct">${inline(co[2] || lbl)}</p>`; quote = true; continue; }
+        if (!quote) { close(); html += '<blockquote>'; quote = true; } html += `<p>${inline(q[1])}</p>`; continue;
+      }
       close();
       const h = l.match(/^(#{1,4})\s+(.*)/);
       if (h) html += `<h${Math.min(6, h[1].length + 2)}>${inline(h[2])}</h${Math.min(6, h[1].length + 2)}>`;
@@ -395,7 +402,10 @@
       else if (l.trim()) html += `<p>${inline(l)}</p>`;
     }
     close();
-    return html + (code ? '</pre>' : '');
+    if (code) html += '</pre></div>';
+    const fk = Object.keys(fnDefs); fk.forEach(k => { if (!fnOrder.includes(k)) fnOrder.push(k); });
+    if (fnOrder.length) html += `<ol class="fns">${fnOrder.map((k, i) => `<li id="fn-${i + 1}">${fnDefs[k] !== undefined ? inline(fnDefs[k]) : '<em>fehlt</em>'}</li>`).join('')}</ol>`;
+    return html;
   }
 
   function renderPanel() {

@@ -41,6 +41,8 @@
     S.idx.active.forEach(e => {
       if (e.messages || (f && S.folderOf(e.id) !== f) || (S.AI.hidden && S.AI.hidden(e))) return;
       S.current(e).split('\n').forEach(l => {
+        const rv = l.match(/^\s*(?:[-*]\s+)?(.{1,300}?)\s+:::\s+(.{1,600})$/);
+        if (rv) { const q = rv[1].trim(), an = rv[2].trim(); out.push({ id: e.id + ':' + hash(q), eid: e.id, q, a: an }, { id: e.id + ':r' + hash(an), eid: e.id, q: an, a: q, rev: true }); return; }
         const m = l.match(/^\s*(?:[-*]\s+)?(.{3,300}?)\s+::\s+(.{1,600})$/);
         if (m) { out.push({ id: e.id + ':' + hash(m[1]), eid: e.id, q: m[1].trim(), a: m[2].trim() }); return; }
         // Lückentext: jede {{Lücke}} einer Zeile ist eine eigene Karte
@@ -52,7 +54,7 @@
   }
   S.cards = cards;
   const stateOf = (id) => (S.db.cards || {})[id] || null;
-  const dueCards = () => { const now = Date.now(); return cards().filter(c => { const s = stateOf(c.id); return !s || s.due <= now; }); };
+  const dueCards = () => { const now = Date.now(); return cards().filter(c => { const s = stateOf(c.id); return !s || (!s.suspended && s.due <= now); }); };
   S.dueCards = dueCards;
   /** Wie viele Karten an den nächsten sieben Tagen fällig werden (ohne die heute schon fälligen). */
   S.cardForecast = () => {
@@ -86,10 +88,12 @@
     if (!L.queue.length || !L.queue.every(c => due.some(d => d.id === c.id))) { L.queue = due.slice().sort(() => Math.random() - 0.5); L.shown = false; }
     const c = L.queue[0];
     if (!all.length) { $('#learnOut').innerHTML = '<div class="empty">Noch keine Karten. Schreib in eine Notiz Zeilen wie<br><code>Hauptstadt von Portugal :: Lissabon</code></div>'; return; }
+    const susp = all.filter(x => (stateOf(x.id) || {}).suspended).length;
+    $('#learnSusp').innerHTML = susp ? `${susp} ausgesetzt · <button class="link" data-act="card-resume">alle wieder aufnehmen</button>` : '';
     if (!c) { $('#learnOut').innerHTML = `<div class="empty">Für heute ist alles wiederholt. Die nächste Karte ist ${nextDue()} fällig.</div>`; return; }
     $('#learnOut').innerHTML = `<div class="lcard"><small>${esc(S.titleOf(S.idx.byId.get(c.eid)))}</small><h2>${esc(c.q)}</h2>
       ${L.shown ? `<p class="ans">${esc(c.a)}</p><div class="row center grades">${['Nochmal', 'Schwer', 'Gut', 'Leicht'].map((l, i) => `<button data-act="grade" data-g="${i}" ${i === 2 ? 'class="primary"' : ''}>${l} <kbd>${i + 1}</kbd></button>`).join('')}</div>` : '<div class="row center"><button class="primary" data-act="reveal">Antwort zeigen <kbd>Leertaste</kbd></button></div>'}
-      <p class="muted">${L.queue.length} in dieser Runde</p></div>`;
+      <p class="muted">${L.queue.length} in dieser Runde${c.rev ? ' · umgekehrte Karte' : ''} · <button class="link" data-act="card-suspend">aussetzen</button></p></div>`;
   }
   function nextDue() { const ds = cards().map(c => stateOf(c.id)).filter(Boolean).map(s => s.due).filter(t => t > Date.now()); if (!ds.length) return 'bald'; return new Date(Math.min(...ds)).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
   S.actions['anki-export'] = () => {
@@ -97,6 +101,8 @@
     const clean = (t) => String(t).replace(/[\t\n]+/g, ' ');
     A().download(`sediment-lernkarten-${A().dayKey(Date.now())}.txt`, '#separator:tab\n#html:false\n' + cs.map(c => `${clean(c.q)}\t${clean(c.a)}\t${clean(S.titleOf(S.idx.byId.get(c.eid))).replace(/\s+/g, '_')}`).join('\n') + '\n', 'text/plain');
   };
+  S.actions['card-suspend'] = () => { const c = L.queue.shift(); L.shown = false; S.mutate('Karte ausgesetzt', d => { d.cards = d.cards || {}; d.cards[c.id] = { ease: 2.5, interval: 0, reps: 0, due: 0, ...(d.cards[c.id] || {}), suspended: true }; }); };
+  S.actions['card-resume'] = () => S.mutate('Karten aufgenommen', d => Object.values(d.cards || {}).forEach(s => { delete s.suspended; }));
   S.actions['reveal'] = () => { L.shown = true; viewLernen(); };
   S.actions['grade'] = (el, ds) => { const c = L.queue.shift(); L.shown = false; if (+ds.g === 0) L.queue.push(c); grade(c, +ds.g); };
   document.addEventListener('keydown', (ev) => {
