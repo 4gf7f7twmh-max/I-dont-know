@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 551 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21 und 22 in sechzehn Erweiterungsrunden), Sediment hat damit insgesamt 625. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 586 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22 und 35 in siebzehn Erweiterungsrunden), Sediment hat damit insgesamt 660. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -842,6 +842,57 @@ Lokale Befehle
 549. „Monatsrückblick“
 550. „Jahresrückblick“
 551. „Wie hängt X mit Y zusammen?“
+
+## Siebzehnte Erweiterungsrunde (35)
+
+Kalender
+552. Gesetzliche Feiertage bundesweit im Monatskalender, mit Namen im Tag und in der Tagesansicht
+553. Landesfeiertage für ein gewähltes Bundesland (alle 16, Regeln ab 2023)
+554. Kalenderwochen in der Monatsansicht
+555. Feiertage unter „Demnächst“
+556. Countdowns: Tage bis zu einem Termin oder seit einem Ereignis
+
+Rechnen beim Tippen (nach „=“)
+557. Datum plus oder minus Tage, Wochen, Monate, Jahre („heute + 30 Tage =“), Monatsende wird abgefangen
+558. Tage zwischen zwei Daten („24.12.2026 - heute =“)
+559. Tage bis oder seit einem Datum („bis 24.12. =“)
+560. Wochentag und Kalenderwoche eines Datums („3.10.2027 =“)
+561. Benannte Tage in der Datumsrechnung: Heiligabend, Weihnachten, Silvester, Neujahr, Ostern
+562. Einheiten umrechnen: Länge („5 km in mi =“) (Varianten, einzeln gezählt)
+563. Einheiten umrechnen: Masse (Varianten, einzeln gezählt)
+564. Einheiten umrechnen: Volumen (Varianten, einzeln gezählt)
+565. Einheiten umrechnen: Fläche (Varianten, einzeln gezählt)
+566. Einheiten umrechnen: Temperatur (Celsius, Fahrenheit, Kelvin) (Varianten, einzeln gezählt)
+567. Einheiten umrechnen: Geschwindigkeit (Varianten, einzeln gezählt)
+568. Einheiten umrechnen: Zeit (Varianten, einzeln gezählt)
+569. Einheiten umrechnen: Datenmenge, dezimal und binär (Varianten, einzeln gezählt)
+
+Schreiben
+570. Pomodoro: 25 Minuten schreiben, 5 Minuten Pause, Restzeit im Knopf, Zähler je Tag
+571. Schreibsprint mit frei wählbarer Dauer: geschriebene Wörter, Wörter pro Minute, Hinweis auf den bisher besten Sprint
+572. Schreibweise der Markierung umschalten: Wortanfänge groß, GROSS, klein
+573. Reihenfolge markierter Zeilen umkehren
+
+Eintrag
+574. Häufigste Wörter im Eintrag (ohne Füllwörter)
+575. Verteilung der Satzlängen mit Mittelwert
+576. Die drei längsten Sätze
+577. Lesestelle merken: ein langer Eintrag öffnet dort, wo man aufgehört hat, mit „Zum Anfang“
+
+Aussehen
+578. Hoher Kontrast für dunkles und helles Thema
+
+KI-Werkzeuge (jetzt 64)
+579. `feiertage`: Feiertage eines Jahres, bundesweit oder je Land
+580. `umrechnen`: Einheiten umrechnen
+581. `datum`: mit Daten rechnen
+
+Lokale Befehle
+582. „Wie viele Tage bis Weihnachten?“ und „Wie viele Tage seit 1.1.2026?“
+583. „Rechne 10 km in Meilen“, „5 kg in lb“
+584. „Wann ist Ostern 2027?“
+585. „Feiertage 2027“ (mit dem eingestellten Bundesland)
+586. „Pomodoro starten“
 
 ## Schon vorher vorhanden (74)
 

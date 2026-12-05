@@ -12,7 +12,7 @@
   const hm = (min) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, '0')} h`;
 
   // ---------- Rechnen ohne eval ----------
-  const toNum = (s) => { s = s.replace(/\s/g, ''); if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(',', '.'); return parseFloat(s); };
+  const toNum = (s) => { s = s.replace(/\s/g, ''); if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.'); else if ((s.match(/\./g) || []).length > 1) { if (!/^\d{1,3}(\.\d{3})+$/.test(s)) return NaN; s = s.replace(/\./g, ''); } else s = s.replace(',', '.'); return parseFloat(s); };
   /** Grundrechenarten, Klammern, Potenz (^), Prozent (50% = 0,5). Komma oder Punkt als Dezimalzeichen. */
   S.calc = (expr) => {
     const src = String(expr).replace(/×/g, '*').replace(/÷/g, '/').replace(/:(?=\s*[\d(])/g, '/');
@@ -37,7 +37,7 @@
   function calcInput(ev) {
     if (ev.inputType !== 'insertText' || ev.data !== '=') return;
     const w = ev.target, pos = w.selectionStart, before = w.value.slice(0, pos);
-    const m = before.match(/(?:^|[\s(:])(\(?[\d.,]+(?:\s*[-+*/×÷^%]\s*\(?[\d.,]+\)?%?|\s*[)%])+)\s*=$/); if (!m || !/[-+*/×÷^]/.test(m[1])) return;
+    const m = before.match(/(?:^|[\s(:])(\(?[\d.,]+(?:\s*[-+*/×÷^%]\s*\(?[\d.,]+\)?%?|\s*[)%])+)\s*=$/); if (!m || !/[-+*/×÷^]/.test(m[1]) || /(?<!\d)\d{1,2}\.\d{1,2}\.(?!\d{3}(?!\d))/.test(m[1])) return;
     let v; try { v = S.calc(m[1]); } catch (_) { return; }
     const r = fmtNum(v); w.value = before + r + w.value.slice(pos); w.setSelectionRange(pos + r.length, pos + r.length); w.dispatchEvent(new Event('input'));
   }

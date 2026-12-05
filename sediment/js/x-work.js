@@ -156,7 +156,7 @@
   };
   function renderSoon() {
     const box = $('#calSoon'); if (!box) return; const { esc } = A(), u = S.upcoming();
-    box.innerHTML = `<h2 class="sub">Demnächst</h2>${u.length ? u.slice(0, 25).map(x => `<div class="frow"><span><b class="due">${inDays(x.t)}</b> <small class="muted">${new Date(x.t).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })} · ${x.art}</small> ${esc(x.text)}</span><button class="link" data-id="${x.id}">öffnen</button></div>`).join('') : '<p class="muted">In den nächsten 30 Tagen steht nichts an.</p>'}`;
+    box.innerHTML = `<h2 class="sub">Demnächst</h2>${u.length ? u.slice(0, 25).map(x => `<div class="frow"><span><b class="due">${inDays(x.t)}</b> <small class="muted">${new Date(x.t).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })} · ${x.art}</small> ${esc(x.text)}</span>${x.id ? `<button class="link" data-id="${x.id}">öffnen</button>` : ''}</div>`).join('') : '<p class="muted">In den nächsten 30 Tagen steht nichts an.</p>'}`;
   }
 
   // ---------- Aufgaben als Kalenderdatei ----------

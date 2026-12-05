@@ -907,3 +907,30 @@ ol.pathl { margin: 8px 0; padding-left: 20px; } ol.pathl li { margin: 3px 0; }
 .whheat small { font-size: 10px; color: var(--muted); text-align: left; }
 .whheat b { font-size: 11px; font-weight: 500; color: var(--muted); }
 .whheat i { display: block; aspect-ratio: 1; border-radius: 2px; background: rgba(212,175,55,var(--a)); outline: 1px solid rgba(255,255,255,.04); }
+
+/* ---------- Runde 17 ---------- */
+.cday .kw { position: absolute; right: 6px; top: 5px; font-size: 9px; letter-spacing: .06em; color: var(--muted); }
+.cday.hol { border-color: rgba(212, 175, 55, .45); }
+.cday.hol b { color: var(--gold); }
+.cday .holn { position: absolute; left: 8px; right: 6px; bottom: 5px; font-size: 9.5px; line-height: 1.15; color: var(--gold); opacity: .85; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.holday { color: var(--gold); margin: -4px 0 10px; }
+#holState { margin-left: 6px; }
+.countbox { margin-top: 18px; }
+.cdl { list-style: none; padding: 0; margin: 0 0 10px; }
+.cdl li { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--hair); }
+.cdl li span { color: var(--gold); }
+.cdl li.past span { color: var(--silver); }
+.cdl li button { margin-left: auto; }
+.wordbox .tw { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.wordbox .tw b { color: var(--gold); font-weight: 500; font-size: 11px; }
+.slen div { display: grid; grid-template-columns: 70px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; margin: 3px 0; }
+.slen i { display: block; height: 8px; background: linear-gradient(90deg, var(--gold), var(--silver)); border-radius: 2px; min-width: 1px; }
+.slen b { font-weight: 400; color: var(--ink2); text-align: right; }
+.lsent li { margin: 4px 0; font-size: 13px; }
+.resume { font-size: 12px; margin: 0 0 8px; }
+body.hc { --ink: #ffffff; --ink2: #e6e6e6; --muted: #c4c4c4; --line: rgba(255, 255, 255, .35); --hair: rgba(255, 255, 255, .35); --gold: #ffd54a; }
+:root[data-theme=light] body.hc { --ink: #000; --ink2: #111; --muted: #333; --line: rgba(0, 0, 0, .5); --hair: rgba(0, 0, 0, .5); --gold: #7a5a00; }
+body.hc a, body.hc .link { text-decoration: underline; }
+.calsoon .frow { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.calsoon .frow > span { flex: 1; }
+#holState { background: var(--panel); color: var(--ink); border: 1px solid var(--hair); border-radius: 4px; padding: 9px 10px; font: inherit; font-size: 13px; }
