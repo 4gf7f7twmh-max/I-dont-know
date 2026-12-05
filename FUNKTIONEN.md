@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 635 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25 und 24 in neunzehn Erweiterungsrunden), Sediment hat damit insgesamt 709. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 658 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24 und 23 in zwanzig Erweiterungsrunden), Sediment hat damit insgesamt 732. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -968,6 +968,41 @@ Lokale Befehle
 633. „Stopp“
 634. „Zeitbericht“
 635. „Was ist wichtig und dringend?“
+
+## Zwanzigste Erweiterungsrunde (23)
+
+Import (geprüft mit Dateien, die pandoc und LibreOffice erzeugt haben; BibTeX und RIS von Hand nach Formatbeschreibung)
+636. Org-mode (.org): Überschriften, fett, kursiv, Code, durchgestrichen, Links, Listen, Zitat, Codeblöcke, Tabellen; Eigenschaften-Schubladen fallen weg
+637. Org-Aufgaben: TODO, NEXT und DONE werden zu Aufgaben, `[#A]` zu `!!!`, SCHEDULED und DEADLINE zu `@Datum`, Tags zu Schlagwörtern
+638. reStructuredText (.rst): Titel, Abschnitte in der Reihenfolge ihrer Unterstreichung, Links, Literal-Blöcke, Zitate, einfache Tabellen
+639. AsciiDoc (.adoc): Titel, Abschnitte, Listen mit Ebenen, Zitat- und Codeblöcke, Tabellen, Querverweise als [[Verweis]]
+640. LaTeX (.tex): Abschnitte, Hervorhebungen, `\href`, verschachtelte itemize- und enumerate-Listen, quote, verbatim, tabular und longtable, `\cite` als Zitat
+641. Textile (.textile)
+642. MediaWiki (.wiki): Überschriften, Hervorhebungen, Links, Wiki-Links als [[Verweis]], Listen, Tabellen, pre und blockquote
+643. RTF (.rtf): Formatvorlagen für Titel, Überschriften, Zitat und Code, fett und kursiv, Links, Aufzählungen mit Ebenen, nummerierte Absätze, Tabellen, Code an der Schrift erkannt
+644. BibTeX (.bib): eine Quellennotiz je Eintrag mit Autor, Jahr, Zeitschrift, Verlag, Seiten, DOI, Schlagwörtern und Zitierschlüssel
+645. RIS (.ris), das Austauschformat von Zotero, Citavi und EndNote
+
+Zitieren
+646. Zitate im Text mit `[@schlüssel]`, `[@schlüssel, S. 12]` oder `[@a; @b]` erscheinen als „(Autor Jahr, S. 12)“ mit Link zur Quelle
+647. Literaturverzeichnis unter dem Eintrag, Schlüssel ohne Quellennotiz werden genannt
+648. Literaturverzeichnis als Text kopieren
+649. Zitierte Quellen eines Eintrags als BibTeX
+650. Alle Quellen als BibTeX
+651. Suchoperator `hat:zitat`
+652. Suchoperator `hat:quelle`
+
+Export
+653. Eintrag als LaTeX: Abschnitte, Listen, Aufgaben, Zitat, Tabelle, Code, Zitate als `\cite`
+654. Eintrag als Org-mode-Datei
+
+KI-Werkzeuge (jetzt 70)
+655. `literatur`: Quellen mit Zitierschlüssel suchen
+656. `literaturverzeichnis`: Verzeichnis eines Eintrags als Text und BibTeX
+
+Lokale Befehle
+657. „Literaturverzeichnis“
+658. „Als LaTeX exportieren“
 
 ## Schon vorher vorhanden (74)
 

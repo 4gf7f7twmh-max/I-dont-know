@@ -979,3 +979,10 @@ body.hc a, body.hc .link { text-decoration: underline; }
 .eq .task, .eq .task:has(.snz) { grid-template-columns: 22px 1fr; row-gap: 2px; }
 .eq .task .snz, .eq .task > .link { grid-column: 2; text-align: left; margin: 0; max-width: 100%; }
 .view.pad > .segs { max-width: 100%; }
+
+/* ---------- Runde 20 ---------- */
+.cite { color: var(--gold); cursor: pointer; text-decoration: none; border-bottom: 1px dotted var(--hair); }
+.cite.missing { color: var(--muted); cursor: help; }
+.biblio { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 13px; }
+.biblio ol { padding-left: 20px; }
+.biblio li { margin: 4px 0; }
