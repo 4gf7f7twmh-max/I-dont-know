@@ -42,6 +42,8 @@ const TOOLS = [
     { name: 'aufteilen', description: 'Teilt eine Notiz an ihren Überschriften „## …“ in einzelne Notizen. Die Originalnotiz wird zum Inhaltsverzeichnis mit [[Verweisen]], ihr alter Text bleibt in der Versionsgeschichte.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
     { name: 'archivieren', description: 'Legt einen Eintrag ins Archiv (aus Kern, Ansichten und Suche raus, mit ist:archiviert wieder auffindbar) oder holt ihn mit archivieren: false zurück.', input_schema: { type: 'object', properties: { id: { type: 'string' }, archivieren: { type: 'boolean' } }, required: ['id'] } },
     { name: 'markieren', description: 'Markiert einen Eintrag mit einer Farbe (rot, orange, gelb, gruen, blau, lila) oder entfernt die Markierung ohne farbe. Filter: farbe:rot.', input_schema: { type: 'object', properties: { id: { type: 'string' }, farbe: { type: 'string' } }, required: ['id'] } },
+    { name: 'rueckverweise', description: 'Einträge, die per [[Verweis]] auf diesen Eintrag zeigen, jeweils mit der Textstelle, dazu die ähnlichsten Einträge.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+    { name: 'verwandte_begriffe', description: 'Wörter, die im Bestand besonders oft zusammen mit dem Begriff vorkommen. Hilft, eine Suche zu erweitern.', input_schema: { type: 'object', properties: { begriff: { type: 'string' }, max: { type: 'number' } }, required: ['begriff'] } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;

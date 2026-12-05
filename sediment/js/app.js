@@ -423,7 +423,7 @@
     const body = e.messages
       ? `<div class="chatlog">${e.messages.map(m => {
         const hidden = rules.some(r => r.role === m.role);
-        return `<div class="msg ${m.role} ${hidden ? 'hidden' : ''}"><span class="who">${m.role === 'du' ? 'Du' : ['whatsapp', 'telegram'].includes(e.source) ? 'Gegenüber' : 'KI'}${m.at ? ' · ' + fmtTime(m.at) : ''}${hidden ? ' · ausgeschlossen' : ''}</span>${hidden ? '' : md(m.text.length > 4000 ? m.text.slice(0, 4000) + ' …' : m.text)}</div>`;
+        return `<div class="msg ${m.role} ${hidden ? 'hidden' : ''}"><span class="who">${m.role === 'du' ? 'Du' : S.HUMAN_SOURCES.includes(e.source) ? 'Gegenüber' : 'KI'}${m.at ? ' · ' + fmtTime(m.at) : ''}${hidden ? ' · ausgeschlossen' : ''}</span>${hidden ? '' : md(m.text.length > 4000 ? m.text.slice(0, 4000) + ' …' : m.text)}</div>`;
       }).join('')}</div>`
       : `<div class="prose">${md(S.current(e).replace(/^\s*#*\s*(.+)\n?/, (m, first) => first.trim() === S.titleOf(e) ? '' : m))}</div>`;
     const by = { auto: 'automatisch', ki: 'von deiner KI', du: 'von dir' }[d.by] || 'automatisch';

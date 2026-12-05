@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 375 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27 und 29 in neun Erweiterungsrunden), Sediment hat damit insgesamt 449. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 401 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29 und 26 in zehn Erweiterungsrunden), Sediment hat damit insgesamt 475. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -550,6 +550,52 @@ KI-Werkzeuge (jetzt 41)
 Lokale Befehle
 374. „Archiviere das“
 375. „Markiere das blau“
+
+## Zehnte Erweiterungsrunde (26)
+
+Import
+376. RSS- und Atom-Feeds (.xml, .rss, .atom), je Artikel eine Notiz
+377. Joplin (RAW-Export), nur Notizen, mit ursprünglichem Datum
+378. TiddlyWiki (JSON), Wiki-Syntax in Markdown übersetzt, Systemtiddler ausgelassen
+379. Zotero (CSV): Autoren, Jahr, Zeitschrift, Kurzfassung, Link, Schlagwörter
+380. Discord (DiscordChatExporter-JSON) als Gespräch
+381. Slack-Export, je Kanal und Tag ein Gespräch, Links lesbar
+382. Facebook Messenger und Instagram (message_1.json), Umlaute repariert
+
+Gespräche
+383. Suche innerhalb eines Gesprächs mit Markierung und Sprung von Treffer zu Treffer
+384. Einzelne Nachricht als eigene Notiz übernehmen
+385. Gesprächsstatistik: Nachrichten und Wörter je Seite, Dauer
+
+Einträge
+386. Per E-Mail senden
+387. Nachbarschaftsnetz: ähnliche, verlinkte und verweisende Einträge als kleines Netz, anklickbar
+388. Rückverweise mit der Textstelle, an der verwiesen wird
+
+Schreiben
+389. Vorschläge für #Schlagwörter beim Tippen
+390. Wortzahl und Zeichenzahl der Auswahl
+
+Mehrfachauswahl
+391. Mehrere Einträge auf einmal markieren
+392. Mehrere Einträge auf einmal archivieren
+
+Gewohnheiten und Lernen
+393. Gewohnheiten nach Wochentag
+394. Lernkarten mit eingetippter Antwort, fehlertolerant verglichen (Akzente, kleine Tippfehler)
+395. Tageslimit für neue Lernkarten
+
+Suche und Export
+396. Verwandte Suchbegriffe unter der Notizsuche, anklickbar
+397. OPML-Export nach Ordnern
+
+KI-Werkzeuge (jetzt 43)
+398. rueckverweise
+399. verwandte_begriffe
+
+Lokale Befehle
+400. „Was verweist hierher“
+401. „Verwandte Begriffe zu Geige“
 
 ## Schon vorher vorhanden (74)
 

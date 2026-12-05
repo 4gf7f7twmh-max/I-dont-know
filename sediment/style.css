@@ -750,3 +750,38 @@ blockquote.c-important, blockquote.c-wichtig { border-color: var(--gold); } bloc
 .ywords .frow b { min-width: 50px; color: var(--gold); font-weight: 500; }
 .ywords .frow span { display: flex; flex-wrap: wrap; gap: 4px; }
 .witem { display: block; width: 100%; line-height: 1.35; } .witem small { display: block; font-size: 10.5px; }
+
+/* Runde 10: Gespräche, Nachbarschaft, Rückverweise, Schreibhilfen, Lernoptionen */
+.chatbar { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+.chatbar .field { flex: 1; padding: 6px 10px; font-size: 13px; }
+.cstat { font-size: 12px; margin: 0 0 10px; }
+mark.cf { background: rgba(212,175,55,.3); color: inherit; }
+mark.cf.cur { background: var(--gold); color: #0b0b0b; }
+.msg { position: relative; }
+.msg .mnote { position: absolute; top: 8px; right: 10px; font-size: 11px; opacity: 0; }
+.msg:hover .mnote { opacity: 1; }
+.nbh { margin: 16px 0; }
+.nbh .lbl { color: var(--silver); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.nbsvg { width: 100%; height: auto; display: block; }
+.nbsvg .nl { stroke: rgba(212,175,55,.45); }
+.nbsvg .nl.link { stroke: rgba(192,198,204,.7); }
+.nbsvg .nl.back { stroke: rgba(192,198,204,.6); stroke-dasharray: 3 3; }
+.nbsvg .nc { fill: var(--gold); }
+.nbsvg .nn { cursor: pointer; }
+.nbsvg .nn circle { fill: #d4af37; } .nbsvg .nn circle.link, .nbsvg .nn circle.back { fill: #c0c6cc; }
+.nbsvg .nn text { fill: var(--ink2, #c8c6c0); font-size: 9.5px; }
+.nbsvg .nn:hover text { fill: var(--gold); }
+.blctx { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; white-space: normal; }
+.blctx b { color: var(--silver); font-weight: 500; }
+#tagSuggest { position: relative; }
+.hwd { display: flex; gap: 6px; height: 36px; align-items: flex-end; margin-top: 6px; }
+.hwd span { display: flex; flex-direction: column; align-items: center; width: 22px; height: 100%; justify-content: flex-end; }
+.hwd i { width: 10px; background: var(--silver); opacity: .7; border-radius: 1px; min-height: 1px; }
+.hwd small { font-size: 9.5px; color: var(--muted); }
+.learnopts { gap: 18px; font-size: 13px; color: var(--muted); margin: 6px 0; }
+.learnopts select { margin-left: 6px; }
+#typeIn { display: block; margin: 0 auto 14px; width: min(380px, 90%); text-align: center; }
+.typed { font-size: 14px; margin: 0 0 8px; }
+.typed.t2 { color: #7fbf8b; } .typed.t1 { color: var(--gold); } .typed.t0 { color: #e07a77; }
+.relterms { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 10px; font-size: 12px; }
+.relterms .lbl { color: var(--muted); margin-right: 4px; }

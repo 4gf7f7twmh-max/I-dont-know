@@ -306,6 +306,68 @@
   }
   /** Datum aus Dateinamen wie Obsidian- und Logseq-Tagesnotizen: 2024-01-31.md, 2024_01_31.md */
   S.dateFromName = (n) => { const m = String(n).match(/(?:^|\/)(\d{4})[-_.](\d{2})[-_.](\d{2})(?:\.\w+)?$/); if (!m) return null; const t = new Date(+m[1], +m[2] - 1, +m[3], 12).getTime(); return isNaN(t) ? null : t; };
+  /** Gemeinsame Form für Chats zwischen Menschen: wer am meisten schreibt (oder settings.chatName), ist du. */
+  function humanChat(source, thread, title, msgs) {
+    msgs = msgs.filter(m => m.text && m.text.trim()).sort((a, b) => (a.at || 0) - (b.at || 0));
+    if (!msgs.length) return null;
+    const cnt = new Map(); msgs.forEach(m => cnt.set(m.who, (cnt.get(m.who) || 0) + 1));
+    const names = [...cnt.keys()], me = S.db.settings.chatName && names.includes(S.db.settings.chatName) ? S.db.settings.chatName : [...cnt].sort((a, b) => b[1] - a[1])[0][0];
+    return { source, thread, title, created: msgs[0].at || Date.now(), messages: msgs.map(m => ({ role: m.who === me ? 'du' : 'ki', text: m.who === me ? m.text : `${m.who}: ${m.text}`, at: m.at || null })) };
+  }
+  /** Facebook und Instagram speichern UTF-8 als Latin-1-Escapes: „FÃ¼r“ wird „Für“ */
+  const fbFix = (t) => { try { return decodeURIComponent(escape(t)); } catch (_) { return t; } };
+  /** Facebook Messenger und Instagram (message_1.json) */
+  function fromMessenger(data, name) {
+    const title = fbFix(data.title || (data.participants || []).map(p => fbFix(p.name)).join(', ') || 'Chat');
+    const c = humanChat('messenger', 'fb:' + (data.thread_path || title), 'Messenger: ' + title, (data.messages || []).map(m => ({ who: fbFix(m.sender_name || '?'), at: m.timestamp_ms, text: fbFix(m.content || '') })));
+    return c ? [c] : [];
+  }
+  /** DiscordChatExporter (JSON) */
+  function fromDiscord(data) {
+    const t = `Discord: ${(data.guild && data.guild.name) || ''}${data.channel ? ' #' + data.channel.name : ''}`.trim();
+    const c = humanChat('discord', 'dc:' + ((data.channel && data.channel.id) || t), t, (data.messages || []).map(m => ({ who: (m.author && (m.author.nickname || m.author.name)) || '?', at: Date.parse(m.timestamp) || null, text: m.content || '' })));
+    return c ? [c] : [];
+  }
+  /** Slack-Export: je Kanal ein Ordner mit einer JSON-Datei pro Tag */
+  function fromSlack(arr, name) {
+    const parts = name.split('/'), day = (parts.pop() || '').replace(/\.json$/i, ''), ch = parts.pop() || 'Kanal';
+    const c = humanChat('slack', 'sl:' + ch + ':' + day, `Slack: #${ch}, ${day}`, arr.filter(m => m.type === 'message' && !m.subtype).map(m => ({ who: (m.user_profile && (m.user_profile.real_name || m.user_profile.display_name)) || m.user_name || m.user || '?', at: Math.round(parseFloat(m.ts) * 1000) || null, text: (m.text || '').replace(/<(https?:[^|>]+)\|?([^>]*)>/g, (x, u, l) => l ? `[${l}](${u})` : u) })));
+    return c ? [c] : [];
+  }
+  /** RSS 2.0 und Atom: jeder Artikel eine Notiz */
+  function fromFeed(xml) {
+    const tag = (b, ...ks) => { for (const k of ks) { const m = b.match(new RegExp(`<${k}[^>]*>([\\s\\S]*?)</${k}>`, 'i')); if (m) return m[1].replace(/^<!\[CDATA\[|\]\]>$/g, '').trim(); } return ''; };
+    const feed = stripHtml(tag(xml.replace(/<(item|entry)[\s\S]*$/i, ''), 'title')) || 'Feed';
+    return (xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || []).map(b => {
+      const link = tag(b, 'link') || (b.match(/<link[^>]*href="([^"]+)"/i) || [])[1] || '';
+      const body = stripHtml(tag(b, 'content:encoded', 'content', 'description', 'summary'));
+      const t = stripHtml(tag(b, 'title')) || body.slice(0, 60) || 'Artikel';
+      return { text: `# ${t}\n${body}${link ? '\n\n' + link : ''}\n\nAus dem Feed „${feed}“ #feed`, created: Date.parse(tag(b, 'pubDate', 'published', 'updated', 'dc:date')) || Date.now(), key: 'feed:' + (tag(b, 'guid', 'id') || link || t) };
+    });
+  }
+  /** Joplin (RAW-Export): Titel, Text, darunter Metadaten mit id, created_time und type_ (1 = Notiz) */
+  const isJoplin = (t) => /\n\nid: [0-9a-f]{32}\n[\s\S]*\ntype_: \d+\s*$/.test(t);
+  function fromJoplin(t) {
+    const i = t.search(/\n\nid: [0-9a-f]{32}\n/); const meta = t.slice(i + 2), body = t.slice(0, i);
+    if (!/^type_: 1\s*$/m.test(meta)) return null;
+    const mv = (k) => (meta.match(new RegExp('^' + k + ': (.*)$', 'm')) || [])[1] || '';
+    const [title, ...rest] = body.split('\n');
+    return { text: `# ${title.trim()}\n${rest.join('\n').trim()}`, created: Date.parse(mv('user_created_time') || mv('created_time')) || Date.now(), key: 'joplin:' + mv('id') };
+  }
+  /** TiddlyWiki (JSON-Export der Tiddler) */
+  function fromTiddly(arr) {
+    const tw = (v) => { const m = String(v || '').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null; };
+    return arr.filter(x => x.title && x.text && !/^\$:\//.test(x.title)).map(x => {
+      const tags = (String(x.tags || '').match(/\[\[[^\]]+\]\]|\S+/g) || []).map(t => '#' + t.replace(/^\[\[|\]\]$/g, '').toLowerCase().replace(/\s+/g, '-'));
+      return { text: `# ${x.title}\n${x.text.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '[[$2]]').replace(/^!!! (.*)$/gm, '### $1').replace(/^!! (.*)$/gm, '## $1').replace(/^\* /gm, '- ').replace(/''([^']+)''/g, '**$1**')}${tags.length ? '\n\n' + tags.join(' ') : ''}`, created: tw(x.created) || tw(x.modified) || Date.now(), key: 'tw:' + x.title };
+    });
+  }
+  /** Zotero (CSV-Export): je Titel eine Notiz mit Autor, Jahr, Kurzfassung, Link */
+  function fromZotero(rows) {
+    const h = rows[0].map(x => x.trim().toLowerCase()), c = (n) => h.indexOf(n);
+    const T = c('title'), Au = c('author'), Y = c('publication year'), Ab = c('abstract note'), U = c('url'), Tg = c('manual tags'), It = c('item type'), D = c('date added'), Pub = c('publication title');
+    return rows.slice(1).filter(r => (r[T] || '').trim()).map(r => ({ text: `# ${r[T].trim()}\n${[r[Au] && 'Autoren: ' + r[Au], r[Y] && 'Jahr: ' + r[Y], r[Pub] && 'Erschienen in: ' + r[Pub], r[It] && 'Art: ' + r[It]].filter(Boolean).join('\n')}${(r[Ab] || '').trim() ? '\n\n' + r[Ab].trim() : ''}${r[U] ? '\n\n' + r[U] : ''}\n\n#literatur${(r[Tg] || '').split(';').map(t => t.trim()).filter(Boolean).map(t => ' #' + t.toLowerCase().replace(/\s+/g, '-')).join('')}`, created: Date.parse(r[D]) || Date.now(), key: 'zot:' + r[T] + ':' + (r[Y] || '') }));
+  }
   /** Codex-CLI-Sitzungen (~/.codex/sessions/…/rollout-*.jsonl): neueres Format mit payload, älteres direkt. */
   function fromCodex(lines, fileName) {
     let id = null, cwd = null, start = null;
@@ -328,7 +390,7 @@
   const isCodex = (name, lines) => /\.codex[\\/]|rollout-/.test(name) || lines.slice(0, 5).some(l => /"type":"(session_meta|response_item)"/.test(l));
 
   function transcript(c) {
-    const human = ['whatsapp', 'telegram'].includes(c.source);
+    const human = S.HUMAN_SOURCES.includes(c.source);
     return c.messages.map(m => m.role === 'du' ? `Du: ${m.text}` : human ? m.text : `KI: ${m.text}`).join('\n\n');
   }
 
@@ -384,6 +446,8 @@
           (isCodex(name, lines) ? fromCodex(lines, name) : fromClaudeCode(lines, name)).forEach(addChat);
         } else if (/\.json$/i.test(name)) {
           const data = JSON.parse(await f.text());
+          if (data && Array.isArray(data.participants) && Array.isArray(data.messages)) { fromMessenger(data, name).forEach(addChat); continue; }
+          if (data && data.channel && Array.isArray(data.messages) && data.messages.some(m => m.author)) { fromDiscord(data).forEach(addChat); continue; }
           if (data && Array.isArray(data.activeNotes)) { fromSimplenote(data).forEach(n => addNote(n, 'Simplenote')); continue; }
           if (data && data.orderedItems) { fromMastodon(data).forEach(n => addNote(n, 'Mastodon')); continue; }
           if (data && (data.chats || (data.messages && data.type && data.id))) { fromTelegram(data).forEach(addChat); continue; }
@@ -399,7 +463,9 @@
             const r = restoreBackup(data); log.added += r; note('Sicherung'); continue;
           }
           const arr = Array.isArray(data) ? data : [];
-          if (arr.length && arr[0].mapping) fromChatGPT(arr).forEach(addChat);
+          if (arr.length && arr.some(x => x && x.type === 'message' && x.ts)) fromSlack(arr, name).forEach(addChat);
+          else if (arr.length && arr.some(x => x && x.title && typeof x.text === 'string' && /^\d{14,17}$/.test(String(x.created || x.modified || '')))) fromTiddly(arr).forEach(n => addNote(n, 'TiddlyWiki'));
+          else if (arr.length && arr[0].mapping) fromChatGPT(arr).forEach(addChat);
           else if (arr.length && arr[0].chat_messages) fromClaude(arr).forEach(addChat);
           else if (arr.length && arr.some(x => x && x.header && x.time)) fromGemini(arr).forEach(addChat);
           else if (arr.length && arr[0].title && Array.isArray(arr[0].children)) fromRoam(arr).forEach(n => addNote(n, 'Roam'));
@@ -408,12 +474,16 @@
         } else if (/\.opml$/i.test(name)) { fromOpml(await f.text()).forEach(n => addNote(n, 'OPML'));
         } else if (/\.csv$/i.test(name)) {
           const txt = await f.text(), rows = parseCsv(txt.replace(/^\ufeff/, ''));
+          if (rows.length > 1 && rows[0].some(x => /^item type$/i.test(x.trim())) && rows[0].some(x => /^title$/i.test(x.trim()))) { fromZotero(rows).forEach(n => addNote(n, 'Zotero')); continue; }
           if (rows.length > 1 && rows[0].some(x => /^my rating$/i.test(x.trim())) && rows[0].some(x => /^title$/i.test(x.trim()))) { fromGoodreads(rows).forEach(n => addNote(n, 'Goodreads')); continue; }
           if (rows.length > 1 && rows[0].some(x => /^highlight$/i.test(x.trim())) && rows[0].some(x => /^book title$/i.test(x.trim()))) { fromReadwise(rows).forEach(n => addNote(n, 'Readwise')); continue; }
           const r = fromCsv(txt);
           if (!r) log.errors.push(`${name}: keine Spalte „text“, „inhalt“ oder „notiz“ gefunden`); else r.forEach(n => addNote(n, 'CSV'));
         } else if (/\.canvas$/i.test(name)) { addNote(fromCanvas(JSON.parse(await f.text()), f.name.replace(/\.canvas$/i, '')), 'Canvas');
         } else if (/\.ipynb$/i.test(name)) { addNote(fromNotebook(JSON.parse(await f.text()), f.name.replace(/\.ipynb$/i, '')), 'Jupyter');
+        } else if (/\.(xml|rss|atom)$/i.test(name)) {
+          const x = await f.text();
+          if (/<(rss|feed)\b/i.test(x.slice(0, 2000))) fromFeed(x).forEach(n => addNote(n, 'Feed')); else log.errors.push(`${name}: kein RSS- oder Atom-Feed`);
         } else if (/\.(srt|vtt)$/i.test(name)) { addNote(fromSubtitles(await f.text(), f.name.replace(/\.\w+$/, '')), 'Untertitel');
         } else if (/\.eml$/i.test(name)) { addNote(fromEml(await f.text(), f.name.replace(/\.eml$/i, '')), 'E-Mail');
         } else if (/\.vcf$/i.test(name)) { fromVcf(await f.text()).forEach(n => addNote(n, 'Kontakte'));
@@ -429,6 +499,7 @@
           if (fileKeys.has(key)) { log.skipped++; continue; }
           fileKeys.add(key);
           let text = (await f.text()).replace(/^---\n[\s\S]*?\n---\n/, '');
+          if (/\.md$/i.test(name) && isJoplin(text)) { fileKeys.delete(key); const n = fromJoplin(text); if (n) addNote(n, 'Joplin'); continue; }
           if (/\.txt$/i.test(name) && isAnki(text)) { fileKeys.delete(key); fromAnki(text, f.name.replace(/\.txt$/i, '')).forEach(n => addNote(n, 'Anki')); continue; }
           // Notion hängt eine 32-stellige Kennung an Dateinamen und Links: weg damit, Links zwischen Seiten werden [[Verweise]]
           const notion = /\s[0-9a-f]{32}\.md$/i.test(f.name);

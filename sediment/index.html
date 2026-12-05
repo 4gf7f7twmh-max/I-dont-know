@@ -195,7 +195,7 @@
         <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst, auch in ZIP-Archiven.</span>
       </div>
       <div class="row">
-        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.ics,.canvas,.ipynb,.srt,.vtt,.eml,.vcf,.zip" hidden></label>
+        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.ics,.canvas,.ipynb,.srt,.vtt,.eml,.vcf,.xml,.rss,.atom,.zip" hidden></label>
         <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
         <button data-act="demo">Beispieldaten laden</button>
         <button data-act="paste">Aus der Zwischenablage</button>
@@ -228,7 +228,7 @@
         <section class="box">
           <h3>Weitere Exporte</h3>
           <p class="hint">Eine einzige HTML-Seite mit Inhaltsverzeichnis, lesbar ohne Sediment. Oder ein Ordner als ZIP mit Markdown-Dateien.</p>
-          <div class="row wrap"><button data-act="html-export">Als HTML-Seite</button></div>
+          <div class="row wrap"><button data-act="html-export">Als HTML-Seite</button><button data-act="opml-export">Als OPML-Gliederung</button></div>
           <div class="row wrap"><select id="fzSel" class="field"></select><button data-act="folder-zip">Ordner als ZIP</button></div>
           <div class="row wrap"><button data-act="export-public">JSON ohne private Einträge</button><label><input type="checkbox" id="pubNoArch"> auch ohne Archiv</label><span id="pubMsg" class="muted"></span></div>
         </section>
@@ -408,5 +408,6 @@
 <script src="js/x-plan.js"></script>
 <script src="js/x-daily.js"></script>
 <script src="js/x-mark.js"></script>
+<script src="js/x-link.js"></script>
 </body>
 </html>

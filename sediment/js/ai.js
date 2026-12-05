@@ -55,6 +55,7 @@
     }
     return prev[b.length];
   }
+  S.editDist = (a, b, max = 99) => editDist(a, b, max);
   const fixCache = new Map();
   function fixWord(w) {
     const df = S.idx.df; if (!df || w.length < 5 || df.has(w)) return w;

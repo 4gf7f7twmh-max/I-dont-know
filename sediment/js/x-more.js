@@ -99,11 +99,12 @@
     bar.innerHTML = `<b>${sel.size} ausgewählt</b>
       <select id="bulkFolder" aria-label="In Ordner legen"><option value="">In Ordner legen …</option><option value="inbox">Eingang</option>${S.db.folders.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>
       <input id="bulkTag" placeholder="+ Schlagwort" aria-label="Schlagwort für alle">
-      <button data-act="bulk-pin">Anheften</button><button data-act="bulk-show">Im Kern zeigen</button><button data-act="bulk-md">Als Markdown</button><button data-act="bulk-merge">Zusammenführen</button><button data-act="bulk-hide">Ausblenden</button><button class="link" data-act="bulk-clear">Auswahl aufheben</button>`;
+      <button data-act="bulk-pin">Anheften</button><button data-act="bulk-show">Im Kern zeigen</button><button data-act="bulk-md">Als Markdown</button><button data-act="bulk-merge">Zusammenführen</button><button data-act="bulk-hide">Ausblenden</button><button data-act="bulk-archive">Archivieren</button><select id="bulkColor" aria-label="Markieren"><option value="">Markieren …</option>${Object.keys(S.COLORS || {}).map(c => `<option value="${c}">${c}</option>`).join('')}<option value="-">Markierung entfernen</option></select><button class="link" data-act="bulk-clear">Auswahl aufheben</button>`;
     $('#bulkFolder').addEventListener('change', (ev) => {
       const v = ev.target.value; if (!v) return;
       S.mutate(`${sel.size} Einträge einsortiert`, d => sel.forEach(id => { d.derived[id] = { ...(d.derived[id] || {}), folder: v === 'inbox' ? null : v, by: 'du', inboxByUser: v === 'inbox' }; }));
     });
+    $('#bulkColor').addEventListener('change', (ev) => { const v = ev.target.value; if (!v) return; S.mutate(v === '-' ? `Markierung entfernt (${sel.size})` : `${sel.size} markiert: ${v}`, d => sel.forEach(id => { const x = d.derived[id] = d.derived[id] || {}; if (v === '-') delete x.color; else x.color = v; })); });
     $('#bulkTag').addEventListener('keydown', (ev) => {
       if (ev.key !== 'Enter') return;
       const t = ev.target.value.trim().replace(/^#/, '').toLowerCase().replace(/\s+/g, '-'); if (!t) return;
@@ -111,6 +112,7 @@
     });
   }
   S.actions['bulk-clear'] = () => { sel.clear(); renderBulk(); };
+  S.bulkSel = sel; S.renderBulk = () => renderBulk();
   S.actions['bulk-all'] = () => { document.querySelectorAll('#noteList .card').forEach(c => sel.add(c.dataset.id)); renderBulk(); };
   S.actions['bulk-pin'] = () => S.mutate(`${sel.size} angeheftet`, d => { d.pins = [...new Set([...sel, ...(d.pins || [])])]; });
   S.actions['bulk-show'] = () => { S.UI.show({ ids: [...sel], label: 'Deine Auswahl' }); };

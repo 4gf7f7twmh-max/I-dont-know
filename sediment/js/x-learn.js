@@ -79,7 +79,7 @@
   }
   const L = { queue: [], shown: false };
   function viewLernen() {
-    const { esc, num } = A(), all = cards(), due = dueCards();
+    const { esc, num } = A(), all = cards(), due = S.dueCards();
     const learned = all.filter(c => stateOf(c.id) && stateOf(c.id).reps > 0).length;
     $('#learnMeta').textContent = `${num(all.length)} Karten, ${num(due.length)} fällig, ${num(learned)} gelernt${A().ui.folder ? ' im Ordner ' + S.folderName(A().ui.folder) : ''}`;
     const lg = S.db.cardLog || {}, td = lg[A().dayKey(Date.now())], tot = Object.values(lg).reduce((a, x) => [a[0] + x.n, a[1] + x.ok], [0, 0]);
