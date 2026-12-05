@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.sicherung-*/
+.demo*/
+.test-doppelte/
+.pruefung/
+*.db
+*.db-wal
+*.db-shm
