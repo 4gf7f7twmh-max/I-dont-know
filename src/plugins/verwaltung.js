@@ -2,7 +2,7 @@
 // Jedes Plugin läuft in einem eigenen Kindprozess (kind.mjs, node --permission) und bringt
 // Werkzeuge mit (zusatzWerkzeuge), die der MCP-Server und die Weboberfläche anbieten.
 import { fork } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, cpSync, mkdirSync, renameSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, cpSync, mkdirSync, renameSync, realpathSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -86,11 +86,15 @@ export class PluginVerwaltung {
 
   #starten(p) {
     if (this.prozesse.has(p.name)) return this.prozesse.get(p.name).bereit;
-    const kind = fork(KIND, [p.ordner, p.einstieg], {
-      execArgv: ['--permission', `--allow-fs-read=${p.ordner}`, `--allow-fs-read=${KIND}`, '--disable-warning=ExperimentalWarning'],
+    // Das Permission-Modell vergleicht aufgelöste Pfade: unter macOS zeigt z. B. /var auf /private/var.
+    // Freigabe, Startskript und Plugin-Ordner deshalb alle als echten Pfad übergeben.
+    const ordner = realpathSync(p.ordner);
+    const kindPfad = realpathSync(KIND);
+    const kind = fork(kindPfad, [ordner, p.einstieg], {
+      execArgv: ['--permission', `--allow-fs-read=${ordner}`, `--allow-fs-read=${kindPfad}`, '--disable-warning=ExperimentalWarning'],
       env: { PATH: this.env.PATH || '', MYZEL_PLUGIN: p.name },
       stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
-      cwd: p.ordner,
+      cwd: ordner,
     });
     const eintrag = { kind, offen: new Map(), stderr: '' };
     kind.stderr.on('data', (d) => { eintrag.stderr = (eintrag.stderr + d).slice(-4000); });

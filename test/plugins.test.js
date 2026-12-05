@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, symlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
@@ -67,4 +67,17 @@ test('Plugins: Netzmodule, Dateischreiben und Schreiben ins Gedächtnis ohne Rec
     pv.installieren(boesesPlugin(t, 'schlaefer', 'export const werkzeuge = { los: () => new Promise(() => {}) };'));
     await assert.rejects(pv.aufrufen('schlaefer', 'los', {}, { zeitlimit: 300 }), /Zeitlimit/);
   } finally { ende(); }
+});
+
+test('Plugins laufen auch, wenn das Myzel-Verzeichnis über einen Symlink erreicht wird (macOS: /var → /private/var)', async () => {
+  const t = tempHome();
+  const verweis = join(t.home, 'verweis');
+  mkdirSync(join(t.home, 'echt'));
+  symlinkSync(join(t.home, 'echt'), verweis);
+  const g = new Gedaechtnis(join(t.home, 'm.db'), { schluessel: randomBytes(32) });
+  const pv = new PluginVerwaltung({ g, home: verweis });
+  try {
+    pv.installieren(join(WURZEL, 'plugins', 'wortzaehler'));
+    assert.equal((await pv.aufrufen('wortzaehler', 'woerter_zaehlen', { text: 'eins zwei' })).woerter, 2);
+  } finally { pv.beenden(); g.schliessen(); t.aufraeumen(); }
 });
