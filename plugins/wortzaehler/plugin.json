@@ -1,0 +1,19 @@
+{
+  "name": "wortzaehler",
+  "version": "1.0.0",
+  "beschreibung": "Zählt Wörter, Zeichen und Lesezeit eines Textes oder einer Notiz.",
+  "einstieg": "index.mjs",
+  "rechte": { "schreiben": false },
+  "werkzeuge": [
+    {
+      "name": "woerter_zaehlen",
+      "titel": "Wörter zählen",
+      "beschreibung": "Zählt Wörter, Zeichen und geschätzte Lesezeit (200 Wörter pro Minute). Entweder text oder notiz (Titel, Pfad oder ID) angeben.",
+      "art": "lesen",
+      "eingabe": {
+        "text": { "typ": "string", "beschreibung": "Text, der gezählt wird" },
+        "notiz": { "typ": "string", "beschreibung": "Titel, Pfad oder ID einer Notiz" }
+      }
+    }
+  ]
+}
