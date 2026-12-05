@@ -45,6 +45,7 @@
       <button class="nav" data-view="aufgaben">Aufgaben</button>
       <button class="nav" data-view="tafel">Tafel</button>
       <button class="nav" data-view="lernen">Lernkarten</button>
+      <button class="nav" data-view="medien">Mediathek</button>
       <button class="nav" data-view="kalender">Kalender</button>
       <button class="nav" data-view="funde">Fundstücke</button>
       <button class="nav" data-view="statistik">Statistik</button>
@@ -166,6 +167,17 @@
       <p id="learnStats" class="muted center"></p>
       <p id="learnSusp" class="muted center"></p>
       <div class="row center"><button data-act="anki-export">Für Anki exportieren</button></div>
+    </section>
+
+    <section class="view pad" id="v-medien">
+      <header class="vhead"><h1>Mediathek</h1><span id="mediaMeta" class="muted"></span></header>
+      <p class="hint">Jede Notiz mit #buch, #film, #serie, #podcast oder #hörbuch. Bewertung, Status und Fortschritt stehen als Zeilen im Text („Bewertung: ★★★★☆“, „Status: lese ich gerade“, „Seite 120 von 300“).</p>
+      <div id="mediaGoal"></div>
+      <div id="mediaSegs" class="segs"></div>
+      <div class="row mtools"><input id="mFilter" class="field small" type="search" placeholder="Titel oder Autor" autocomplete="off"><select id="mSort" title="Sortierung"><option value="neu">Zuletzt fertig oder angelegt</option><option value="bewertung">Beste Bewertung</option><option value="titel">Titel A bis Z</option><option value="von">Nach Autor</option></select><button data-act="m-pick">Zufällig aus Geplantem</button><button class="link" data-act="m-csv">Als CSV</button><span id="mPickOut" class="muted"></span></div>
+      <div class="row mnew"><input id="mNewT" class="field small" placeholder="Titel" autocomplete="off"><input id="mNewV" class="field small" placeholder="von" autocomplete="off"><select id="mNewK"><option value="buch">Buch</option><option value="film">Film</option><option value="serie">Serie</option><option value="podcast">Podcast</option><option value="hoerbuch">Hörbuch</option></select><button data-act="m-new">Auf die Liste</button></div>
+      <div id="mediaOut"></div>
+      <div id="mediaStats"></div>
     </section>
 
     <section class="view pad" id="v-kalender">
@@ -447,5 +459,6 @@
 <script src="js/x-tasks.js"></script>
 <script src="js/x-formats.js"></script>
 <script src="js/x-money.js"></script>
+<script src="js/x-media.js"></script>
 </body>
 </html>

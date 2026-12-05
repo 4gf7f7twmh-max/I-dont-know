@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 687 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23 und 29 in einundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 761. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 712 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29 und 25 in zweiundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 786. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -1042,6 +1042,37 @@ Lokale Befehle
 685. „Budget“
 686. „Buche 4 € Eis #freizeit“
 687. „Was ist in Arbeit?“
+
+## Zweiundzwanzigste Erweiterungsrunde (25)
+
+Mediathek (Notizen mit #buch, #film, #serie, #podcast oder #hörbuch außerhalb von Listenpunkten; Importe aus Goodreads und Letterboxd erscheinen ohne Zutun)
+688. Eigene Ansicht „Mediathek“ mit Karten für Art, Titel, Autor, Erscheinungsjahr aus „(1984)“, Sterne, Status und Datum
+689. Bewertung aus „Bewertung: ★★★★½“ oder „Bewertung: 4/5“
+690. Status aus „Status:“ oder „Regal:“ (geplant, dabei, fertig, abgebrochen), sonst abgeleitet aus Bewertung, Fertig-Datum oder Fortschritt
+691. Fortschritt aus „Seite 120 von 300“ oder „Folge 3/26“ mit Balken
+692. Filter nach Art mit Anzahl (Varianten, einzeln gezählt: Bücher, Filme, Serien, Podcasts, Hörbücher)
+693. (Variante) Filme
+694. (Variante) Serien
+695. (Variante) Podcasts
+696. (Variante) Hörbücher
+697. Filter nach Status
+698. Sortierung nach Datum, Bewertung, Titel oder Autor
+699. Suche nach Titel oder Autor
+700. Neues Medium aus Titel, Autor und Art direkt auf die Liste
+701. Zufälliger Vorschlag aus dem Geplanten
+702. Leseziel und Filmziel („Leseziel 2026: 20“) mit Balken, Soll bis heute und Vorsprung oder Rückstand
+703. Jahresbilanz: Anzahl je Art, Seiten, Durchschnittsbewertung, am besten bewertetes Medium
+704. Am häufigsten gelesene Autoren mit Schnitt
+705. Mediathek als CSV
+706. Im Eintrag: Sterne zum Anklicken, zweiter Klick auf denselben Stern gibt einen halben weniger, × entfernt die Bewertung
+707. Im Eintrag: Status setzen; „fertig“ trägt „Gelesen:“, „Gesehen:“ oder „Gehört:“ mit Datum ein, ein anderer Status nimmt es wieder heraus
+708. Im Eintrag: Fortschritt eintragen, bei der letzten Seite wird das Medium fertig
+709. Lesetempo in Seiten oder Folgen je Tag aus den Fassungen, mit geschätztem Ende
+710. Suchoperatoren `medium:buch` (auch film, serie, podcast, hörbuch, alle), `sterne:>=4` und `regal:geplant`
+
+KI-Werkzeuge (jetzt 75) und lokale Befehle
+711. `mediathek` und `medium_setzen`
+712. „Was lese ich gerade?“, „Was soll ich als Nächstes lesen?“ (oder schauen), „Leseziel“, „Wie viele Bücher habe ich dieses Jahr gelesen?“
 
 ## Schon vorher vorhanden (74)
 
