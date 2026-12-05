@@ -300,7 +300,7 @@
     return (un.match(/BEGIN:VCARD[\s\S]*?END:VCARD/gi) || []).map(c => {
       const all = (k) => [...c.matchAll(new RegExp('^' + k + '(?:;[^:\\n]*)?:(.*)$', 'gim'))].map(m => m[1].replace(/\\([,;\\])/g, '$1').replace(/\\n/gi, ' ').trim()).filter(Boolean);
       const fn = all('FN')[0] || (all('N')[0] || '').split(';').slice(0, 2).reverse().join(' ').trim() || 'Kontakt';
-      const rows = [['Organisation', all('ORG').map(x => x.replace(/;/g, ', '))], ['Telefon', all('TEL')], ['E-Mail', all('EMAIL')], ['Adresse', all('ADR').map(a => a.split(';').filter(Boolean).join(', '))], ['Geburtstag', all('BDAY')], ['Notiz', all('NOTE')]].filter(r => r[1].length);
+      const rows = [['Organisation', all('ORG').map(x => x.replace(/;/g, ', '))], ['Rolle', all('TITLE')], ['Telefon', all('TEL')], ['E-Mail', all('EMAIL')], ['Adresse', all('ADR').map(a => a.split(';').filter(Boolean).join(', '))], ['Geburtstag', all('BDAY')], ['Notiz', all('NOTE')]].filter(r => r[1].length);
       return { text: `# ${fn}\n${rows.map(([k, v]) => `${k}: ${v.join(', ')}`).join('\n')}\n\n#kontakt`, created: Date.now(), key: 'vcf:' + fn + ':' + (all('UID')[0] || all('TEL')[0] || '') };
     });
   }

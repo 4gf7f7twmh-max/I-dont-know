@@ -1104,3 +1104,42 @@ b.neg { color: #d27a6a; }
 .ptl { list-style: none; padding: 0; margin: 6px 0 0; }
 .ptl li { padding: 3px 0; border-bottom: 1px solid var(--line); }
 .ptl small { display: inline-block; min-width: 90px; }
+
+/* ---------- Runde 24 ---------- */
+#projSegs .seg-btn small { color: var(--muted); margin-left: 3px; }
+#projSegs .seg-btn.on small { color: inherit; opacity: .7; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--silver-lo); }
+.dot.a-gruen { background: var(--gold); box-shadow: 0 0 6px rgba(212, 175, 55, .5); }
+.dot.a-gelb { background: #e0b04a; border: 2px solid #8a6a1c; }
+.dot.a-rot { background: #d27a6a; }
+.prgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.prcard { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 4px; font-size: 12px; min-width: 0; }
+.prcard.a-rot { border-color: #d27a6a; }
+.prcard.a-gelb { border-color: var(--hair); }
+.prcard.a-grau { opacity: .7; }
+.prhead { display: flex; gap: 8px; align-items: center; }
+.prcard .prtitle { font-family: var(--serif); font-size: 18px; color: var(--ink); text-align: left; }
+.neg { color: #d27a6a; }
+.gantt { font-size: 12px; margin-top: 8px; }
+.gaxis, .grow { display: grid; grid-template-columns: 180px 1fr; gap: 10px; align-items: center; }
+.gaxis > div, .grow > div { position: relative; height: 22px; }
+.gaxis i { position: absolute; top: 0; font-style: normal; color: var(--muted); font-size: 10px; border-left: 1px solid var(--line); padding-left: 3px; height: 100%; white-space: nowrap; }
+.grow { border-top: 1px solid var(--line); }
+.grow > .link { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; color: var(--ink2); }
+.gbar { position: absolute; top: 6px; height: 10px; border-radius: 3px; background: var(--line); border: 1px solid var(--silver-lo); overflow: hidden; }
+.gbar em { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold-grad); }
+.gbar.a-rot { border-color: #d27a6a; }
+.gms { position: absolute; top: 5px; width: 10px; height: 10px; margin-left: -5px; background: var(--bg); border: 2px solid var(--silver); transform: rotate(45deg); }
+.gms.done { background: var(--gold); border-color: var(--gold); }
+.gtoday { position: absolute; top: -2px; bottom: -2px; width: 1px; background: #d27a6a; }
+.projbox { border: 1px solid var(--hair); border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+.projbox input[type="date"], .mnew input[type="date"], .prmsadd input[type="date"] { background: var(--bg2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; font: inherit; font-size: 12px; }
+.prms { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.prms > span { color: var(--ink2); }
+.prms > span.done { color: var(--gold); text-decoration: line-through; }
+.prms > span.over { color: #d27a6a; }
+.prmsadd { display: flex; gap: 6px; align-items: center; }
+.prmsadd input.field { width: 160px; }
+.prhist { display: flex; gap: 2px; align-items: flex-end; height: 40px; }
+.prhist i { flex: 1; background: var(--silver-grad); min-height: 1px; border-radius: 1px 1px 0 0; }
+.prcard small { font-size: 12px; line-height: 1.45; }

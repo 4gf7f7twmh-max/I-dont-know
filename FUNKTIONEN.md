@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 735 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29, 25 und 23 in dreiundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 809. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 758 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29, 25, 23 und 23 in vierundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 832. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -1102,6 +1102,37 @@ KI-Werkzeuge (jetzt 77) und lokale Befehle
 733. `personen` und `kontakt_eintragen`
 734. „Wen sollte ich mal wieder anrufen?“ und „Wann habe ich zuletzt mit Tom gesprochen?“
 735. „Telefonat mit Ida: Geburtstag geplant“ trägt das Gespräch ein
+
+## Vierundzwanzigste Erweiterungsrunde (23)
+
+Projekte (Notizen mit #projekt außerhalb von Listenpunkten)
+736. Ansicht „Projekte“ mit Karten: Ampel, Fortschrittsbalken, Aufgaben, Frist mit Countdown, nächster Schritt, Meilensteine, Verantwortliche
+737. Status aus „Status:“ (geplant, aktiv, pausiert, abgeschlossen, abgebrochen), ohne Zeile aus den Aufgaben abgeleitet
+738. Start und Frist aus „Start:“ und „Frist:“ (auch Deadline, Ende), Verantwortliche aus „Verantwortlich:“
+739. Fortschritt aus den eigenen Aufgaben und den Aufgaben aller Notizen, die mit [[Projekt]] verweisen
+740. Meilensteine aus dem Abschnitt „## Meilensteine“ mit @Datum
+741. Ampel mit Begründung: rot bei überschrittener Frist; gelb bei überfälliger Aufgabe oder überfälligem Meilenstein, wenn deutlich mehr Zeit als Arbeit verbraucht ist oder seit drei Wochen nichts geändert wurde
+742. Nächster Schritt: die dringendste offene Aufgabe, auch aus verlinkten Notizen
+743. Filter nach Status mit Anzahl, „Laufend“ als Vorgabe
+744. Sortierung nach Ampel und Frist
+745. Zeitleiste im Gantt-Stil: Balken von Start bis Frist mit Fortschritt, Meilensteine als Rauten, Linie für heute, Monatsachse
+746. Neues Projekt mit Frist aus der Ansicht
+747. Projekte als CSV
+748. Im Eintrag: Status setzen; „abgeschlossen“ trägt das Datum ein, ein anderer Status nimmt es wieder heraus
+749. Im Eintrag: Frist mit Datumsfeld setzen
+750. Im Eintrag: Meilenstein mit oder ohne Datum anlegen, der Abschnitt entsteht bei Bedarf
+751. Im Eintrag: Verlauf des erledigten Anteils je Tag mit Änderung
+752. Fristen und Meilensteine unter „Demnächst“, überschrittene Fristen als „überschritten“
+753. Suchoperator `ist:projekt`
+754. Suchoperator `projekt:aktiv` (und jeder andere Status), `projekt:verzug`, `projekt:achtung`
+
+Weiteres
+755. vCard-Import übernimmt die Rolle (TITLE)
+
+KI-Werkzeuge (jetzt 79) und lokale Befehle
+756. `projekte` und `projekt_aendern`
+757. „Wie stehen meine Projekte?“ und „Welche Projekte sind im Verzug?“
+758. „Was ist der nächste Schritt in Website neu?“
 
 ## Schon vorher vorhanden (74)
 

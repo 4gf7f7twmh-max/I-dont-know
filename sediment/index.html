@@ -47,6 +47,7 @@
       <button class="nav" data-view="lernen">Lernkarten</button>
       <button class="nav" data-view="medien">Mediathek</button>
       <button class="nav" data-view="personen">Personen</button>
+      <button class="nav" data-view="projekte">Projekte</button>
       <button class="nav" data-view="kalender">Kalender</button>
       <button class="nav" data-view="funde">Fundstücke</button>
       <button class="nav" data-view="statistik">Statistik</button>
@@ -189,6 +190,15 @@
       <div class="row mnew"><input id="pNewN" class="field small" placeholder="Name" autocomplete="off"><input id="pNewO" class="field small" placeholder="Organisation" autocomplete="off"><button data-act="p-new">Person anlegen</button></div>
       <div id="peopleOut"></div>
       <div id="peopleStats"></div>
+    </section>
+
+    <section class="view pad" id="v-projekte">
+      <header class="vhead"><h1>Projekte</h1><span id="projMeta" class="muted"></span></header>
+      <p class="hint">Jede Notiz mit #projekt. Status, Start, Frist und Verantwortlich stehen als Zeilen („Frist: 2027-03-31“), Meilensteine unter „## Meilensteine“. Aufgaben aus Notizen, die mit [[Projekt]] verweisen, zählen mit.</p>
+      <div id="projSegs" class="segs"></div>
+      <div class="row mnew"><input id="prNewT" class="field small" placeholder="Neues Projekt" autocomplete="off"><input id="prNewF" type="date" title="Frist"><button data-act="pr-new">Anlegen</button><button class="link" data-act="pr-csv">Als CSV</button></div>
+      <div id="projOut"></div>
+      <div id="projGantt"></div>
     </section>
 
     <section class="view pad" id="v-kalender">
@@ -472,5 +482,6 @@
 <script src="js/x-money.js"></script>
 <script src="js/x-media.js"></script>
 <script src="js/x-people.js"></script>
+<script src="js/x-projects.js"></script>
 </body>
 </html>
