@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 508 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24 und 29 in vierzehn Erweiterungsrunden), Sediment hat damit insgesamt 582. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 529 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29 und 21 in fünfzehn Erweiterungsrunden), Sediment hat damit insgesamt 603. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -771,6 +771,37 @@ Lokale Befehle
 506. „Wer hat bald Geburtstag?“
 507. „Abkürzungen“
 508. „Wirf das weg“
+
+## Fünfzehnte Erweiterungsrunde (21)
+
+Import
+509. Word (.docx): Titel, Überschriften, Listen mit Einrückung, Kästchen, fett und kursiv, Zitate, Tabellen, Erstelldatum aus den Dokumenteigenschaften
+510. OpenDocument-Text (.odt): Überschriften, Listen, Tabellen, fett und kursiv über die Formatvorlagen, Zitate, Erstelldatum
+511. EPUB: ein Eintrag je Buch mit Autor und Kapiteln in Lesereihenfolge
+512. Google Tasks (Tasks.json aus Takeout): eine Notiz je Liste, Unteraufgaben eingerückt, erledigt, Fälligkeit, Notizen
+513. Todoist (CSV): Einrückung, Priorität als `!!!`/`!!`/`!`, Datum, Beschreibung
+514. Trello (Board-JSON): eine Notiz je offener Karte mit Liste, Labels als Schlagwörter, Fälligkeit, Checklisten, Kommentaren
+515. Instapaper (CSV) mit Markierung und Ordner
+516. Raindrop.io (CSV) mit Auszug, Notiz, Markierungen, Sammlung und Schlagwörtern
+517. Letterboxd (CSV): Filme mit Sternen, Datum, Wiederholung, Rezension und Schlagwörtern
+518. Kindle-Notizbuch (HTML-Export der Kindle-App): Kapitel, Markierungen mit Fundstelle, eigene Notizen
+519. Markdown mit YAML-Frontmatter: Titel, Datum, Schlagwörter und Aliasse werden übernommen statt verworfen
+
+Export
+520. Eintrag als Word-Datei (.docx) mit Formatvorlagen für Titel, Überschriften, Listen, Zitat und Code, mit Tabellen
+521. Eintrag als Klartext kopieren, ohne Markdown-Zeichen
+522. Lernkarten als CSV mit Fälligkeit, Intervall, Wiederholungen und Leichtigkeit
+523. Tafel als CSV mit Spalte, Titel, Ordner und Datum
+
+Lesen
+524. Abschnitte im Eintrag per Klick auf die Überschrift einklappen
+525. Lesefortschritt als Balken oben im Eintrag
+526. Bilder per Klick vergrößern, Esc oder Klick schließt
+527. Zurück und Vor zwischen geöffneten Einträgen, auch mit Alt+← und Alt+→
+
+Lokale Befehle
+528. „Als Word exportieren“
+529. „Zurück“
 
 ## Schon vorher vorhanden (74)
 

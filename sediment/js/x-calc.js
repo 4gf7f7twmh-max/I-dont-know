@@ -89,7 +89,7 @@
     const a = ev.target.closest && ev.target.closest('a.wl[data-sec]'); if (!a) return;
     ev.stopPropagation(); ev.preventDefault();
     const sec = a.dataset.sec.toLowerCase(); S.UI.openEntry(a.dataset.tid);
-    setTimeout(() => { const h = [...document.querySelectorAll('#pEntry .prose h1, #pEntry .prose h2, #pEntry .prose h3, #pEntry .prose h4')].find(x => x.textContent.trim().toLowerCase() === sec); if (h) { h.scrollIntoView({ block: 'start' }); h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1600); } }, 60);
+    setTimeout(() => { const h = [...document.querySelectorAll('#pEntry .prose h3, #pEntry .prose h4, #pEntry .prose h5, #pEntry .prose h6')].find(x => x.textContent.trim().toLowerCase() === sec); if (h) { h.scrollIntoView({ block: 'start' }); h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1600); } }, 60);
   }, true);
 
   // ---------- Suche im Eintrag ----------
