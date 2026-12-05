@@ -1143,3 +1143,36 @@ b.neg { color: #d27a6a; }
 .prhist { display: flex; gap: 2px; align-items: flex-end; height: 40px; }
 .prhist i { flex: 1; background: var(--silver-grad); min-height: 1px; border-radius: 1px 1px 0 0; }
 .prcard small { font-size: 12px; line-height: 1.45; }
+
+/* ---------- Runde 25 ---------- */
+.mquick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 12px; }
+.mquick input { width: 220px; }
+.msel { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.mpick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--panel); color: var(--ink2); font: inherit; font-size: 12px; cursor: pointer; min-width: 120px; }
+.mpick.on { border-color: var(--gold); color: var(--ink); }
+.mpick small { color: var(--muted); }
+.spark { width: 100px; height: 24px; }
+.spark polyline { fill: none; stroke: var(--silver); stroke-width: 1.4; }
+.mpick.on .spark polyline { stroke: var(--gold); }
+.mdays { margin: 6px 0; }
+.mchart { width: 100%; height: auto; margin: 6px 0; }
+.mchart text { fill: var(--muted); font-size: 10px; font-family: var(--sans); }
+.mchart .grid { stroke: var(--line); }
+.mchart .raw { fill: none; stroke: var(--silver-lo); stroke-width: 1.2; }
+.mchart .ma { fill: none; stroke: var(--gold); stroke-width: 2.2; }
+.mchart circle { fill: var(--silver); }
+.mchart .goal { stroke: var(--gold); stroke-dasharray: 5 4; }
+.mchart .goalt { fill: var(--gold); }
+.mkpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 8px 0; }
+.mkpi > div { border: 1px solid var(--hair); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.mkpi small { color: var(--muted); font-size: 11px; }
+.mkpi b { font-size: 17px; color: var(--silver); font-variant-numeric: tabular-nums; }
+.mwd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 520px; }
+.mwd > div { border: 1px solid var(--line); border-radius: 4px; padding: 4px; text-align: center; display: flex; flex-direction: column; font-size: 12px; }
+.mwd .hi b { color: var(--gold); }
+.mwd .lo b { color: var(--silver-lo); }
+.mcor { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.mcor select { background: var(--bg2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; font: inherit; font-size: 13px; }
+.metricbox { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.metricbox > .link { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--hair); border-radius: 6px; padding: 6px 10px; font-size: 12px; color: var(--ink2); text-align: left; max-width: none; }
+.metricbox b { color: var(--ink); font-size: 15px; }

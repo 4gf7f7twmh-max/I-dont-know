@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 758 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29, 25, 23 und 23 in vierundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 832. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 780 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29, 25, 23, 23 und 22 in fünfundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 854. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -1133,6 +1133,34 @@ KI-Werkzeuge (jetzt 79) und lokale Befehle
 756. `projekte` und `projekt_aendern`
 757. „Wie stehen meine Projekte?“ und „Welche Projekte sind im Verzug?“
 758. „Was ist der nächste Schritt in Website neu?“
+
+## Fünfundzwanzigste Erweiterungsrunde (22)
+
+Messreihen (Zeilen „Name: Zahl Einheit“, etwa „Gewicht: 72,4 kg“; eine Reihe braucht Werte an mindestens drei Tagen)
+759. Messzeilen erkennen, mit Einheiten wie kg, h, Std., min, km, l, kcal, bpm, mmHg, %, °C, Schritte, Tassen; Seitenzahlen, Fristen, Telefonnummern, Beträge und Codeblöcke zählen nicht
+760. „Blutdruck: 120/80“ ergibt zwei Reihen (oben und unten)
+761. Datum aus @Datum in der Zeile, sonst aus dem Titel (Tagesnotizen, importierte Obsidian- und Logseq-Tage), sonst der Tag der Fassung
+762. Eine einzelne Zeile, die über die Zeit geändert wird, ergibt eine Reihe: jede Fassung mit neuem Wert zählt an ihrem Tag
+763. Ziele mit „Ziel Gewicht: 70 kg“
+764. Messreihen in der Statistik: Auswahl mit Kurzverlauf und letztem Wert je Reihe
+765. Diagramm mit Messpunkten, gleitendem Mittel über sieben Tage, Ziellinie, Monatsachse und runden Teilstrichen
+766. Zeitraum 30 Tage, 90 Tage, ein Jahr oder alles
+767. Kennzahlen: letzter Wert, Schnitt, Spanne, Änderung im Zeitraum
+768. Trend je Woche aus linearer Regression
+769. Abstand zum Ziel und geschätztes Datum beim jetzigen Trend, oder der Hinweis, dass der Trend nicht zum Ziel führt
+770. Schnitt je Wochentag, höchster und niedrigster markiert
+771. Zusammenhang zweier Reihen (Korrelation nach Pearson über gemeinsame Tage) mit Einordnung in Worten
+772. Schnelleintrag „Gewicht 72,4“ in die Tagesnotiz von heute, die bei Bedarf entsteht; ein Wert derselben Reihe von heute wird ersetzt, die Einheit kommt aus der Reihe
+773. Alle Messwerte als CSV
+774. Im Eintrag: Messwerte mit Kurzverlauf und Änderung zum vorigen Wert
+775. Klick auf einen Messwert im Eintrag öffnet die Reihe in der Statistik
+776. Suchoperator `hat:messwert`
+777. Suchoperator `messwert:name`
+
+KI-Werkzeuge (jetzt 81) und lokale Befehle
+778. `messreihen` und `messwert_eintragen`
+779. „Welche Messreihen gibt es?“ und „Wie hat sich mein Gewicht entwickelt?“
+780. „Trage Gewicht 75,4 kg ein“
 
 ## Schon vorher vorhanden (74)
 
