@@ -143,7 +143,7 @@
     Besprechung: '# Besprechung: \nDatum: {datum}\nTeilnehmende: \n\n## Punkte\n- \n\n## Beschlüsse\n- \n\n## Aufgaben\n- [ ] ',
     Idee: '# Idee: \n\nWorum geht es?\n\nWarum jetzt?\n\nNächster kleiner Schritt:\n- [ ] ',
     Lesenotiz: '# Lesenotiz: \nAutor: \nSeiten: \n\n## Kernaussagen\n- \n\n## Zitate\n> \n\n## Eigene Gedanken\n',
-    Entscheidung: '# Entscheidung: \nDatum: {datum}\n\n## Optionen\n1. \n2. \n\n## Gewählt\n\n## Begründung\n',
+    Entscheidung: '# Entscheidung: \nDatum: {datum}\nSicherheit: \n\n## Optionen\n1. \n   - + \n   - − \n2. \n   - + \n   - − \n\n## Gewählt\n\n## Begründung\n\n## Ergebnis\n\n#entscheidung\n',
     Wochenrückblick: '# Wochenrückblick {datum}\n\n## Was lief gut\n- \n\n## Was nicht\n- \n\n## Nächste Woche\n- [ ] ',
     Tagebuch: '# {datum}\n\n',
   };

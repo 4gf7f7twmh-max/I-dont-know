@@ -48,6 +48,7 @@
       <button class="nav" data-view="medien">Mediathek</button>
       <button class="nav" data-view="personen">Personen</button>
       <button class="nav" data-view="projekte">Projekte</button>
+      <button class="nav" data-view="entscheidungen">Entscheidungen</button>
       <button class="nav" data-view="kalender">Kalender</button>
       <button class="nav" data-view="funde">Fundstücke</button>
       <button class="nav" data-view="statistik">Statistik</button>
@@ -199,6 +200,14 @@
       <div class="row mnew"><input id="prNewT" class="field small" placeholder="Neues Projekt" autocomplete="off"><input id="prNewF" type="date" title="Frist"><button data-act="pr-new">Anlegen</button><button class="link" data-act="pr-csv">Als CSV</button></div>
       <div id="projOut"></div>
       <div id="projGantt"></div>
+    </section>
+
+    <section class="view pad" id="v-entscheidungen">
+      <header class="vhead"><h1>Entscheidungen</h1><span id="decMeta" class="muted"></span></header>
+      <p class="hint">Jede Notiz mit #entscheidung oder dem Titel „Entscheidung: …“. Unter „## Optionen“ steht je Option ein Listenpunkt, eingerückt darunter Argumente mit + oder −, Gewicht in Klammern („- + größer (3)“). Eine Tabelle mit der Spalte „Gewicht“ wird als Bewertungsmatrix gerechnet.</p>
+      <div class="row mnew"><input id="decNewQ" class="field small" placeholder="Worum geht es?" autocomplete="off"><input id="decNewO" class="field small" placeholder="Optionen, durch Komma getrennt" autocomplete="off"><button data-act="dec-new">Anlegen</button></div>
+      <div id="decOut"></div>
+      <div id="decStats"></div>
     </section>
 
     <section class="view pad" id="v-kalender">
@@ -484,5 +493,6 @@
 <script src="js/x-people.js"></script>
 <script src="js/x-projects.js"></script>
 <script src="js/x-metrics.js"></script>
+<script src="js/x-decide.js"></script>
 </body>
 </html>

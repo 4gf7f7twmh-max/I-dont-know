@@ -12,7 +12,7 @@ Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein AP
 
 ## Mit Claude Pro oder Max verbinden
 
-Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 81 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 83 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
 
 Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
 
@@ -137,3 +137,4 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/x-people.js`: Kontaktpflege mit Gesprächsprotokoll, Rhythmus und Erinnerung, Verlauf, Ansicht „Personen“ und vCard-Export
 - `js/x-projects.js`: Projekte mit Status, Frist, Meilensteinen, Ampel, Fortschritt aus eigenen und verlinkten Aufgaben und Zeitleiste
 - `js/x-metrics.js`: Messreihen aus Zeilen wie „Gewicht: 72,4 kg“ mit Diagramm, Trend, Ziel, Wochentagen, Zusammenhang zweier Reihen und Schnelleintrag
+- `js/x-decide.js`: Entscheidungsjournal mit gewichtetem Pro und Contra, Bewertungsmatrix, Wahl, Prüftermin, Zufriedenheit und Kalibrierung

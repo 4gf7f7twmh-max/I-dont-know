@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 780 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29, 25, 23, 23 und 22 in fünfundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 854. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 801 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29, 25, 23, 23, 22 und 21 in sechsundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 875. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -1161,6 +1161,33 @@ KI-Werkzeuge (jetzt 81) und lokale Befehle
 778. `messreihen` und `messwert_eintragen`
 779. „Welche Messreihen gibt es?“ und „Wie hat sich mein Gewicht entwickelt?“
 780. „Trage Gewicht 75,4 kg ein“
+
+## Sechsundzwanzigste Erweiterungsrunde (21)
+
+Entscheidungsjournal (Notizen mit #entscheidung oder dem Titel „Entscheidung: …“)
+781. Optionen aus „## Optionen“, eingerückte Argumente mit + oder − (auch „pro:“ und „contra:“) und Gewicht 1 bis 5 in Klammern
+782. Punkte je Option (Pro minus Contra, gewichtet) und Empfehlung der Abwägung, Gleichstand wird als solcher genannt
+783. Bewertungsmatrix: eine Tabelle mit der Spalte „Gewicht“ wird als gewichteter Schnitt je Option gerechnet und hat Vorrang vor Pro und Contra
+784. Wahl aus „Gewählt:“, aus dem Abschnitt „## Gewählt“ oder aus „(gewählt)“ hinter einer Option
+785. Hinweis, wenn die Wahl von der Abwägung abweicht
+786. Sicherheit in Prozent, Prüftermin, Zufriedenheit 1 bis 5 und Abschnitt „## Ergebnis“
+787. Zustand offen, entschieden oder geprüft
+788. Im Eintrag: Optionen mit Balken um die Nulllinie, Punkte und Zahl der Argumente
+789. Im Eintrag: Option wählen und die Wahl zurücknehmen
+790. Im Eintrag: Argument mit Art und Gewicht hinzufügen, neue Option ergänzen
+791. Im Eintrag: Sicherheit, Prüftermin und Zufriedenheit setzen
+792. Ansicht „Entscheidungen“ nach Zustand gruppiert, mit eigener Gruppe für fällige Prüfungen
+793. Neue Entscheidung aus Frage und Optionen („Portugal, Schweden oder Zuhause“)
+794. Rückschau: mittlere Zufriedenheit, getrennt nach Wahl mit und gegen die Abwägung
+795. Kalibrierung: Zufriedenheit je Sicherheitsstufe
+796. Prüftermine unter „Demnächst“
+797. Vorlage „Entscheidung“ mit Platz für Argumente, Sicherheit, Ergebnis und Schlagwort
+798. Suchoperator `ist:entscheidung`
+799. Suchoperator `entscheidung:offen` (auch getroffen, geprüft, abweichend)
+
+KI-Werkzeuge (jetzt 83) und lokale Befehle
+800. `entscheidungen` und `entscheidung_aendern`
+801. „Welche Entscheidungen sind offen?“ und „Was sagt die Abwägung bei Jobangebot?“
 
 ## Schon vorher vorhanden (74)
 

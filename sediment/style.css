@@ -1176,3 +1176,25 @@ b.neg { color: #d27a6a; }
 .metricbox { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .metricbox > .link { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--hair); border-radius: 6px; padding: 6px 10px; font-size: 12px; color: var(--ink2); text-align: left; max-width: none; }
 .metricbox b { color: var(--ink); font-size: 15px; }
+
+/* ---------- Runde 26 ---------- */
+.decbox { border: 1px solid var(--hair); border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+.decopts > div { display: grid; grid-template-columns: minmax(100px, 1.2fr) 2fr 40px 110px auto; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.decopts > div.chosen .dname { color: var(--gold); font-weight: 600; }
+.decopts > div.chosen .dname::after { content: " · gewählt"; font-weight: 400; color: var(--muted); font-size: 11px; }
+.dbar { position: relative; height: 8px; background: var(--line); border-radius: 4px; }
+.dbar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--silver-lo); }
+.dbar i { position: absolute; top: 0; bottom: 0; background: var(--gold-grad); border-radius: 4px; }
+.dbar i.neg { background: linear-gradient(90deg, #d27a6a, #8c3b30); }
+.decopts b { text-align: right; font-variant-numeric: tabular-nums; }
+.decmx { display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+.decbox select, .decbox input[type="number"], .decbox input[type="date"] { background: var(--bg2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; font: inherit; font-size: 12px; }
+.decbox input[type="number"] { width: 60px; }
+.decbox #decTxt { flex: 1; min-width: 140px; }
+.decbox #decNewOpt { width: 130px; }
+.dzuf .seg-btn { padding: 2px 9px; font-size: 12px; }
+.decrow { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.decrow > .link { font-family: var(--serif); font-size: 17px; color: var(--ink); text-align: left; }
+.deccal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 600px; }
+.deccal > div { border: 1px solid var(--hair); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.deccal b { font-size: 18px; color: var(--silver); }
