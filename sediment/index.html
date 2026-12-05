@@ -46,6 +46,7 @@
       <button class="nav" data-view="tafel">Tafel</button>
       <button class="nav" data-view="lernen">Lernkarten</button>
       <button class="nav" data-view="medien">Mediathek</button>
+      <button class="nav" data-view="personen">Personen</button>
       <button class="nav" data-view="kalender">Kalender</button>
       <button class="nav" data-view="funde">Fundstücke</button>
       <button class="nav" data-view="statistik">Statistik</button>
@@ -178,6 +179,16 @@
       <div class="row mnew"><input id="mNewT" class="field small" placeholder="Titel" autocomplete="off"><input id="mNewV" class="field small" placeholder="von" autocomplete="off"><select id="mNewK"><option value="buch">Buch</option><option value="film">Film</option><option value="serie">Serie</option><option value="podcast">Podcast</option><option value="hoerbuch">Hörbuch</option></select><button data-act="m-new">Auf die Liste</button></div>
       <div id="mediaOut"></div>
       <div id="mediaStats"></div>
+    </section>
+
+    <section class="view pad" id="v-personen">
+      <header class="vhead"><h1>Personen</h1><span id="peopleMeta" class="muted"></span></header>
+      <p class="hint">Jede Notiz mit #kontakt oder #person. Gespräche sind Zeilen wie „- 2026-11-03 Telefonat: Angebot besprochen“, ein Rhythmus wie „Kontakt alle 30 Tage“ erinnert ans Melden.</p>
+      <div id="peopleDue"></div>
+      <div class="row mtools"><input id="pFilter" class="field small" type="search" placeholder="Name, Organisation oder Adresse" autocomplete="off"><select id="pSort" title="Sortierung"><option value="zuletzt">Zuletzt gesprochen</option><option value="faellig">Als Nächstes fällig</option><option value="name">Name</option><option value="organisation">Nach Organisation</option></select><button class="link" data-act="p-vcf">Alle als vCard</button></div>
+      <div class="row mnew"><input id="pNewN" class="field small" placeholder="Name" autocomplete="off"><input id="pNewO" class="field small" placeholder="Organisation" autocomplete="off"><button data-act="p-new">Person anlegen</button></div>
+      <div id="peopleOut"></div>
+      <div id="peopleStats"></div>
     </section>
 
     <section class="view pad" id="v-kalender">
@@ -460,5 +471,6 @@
 <script src="js/x-formats.js"></script>
 <script src="js/x-money.js"></script>
 <script src="js/x-media.js"></script>
+<script src="js/x-people.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 712 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29 und 25 in zweiundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 786. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 735 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23, 29, 25 und 23 in dreiundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 809. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -1073,6 +1073,35 @@ Mediathek (Notizen mit #buch, #film, #serie, #podcast oder #hörbuch außerhalb 
 KI-Werkzeuge (jetzt 75) und lokale Befehle
 711. `mediathek` und `medium_setzen`
 712. „Was lese ich gerade?“, „Was soll ich als Nächstes lesen?“ (oder schauen), „Leseziel“, „Wie viele Bücher habe ich dieses Jahr gelesen?“
+
+## Dreiundzwanzigste Erweiterungsrunde (23)
+
+Kontaktpflege (Notizen mit #kontakt oder #person außerhalb von Listenpunkten; importierte .vcf-Kontakte zählen ohne Zutun)
+713. Ansicht „Personen“ mit Karten: Name, Rolle, Organisation, letzter Kontakt, Rhythmus, Telefon und E-Mail
+714. Kontaktdaten aus den Zeilen Organisation, Rolle, Telefon, E-Mail, Adresse, Geburtstag, mehrere Nummern durch Komma getrennt
+715. Gesprächsprotokoll aus Zeilen wie „- 2026-11-03 Telefonat: Angebot besprochen“ (Telefonat, Treffen, Nachricht, E-Mail, Videoanruf, Brief)
+716. Letzter Kontakt aus dem jüngsten Protokolleintrag
+717. Rhythmus aus „Kontakt alle 30 Tage“, „alle 2 Wochen“, „Kontakt monatlich“ und Ähnlichem, mit Fälligkeit
+718. Liste „Melde dich mal wieder“ mit allen überfälligen Personen
+719. „Heute telefoniert“ direkt aus dieser Liste
+720. Überfällige Kontakte unter „Demnächst“
+721. Suche nach Name, Organisation, Adresse oder E-Mail
+722. Sortierung nach letztem Gespräch, Fälligkeit, Name oder nach Organisation gruppiert
+723. Neue Person aus Name und Organisation
+724. Eingetragene Kontakte je Monat als Balken
+725. Alle Personen als vCard 3.0 (gefaltete Zeilen, CRLF, Sonderzeichen maskiert); die Datei lässt sich mit dem eigenen Importer wieder einlesen
+726. Im Eintrag: Telefon und E-Mail als anklickbare Links
+727. Im Eintrag: Gespräch eintragen mit Art, Text und Datum, unter „## Kontakte“, der Abschnitt wird bei Bedarf angelegt
+728. Im Eintrag: Rhythmus wählen oder entfernen, wird als Zeile in die Notiz geschrieben
+729. Im Eintrag: Verlauf aus Gesprächen und allen Notizen, die mit [[Name]] auf die Person verweisen
+730. Suchoperator `ist:person`
+731. Suchoperator `kontakt:fällig`
+732. Suchoperator `hat:gespräch`
+
+KI-Werkzeuge (jetzt 77) und lokale Befehle
+733. `personen` und `kontakt_eintragen`
+734. „Wen sollte ich mal wieder anrufen?“ und „Wann habe ich zuletzt mit Tom gesprochen?“
+735. „Telefonat mit Ida: Geburtstag geplant“ trägt das Gespräch ein
 
 ## Schon vorher vorhanden (74)
 

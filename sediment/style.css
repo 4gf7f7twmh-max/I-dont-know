@@ -1082,3 +1082,25 @@ b.neg { color: #d27a6a; }
 .mediabox > .mbar { flex-basis: 100%; }
 @media (max-width: 900px) { .mgoal { grid-template-columns: 1fr; } }
 #mediaSegs .seg-btn.on small { color: inherit; opacity: .7; }
+
+/* ---------- Runde 23 ---------- */
+.pdue { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.pdue > div { display: flex; gap: 12px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.pdue > div > .link:last-child { margin-left: auto; font-size: 12px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.pcard { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; }
+.pcard.due { border-color: #d27a6a; }
+.pcard .pname { font-family: var(--serif); font-size: 18px; color: var(--ink); text-align: left; }
+.porg { color: var(--ink2); font-size: 12px; }
+.plast { color: var(--silver); font-size: 12px; }
+.plinks { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; }
+.plinks a, .personbox a { color: var(--gold); text-decoration: none; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.porghead { font-size: 14px; margin: 18px 0 0; color: var(--ink2); }
+.personbox { border: 1px solid var(--hair); border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+.prow { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.prow select, .prow input[type="date"] { background: var(--bg2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; font: inherit; font-size: 12px; }
+.prow #pText { flex: 1; min-width: 160px; }
+.pdueb { color: #d27a6a; font-weight: 500; }
+.ptl { list-style: none; padding: 0; margin: 6px 0 0; }
+.ptl li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.ptl small { display: inline-block; min-width: 90px; }
