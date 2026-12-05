@@ -15,6 +15,7 @@
       if (!e.messages) S.current(e).split('\n').forEach(l => { if (/^\s*[-*]\s+\[ \]/.test(l) && S.dueOf) { const t = S.dueOf(l, e.created); if (t) add(dk(t), x => x.due++); } });
       const r = (S.db.derived[e.id] || {}).review; if (r) add(dk(r), x => x.rev++);
     });
+    (S.calHooks || []).forEach(f => f(add));
     return by;
   }
   function viewWoche(by) {
@@ -35,11 +36,11 @@
     let h = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="cwd">${d}</div>`).join('') + '<div class="cday out"></div>'.repeat(lead);
     for (let d = 1; d <= days; d++) {
       const k = dayKey(new Date(C.y, C.m, d).getTime()), x = by.get(k) || { n: 0, due: 0, rev: 0 };
-      h += `<button class="cday${k === today ? ' ctoday' : ''}${k === C.day ? ' sel' : ''}${x.n ? ' has' : ''}" data-act="cal-day" data-k="${k}"><b>${d}</b>${x.n ? `<span class="cn" style="--a:${Math.min(1, 0.25 + x.n / 6)}">${x.n}</span>` : ''}<span class="cm">${x.due ? `<i class="due" title="${x.due} fällige Aufgaben"></i>` : ''}${x.rev ? `<i class="rev" title="${x.rev} Wiedervorlagen"></i>` : ''}</span></button>`;
+      h += `<button class="cday${k === today ? ' ctoday' : ''}${k === C.day ? ' sel' : ''}${x.n ? ' has' : ''}" data-act="cal-day" data-k="${k}"><b>${d}</b>${x.n ? `<span class="cn" style="--a:${Math.min(1, 0.25 + x.n / 6)}">${x.n}</span>` : ''}<span class="cm">${x.due ? `<i class="due" title="${x.due} fällige Aufgaben"></i>` : ''}${x.rev ? `<i class="rev" title="${x.rev} Wiedervorlagen"></i>` : ''}${x.men ? `<i class="men" title="${x.men} Erwähnungen dieses Datums"></i>` : ''}</span></button>`;
     }
     $('#calGrid').innerHTML = h;
     const sel = C.day && by.get(C.day);
-    $('#calDay').innerHTML = C.day ? `<h2 class="sub">${new Date(C.day + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>${sel && sel.ids.length ? `<div class="cards">${sel.ids.map(id => card(S.idx.byId.get(id))).join('')}</div>` : '<p class="muted">An diesem Tag ist nichts entstanden.</p>'}${sel && (sel.due || sel.rev) ? `<p class="muted">${[sel.due && sel.due + ' fällige Aufgaben', sel.rev && sel.rev + ' Wiedervorlagen'].filter(Boolean).join(', ')}</p>` : ''}` : `<p class="muted">${esc('Tag anklicken, um seine Einträge zu sehen. Gold: Anzahl, Punkt rot: fällige Aufgaben, Punkt silber: Wiedervorlagen.')}</p>`;
+    $('#calDay').innerHTML = C.day ? `<h2 class="sub">${new Date(C.day + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>${sel && sel.ids.length ? `<div class="cards">${sel.ids.map(id => card(S.idx.byId.get(id))).join('')}</div>` : '<p class="muted">An diesem Tag ist nichts entstanden.</p>'}${sel && (sel.due || sel.rev) ? `<p class="muted">${[sel.due && sel.due + ' fällige Aufgaben', sel.rev && sel.rev + ' Wiedervorlagen'].filter(Boolean).join(', ')}</p>` : ''}${sel && sel.menIds && sel.menIds.length ? `<h2 class="sub">Erwähnen diesen Tag</h2><div class="cards">${[...new Set(sel.menIds)].map(id => card(S.idx.byId.get(id))).join('')}</div>` : ''}` : `<p class="muted">${esc('Tag anklicken, um seine Einträge zu sehen. Gold: Anzahl, Punkt rot: fällige Aufgaben, Punkt silber: Wiedervorlagen.')}</p>`;
   }
   S.actions['cal-prev'] = () => { if (C.mode === 'woche') { C.wk = (C.wk || Date.now()) - 7 * 864e5; return viewKalender(); } if (--C.m < 0) { C.m = 11; C.y--; } viewKalender(); };
   S.actions['cal-next'] = () => { if (C.mode === 'woche') { C.wk = (C.wk || Date.now()) + 7 * 864e5; return viewKalender(); } if (++C.m > 11) { C.m = 0; C.y++; } viewKalender(); };

@@ -785,3 +785,34 @@ mark.cf.cur { background: var(--gold); color: #0b0b0b; }
 .typed.t2 { color: #7fbf8b; } .typed.t1 { color: var(--gold); } .typed.t0 { color: #e07a77; }
 .relterms { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 10px; font-size: 12px; }
 .relterms .lbl { color: var(--muted); margin-right: 4px; }
+
+/* Runde 11: Bestandscheck, Zeitkapseln, Tabellen- und Bildansicht, Stilprüfung */
+#checkOut h4 { margin: 14px 0 4px; font-weight: 500; color: var(--silver); font-size: 13px; }
+#checkOut .frow span { flex: 1; }
+.capsule-box { bottom: 78px; }
+.ntable th { cursor: pointer; user-select: none; white-space: nowrap; }
+.ntable th.on { color: var(--gold); }
+.ntable tbody tr { cursor: pointer; }
+.ntable tbody tr:hover td { background: var(--panel); }
+.ntable td:first-child { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden; cursor: pointer; }
+.gallery figure:hover { border-color: var(--gold); }
+.gallery img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.gallery figcaption { font-size: 12px; padding: 6px 8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.styleout { border: 1px solid var(--hair); background: var(--panel); border-radius: 4px; padding: 10px 12px; margin: 8px 0; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+.styleout b { font-weight: 500; color: var(--silver); }
+.styleout .link { margin: 0 4px; font-size: 12.5px; }
+[data-act="style-check"].on { border-color: var(--gold); color: var(--gold); }
+.cardsug { max-width: 760px; margin: 18px auto; font-size: 13px; }
+.cardsug summary { cursor: pointer; color: var(--gold); }
+.cardsug .frow span { flex: 1; }
+.cday .cm .men { background: #4f81bd; }
+.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 800px) { .twocol { grid-template-columns: 1fr; } }
+.akte-desc { margin: 4px 0 16px; color: var(--ink2, #c8c6c0); font-size: 14px; }
+.akte-desc p { margin: 0 0 4px; font-style: italic; }
+#boardSort { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; font-size: 13.5px; margin-left: 8px; }
+.ntable td.nw, .ntable td:nth-child(n+5) { white-space: nowrap; }
+.ntable td:first-child { max-width: 240px; }
+#noteList .scroll { overflow-x: auto; }

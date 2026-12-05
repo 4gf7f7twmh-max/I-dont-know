@@ -103,9 +103,9 @@
     <section class="view pad" id="v-notizen">
       <header class="vhead"><h1>Notizen</h1><span id="noteMeta" class="meta"></span></header>
       <div class="row searchrow"><input id="noteSearch" type="search" placeholder="Einträge filtern, z. B. ordner:geige nach:2026-03 hat:frage -#entwurf" class="field"><button data-act="save-search" title="Suche in der Seitenleiste speichern">Suche speichern</button><button data-act="entries-csv">CSV</button></div>
-      <details class="ophelp"><summary>Suchoperatoren</summary><p><code>ordner:</code> <code>quelle:</code> <code>bereich:</code> <code>tag:</code> oder <code>#wort</code> <code>titel:</code> <code>vor:2026-05</code> <code>nach:2026</code> <code>am:2026-04-12</code> <code>wörter:&gt;300</code> <code>ist:chat|notiz|datei|angeheftet|bearbeitet|eingang|verknuepft|isoliert|privat|wiedervorlage</code> <code>hat:version|link|frage|aufgabe|verweis|code|schlagwort</code>. Ein Minus davor kehrt um, Werte mit Leerzeichen in Anführungszeichen.</p></details>
+      <details class="ophelp"><summary>Suchoperatoren</summary><p><code>ordner:</code> <code>quelle:</code> <code>bereich:</code> <code>tag:</code> oder <code>#wort</code> <code>titel:</code> <code>vor:2026-05</code> <code>nach:2026</code> <code>am:2026-04-12</code> <code>wörter:&gt;300</code> <code>ist:chat|notiz|datei|angeheftet|bearbeitet|eingang|verknuepft|isoliert|privat|wiedervorlage|archiviert|markiert</code> <code>farbe:rot</code> <code>hat:version|link|frage|aufgabe|verweis|code|schlagwort</code>. Ein Minus davor kehrt um, Werte mit Leerzeichen in Anführungszeichen.</p></details>
       <div id="quickF" class="quickf"></div>
-      <div class="row noteopts"><label>Sortierung <select id="noteSort"><option value="neu">Neueste zuerst</option><option value="alt">Älteste zuerst</option><option value="bearbeitet">Zuletzt bearbeitet</option><option value="lang">Längste</option><option value="kurz">Kürzeste</option><option value="titel">Titel A bis Z</option><option value="verknuepft">Am stärksten verknüpft</option></select></label><label><input type="checkbox" id="noteDense"> Kompakt</label><button class="link" data-act="bulk-all">Alle sichtbaren auswählen</button><span class="muted">Strg- oder Umschalt-Klick wählt einzelne aus</span></div>
+      <div class="row noteopts"><label>Sortierung <select id="noteSort"><option value="neu">Neueste zuerst</option><option value="alt">Älteste zuerst</option><option value="bearbeitet">Zuletzt bearbeitet</option><option value="lang">Längste</option><option value="kurz">Kürzeste</option><option value="titel">Titel A bis Z</option><option value="verknuepft">Am stärksten verknüpft</option></select></label><label>Ansicht <select id="noteMode"><option value="karten">Karten</option><option value="tabelle">Tabelle</option><option value="bilder">Bilder</option></select></label><label><input type="checkbox" id="noteDense"> Kompakt</label><button class="link" data-act="bulk-all">Alle sichtbaren auswählen</button><span class="muted">Strg- oder Umschalt-Klick wählt einzelne aus</span></div>
       <div id="bulkBar" class="bulkbar" hidden></div>
       <div id="noteList" class="cards"></div>
     </section>
@@ -153,7 +153,7 @@
     </section>
 
     <section class="view pad" id="v-tafel">
-      <header class="vhead"><h1>Tafel</h1><select id="boardSchema" title="Schema"></select></header>
+      <header class="vhead"><h1>Tafel</h1><select id="boardSchema" title="Schema"></select><select id="boardSort" title="Sortierung"><option value="neu">Neueste zuerst</option><option value="alt">Älteste zuerst</option><option value="titel">Titel A bis Z</option></select></header>
       <p class="hint">Karten zwischen die Spalten ziehen, um den Wert des Schemas zu ändern.</p>
       <div id="board" class="board"></div>
     </section>
@@ -231,6 +231,12 @@
           <div class="row wrap"><button data-act="html-export">Als HTML-Seite</button><button data-act="opml-export">Als OPML-Gliederung</button></div>
           <div class="row wrap"><select id="fzSel" class="field"></select><button data-act="folder-zip">Ordner als ZIP</button></div>
           <div class="row wrap"><button data-act="export-public">JSON ohne private Einträge</button><label><input type="checkbox" id="pubNoArch"> auch ohne Archiv</label><span id="pubMsg" class="muted"></span></div>
+        </section>
+        <section class="box wide">
+          <h3>Bestandscheck</h3>
+          <p class="hint">Verweise ohne Ziel, fast leere Notizen und doppelte Titel. <span id="capsuleInfo"></span></p>
+          <div class="row"><button data-act="run-check">Neu prüfen</button></div>
+          <div id="checkOut"></div>
         </section>
         <section class="box">
           <h3>Eigene Schlagwörter</h3>
@@ -409,5 +415,6 @@
 <script src="js/x-daily.js"></script>
 <script src="js/x-mark.js"></script>
 <script src="js/x-link.js"></script>
+<script src="js/x-check.js"></script>
 </body>
 </html>

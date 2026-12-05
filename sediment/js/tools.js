@@ -44,6 +44,9 @@ const TOOLS = [
     { name: 'markieren', description: 'Markiert einen Eintrag mit einer Farbe (rot, orange, gelb, gruen, blau, lila) oder entfernt die Markierung ohne farbe. Filter: farbe:rot.', input_schema: { type: 'object', properties: { id: { type: 'string' }, farbe: { type: 'string' } }, required: ['id'] } },
     { name: 'rueckverweise', description: 'Einträge, die per [[Verweis]] auf diesen Eintrag zeigen, jeweils mit der Textstelle, dazu die ähnlichsten Einträge.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
     { name: 'verwandte_begriffe', description: 'Wörter, die im Bestand besonders oft zusammen mit dem Begriff vorkommen. Hilft, eine Suche zu erweitern.', input_schema: { type: 'object', properties: { begriff: { type: 'string' }, max: { type: 'number' } }, required: ['begriff'] } },
+    { name: 'bestandscheck', description: 'Findet Verweise ohne Ziel, fast leere Notizen und doppelte Titel.', input_schema: { type: 'object', properties: {} } },
+    { name: 'zeitkapsel', description: 'Legt eine Zeitkapsel an: text bleibt bis zum Datum bis (YYYY-MM-DD) überall verborgen. Ohne text: Zahl der wartenden Kapseln und Datum der nächsten.', input_schema: { type: 'object', properties: { text: { type: 'string' }, bis: { type: 'string' } } } },
+    { name: 'stilpruefung', description: 'Prüft einen Text oder Eintrag auf Füllwörter, Sätze über 30 Wörter und Wortwiederholungen auf engem Raum.', input_schema: { type: 'object', properties: { id: { type: 'string' }, text: { type: 'string' } } } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;

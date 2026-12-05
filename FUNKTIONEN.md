@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 401 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29 und 26 in zehn Erweiterungsrunden), Sediment hat damit insgesamt 475. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 426 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26 und 25 in elf Erweiterungsrunden), Sediment hat damit insgesamt 500. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -596,6 +596,49 @@ KI-Werkzeuge (jetzt 43)
 Lokale Befehle
 400. „Was verweist hierher“
 401. „Verwandte Begriffe zu Geige“
+
+## Elfte Erweiterungsrunde (25)
+
+Bestandscheck (unter „Mehr“)
+402. Verweise ins Leere: [[Titel]], zu denen es keine Notiz gibt
+403. Fehlende Notiz mit einem Klick anlegen
+404. Fast leere Notizen, einzeln archivierbar
+405. Notizen mit gleichem Titel
+
+Zeitkapseln
+406. Text als Zeitkapsel bis zu einem Datum verschließen, bis dahin überall ausgeblendet
+407. Übersicht, wie viele Kapseln verschlossen sind und wann die nächste aufgeht
+408. Geöffnete Kapsel erscheint als Hinweis im Kern
+
+Notizen
+409. Tabellenansicht mit Ordner, Art, Datum, Wörtern, Fassungen und Rückverweisen, nach jeder Spalte sortierbar, Suche wirkt mit
+410. Bildergalerie aller eingebetteten Bilder, Klick öffnet die Notiz
+
+Stilprüfung beim Schreiben
+411. Füllwörter mit Anzahl
+412. Sätze über 30 Wörter
+413. Wiederholungen auf engem Raum, Klick springt zur Stelle
+
+Lernen, Kalender, Tafel
+414. Lernkarten-Vorschläge aus Zeilen wie „Begriff: Erklärung“ oder „X ist ein …“, mit Übernahme
+415. Datumsangaben im Text („am 12.12.“, „am 3. Januar 2027“) als Marken im Kalender
+416. Tafelkarten nach Datum oder Titel sortieren
+417. Gewohnheiten als CSV herunterladen
+
+Statistik und Akten
+418. Am meisten verlinkte Notizen
+419. Am häufigsten bearbeitete Notizen
+420. Beschreibung je Ordner in den Lebenden Akten
+
+KI-Werkzeuge (jetzt 46)
+421. bestandscheck
+422. zeitkapsel
+423. stilpruefung
+
+Lokale Befehle
+424. „Was ist kaputt“
+425. „Zeitkapsel bis 2029-05-01: Text“
+426. „Prüfe meinen Stil“
 
 ## Schon vorher vorhanden (74)
 

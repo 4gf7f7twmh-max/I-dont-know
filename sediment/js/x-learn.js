@@ -13,8 +13,9 @@
     sel.innerHTML = schemas.map(sc => `<option value="${sc.id}">${esc(sc.name)}</option>`).join('');
     if (!schemas.length) { $('#board').innerHTML = '<div class="empty">Die Tafel ordnet Einträge nach einem Schlagwort-Schema, etwa Status: offen, laufend, erledigt. Lege unter „Mehr“ ein Schema an.<br><button data-act="board-demo">Schema „Status“ anlegen</button></div>'; return; }
     const sc = schemas.find(x => x.id === ui.board) || schemas[0]; ui.board = sc.id; sel.value = sc.id;
-    const list = A().shown();
-    const cols = [...sc.values.map(v => [v, list.filter(e => S.schemaOf(sc, e)[0] === v)]), ['(ohne)', list.filter(e => !S.schemaOf(sc, e).length).sort((a, b) => b.created - a.created)]];
+    const srt = { neu: (a, b) => b.created - a.created, alt: (a, b) => a.created - b.created, titel: (a, b) => S.titleOf(a).localeCompare(S.titleOf(b), 'de') }[ui.boardSort || 'neu'];
+    const list = A().shown().slice().sort(srt);
+    const cols = [...sc.values.map(v => [v, list.filter(e => S.schemaOf(sc, e)[0] === v)]), ['(ohne)', list.filter(e => !S.schemaOf(sc, e).length)]];
     $('#board').innerHTML = cols.map(([v, es]) => `<div class="bcol" data-col="${esc(v)}"><header><b>${v === '(ohne)' ? 'Ohne Wert' : '#' + esc(v)}</b><span>${es.length}</span></header>
       <div class="bcards">${es.slice(0, 60).map(e => `<article class="bcard" draggable="true" data-id="${e.id}" data-drag="${e.id}"><span class="chip" style="--c:${S.folderColor(S.folderOf(e.id))}">${esc(S.folderName(S.folderOf(e.id)))}</span><h4>${esc(S.titleOf(e))}</h4><small>${fmtDate(e.created)}</small></article>`).join('')}${es.length > 60 ? `<small class="muted">und ${es.length - 60} weitere</small>` : ''}</div>
       ${v !== '(ohne)' ? `<button class="link" data-act="board-new" data-v="${esc(v)}">+ Neue Karte</button>` : ''}</div>`).join('');
