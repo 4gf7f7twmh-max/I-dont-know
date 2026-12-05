@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 658 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24 und 23 in zwanzig Erweiterungsrunden), Sediment hat damit insgesamt 732. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 687 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25, 24, 23 und 29 in einundzwanzig Erweiterungsrunden), Sediment hat damit insgesamt 761. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -1003,6 +1003,45 @@ KI-Werkzeuge (jetzt 70)
 Lokale Befehle
 657. „Literaturverzeichnis“
 658. „Als LaTeX exportieren“
+
+## Einundzwanzigste Erweiterungsrunde (29)
+
+Haushaltsbuch (Buchungen sind Listenzeilen mit Betrag und #Kategorie, etwa „- 12,50 € Bäcker #essen“)
+659. Buchungszeilen erkennen, auch „€ 4,20“ und „1.234 €“; Aufgaben, Budgetzeilen und Codeblöcke zählen nicht
+660. Einnahmen mit Pluszeichen („+2.400 €“) oder `#einnahme`
+661. Datum aus `@2026-12-03` in der Zeile, sonst aus der Fassung des Eintrags, in der die Zeile dazukam
+662. Daueraufträge mit „monatlich“, wahlweise begrenzt durch „bis @Datum“, in jedem Monat gebucht
+663. Monatsbudgets mit „Budget #essen 300 €“, eine spätere Notiz überschreibt eine frühere
+664. Monatsübersicht in der Statistik: Einnahmen, Ausgaben, Saldo
+665. Monate blättern, Sprung zurück zum aktuellen Monat
+666. Ausgaben im Vergleich zum Vormonat in Prozent
+667. Ausgaben je Kategorie mit Balken, Anteil und Budgetmarke
+668. Überschrittene Budgets rot markiert und als Hinweis genannt
+669. Die fünf größten Ausgaben des Monats mit Link zur Notiz
+670. Saldo der letzten zwölf Monate als Balken über und unter der Nulllinie
+671. Schnellbuchung mit Eingabefeld, landet mit heutigem Datum in der Notiz „Haushaltsbuch“, die bei Bedarf angelegt wird
+672. Alle Buchungen als CSV
+673. Buchungen im Eintrag: Anzahl, Einnahmen, Ausgaben, Saldo, Summen je Kategorie
+674. Suchoperator `hat:buchung`
+675. Suchoperator `kat:name` (Notizen mit Buchungen dieser Kategorie)
+
+Kanban-Board für Aufgaben
+676. Ansicht „Board“ mit den Spalten Offen, In Arbeit und Erledigt
+677. Karte ziehen und ablegen ändert den Text: Haken für erledigt, Schlagwort `#läuft` für in Arbeit
+678. Pfeilknöpfe auf jeder Karte als Alternative zum Ziehen
+679. Grenze für gleichzeitig laufende Aufgaben, einstellbar, mit Warnung bei Überschreitung
+680. Suchoperator `hat:inarbeit`
+
+KI-Werkzeuge (jetzt 73)
+681. `haushalt`: Monatsübersicht für einen Monat
+682. `buchen`: Buchung ins Haushaltsbuch
+683. `aufgabe_status`: offen, in Arbeit oder erledigt setzen
+
+Lokale Befehle
+684. „Wie viel habe ich diesen Monat (für essen) ausgegeben?“, auch für den letzten Monat oder einen Monatsnamen
+685. „Budget“
+686. „Buche 4 € Eis #freizeit“
+687. „Was ist in Arbeit?“
 
 ## Schon vorher vorhanden (74)
 
