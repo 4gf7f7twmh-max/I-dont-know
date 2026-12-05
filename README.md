@@ -41,15 +41,17 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Kern: jeder Eintrag ist ein Punkt. Die Richtung zeigt den Ordner, der Abstand zur Mitte das Alter (innen alt, außen neu). KI-Gespräche kreisen als Ring. Ziehen dreht, Mausrad zoomt, Klick öffnet.
 - Netz: alle Einträge als Kräftegraph, verbunden nach Ähnlichkeit oder nur über [[Verweise]].
 - Notizen: alle Einträge mit Filter, sieben Sortierungen, Mehrfachauswahl.
-- Schreiben: neue Notiz oder neue Version einer bestehenden.
+- Schreiben: neue Notiz oder neue Version einer bestehenden, mit eigenen Vorlagen, Fokus-Timer und ähnlichen Einträgen schon beim Tippen.
 - Zeitachse: Aktivität der letzten 52 Wochen, darunter die Einträge nach Tagen.
 - Tabellen: zwei Eigenschaften auf den Achsen (Ordner, Monat, Jahr, Wochentag, Tageszeit, Quelle, Bereich, Schlagwort), eine dritte als Filter, zehn Formen (Zahlen, Wärmebild, Balken, Linien, Blasen, Wellen, Ring, Kacheln, Netz, Rangliste), vier Kennzahlen (Anzahl, Wörter, Wörter je Eintrag, Anteil).
 - Lebende Akten: eine Seite pro Ordner mit Stand, Themen, offenen Fragen und Aufgaben, jeweils mit Quellenangabe. Als Markdown exportierbar.
 - Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, mit Fälligkeit über `@2026-12-10` oder `@10.12.`, dazu offene Fragen.
+- Tafel: Einträge als Karten in Spalten nach einem Schlagwort-Schema (etwa Status: offen, laufend, erledigt). Ziehen ändert den Wert.
+- Lernkarten: jede Zeile `Frage :: Antwort` ist eine Karte, wiederholt nach einem einfachen Abstandsplan.
 - Fundstücke: Namen mit Anrede oder als @Name, Links nach Website, Zitate.
-- Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender.
-- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, ZIP-Archive mit all dem, Sediment-Sicherung (auch verschlüsselt).
-- Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
+- Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender, Stimmungsverlauf aus Zeilen wie `Stimmung: 4`.
+- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Google Keep, WhatsApp (`.txt`), Telegram (`result.json`), X/Twitter (`tweets.js`), Mastodon (`outbox.json`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, ZIP-Archive mit all dem, Sediment-Sicherung (auch verschlüsselt).
+- Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, eigene Schlagwörter umbenennen oder entfernen, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
 
 ## Suchen und Tastatur
 

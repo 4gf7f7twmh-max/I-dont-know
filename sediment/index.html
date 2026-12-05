@@ -43,6 +43,8 @@
       <button class="nav" data-view="tabellen">Tabellen</button>
       <button class="nav" data-view="akten">Lebende Akten</button>
       <button class="nav" data-view="aufgaben">Aufgaben</button>
+      <button class="nav" data-view="tafel">Tafel</button>
+      <button class="nav" data-view="lernen">Lernkarten</button>
       <button class="nav" data-view="funde">Fundstücke</button>
       <button class="nav" data-view="statistik">Statistik</button>
     </div>
@@ -149,6 +151,18 @@
       <div id="taskOut"></div>
     </section>
 
+    <section class="view pad" id="v-tafel">
+      <header class="vhead"><h1>Tafel</h1><select id="boardSchema" title="Schema"></select></header>
+      <p class="hint">Karten zwischen die Spalten ziehen, um den Wert des Schemas zu ändern.</p>
+      <div id="board" class="board"></div>
+    </section>
+
+    <section class="view pad" id="v-lernen">
+      <header class="vhead"><h1>Lernkarten</h1><span id="learnMeta" class="muted"></span></header>
+      <p class="hint">Jede Zeile „Frage :: Antwort“ in einer Notiz ist eine Karte. Bewertest du sie, legt Sediment die nächste Wiederholung fest.</p>
+      <div id="learnOut"></div>
+    </section>
+
     <section class="view pad" id="v-funde">
       <header class="vhead"><h1>Fundstücke</h1><span id="fundMeta" class="meta"></span></header>
       <p class="hint">Namen (mit Anrede, Titel oder als @Name), Links und Zitate aus deinen Einträgen. Ein Klick zeigt die Einträge dazu.</p>
@@ -168,7 +182,7 @@
         <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst, auch in ZIP-Archiven.</span>
       </div>
       <div class="row">
-        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.zip" hidden></label>
+        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.zip" hidden></label>
         <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
         <button data-act="demo">Beispieldaten laden</button>
         <button data-act="paste">Aus der Zwischenablage</button>
@@ -190,6 +204,11 @@
           <h3>Mit Claude verbinden (Pro oder Max)</h3>
           <p class="hint">Mit deinem Claude-Abo nutzt du Sediment aus Claude Desktop oder Claude Code heraus. Claude kann dann suchen, Einträge lesen, Ansichten öffnen, Tabellen bauen und korrigieren, und du siehst es hier live.</p>
           <div id="connectBox"></div>
+        </section>
+        <section class="box">
+          <h3>Eigene Schlagwörter</h3>
+          <p class="hint">Umbenennen oder aus allen Einträgen entfernen. Beides lässt sich rückgängig machen.</p>
+          <div id="tagAdmin"></div>
         </section>
         <section class="box">
           <h3>Claude-API (optional)</h3>
@@ -358,5 +377,6 @@
 <script src="js/x-graph.js"></script>
 <script src="js/x-finds.js"></script>
 <script src="js/x-secure.js"></script>
+<script src="js/x-learn.js"></script>
 </body>
 </html>

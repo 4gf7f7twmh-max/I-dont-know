@@ -129,6 +129,6 @@ window.S = window.S || {};
     load, save, mutate, undo, redo, history, undoTo, redoLabel, replaceAll, setSetting, uid, makeEntry, current, addVersion, titleOf, ruleMatches,
     undoLabel: () => undoStack.length ? undoStack[undoStack.length - 1].label : null,
     onChange: (f) => listeners.add(f),
-    SOURCES: { notiz: 'Notiz', datei: 'Datei', chatgpt: 'ChatGPT', claude: 'Claude', 'claude-code': 'Claude Code', codex: 'Codex', gemini: 'Gemini', ki: 'KI-Notiz' },
+    SOURCES: { notiz: 'Notiz', datei: 'Datei', chatgpt: 'ChatGPT', claude: 'Claude', 'claude-code': 'Claude Code', codex: 'Codex', gemini: 'Gemini', whatsapp: 'WhatsApp', telegram: 'Telegram', ki: 'KI-Notiz' },
   });
 })();

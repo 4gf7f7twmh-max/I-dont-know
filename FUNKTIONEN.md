@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 265 Funktionen dazugekommen (112, 49, 36, 39 und 29 in fünf Erweiterungsrunden), Sediment hat damit insgesamt 339. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 292 Funktionen dazugekommen (112, 49, 36, 39, 29 und 27 in sechs Erweiterungsrunden), Sediment hat damit insgesamt 366. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -374,6 +374,45 @@ Akten und Statistik
 263. Akte drucken
 264. Jahre im Vergleich mit Monatsraster
 265. Rechtschreibprüfung im Schreibfeld umschaltbar
+
+## Sechste Erweiterungsrunde (27)
+
+Import
+266. Google Keep (Takeout-JSON, Checklisten und Labels)
+267. WhatsApp-Chatexport (.txt, beide Datumsformate, Medienhinweise fallen weg)
+268. Telegram Desktop (result.json, alle Chats)
+269. X/Twitter-Archiv (tweets.js, ohne Retweets)
+270. Mastodon-Archiv (outbox.json)
+271. Chats mit Menschen zeigen „Gegenüber“ statt „KI“
+
+Tafel
+272. Tafel-Ansicht: Spalten nach den Werten eines Schlagwort-Schemas, dazu „Ohne Wert“
+273. Karten zwischen Spalten ziehen ändert den Wert
+274. Neue Karte direkt in einer Spalte
+275. Schema „Status“ mit einem Klick anlegen
+
+Lernkarten
+276. Zeilen „Frage :: Antwort“ werden zu Lernkarten
+277. Wiederholungsplan mit vier Bewertungen (vereinfachtes SM-2), „Nochmal“ kommt in derselben Runde wieder
+278. Bedienung mit Leertaste und Tasten 1 bis 4
+279. Anzeige fälliger und gelernter Karten, Datum der nächsten Fälligkeit
+
+Schreiben
+280. Ähnliche Einträge erscheinen schon beim Tippen, mit Prozentwert
+281. Ähnlichen Eintrag als [[Verweis]] einfügen
+282. Fokus-Timer 25 Minuten mit Restzeit im Knopf
+283. Ton und Systemmitteilung am Ende des Fokus
+284. Fokus-Protokoll: Minuten heute und in den letzten 7 Tagen
+285. Eigene Vorlagen aus dem aktuellen Text speichern
+286. Eigene Vorlage einfügen
+287. Eigene Vorlage löschen
+
+Auswertung und Verwaltung
+288. Kurzfassung langer Notizen aus den zwei zentralsten Sätzen
+289. Stimmungsverlauf aus „Stimmung: 4“ oder „Laune 3/5“ als Linie in der Statistik
+290. Schlagwort-Verwaltung mit Anzahl je Schlagwort
+291. Schlagwort überall umbenennen
+292. Schlagwort aus allen Einträgen entfernen
 
 ## Schon vorher vorhanden (74)
 

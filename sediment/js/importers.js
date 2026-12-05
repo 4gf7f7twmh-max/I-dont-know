@@ -138,6 +138,46 @@
     if (ti < 0) return null;
     return rows.slice(1).filter(r => (r[ti] || '').trim()).map((r, i) => ({ text: (hi >= 0 && r[hi] ? `# ${r[hi].trim()}\n` : '') + r[ti].trim(), created: (di >= 0 && Date.parse(r[di])) || Date.now() - i, key: 'csv:' + (r[hi] || '') + ':' + (r[di] || i) + ':' + r[ti].length }));
   }
+  /** Google Keep (Takeout): eine JSON-Datei pro Notiz */
+  const fromKeep = (x, name) => {
+    const list = (x.listContent || []).map(i => `- [${i.isChecked ? 'x' : ' '}] ${i.text}`).join('\n');
+    const labels = (x.labels || []).map(l => '#' + String(l.name).toLowerCase().replace(/\s+/g, '-')).join(' ');
+    const body = [x.textContent || '', list].filter(Boolean).join('\n');
+    return { text: `# ${x.title || body.split('\n')[0].slice(0, 60) || 'Keep-Notiz'}\n${body}${labels ? '\n\n' + labels : ''}`, created: Math.round((x.createdTimestampUsec || x.userEditedTimestampUsec || 0) / 1000) || Date.now(), key: 'keep:' + name + ':' + (x.userEditedTimestampUsec || '') };
+  };
+  /** WhatsApp-Chatexport (.txt): „[12.03.26, 14:05:09] Name: Text“ oder „12.03.26, 14:05 - Name: Text“. Der häufigste Absender gilt als du. */
+  function fromWhatsApp(text, name) {
+    const re = /^‎?\[?(\d{1,2})[./](\d{1,2})[./](\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\]?\s*(?:-\s*)?([^:]{1,40}):\s([\s\S]*)$/;
+    const msgs = [];
+    text.split(/\r?\n/).forEach(l => {
+      const m = l.match(re);
+      if (m) { const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; msgs.push({ who: m[7].trim(), at: new Date(y, +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0)).getTime(), text: m[8] }); }
+      else if (msgs.length && l.trim()) msgs[msgs.length - 1].text += '\n' + l;
+    });
+    if (msgs.length < 2) return [];
+    const cnt = new Map(); msgs.forEach(m => cnt.set(m.who, (cnt.get(m.who) || 0) + 1));
+    const others = [...new Set(msgs.map(m => m.who))];
+    const me = S.db.settings.chatName && others.includes(S.db.settings.chatName) ? S.db.settings.chatName : [...cnt].sort((a, b) => b[1] - a[1])[0][0];
+    const partner = others.filter(w => w !== me).join(', ') || name;
+    return [{ source: 'whatsapp', thread: 'wa:' + name + ':' + msgs[0].at, title: 'WhatsApp mit ' + partner, created: msgs[0].at,
+      messages: msgs.filter(m => !/^<(Medien|Media) (weggelassen|omitted)>$/.test(m.text.trim())).map(m => ({ role: m.who === me ? 'du' : 'ki', text: m.who === me ? m.text : `${m.who}: ${m.text}`, at: m.at })) }];
+  }
+  /** Telegram Desktop (result.json) */
+  function fromTelegram(data) {
+    const chats = data.chats ? data.chats.list : [data];
+    const me = data.personal_information ? `user${data.personal_information.user_id}` : null;
+    return chats.filter(c => c.messages && c.messages.length).map(c => {
+      const txt = (t) => typeof t === 'string' ? t : (t || []).map(x => typeof x === 'string' ? x : x.text).join('');
+      const ms = c.messages.filter(m => m.type === 'message' && txt(m.text).trim()).map(m => ({ role: me && m.from_id === me ? 'du' : 'ki', text: (me && m.from_id === me ? '' : (m.from || '') + ': ') + txt(m.text), at: Date.parse(m.date) || null }));
+      return ms.length ? { source: 'telegram', thread: 'tg:' + c.id, title: 'Telegram: ' + (c.name || 'Chat'), created: ms[0].at || Date.now(), messages: ms } : null;
+    }).filter(Boolean);
+  }
+  /** X/Twitter-Archiv (tweets.js) und Mastodon (outbox.json): jeder eigene Beitrag als Notiz */
+  function fromTweets(text) {
+    const arr = JSON.parse(text.replace(/^[^=[]*=\s*/, ''));
+    return arr.map(x => x.tweet || x).filter(t => t.full_text && !/^RT @/.test(t.full_text)).map(t => ({ text: `${t.full_text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}\n\n#x`, created: Date.parse(t.created_at) || Date.now(), key: 'x:' + t.id_str }));
+  }
+  const fromMastodon = (data) => (data.orderedItems || []).filter(a => a.type === 'Create' && a.object && a.object.content).map(a => ({ text: `${stripHtml(a.object.content)}\n\n#mastodon`, created: Date.parse(a.published) || Date.now(), key: 'masto:' + a.object.id }));
   /** Codex-CLI-Sitzungen (~/.codex/sessions/…/rollout-*.jsonl): neueres Format mit payload, älteres direkt. */
   function fromCodex(lines, fileName) {
     let id = null, cwd = null, start = null;
@@ -160,7 +200,8 @@
   const isCodex = (name, lines) => /\.codex[\\/]|rollout-/.test(name) || lines.slice(0, 5).some(l => /"type":"(session_meta|response_item)"/.test(l));
 
   function transcript(c) {
-    return c.messages.map(m => `${m.role === 'du' ? 'Du' : 'KI'}: ${m.text}`).join('\n\n');
+    const human = ['whatsapp', 'telegram'].includes(c.source);
+    return c.messages.map(m => m.role === 'du' ? `Du: ${m.text}` : human ? m.text : `KI: ${m.text}`).join('\n\n');
   }
 
   /** Nimmt eine Liste von File-Objekten entgegen und legt neue Einträge an. */
@@ -205,11 +246,19 @@
     for (const f of files) {
       const name = f.webkitRelativePath || f.name;
       try {
+        if (/(^|\/)tweets?\.js$/i.test(name)) { fromTweets(await f.text()).forEach(n => addNote(n, 'X/Twitter')); continue; }
+        if (/\.txt$/i.test(name) && !/clippings/i.test(name)) {
+          const t = await f.text();
+          if (/^\u200e?\[?\d{1,2}[./]\d{1,2}[./]\d{2,4},?\s+\d{1,2}:\d{2}/.test(t.trim())) { const r = fromWhatsApp(t, f.name.replace(/\.txt$/i, '')); if (r.length) { r.forEach(addChat); continue; } }
+        }
         if (/\.jsonl$/i.test(name)) {
           const lines = (await f.text()).split('\n');
           (isCodex(name, lines) ? fromCodex(lines, name) : fromClaudeCode(lines, name)).forEach(addChat);
         } else if (/\.json$/i.test(name)) {
           const data = JSON.parse(await f.text());
+          if (data && data.orderedItems) { fromMastodon(data).forEach(n => addNote(n, 'Mastodon')); continue; }
+          if (data && (data.chats || (data.messages && data.type && data.id))) { fromTelegram(data).forEach(addChat); continue; }
+          if (data && !Array.isArray(data) && (data.textContent !== undefined || data.listContent) && (data.userEditedTimestampUsec || data.createdTimestampUsec)) { addNote(fromKeep(data, name), 'Google Keep'); continue; }
           if (data && data.sediment_encrypted) {
             if (!S.decryptBackup) { log.errors.push(`${name}: verschlüsselte Sicherung, Entschlüsselung nicht verfügbar`); continue; }
             try { const plain = await S.decryptBackup(data); log.added += restoreBackup(plain); note('verschlüsselte Sicherung'); }
