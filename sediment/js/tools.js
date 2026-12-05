@@ -60,6 +60,8 @@ const TOOLS = [
     { name: 'abkuerzungen', description: 'Abkürzungen mit ihrer Bedeutung aus „ABK (Erklärung)“ oder „Erklärung (ABK)“.', input_schema: { type: 'object', properties: {} } },
     { name: 'notizen_vergleichen', description: 'Wortweiser Vergleich zweier Notizen: was nur in a, nur in b und in beiden steht.', input_schema: { type: 'object', properties: { id_a: { type: 'string' }, id_b: { type: 'string' } }, required: ['id_a', 'id_b'] } },
     { name: 'papierkorb', description: 'Ohne id: Inhalt des Papierkorbs. Mit id: Eintrag in den Papierkorb legen, mit aktion "wiederherstellen" zurückholen. Endgültiges Löschen geht nur in der App.', input_schema: { type: 'object', properties: { id: { type: 'string' }, aktion: { type: 'string', enum: ['wegwerfen', 'wiederherstellen'] } } } },
+    { name: 'rueckblick', description: 'Legt einen Monats- oder Jahresrückblick als Notiz an: Zahlen, Ordner, Themen, längste Einträge, Erledigtes, Stimmung.', input_schema: { type: 'object', properties: { zeitraum: { type: 'string', enum: ['monat', 'jahr'] }, jahr: { type: 'number' }, monat: { type: 'number', description: '1 bis 12' } } } },
+    { name: 'weg', description: 'Kürzester Weg zwischen zwei Einträgen über Verweise und Ähnlichkeit (höchstens sechs Schritte). von und zu als id oder Titel.', input_schema: { type: 'object', properties: { von: { type: 'string' }, zu: { type: 'string' } }, required: ['von', 'zu'] } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;

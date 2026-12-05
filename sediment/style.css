@@ -886,3 +886,24 @@ body.zen #writer { min-height: 78vh; font-size: 19px; line-height: 1.7; }
 .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: zoom-out; padding: 30px; }
 .lightbox img { max-width: 92vw; max-height: 84vh; object-fit: contain; border: 1px solid var(--gold); }
 .lightbox p { color: var(--muted); margin-top: 10px; }
+
+/* ---------- Runde 16 ---------- */
+#writer.wf-sans { font-family: var(--sans, system-ui, sans-serif); }
+#writer.wf-mono { font-family: "Courier New", ui-monospace, monospace; font-size: 15px; }
+#writer.ww-narrow { max-width: 620px; }
+#writer.ww-wide { max-width: none; }
+.habit.paused { opacity: .55; }
+details.hpaused { margin-top: 12px; } details.hpaused summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.vlabel { color: var(--gold); font-weight: 500; font-size: 12px; }
+.vacts { font-size: 12px; } .vacts .link { padding: 0 3px; }
+details.pathbox { margin: 14px 0; } details.pathbox summary { cursor: pointer; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+ol.pathl { margin: 8px 0; padding-left: 20px; } ol.pathl li { margin: 3px 0; }
+.opsug { position: absolute; z-index: 20; margin-top: 2px; background: var(--bg2, #0d0d0d); border: 1px solid var(--gold); border-radius: 4px; padding: 4px; display: flex; flex-direction: column; min-width: 260px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.opsug button { text-align: left; background: none; border: 0; color: inherit; padding: 4px 8px; cursor: pointer; border-radius: 3px; }
+.opsug button.on, .opsug button:hover { background: rgba(212,175,55,.15); }
+.opsug small { color: var(--muted); margin-left: 6px; }
+#folderSort { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 11px; cursor: pointer; }
+.whheat { display: grid; grid-template-columns: 28px repeat(24, 1fr); gap: 2px; align-items: center; max-width: 720px; margin: 8px 0 4px; }
+.whheat small { font-size: 10px; color: var(--muted); text-align: left; }
+.whheat b { font-size: 11px; font-weight: 500; color: var(--muted); }
+.whheat i { display: block; aspect-ratio: 1; border-radius: 2px; background: rgba(212,175,55,var(--a)); outline: 1px solid rgba(255,255,255,.04); }

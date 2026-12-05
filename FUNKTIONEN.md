@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 529 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29 und 21 in fünfzehn Erweiterungsrunden), Sediment hat damit insgesamt 603. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 551 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21 und 22 in sechzehn Erweiterungsrunden), Sediment hat damit insgesamt 625. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -802,6 +802,46 @@ Lesen
 Lokale Befehle
 528. „Als Word exportieren“
 529. „Zurück“
+
+## Sechzehnte Erweiterungsrunde (22)
+
+Kalender und Rückblick
+530. Monatsrückblick als Notiz für den angezeigten Monat: Einträge, Wörter, Schreibtage, Ordner, Schlagwörter, Stimmung, erledigte Aufgaben, längste Einträge und ein leerer Abschnitt für eigene Gedanken
+531. Jahresrückblick als Notiz mit Einträgen je Monat
+532. Neuer Eintrag für einen gewählten Kalendertag, mit diesem Datum angelegt
+533. Gewohnheit umbenennen, der Verlauf bleibt
+534. Gewohnheit pausieren und fortsetzen, pausierte stehen eingeklappt unter „Pausiert“
+
+Schreiben
+535. Schriftart des Schreibfelds: Serif, ohne Serifen oder Schreibmaschine
+536. Zeilenbreite des Schreibfelds: schmal, normal, breit
+
+Versionen
+537. Version benennen, der Name steht in der Versionsliste
+538. Ältere Version als neue Notiz übernehmen
+
+Mehrfachauswahl
+539. Ausgewählte Einträge in den Papierkorb
+540. Ausgewählte Einträge als ZIP mit Markdown-Dateien
+541. Ausgewählte Einträge als eine Word-Datei
+
+Verbindungen und Suche
+542. Weg zwischen zwei Einträgen über Verweise und Ähnlichkeit, mit Art jeder Verbindung (Rückblicke werden als Zwischenschritt übersprungen)
+543. Vorschläge für Suchoperatoren beim Tippen, übernehmen mit Tab, Enter oder Klick
+544. Ordnerreihenfolge in der Seitenleiste: Standard, Name, Größe, zuletzt aktiv
+
+Statistik
+545. Raster Wochentag mal Uhrzeit, wann geschrieben wird
+546. Lernverlauf der letzten 30 Tage mit Quote gewusst
+
+KI-Werkzeuge (jetzt 61)
+547. `rueckblick`: Monats- oder Jahresrückblick anlegen
+548. `weg`: Weg zwischen zwei Einträgen
+
+Lokale Befehle
+549. „Monatsrückblick“
+550. „Jahresrückblick“
+551. „Wie hängt X mit Y zusammen?“
 
 ## Schon vorher vorhanden (74)
 
