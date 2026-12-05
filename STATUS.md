@@ -20,7 +20,7 @@ Sicherung, Vollsicherung mit Vault, Wiederherstellen beim nächsten Start, Expor
 
 Desktop-App mit einer Instanz, PATH aus der Login-Shell, Paketierung mit @electron/packager (asar aus), ad-hoc-Signatur unter macOS, `install.sh`.
 
-Tests: `npm test` mit 120 Tests in 33 Dateien, `npm run test:e2e` mit 3 Browser-Tests, `npm run test:app` mit einem Electron-Test (unter Linux mit `xvfb-run`). Alle grün zum Zeitpunkt dieses Stands.
+Tests: `npm test` mit 121 Tests in 33 Dateien, `npm run test:e2e` mit 3 Browser-Tests, `npm run test:app` mit einem Electron-Test (unter Linux mit `xvfb-run`). Alle grün zum Zeitpunkt dieses Stands, unter Linux und auf einem Intel-Mac mit macOS 15.8 und Node 24.
 
 ## Nicht enthalten
 
@@ -30,7 +30,7 @@ Die Chrome-Erweiterung. Der Menüpunkt in der App weist darauf hin; Chats kommen
 
 ## Nicht auf dem Zielsystem geprüft
 
-Die App wurde unter Linux gebaut und getestet. Auf macOS ungeprüft sind: Start aus dem Finder mit echter Login-Shell, `iconutil`/`sips` für das Icon, `codesign`, die Installation per `ditto` und das Anmeldeobjekt aus `install.sh --autostart`. Ebenso ungeprüft ist der Aufruf des MCP-Servers über die App mit `ELECTRON_RUN_AS_NODE=1` auf dem Mac; unter Linux läuft die CLI im Paket so.
+Auf einem Intel-Mac (macOS 15.8, Node 24) geprüft: `install.sh --app` mit Icon aus `sips`/`iconutil`, ad-hoc-Signatur (`codesign --verify --deep --strict` ohne Fehler) und Installation per `ditto` nach /Applications. Beim Start über `open` (wie aus dem Finder, ohne Login-PATH) findet die App ein Programm, das nur im PATH der Login-Shell liegt. Ein zweiter Start mit `open -n` öffnet weder einen zweiten Prozess noch ein zweites Fenster. Der MCP-Server über das App-Binary mit `ELECTRON_RUN_AS_NODE=1` läuft und ist bei Claude Desktop eingetragen. Weiter ungeprüft sind das Anmeldeobjekt aus `install.sh --autostart` und die Erkennung echter Agenten-CLIs, weil auf dem Prüf-Mac keine installiert war.
 
 Die Messwerte der Suchqualität aus dem Briefing stammen von den echten Daten des Originals. `scripts/netzsuche-bewertung.mjs` misst dasselbe an einer Kopie der eigenen Datenbank; mit `--beispiel` läuft es auf synthetischen Daten und sagt dann wenig über die echte Qualität.
 
