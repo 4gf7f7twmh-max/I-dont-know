@@ -116,15 +116,20 @@
   S.actions['style-jump'] = (el, ds) => { const w = $('#writer'); w.focus(); w.setSelectionRange(+ds.at, +ds.at + +ds.len); const lh = parseFloat(getComputedStyle(w).lineHeight) || 24; w.scrollTop = Math.max(0, w.value.slice(0, +ds.at).split('\n').length * lh - w.clientHeight / 2); };
 
   // ---------- Lernkarten-Vorschläge aus Definitionen ----------
+  /** Erkennt „Begriff: Erklärung“, „- Begriff – Erklärung“ und „Begriff ist ein …“. */
+  S.definitionOf = (l) => {
+    if (/::|\{\{|^#/.test(l)) return null;
+    const m = l.match(/^\s*(?:[-*]\s+)?(?:\*\*)?([\p{Lu}][\p{L}\d .-]{1,40}?)(?:\*\*)?(?:\s*:|\s+[–-])\s+(.{8,200})$/u) || l.match(/^\s*([\p{Lu}][\p{L}\d-]{2,30}(?: [\p{L}\d-]{2,30})?) (?:ist|sind|bezeichnet|bedeutet|heißt) (?:ein|eine|der|die|das|den)? ?(.{8,200}?)[.]?$/u);
+    if (!m || words(m[1]) > 4 || /^(Ort|Von|An|Datum|Termin|Autoren|Jahr|Art|Telefon|E-Mail|Organisation|Stimmung|Laune|Regal|Bewertung|Erschienen in|Notiz|Adresse|Geburtstag|Ziel)$/i.test(m[1].trim()) || /^https?:/.test(m[2])) return null;
+    if (/^[\p{Lu}\d ]+$/u.test(m[1].trim()) || /^(Gedanken|Nachtrag|Notizen|Fragen|Stand)$/.test(m[2].trim())) return null;
+    return { q: m[1].trim(), a: m[2].trim() };
+  };
   S.cardSuggestions = () => {
     const have = new Set(S.cards().map(c => c.q.toLowerCase())), out = [];
     S.idx.active.forEach(e => { if (e.messages) return; S.current(e).split('\n').forEach((l, li) => {
-      if (li === 0 || /::|\{\{|^#/.test(l)) return;
-      const m = l.match(/^\s*(?:[-*]\s+)?(?:\*\*)?([\p{Lu}][\p{L}\d .-]{1,40}?)(?:\*\*)?(?:\s*:|\s+[–-])\s+(.{8,200})$/u) || l.match(/^\s*([\p{Lu}][\p{L}\d-]{2,30}(?: [\p{L}\d-]{2,30})?) (?:ist|sind|bezeichnet|bedeutet|heißt) (?:ein|eine|der|die|das|den)? ?(.{8,200}?)[.]?$/u);
-      if (!m || words(m[1]) > 4 || /^(Ort|Von|An|Datum|Termin|Autoren|Jahr|Art|Telefon|E-Mail|Organisation|Stimmung|Laune|Regal|Bewertung|Erschienen in|Notiz|Adresse|Geburtstag)$/i.test(m[1].trim()) || /^https?:/.test(m[2])) return;
-      if (/^[\p{Lu}\d ]+$/u.test(m[1].trim()) || /^(Gedanken|Nachtrag|Notizen|Fragen|Stand)$/.test(m[2].trim())) return;
-      if (have.has(m[1].trim().toLowerCase())) return; have.add(m[1].trim().toLowerCase());
-      out.push({ eid: e.id, q: m[1].trim(), a: m[2].trim(), line: l });
+      if (li === 0) return;
+      const d = S.definitionOf(l); if (!d || have.has(d.q.toLowerCase())) return; have.add(d.q.toLowerCase());
+      out.push({ eid: e.id, q: d.q, a: d.a, line: l });
     }); });
     return out.reverse();
   };

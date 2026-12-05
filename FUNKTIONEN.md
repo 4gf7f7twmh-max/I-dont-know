@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 426 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26 und 25 in elf Erweiterungsrunden), Sediment hat damit insgesamt 500. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 455 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25 und 29 in zwölf Erweiterungsrunden), Sediment hat damit insgesamt 529. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -639,6 +639,51 @@ Lokale Befehle
 424. „Was ist kaputt“
 425. „Zeitkapsel bis 2029-05-01: Text“
 426. „Prüfe meinen Stil“
+
+## Zwölfte Erweiterungsrunde (29)
+
+Aufgaben
+427. Priorität mit `!!!`, `!!` oder `!` in der Aufgabe, eigene Ansicht „Nach Priorität“
+428. Wiederkehrende Aufgaben (`@täglich`, `@werktags`, `@wöchentlich`, `@zweiwöchentlich`, `@monatlich`, `@jährlich`): Abhaken legt die nächste mit neuem Datum an, Monatsende und 29. Februar werden abgefangen
+429. Alle Häkchen einer Notiz zurücksetzen, etwa für Packlisten
+430. Offene Aufgaben mit Datum als Kalenderdatei (.ics)
+
+Schreiben
+431. Textbausteine: eigenes Kürzel wie `;gruss` wird beim Tippen ersetzt, dazu `;heute`, `;jetzt`, `;iso`
+432. Wortziel je Notiz („Ziel: 800 Wörter“) mit Fortschrittsbalken im Eintrag und beim Schreiben
+433. Aus einer Tabellenkalkulation kopierte Zellen werden beim Einfügen zur Markdown-Tabelle
+
+Einträge
+434. Tabellen im Eintrag per Klick auf den Spaltenkopf sortieren, Zahlen mit Komma richtig
+435. Blättern zum älteren und neueren Eintrag desselben Ordners
+436. Als Verweis kopieren (`[[Titel]]`)
+437. Später lesen: vormerken, Zeichen auf der Karte
+
+Übersichten
+438. Glossar aus „Begriff: Erklärung“ und Lernkarten, alphabetisch mit Sprungleiste
+439. Glossar als Markdown herunterladen
+440. „Demnächst“ im Kalender: fällige Aufgaben, erwähnte Daten und Wiedervorlagen der nächsten 30 Tage
+441. Ordner im Vergleich: Einträge, Wörter, Wörter je Eintrag, letzte Aktivität
+442. Fokuszeit der letzten 14 Tage als Balken
+
+Suchoperatoren (Varianten, einzeln gezählt)
+443. `ist:später`
+444. `hat:bild`
+445. `hat:tabelle`
+446. `hat:ziel`
+447. `re:` mit regulärem Ausdruck
+
+KI-Werkzeuge (jetzt 50)
+448. glossar
+449. ordnerstatistik
+450. spaeter_lesen
+451. demnaechst
+
+Lokale Befehle
+452. „Glossar“
+453. „Später lesen“
+454. „Was wollte ich lesen?“
+455. „Was steht demnächst an?“
 
 ## Schon vorher vorhanden (74)
 

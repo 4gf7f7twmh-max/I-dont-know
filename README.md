@@ -12,7 +12,7 @@ Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein AP
 
 ## Mit Claude Pro oder Max verbinden
 
-Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 46 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 50 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
 
 Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
 
@@ -41,11 +41,11 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Kern: jeder Eintrag ist ein Punkt. Die Richtung zeigt den Ordner, der Abstand zur Mitte das Alter (innen alt, außen neu). KI-Gespräche kreisen als Ring. Ziehen dreht, Mausrad zoomt, Klick öffnet.
 - Netz: alle Einträge als Kräftegraph, verbunden nach Ähnlichkeit oder nur über [[Verweise]].
 - Notizen: alle Einträge mit Filter, sieben Sortierungen, Mehrfachauswahl, Farbmarkierung und Archiv (`ist:archiviert`). Alt+N öffnet von überall eine Schnellnotiz.
-- Schreiben: neue Notiz oder neue Version einer bestehenden, mit eigenen Vorlagen, Fokus-Timer und ähnlichen Einträgen schon beim Tippen. Eine Stilprüfung zeigt Füllwörter, Sätze über 30 Wörter und Wiederholungen. Ein Text kann als Zeitkapsel bis zu einem Datum verschlossen werden.
+- Schreiben: neue Notiz oder neue Version einer bestehenden, mit eigenen Vorlagen, Fokus-Timer und ähnlichen Einträgen schon beim Tippen. Eine Stilprüfung zeigt Füllwörter, Sätze über 30 Wörter und Wiederholungen. Ein Text kann als Zeitkapsel bis zu einem Datum verschlossen werden. Textbausteine wie `;gruss` werden beim Tippen ersetzt, eine Zeile `Ziel: 800 Wörter` zeigt den Fortschritt.
 - Zeitachse: Aktivität der letzten 52 Wochen, darunter die Einträge nach Tagen.
 - Tabellen: zwei Eigenschaften auf den Achsen (Ordner, Monat, Jahr, Wochentag, Tageszeit, Quelle, Bereich, Schlagwort), eine dritte als Filter, zehn Formen (Zahlen, Wärmebild, Balken, Linien, Blasen, Wellen, Ring, Kacheln, Netz, Rangliste), vier Kennzahlen (Anzahl, Wörter, Wörter je Eintrag, Anteil).
 - Lebende Akten: eine Seite pro Ordner mit Stand, Themen, offenen Fragen und Aufgaben, jeweils mit Quellenangabe. Als Markdown exportierbar.
-- Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, mit Fälligkeit über `@2026-12-10` oder `@10.12.`, dazu offene Fragen.
+- Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, mit Fälligkeit über `@2026-12-10` oder `@10.12.`, Priorität mit `!!!`, Wiederholung mit `@wöchentlich` und Export als Kalenderdatei, dazu offene Fragen.
 - Tafel: Einträge als Karten in Spalten nach einem Schlagwort-Schema (etwa Status: offen, laufend, erledigt). Ziehen ändert den Wert.
 - Lernkarten: jede Zeile `Frage :: Antwort` ist eine Karte, wiederholt nach einem einfachen Abstandsplan. Zeilen wie `Begriff: Erklärung` schlägt Sediment als Karten vor.
 - Kalender: Monatsansicht mit Einträgen je Tag, fälligen Aufgaben und Wiedervorlagen, dazu ein Wochenrückblick als Notiz und Gewohnheiten mit 30-Tage-Raster und Serie.
@@ -123,3 +123,4 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/x-mark.js`: Archiv, Farbmarken, Schnellnotiz, Fußnoten, Hinweiskästen
 - `js/x-link.js`: Gesprächssuche, Nachbarschaftsnetz, Schlagwort-Vorschläge, eingetippte Lernkarten, OPML
 - `js/x-check.js`: Bestandscheck, Zeitkapseln, Tabellen- und Bildansicht, Stilprüfung, Kartenvorschläge
+- `js/x-work.js`: Prioritäten, wiederkehrende Aufgaben, Textbausteine, Wortziel, Glossar, Demnächst, Später lesen, Ordnerstatistik

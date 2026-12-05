@@ -816,3 +816,29 @@ mark.cf.cur { background: var(--gold); color: #0b0b0b; }
 .ntable td.nw, .ntable td:nth-child(n+5) { white-space: nowrap; }
 .ntable td:first-child { max-width: 240px; }
 #noteList .scroll { overflow-x: auto; }
+
+/* ---------- Runde 12 ---------- */
+.prio { display: inline-block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--line); color: var(--silver, #c0c0c0); }
+.prio.p3 { color: #0b0b0b; background: var(--gold); border-color: var(--gold); }
+.prio.p2 { color: var(--gold); border-color: var(--gold); }
+.wgoal { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; font-size: 13px; color: var(--muted); }
+.wgoal .bar { flex: 1; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.wgoal .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--silver, #c0c0c0), var(--gold)); }
+#pEntry .mdt th { cursor: pointer; user-select: none; }
+#pEntry .mdt th.on { color: var(--gold); }
+#pEntry .mdt th[data-dir="asc"]::after { content: " ↑"; } #pEntry .mdt th[data-dir="desc"]::after { content: " ↓"; }
+.azbar { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 10px; }
+.azbar a { color: var(--gold); cursor: pointer; font-weight: 600; }
+dl.gloss { margin: 0; max-height: 460px; overflow: auto; padding-right: 6px; }
+dl.gloss h4 { margin: 14px 0 4px; color: var(--gold); font-family: var(--serif, serif); border-bottom: 1px solid var(--line); }
+dl.gloss dt { margin-top: 6px; } dl.gloss dd { margin: 0 0 4px 14px; color: var(--muted); }
+.calsoon { margin-top: 18px; }
+.calsoon .due { color: var(--gold); font-weight: 600; }
+.fbars { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin: 8px 0; }
+.fbars div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.fbars i { display: block; width: 100%; background: var(--gold); border-radius: 2px 2px 0 0; min-height: 1px; }
+.fbars small { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.fnav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.fnav span { flex: 1; } .fnav span:last-child { text-align: right; }
+.later { color: var(--silver, #c0c0c0); margin-left: 4px; }
+.eactions button.on { border-color: var(--gold); color: var(--gold); }

@@ -47,6 +47,10 @@ const TOOLS = [
     { name: 'bestandscheck', description: 'Findet Verweise ohne Ziel, fast leere Notizen und doppelte Titel.', input_schema: { type: 'object', properties: {} } },
     { name: 'zeitkapsel', description: 'Legt eine Zeitkapsel an: text bleibt bis zum Datum bis (YYYY-MM-DD) überall verborgen. Ohne text: Zahl der wartenden Kapseln und Datum der nächsten.', input_schema: { type: 'object', properties: { text: { type: 'string' }, bis: { type: 'string' } } } },
     { name: 'stilpruefung', description: 'Prüft einen Text oder Eintrag auf Füllwörter, Sätze über 30 Wörter und Wortwiederholungen auf engem Raum.', input_schema: { type: 'object', properties: { id: { type: 'string' }, text: { type: 'string' } } } },
+    { name: 'glossar', description: 'Alphabetisches Glossar aus Zeilen wie „Begriff: Erklärung“ und Lernkarten. Optional nach einem Begriff filtern.', input_schema: { type: 'object', properties: { begriff: { type: 'string' } } } },
+    { name: 'ordnerstatistik', description: 'Je Ordner: Anzahl Einträge, Wörter, Wörter je Eintrag und letzte Aktivität.', input_schema: { type: 'object', properties: {} } },
+    { name: 'spaeter_lesen', description: 'Ohne id: Liste der für später vorgemerkten Einträge. Mit id: vormerken, mit aktion "gelesen" wieder entfernen.', input_schema: { type: 'object', properties: { id: { type: 'string' }, aktion: { type: 'string', enum: ['merken', 'gelesen'] } } } },
+    { name: 'demnaechst', description: 'Was in den nächsten Tagen ansteht: fällige Aufgaben, im Text erwähnte Daten und Wiedervorlagen.', input_schema: { type: 'object', properties: { tage: { type: 'number', description: 'Zeitraum in Tagen, Standard 30' } } } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;
