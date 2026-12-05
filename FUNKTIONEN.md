@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 611 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35 und 25 in achtzehn Erweiterungsrunden), Sediment hat damit insgesamt 685. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 635 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35, 25 und 24 in neunzehn Erweiterungsrunden), Sediment hat damit insgesamt 709. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -932,6 +932,42 @@ KI-Werkzeuge (jetzt 65)
 
 Lokale Befehle
 611. „Tabellen ausrichten“
+
+## Neunzehnte Erweiterungsrunde (24)
+
+Aufgaben
+612. Eisenhower-Matrix: wichtig (Priorität !! oder !!!) und dringend (fällig in drei Tagen oder überfällig) in vier Feldern
+613. Aufgabe auf morgen verschieben, das @Datum wird ersetzt oder angehängt
+614. Aufgabe um eine Woche verschieben
+615. Ansicht „Wartet auf“, nach Person gruppiert (`wartet auf Name` in der Aufgabe)
+616. Aufgaben filtern, der Filter bleibt beim Wechsel der Ansicht
+617. Abgehakte Aufgaben je Woche über acht Wochen, aus den Versionen gezählt
+618. Zahl der überfälligen Aufgaben am Menüpunkt
+
+Zeiterfassung
+619. Stoppuhr am Eintrag, ein Start an einem anderen Eintrag stoppt den laufenden
+620. Laufende Stoppuhr in der Seitenleiste mit Stopp
+621. Zeit nachtragen in Minuten oder als h:mm
+622. Sitzungen eines Eintrags ansehen und löschen
+623. Zeitbericht der letzten 30 Tage je Ordner
+624. Erfasste Zeit je Tag über 14 Tage
+625. Alle Zeiten als CSV
+626. Suchoperator `hat:zeit`
+
+Rezepte
+627. Portionen umrechnen, zählbare Zutaten werden auf halbe Stücke gerundet
+628. Einkaufsliste aus ausgewählten Rezepten: gleiche Zutaten addiert, kg und g sowie l und ml zusammengefasst
+
+KI-Werkzeuge (jetzt 68)
+629. `zeiterfassung`: starten, stoppen, nachtragen, Bericht
+630. `einkaufsliste`
+631. `aufgabe_verschieben`
+
+Lokale Befehle
+632. „Stoppuhr starten“
+633. „Stopp“
+634. „Zeitbericht“
+635. „Was ist wichtig und dringend?“
 
 ## Schon vorher vorhanden (74)
 

@@ -943,3 +943,39 @@ body.hc a, body.hc .link { text-decoration: underline; }
 .wstatus { font-size: 11px; letter-spacing: .03em; margin-top: 4px; text-align: right; font-variant-numeric: tabular-nums; }
 #tblSel { cursor: pointer; }
 #wTools select { background: var(--panel); color: var(--ink2); border: 1px solid var(--hair); border-radius: 4px; padding: 0 8px; height: 32px; font: inherit; font-size: 13px; }
+
+/* ---------- Runde 19 ---------- */
+.eisen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.eq { border: 1px solid var(--hair); border-radius: 6px; padding: 10px 12px; background: var(--panel); min-width: 0; }
+.eq h3 { margin: 0 0 2px; font-size: 15px; }
+.eq h3 small { color: var(--muted); font-weight: 400; }
+.eq > p.muted { margin: 0 0 8px; font-size: 12px; }
+.eq-sofort { border-color: var(--gold); }
+.eq-spaeter { opacity: .8; }
+.snz { display: inline-flex; gap: 8px; margin: 0 8px; font-size: 11px; white-space: nowrap; }
+.snz .link { opacity: .65; }
+.task:hover .snz .link { opacity: 1; }
+#taskFilter { margin: 10px 0 4px; max-width: 320px; }
+#taskFilterMsg { margin-left: 10px; font-size: 12px; }
+.donew { margin-bottom: 14px; }
+.navbadge { margin-left: auto; background: #b3412f; color: #fff; font-size: 10px; font-weight: 600; border-radius: 9px; padding: 1px 6px; }
+.nav[data-view="aufgaben"] { display: flex; align-items: center; }
+.timebox { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; font-size: 13px; }
+.timebox details { flex-basis: 100%; }
+.tsess { list-style: none; padding: 0; margin: 6px 0; font-size: 12px; }
+.tsess li { padding: 2px 0; }
+.timerside { display: flex; gap: 6px; align-items: center; font-size: 12px; padding: 8px 4px; border-top: 1px solid var(--line); overflow: hidden; white-space: nowrap; }
+.timerside .link { overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
+.tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: tpulse 1.6s ease-in-out infinite; flex: none; }
+@keyframes tpulse { 50% { opacity: .3; } }
+.tbars div { display: grid; grid-template-columns: 140px 1fr 70px; gap: 8px; align-items: center; font-size: 12px; margin: 3px 0; }
+.tbars i { display: block; height: 9px; border-radius: 2px; min-width: 2px; }
+.tbars b { font-weight: 400; text-align: right; color: var(--ink2); }
+.recipe .row { gap: 10px; align-items: center; margin: 8px 0; }
+#portN { font-size: 18px; color: var(--gold); min-width: 24px; text-align: center; }
+.ingl { margin: 4px 0; }
+@media (max-width: 900px) { .eisen { grid-template-columns: 1fr; } }
+.task:has(.snz) { grid-template-columns: 22px 1fr auto auto; }
+.eq .task, .eq .task:has(.snz) { grid-template-columns: 22px 1fr; row-gap: 2px; }
+.eq .task .snz, .eq .task > .link { grid-column: 2; text-align: left; margin: 0; max-width: 100%; }
+.view.pad > .segs { max-width: 100%; }
