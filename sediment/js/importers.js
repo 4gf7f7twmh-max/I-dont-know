@@ -178,6 +178,33 @@
     return arr.map(x => x.tweet || x).filter(t => t.full_text && !/^RT @/.test(t.full_text)).map(t => ({ text: `${t.full_text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}\n\n#x`, created: Date.parse(t.created_at) || Date.now(), key: 'x:' + t.id_str }));
   }
   const fromMastodon = (data) => (data.orderedItems || []).filter(a => a.type === 'Create' && a.object && a.object.content).map(a => ({ text: `${stripHtml(a.object.content)}\n\n#mastodon`, created: Date.parse(a.published) || Date.now(), key: 'masto:' + a.object.id }));
+  /** Browser-Lesezeichen (Netscape-Format, wie Firefox, Chrome und Safari es exportieren): eine Notiz je Lesezeichenordner */
+  function fromBookmarks(html) {
+    const groups = new Map(), stack = ['Lesezeichen'];
+    html.replace(/<H3[^>]*>([\s\S]*?)<\/H3>|<\/DL>|<A\s([^>]*)>([\s\S]*?)<\/A>/gi, (m, h3, attrs, title) => {
+      if (h3 !== undefined) { stack.push(stripHtml(h3)); return m; }
+      if (/^<\/DL>/i.test(m)) { if (stack.length > 1) stack.pop(); return m; }
+      const href = (attrs.match(/HREF="([^"]+)"/i) || [])[1]; if (!href || !/^https?:/i.test(href)) return m;
+      const add = +(attrs.match(/ADD_DATE="(\d+)"/i) || [])[1] || 0;
+      const k = stack.slice(1).join(' / ') || 'Allgemein'; if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push({ t: stripHtml(title) || href, href, add });
+      return m;
+    });
+    return [...groups].map(([k, bs]) => ({ text: `# Lesezeichen: ${k}\n${bs.map(b => `- [${b.t.replace(/[[\]]/g, '')}](${b.href})`).join('\n')}\n\n#lesezeichen`, created: Math.min(...bs.map(b => b.add * 1000 || Date.now())), key: 'bm:' + k + ':' + bs.length }));
+  }
+  /** Kalender (.ics): jeder Termin als Notiz, Datum ist der Beginn */
+  function fromIcs(text) {
+    const un = text.replace(/\r?\n[ \t]/g, ''), out = [];
+    const val = (blk, k) => { const m = blk.match(new RegExp('^' + k + '(?:;[^:\\n]*)?:(.*)$', 'm')); return m ? m[1].replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1').trim() : ''; };
+    const when = (v) => { const m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/); if (!m) return null; return m[7] ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)).getTime(); };
+    (un.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) || []).forEach(b => {
+      const t = when(val(b, 'DTSTART')); if (!t) return;
+      const sum = val(b, 'SUMMARY') || 'Termin', loc = val(b, 'LOCATION'), desc = val(b, 'DESCRIPTION');
+      const d = new Date(t), hm = /T\d/.test(val(b, 'DTSTART')) ? ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr' : '';
+      out.push({ text: `# ${sum}\nTermin am ${d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${hm}${loc ? '\nOrt: ' + loc : ''}${desc ? '\n\n' + desc : ''}\n\n#termin`, created: t, key: 'ics:' + (val(b, 'UID') || sum + t) });
+    });
+    return out;
+  }
   /** Codex-CLI-Sitzungen (~/.codex/sessions/…/rollout-*.jsonl): neueres Format mit payload, älteres direkt. */
   function fromCodex(lines, fileName) {
     let id = null, cwd = null, start = null;
@@ -280,6 +307,8 @@
         } else if (/\.csv$/i.test(name)) {
           const r = fromCsv(await f.text());
           if (!r) log.errors.push(`${name}: keine Spalte „text“, „inhalt“ oder „notiz“ gefunden`); else r.forEach(n => addNote(n, 'CSV'));
+        } else if (/\.ics$/i.test(name)) { fromIcs(await f.text()).forEach(n => addNote(n, 'Kalender'));
+        } else if (/\.html?$/i.test(name) && /NETSCAPE-Bookmark-file/i.test(await f.slice(0, 400).text())) { fromBookmarks(await f.text()).forEach(n => addNote(n, 'Lesezeichen'));
         } else if (/\.html?$/i.test(name)) {
           const h = await f.text(), title = stripHtml((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '') || f.name.replace(/\.\w+$/, '');
           addNote({ text: `# ${title}\n${stripHtml((h.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [, h])[1])}`, created: f.lastModified, key: `${name}|${f.size}|${f.lastModified}` }, 'HTML');

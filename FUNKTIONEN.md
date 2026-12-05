@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 292 Funktionen dazugekommen (112, 49, 36, 39, 29 und 27 in sechs Erweiterungsrunden), Sediment hat damit insgesamt 366. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 319 Funktionen dazugekommen (112, 49, 36, 39, 29, 27 und 27 in sieben Erweiterungsrunden), Sediment hat damit insgesamt 393. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -413,6 +413,51 @@ Auswertung und Verwaltung
 290. Schlagwort-Verwaltung mit Anzahl je Schlagwort
 291. Schlagwort überall umbenennen
 292. Schlagwort aus allen Einträgen entfernen
+
+## Siebte Erweiterungsrunde (27)
+
+Import
+293. Browser-Lesezeichen (Netscape-HTML aus Firefox, Chrome, Safari), eine Notiz je Lesezeichenordner
+294. Kalenderdateien (.ics), jeder Termin als Notiz zum Termindatum
+
+Kalender
+295. Monatsansicht mit der Zahl der Einträge je Tag
+296. Monate blättern, Sprung zu heute
+297. Tag anklicken zeigt seine Einträge
+298. Markierung fälliger Aufgaben und Wiedervorlagen im Kalender
+299. Wochenrückblick als Notiz: Einträge, Wörter, Ordner, Themen, Erledigtes, Stimmung
+
+Bearbeiten
+300. Gliederung im Eintrag springt zur Überschrift
+301. Suchen und Ersetzen über alle Notizen mit Vorschau samt Kontext
+302. Optionen Groß/klein, ganzes Wort, regulärer Ausdruck
+303. Ersetzen legt neue Versionen an, ein Rückgängig nimmt alles zurück, unveränderte Notizen bleiben unberührt
+
+Lernkarten
+304. Lückentext mit {{…}}, jede Lücke eine eigene Karte
+305. Prognose der fälligen Karten für die nächsten sieben Tage
+306. Lernkarten auf den gewählten Ordner beschränkt
+
+Export
+307. Eine HTML-Seite mit Inhaltsverzeichnis, lesbar ohne Sediment, druckbar
+308. Einzelner Ordner als ZIP mit Markdown-Dateien
+
+KI-Werkzeuge (jetzt 36)
+309. lernkarten
+310. tafel_setzen
+311. stimmung
+312. kurzfassung
+313. wochenrueckblick
+
+Lokale Befehle
+314. „Was muss ich lernen“
+315. „Stimmung“
+316. „Kalender“
+317. „Tafel“
+318. „Wochenrückblick“
+
+Bedienung
+319. Tastenkürzel g b, g l, g c für Tafel, Lernkarten und Kalender, dazu Einträge in der Befehlspalette
 
 ## Schon vorher vorhanden (74)
 

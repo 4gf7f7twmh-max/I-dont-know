@@ -645,3 +645,34 @@ details.tldr small { color: var(--muted); font-size: 11px; }
 #tagAdmin .frow span { flex: 1; }
 #boardSchema { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; font-size: 13.5px; margin-left: 14px; }
 .bcol { flex-basis: 220px; }
+
+/* Runde 7: Kalender, Suchen und Ersetzen, Prognose, Gliederung */
+.calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 900px; margin-bottom: 24px; }
+.cwd { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 0 6px 4px; }
+.cday { position: relative; height: 78px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; text-align: left; padding: 6px 8px; cursor: pointer; color: var(--ink); }
+.cday.out { background: none; border-color: transparent; cursor: default; }
+.cday b { font-weight: 400; font-size: 13px; color: var(--silver); }
+.cday.ctoday b { color: var(--gold); font-weight: 600; }
+.cday.ctoday { border-color: rgba(212,175,55,.5); }
+.cday.sel { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.cday:hover:not(.out) { border-color: var(--silver); }
+.cday .cn { position: absolute; right: 8px; bottom: 8px; min-width: 22px; height: 22px; border-radius: 11px; background: rgba(212,175,55,var(--a)); color: #0b0b0b; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+.cday .cm { position: absolute; left: 8px; bottom: 10px; display: flex; gap: 4px; }
+.cday .cm i { width: 7px; height: 7px; border-radius: 50%; }
+.cday .cm .due { background: #c0504d; }
+.cday .cm .rev { background: var(--silver); }
+.forecast { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 8px auto; max-width: 640px; }
+.forecast .lbl { color: var(--silver); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; align-self: center; margin-right: 6px; }
+.forecast .fc { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
+.forecast .fc i { width: 14px; background: var(--gold-grad, var(--gold)); border-radius: 1px; min-height: 1px; }
+.forecast .fc b { color: var(--ink); font-weight: 500; }
+nav.outline .jump { cursor: pointer; }
+nav.outline .jump:hover { color: var(--gold); }
+.prose .flash { background: rgba(212,175,55,.18); transition: background .4s; }
+#srFind, #srRepl { flex: 1; min-width: 180px; }
+.srrow { padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 13px; cursor: pointer; }
+.srctx { color: var(--muted); margin-top: 3px; font-family: var(--mono, monospace); font-size: 12px; white-space: pre-wrap; }
+.srctx del { color: #c0504d; }
+.srctx ins { color: var(--gold); text-decoration: none; }
+@media (max-width: 700px) { .cday { height: 54px; padding: 4px; } .cday .cn { right: 4px; bottom: 4px; min-width: 18px; height: 18px; font-size: 10px; } }
+.cday .cm i { display: block; flex: 0 0 7px; max-width: 7px; padding: 0; }

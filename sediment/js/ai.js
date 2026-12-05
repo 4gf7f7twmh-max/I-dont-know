@@ -318,6 +318,7 @@
   function local(textIn, ctx) {
     const t = textIn.trim(), low = t.toLowerCase().replace(/[?!.]+$/, '');
     let m;
+    for (const f of S.AI.localExtra) { const r = f(t, low, ctx); if (r) return r; }
     if (/^(wiederherstellen|redo|doch wieder)$/.test(low)) { const r = run.wiederherstellen(); return r.ok ? `Wiederhergestellt: ${r.wiederhergestellt}.` : 'Es gibt nichts wiederherzustellen.'; }
     if (/wiedervorlage/.test(low)) { const r = run.wiedervorlage({}); return r.faellig ? `${r.faellig} Einträge sind zur Wiedervorlage fällig und leuchten im Kern.` : 'Heute ist nichts zur Wiedervorlage fällig.'; }
     if ((m = low.match(/^(?:zeig\w*\s+)?(?:meine\s+|alle\s+)?(namen|personen|links|zitate)$/))) { const art = { personen: 'namen' }[m[1]] || m[1]; run.fundstuecke({ art }); return `Die Fundstücke zeigen ${m[1]}.`; }
@@ -470,5 +471,5 @@ So arbeitest du:
     catch (err) { return { text: 'Das hat nicht geklappt: ' + err.message, mode: 'lokal' }; }
   }
 
-  S.AI = { ask, parsePeriod, search, exec, TOOLS, resetHistory: () => { history.length = 0; } };
+  S.AI = { ask, parsePeriod, search, exec, TOOLS, run, hidden: (e) => hidden(e), brief, localExtra: [], resetHistory: () => { history.length = 0; } };
 })();

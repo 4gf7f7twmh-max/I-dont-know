@@ -37,13 +37,30 @@
   const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
   function cards() {
     const out = [];
-    S.idx.active.forEach(e => { if (e.messages) return; S.current(e).split('\n').forEach(l => { const m = l.match(/^\s*(?:[-*]\s+)?(.{3,300}?)\s+::\s+(.{1,600})$/); if (m) out.push({ id: e.id + ':' + hash(m[1]), eid: e.id, q: m[1].trim(), a: m[2].trim() }); }); });
+    const f = A() && A().ui.folder;
+    S.idx.active.forEach(e => {
+      if (e.messages || (f && S.folderOf(e.id) !== f) || (S.AI.hidden && S.AI.hidden(e))) return;
+      S.current(e).split('\n').forEach(l => {
+        const m = l.match(/^\s*(?:[-*]\s+)?(.{3,300}?)\s+::\s+(.{1,600})$/);
+        if (m) { out.push({ id: e.id + ':' + hash(m[1]), eid: e.id, q: m[1].trim(), a: m[2].trim() }); return; }
+        // Lückentext: jede {{Lücke}} einer Zeile ist eine eigene Karte
+        const gaps = [...l.matchAll(/\{\{(.+?)\}\}/g)];
+        gaps.forEach((g, i) => { const line = l.replace(/^\s*[-*]\s+/, ''); let k = -1; out.push({ id: e.id + ':' + hash(line + '#' + i), eid: e.id, q: line.replace(/\{\{(.+?)\}\}/g, (x, w) => (++k === i ? '[…]' : w)), a: g[1] }); });
+      });
+    });
     return out;
   }
   S.cards = cards;
   const stateOf = (id) => (S.db.cards || {})[id] || null;
   const dueCards = () => { const now = Date.now(); return cards().filter(c => { const s = stateOf(c.id); return !s || s.due <= now; }); };
   S.dueCards = dueCards;
+  /** Wie viele Karten an den nächsten sieben Tagen fällig werden (ohne die heute schon fälligen). */
+  S.cardForecast = () => {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t0 = d0.getTime() + 864e5;
+    const days = Array.from({ length: 7 }, (_, i) => [new Date(t0 + i * 864e5).toLocaleDateString('de-DE', { weekday: 'short' }), 0]);
+    cards().forEach(c => { const s = stateOf(c.id); if (!s) return; const i = Math.floor((s.due - t0) / 864e5); if (i >= 0 && i < 7) days[i][1]++; });
+    return days;
+  };
   function grade(c, g) {
     S.mutate('Lernkarte', d => {
       d.cards = d.cards || {};
@@ -61,7 +78,8 @@
   function viewLernen() {
     const { esc, num } = A(), all = cards(), due = dueCards();
     const learned = all.filter(c => stateOf(c.id) && stateOf(c.id).reps > 0).length;
-    $('#learnMeta').textContent = `${num(all.length)} Karten, ${num(due.length)} fällig, ${num(learned)} gelernt`;
+    $('#learnMeta').textContent = `${num(all.length)} Karten, ${num(due.length)} fällig, ${num(learned)} gelernt${A().ui.folder ? ' im Ordner ' + S.folderName(A().ui.folder) : ''}`;
+    const fc = S.cardForecast(); $('#learnForecast').innerHTML = fc.some(x => x[1]) ? `<span class="lbl">Nächste 7 Tage</span>${fc.map(([d, n]) => `<span class="fc"><i style="height:${Math.min(40, n * 6)}px"></i><small>${d}</small><b>${n}</b></span>`).join('')}` : '';
     if (!L.queue.length || !L.queue.every(c => due.some(d => d.id === c.id))) { L.queue = due.slice().sort(() => Math.random() - 0.5); L.shown = false; }
     const c = L.queue[0];
     if (!all.length) { $('#learnOut').innerHTML = '<div class="empty">Noch keine Karten. Schreib in eine Notiz Zeilen wie<br><code>Hauptstadt von Portugal :: Lissabon</code></div>'; return; }

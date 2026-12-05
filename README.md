@@ -12,7 +12,7 @@ Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein AP
 
 ## Mit Claude Pro oder Max verbinden
 
-Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 31 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 36 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
 
 Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
 
@@ -48,10 +48,11 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Aufgaben: alle Zeilen mit `- [ ]` aus allen Notizen, abhakbar, mit Fälligkeit über `@2026-12-10` oder `@10.12.`, dazu offene Fragen.
 - Tafel: Einträge als Karten in Spalten nach einem Schlagwort-Schema (etwa Status: offen, laufend, erledigt). Ziehen ändert den Wert.
 - Lernkarten: jede Zeile `Frage :: Antwort` ist eine Karte, wiederholt nach einem einfachen Abstandsplan.
+- Kalender: Monatsansicht mit Einträgen je Tag, fälligen Aufgaben und Wiedervorlagen, dazu ein Wochenrückblick als Notiz.
 - Fundstücke: Namen mit Anrede oder als @Name, Links nach Website, Zitate.
 - Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender, Stimmungsverlauf aus Zeilen wie `Stimmung: 4`.
-- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Google Keep, WhatsApp (`.txt`), Telegram (`result.json`), X/Twitter (`tweets.js`), Mastodon (`outbox.json`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, ZIP-Archive mit all dem, Sediment-Sicherung (auch verschlüsselt).
-- Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, eigene Schlagwörter umbenennen oder entfernen, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Exporte (JSON, Markdown, CSV, ICS, PNG).
+- Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Google Keep, WhatsApp (`.txt`), Telegram (`result.json`), X/Twitter (`tweets.js`), Mastodon (`outbox.json`), Browser-Lesezeichen, Kalender (`.ics`), Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, ZIP-Archive mit all dem, Sediment-Sicherung (auch verschlüsselt).
+- Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, eigene Schlagwörter umbenennen oder entfernen, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Suchen und Ersetzen über alle Notizen, Exporte (JSON, Markdown, CSV, ICS, PNG, eine HTML-Seite, ein Ordner als ZIP).
 
 ## Suchen und Tastatur
 

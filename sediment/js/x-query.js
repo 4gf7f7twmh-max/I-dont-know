@@ -118,13 +118,15 @@
   S.hooks.ready.push(openFromHash);
 
   // ---------- Befehlspalette ----------
-  const VIEWS = [['kern', 'Kern'], ['netz', 'Netz'], ['notizen', 'Notizen'], ['schreiben', 'Schreiben'], ['zeitachse', 'Zeitachse'], ['tabellen', 'Tabellen'], ['akten', 'Lebende Akten'], ['aufgaben', 'Aufgaben'], ['funde', 'Fundstücke'], ['statistik', 'Statistik'], ['hinzufügen', 'Hinzufügen'], ['mehr', 'Mehr']];
+  const VIEWS = [['kern', 'Kern'], ['netz', 'Netz'], ['notizen', 'Notizen'], ['schreiben', 'Schreiben'], ['zeitachse', 'Zeitachse'], ['tabellen', 'Tabellen'], ['akten', 'Lebende Akten'], ['aufgaben', 'Aufgaben'], ['tafel', 'Tafel'], ['lernen', 'Lernkarten'], ['kalender', 'Kalender'], ['funde', 'Fundstücke'], ['statistik', 'Statistik'], ['hinzufügen', 'Hinzufügen'], ['mehr', 'Mehr']];
   function commands() {
     const go = (v) => () => { A().ui.view = v; A().render(); };
     const list = VIEWS.map(([v, l]) => ({ label: 'Gehe zu: ' + l, run: go(v), kind: 'Ansicht' }));
     const actions = [
       ['Neue Notiz', () => { A().ui.editId = null; A().ui.view = 'schreiben'; A().render(); setTimeout(() => $('#writer').focus(), 30); }, 'n'],
       ['Tagesnotiz von heute', () => S.actions['daily'] && S.actions['daily'](), 'd'],
+      ['Wochenrückblick anlegen', () => S.actions['week-review']()],
+      ['Als HTML-Seite exportieren', () => S.actions['html-export']()],
       ['Zufälliger Eintrag', () => S.actions['random'] && S.actions['random'](), 'r'],
       ['Hervorhebung und Zeitraum aufheben', () => S.UI.clearView(), 'Esc'],
       ['Rückgängig', () => S.undo(), 'Strg Z'],
@@ -200,7 +202,7 @@
   S.actions['help'] = () => toggleHelp(true);
   S.actions['help-close'] = () => toggleHelp(false);
   let gPending = false, gTimer = null;
-  const GO = { w: 'netz', k: 'kern', n: 'notizen', s: 'schreiben', z: 'zeitachse', t: 'tabellen', a: 'akten', u: 'aufgaben', f: 'funde', x: 'statistik', h: 'hinzufügen', m: 'mehr' };
+  const GO = { w: 'netz', k: 'kern', n: 'notizen', s: 'schreiben', z: 'zeitachse', t: 'tabellen', a: 'akten', u: 'aufgaben', f: 'funde', x: 'statistik', h: 'hinzufügen', m: 'mehr', b: 'tafel', l: 'lernen', c: 'kalender' };
   document.addEventListener('keydown', (ev) => {
     if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); ev.stopImmediatePropagation(); openPalette(); return; }
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;

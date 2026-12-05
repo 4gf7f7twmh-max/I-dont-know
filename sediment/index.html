@@ -45,6 +45,7 @@
       <button class="nav" data-view="aufgaben">Aufgaben</button>
       <button class="nav" data-view="tafel">Tafel</button>
       <button class="nav" data-view="lernen">Lernkarten</button>
+      <button class="nav" data-view="kalender">Kalender</button>
       <button class="nav" data-view="funde">Fundstücke</button>
       <button class="nav" data-view="statistik">Statistik</button>
     </div>
@@ -161,6 +162,13 @@
       <header class="vhead"><h1>Lernkarten</h1><span id="learnMeta" class="muted"></span></header>
       <p class="hint">Jede Zeile „Frage :: Antwort“ in einer Notiz ist eine Karte. Bewertest du sie, legt Sediment die nächste Wiederholung fest.</p>
       <div id="learnOut"></div>
+      <div id="learnForecast" class="forecast"></div>
+    </section>
+
+    <section class="view pad" id="v-kalender">
+      <header class="vhead"><h1 id="calTitle">Kalender</h1><div class="row"><button data-act="cal-prev" title="Vormonat">‹</button><button data-act="cal-today">Heute</button><button data-act="cal-next" title="Nächster Monat">›</button><button data-act="week-review">Wochenrückblick</button></div></header>
+      <div id="calGrid" class="calgrid"></div>
+      <div id="calDay"></div>
     </section>
 
     <section class="view pad" id="v-funde">
@@ -182,7 +190,7 @@
         <b>Dateien hier ablegen</b><span>oder klicken zum Auswählen. Sediment erkennt das Format selbst, auch in ZIP-Archiven.</span>
       </div>
       <div class="row">
-        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.zip" hidden></label>
+        <label class="button">Dateien wählen<input type="file" id="pickFiles" multiple accept=".json,.js,.jsonl,.md,.markdown,.txt,.enex,.opml,.csv,.html,.htm,.ics,.zip" hidden></label>
         <label class="button">Ordner wählen (z. B. Obsidian)<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
         <button data-act="demo">Beispieldaten laden</button>
         <button data-act="paste">Aus der Zwischenablage</button>
@@ -204,6 +212,19 @@
           <h3>Mit Claude verbinden (Pro oder Max)</h3>
           <p class="hint">Mit deinem Claude-Abo nutzt du Sediment aus Claude Desktop oder Claude Code heraus. Claude kann dann suchen, Einträge lesen, Ansichten öffnen, Tabellen bauen und korrigieren, und du siehst es hier live.</p>
           <div id="connectBox"></div>
+        </section>
+        <section class="box wide">
+          <h3>Suchen und Ersetzen</h3>
+          <p class="hint">Über alle Notizen. Jede geänderte Notiz bekommt eine neue Version, Chat-Verläufe bleiben unverändert.</p>
+          <div class="row wrap"><input id="srFind" class="field" placeholder="Suchen"><input id="srRepl" class="field" placeholder="Ersetzen durch"></div>
+          <div class="row wrap"><label><input type="checkbox" id="srCase"> Groß/klein beachten</label><label><input type="checkbox" id="srWord"> Ganzes Wort</label><label><input type="checkbox" id="srRegex"> Regulärer Ausdruck</label><button data-act="sr-preview">Vorschau</button><button class="primary" data-act="sr-apply">Alle ersetzen</button></div>
+          <div id="srOut"></div>
+        </section>
+        <section class="box">
+          <h3>Weitere Exporte</h3>
+          <p class="hint">Eine einzige HTML-Seite mit Inhaltsverzeichnis, lesbar ohne Sediment. Oder ein Ordner als ZIP mit Markdown-Dateien.</p>
+          <div class="row wrap"><button data-act="html-export">Als HTML-Seite</button></div>
+          <div class="row wrap"><select id="fzSel" class="field"></select><button data-act="folder-zip">Ordner als ZIP</button></div>
         </section>
         <section class="box">
           <h3>Eigene Schlagwörter</h3>
@@ -345,7 +366,7 @@
     <span><kbd>j</kbd> <kbd>k</kbd></span><span>Nächster, vorheriger Eintrag</span>
     <span><kbd>p</kbd></span><span>Offenen Eintrag anheften</span>
     <span><kbd>e</kbd></span><span>Offenen Eintrag bearbeiten</span>
-    <span><kbd>g</kbd> dann <kbd>k n s z t a u x h m</kbd></span><span>Kern, Notizen, Schreiben, Zeitachse, Tabellen, Akten, Aufgaben, Statistik, Hinzufügen, Mehr</span>
+    <span><kbd>g</kbd> dann <kbd>k w n s z t a u b l c f x h m</kbd></span><span>Kern, Netz, Notizen, Schreiben, Zeitachse, Tabellen, Akten, Aufgaben, Tafel, Lernkarten, Kalender, Fundstücke, Statistik, Hinzufügen, Mehr</span>
     <span><kbd>Strg</kbd><kbd>B</kbd> / <kbd>I</kbd></span><span>Fett, kursiv beim Schreiben</span>
     <span><kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>D</kbd></span><span>Datum einfügen</span>
     <span><kbd>[[</kbd></span><span>Verweis mit Vorschlägen</span>
@@ -378,5 +399,6 @@
 <script src="js/x-finds.js"></script>
 <script src="js/x-secure.js"></script>
 <script src="js/x-learn.js"></script>
+<script src="js/x-plan.js"></script>
 </body>
 </html>
