@@ -14,6 +14,8 @@ export const MAX_JE_LAUF = 5000;
 export const PHRASE_GEWICHT = 1;
 export const PHRASE_HOECHSTENS = 3;
 export const MAX_TEXT = 8000;
+/** Trigramm-Rauschen liegt um ±0,05; darunter ist ein Vektortreffer keiner. */
+export const MIN_AEHNLICHKEIT_LOKAL = 0.08;
 
 export const textHash = (t) => createHash('sha256').update(String(t)).digest('hex').slice(0, 32);
 
@@ -268,7 +270,8 @@ export class VektorSuche {
     const phrase = this.g.suchenPhrase(frage, { limit: PHRASE_HOECHSTENS + 1, ...opts });
     if (phrase.length && phrase.length <= PHRASE_HOECHSTENS) listen.push({ name: 'phrase', eintraege: phrase, gewicht: PHRASE_GEWICHT });
     try {
-      const vektor = await this.vektorSuche(frage, { limit: limit * 2, ...opts });
+      const boden = this.einbetter.lokal ? MIN_AEHNLICHKEIT_LOKAL : 0;
+      const vektor = (await this.vektorSuche(frage, { limit: limit * 2, ...opts })).filter((e) => e.aehnlichkeit > boden);
       listen.push({ name: 'vektor', eintraege: vektor });
       this.letzterFehler = null;
     } catch (e) { this.letzterFehler = e.message; }
