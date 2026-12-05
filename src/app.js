@@ -9,6 +9,7 @@ import { ladeOderErzeugeSchluessel } from './sicherheit/verschluesselung.js';
 import { vorgemerktWiederherstellen, vollsicherungErstellen, vollsicherungFaellig } from './sicherheit/vollsicherung.js';
 import { Sicherung } from './sicherheit/sicherung.js';
 import { Gedaechtnis } from './gedaechtnis/store.js';
+import { autoImport } from './import/automatisch.js';
 import { Netzmodell } from './gedaechtnis/netzmodell.js';
 import { VektorSuche, erstelleEinbetter } from './gedaechtnis/vektoren.js';
 import { Hierarchie } from './gedaechtnis/hierarchie.js';
@@ -118,6 +119,17 @@ export async function starteMyzel({ env = process.env, werkzeuge = {}, agentenEr
       try { await vektor.nachverbinden(); } catch { /* bleibt lokal */ }
       const r = await vektor.imHintergrund();
       try { hierarchie.aktualisieren(); } catch { /* nächster Takt */ }
+      return r;
+    },
+
+    /** Automatischer Import (Claude Code, Export-Dateien von ChatGPT, Claude, Gemini); danach Vektoren nachziehen. */
+    async autoImportieren({ alle = false, ...weitere } = {}) {
+      const a = konfig.autoimport || {};
+      const r = autoImport(g, {
+        home: konfig.home, claudeCode: a.claudeCode !== false, projekt: konfig.projekt, alle,
+        ...(Array.isArray(a.ordner) && a.ordner.length ? { ordner: a.ordner } : {}), ...weitere,
+      });
+      if (r.neu || r.aktualisiert) await vektor.imHintergrund().catch(() => {});
       return r;
     },
 

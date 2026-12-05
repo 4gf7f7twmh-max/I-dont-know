@@ -31,7 +31,7 @@ export function leseArgumente(argv) {
   }
   return { pos, opt };
 }
-const SCHALTER = new Set(['privat', 'json', 'neu', 'mit-privat', 'probelauf', 'rueckgaengig', 'anwenden', 'voll', 'alle', 'hilfe', 'ohne-vorwissen', 'zerlegen', 'rat', 'erzwingen', 'app', 'zurueck', 'verfuegbar']);
+const SCHALTER = new Set(['privat', 'json', 'neu', 'mit-privat', 'probelauf', 'rueckgaengig', 'anwenden', 'voll', 'alle', 'hilfe', 'ohne-vorwissen', 'zerlegen', 'rat', 'erzwingen', 'app', 'zurueck', 'verfuegbar', 'auto']);
 
 export const HILFE = `Myzel ${APP_VERSION}: gemeinsames Gedächtnis für KI-Agenten
 
@@ -54,6 +54,7 @@ Pflege
 
 Daten
   myzel import <datei|url> [--projekt <p>]       (ChatGPT/Claude/Gemini-Export, PDF, MD, TXT, Webseite)
+  myzel import --auto [--alle]                   (Claude Code und Exporte in ~/.myzel/eingang und ~/Downloads)
   myzel sicherung [liste | voll]                 myzel wiederherstellen <datei|voll-id>
   myzel export [--format json|md] [--ziel <pfad>] [--mit-privat]
 
@@ -254,6 +255,13 @@ export async function hauptprogramm(argv, { env = process.env, aus = (t) => proc
       }
       case 'import': {
         const quelle = pos[0];
+        if (opt.auto) {
+          const r = await m.autoImportieren({ alle: !!opt.alle });
+          for (const d of r.dateien) aus(`${d.format}: ${d.neu} neu, ${d.aktualisiert} aktualisiert  ${d.datei}`);
+          for (const f of r.fehler) fehlerAus(f);
+          aus(`Automatischer Import: ${r.neu} neu, ${r.aktualisiert} aktualisiert`);
+          return 0;
+        }
         if (!quelle) { fehlerAus('Datei oder URL fehlt'); return 1; }
         if (!/^https?:/i.test(quelle) && quelle.toLowerCase().endsWith('.json')) {
           const daten = JSON.parse(readFileSync(quelle, 'utf8'));

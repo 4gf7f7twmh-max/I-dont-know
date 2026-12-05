@@ -51,10 +51,27 @@ async function starten() {
     zustand.port = zustand.web.port;
     for (const m of zustand.myzel.meldungen || []) log.warn(m);
     log.info(`Web-Dienst auf ${zustand.web.url}${wahl.port !== wunsch ? ` (ausgewichen von ${wunsch})` : ''}`);
+    autoImportPlanen();
   }
   zustand.url = `http://127.0.0.1:${zustand.port}/`;
   menueBauen();
   fensterOeffnen();
+}
+
+// Automatischer Import: kurz nach dem Start, danach alle intervallMinuten (Standard 60).
+function autoImportPlanen() {
+  const a = zustand.myzel?.konfig.autoimport || {};
+  if (a.aktiv === false) { log.info('Automatischer Import ist ausgeschaltet'); return; }
+  const lauf = async () => {
+    if (!zustand.myzel) return;
+    try {
+      const r = await zustand.myzel.autoImportieren();
+      log.info(`Automatischer Import: ${r.neu} neu, ${r.aktualisiert} aktualisiert${r.dateien.length ? ` aus ${r.dateien.map((d) => d.datei).join(', ')}` : ''}`);
+      for (const f of r.fehler) log.warn(`Automatischer Import: ${f}`);
+    } catch (e) { log.fehler('Automatischer Import fehlgeschlagen', e); }
+  };
+  setTimeout(lauf, 3000).unref?.();
+  setInterval(lauf, Math.max(5, Number(a.intervallMinuten) || 60) * 60_000).unref?.();
 }
 
 function fensterOeffnen() {

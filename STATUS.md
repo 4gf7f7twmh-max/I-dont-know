@@ -16,11 +16,11 @@ MCP-Server mit 57 eigenen Werkzeugen plus Plugin-Werkzeugen, Rechte je Agent, Zu
 
 Kommandozeile mit allen Befehlen aus dem Briefing. Web-Dienst mit Schlüssel, Host- und Herkunftsprüfung und CSP. Oberfläche mit elf Reitern, Netzansicht in WebGL2 mit Canvas-2D-Rückfall, Graph, Canvas-Editor, CodeMirror-Editor.
 
-Sicherung, Vollsicherung mit Vault, Wiederherstellen beim nächsten Start, Export. Import von ChatGPT-, Claude- und Gemini-Exporten sowie PDF, Markdown, Text und Webseiten. Plugins im abgeschotteten Kindprozess.
+Sicherung, Vollsicherung mit Vault, Wiederherstellen beim nächsten Start, Export. Import von ChatGPT-, Claude- und Gemini-Exporten sowie PDF, Markdown, Text und Webseiten. Plugins im abgeschotteten Kindprozess. Automatischer Import beim Start der App (Claude-Code-Verläufe, Export-ZIPs von ChatGPT, Claude und Gemini aus ~/.myzel/eingang und ~/Downloads); das ist eine Ergänzung über das Briefing hinaus.
 
 Desktop-App mit einer Instanz, PATH aus der Login-Shell, Paketierung mit @electron/packager (asar aus), ad-hoc-Signatur unter macOS, `install.sh`.
 
-Tests: `npm test` mit 121 Tests in 33 Dateien, `npm run test:e2e` mit 3 Browser-Tests, `npm run test:app` mit einem Electron-Test (unter Linux mit `xvfb-run`). Alle grün zum Zeitpunkt dieses Stands, unter Linux und auf einem Intel-Mac mit macOS 15.8 und Node 24.
+Tests: `npm test` mit 124 Tests in 34 Dateien, `npm run test:e2e` mit 3 Browser-Tests, `npm run test:app` mit einem Electron-Test (unter Linux mit `xvfb-run`). Alle grün zum Zeitpunkt dieses Stands, unter Linux und auf einem Intel-Mac mit macOS 15.8 und Node 24.
 
 ## Nicht enthalten
 

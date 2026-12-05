@@ -47,6 +47,15 @@ Ohne eigenes Node startet die App den Server selbst: `command` ist dann `/Applic
 
 Bekannte Agenten dürfen standardmäßig lesen und ergänzen, aber nichts Fremdes ändern, löschen oder Privates sehen. Unbekannte Agenten dürfen nur lesen. Jede Schreibaktion steht im Zugriffsprotokoll (Reiter Erweiterungen oder `myzel protokoll`).
 
+## Chats automatisch einlesen
+
+Die App liest drei Sekunden nach dem Start und danach jede Stunde neue Gespräche ein (`autoimport` in der Konfiguration, abschaltbar mit `"autoimport": { "aktiv": false }`):
+
+- Claude-Code-Verläufe aus `~/.claude/projects`. Je Frage entsteht ein Eintrag mit den Antworttexten, Projekt ist der Ordnername. Werkzeugaufrufe, Systemhinweise und Unteragenten werden nicht übernommen.
+- Export-Dateien von ChatGPT, Claude (claude.ai) und Gemini (Google Takeout, Format JSON) in `~/.myzel/eingang` und `~/Downloads`, auch als ZIP. ZIP64-Archive über 4 GB liest Myzel nicht.
+
+Unveränderte Dateien werden übersprungen. Jedes Gespräch trägt eine `import_id`, ein erneuter Import aktualisiert es statt es doppelt anzulegen. Eigene Änderungen am Projekt eines Eintrags bleiben erhalten. Von Hand: `myzel import --auto` (mit `--alle` auch unveränderte Dateien). ChatGPT und Gemini bieten keine Schnittstelle für den Verlauf; den Export fordert der Mensch selbst an (siehe `ANLEITUNG.md`).
+
 ## Konfiguration
 
 `~/.myzel/config.json` enthält nur Abweichungen vom Standard; `null` entfernt einen Agenten oder eine Rolle. Umgebungsvariablen: `MYZEL_HOME`, `MYZEL_DB`, `MYZEL_VAULT`, `MYZEL_PASSWORT` (verschlüsselte Sicherungen), `MYZEL_OHNE_SQLITE_VEC=1`, für den MCP-Server `MYZEL_AGENT` und `MYZEL_QUELLE`.

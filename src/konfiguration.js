@@ -52,6 +52,9 @@ export function standardKonfiguration(home) {
       zusammenfasser: { agent: 'claude', anweisung: 'Du fasst Ergebnisse mehrerer Agenten zu einer klaren Antwort zusammen und markierst Widersprüche.' },
     },
     automatik: { pauseNachFehlerMinuten: 15, verteilungsfensterStunden: 5 },
+    // Automatischer Import beim Start der App: Claude-Code-Verläufe und Export-Dateien (ChatGPT, Claude, Gemini)
+    // aus den Ordnern; null bei ordner = Standard (~/.myzel/eingang und ~/Downloads).
+    autoimport: { aktiv: true, claudeCode: true, ordner: null, intervallMinuten: 60 },
   };
 }
 
