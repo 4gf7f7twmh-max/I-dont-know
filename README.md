@@ -56,6 +56,10 @@ Die App liest drei Sekunden nach dem Start und danach jede Stunde neue Gespräch
 
 Unveränderte Dateien werden übersprungen. Jedes Gespräch trägt eine `import_id`, ein erneuter Import aktualisiert es statt es doppelt anzulegen. Eigene Änderungen am Projekt eines Eintrags bleiben erhalten. Von Hand: `myzel import --auto` (mit `--alle` auch unveränderte Dateien). ChatGPT und Gemini bieten keine Schnittstelle für den Verlauf; den Export fordert der Mensch selbst an (siehe `ANLEITUNG.md`).
 
+## Browser-Erweiterung
+
+`erweiterung/` ist eine Chrome-Erweiterung (Manifest V3). Auf chatgpt.com, gemini.google.com und claude.ai liest sie das Gespräch, sobald sich die Seite vier Sekunden nicht mehr ändert, und schickt es an `POST /api/erweiterung/gespraech` (je Gespräch ein Eintrag, `import_id` = Plattform:ID, Änderungen aktualisieren ihn). Über das Kontextmenü speichert sie markierten Text (`POST /api/erweiterung/markierung`). Einrichten: App-Menü „Browser-Erweiterung einrichten“ kopiert sie nach `~/.myzel/erweiterung` und legt den Schlüssel in die Zwischenablage; in Chrome den Entwicklermodus einschalten und den Ordner als entpackte Erweiterung laden. Die Seitenselektoren hängen am Aufbau fremder Seiten und können brechen.
+
 ## Konfiguration
 
 `~/.myzel/config.json` enthält nur Abweichungen vom Standard; `null` entfernt einen Agenten oder eine Rolle. Umgebungsvariablen: `MYZEL_HOME`, `MYZEL_DB`, `MYZEL_VAULT`, `MYZEL_PASSWORT` (verschlüsselte Sicherungen), `MYZEL_OHNE_SQLITE_VEC=1`, für den MCP-Server `MYZEL_AGENT` und `MYZEL_QUELLE`.

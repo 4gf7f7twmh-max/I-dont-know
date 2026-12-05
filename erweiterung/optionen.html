@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Myzel: Optionen</title>
+<style>
+  body { font: 14px/1.5 -apple-system, system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; color: #1d1f24; }
+  label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+  input[type=text], input[type=password] { width: 100%; padding: .45rem .6rem; border: 1px solid #c8ccd4; border-radius: 6px; font: inherit; box-sizing: border-box; }
+  .zeile { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; }
+  button { padding: .45rem .9rem; border-radius: 6px; border: 1px solid #5b8def; background: #5b8def; color: #fff; font: inherit; cursor: pointer; }
+  button.zweit { background: #fff; color: #5b8def; }
+  #stand { margin-top: 1rem; min-height: 1.5em; }
+  .ok { color: #2e7d32; } .fehler { color: #c62828; }
+  p.hinweis { color: #5c6370; }
+</style>
+</head>
+<body>
+<h1>Myzel</h1>
+<p class="hinweis">Die Erweiterung speichert Gespräche aus ChatGPT, Gemini und Claude im lokalen Myzel auf diesem Rechner. Den Schlüssel kopiert die Myzel-App über das Menü „Browser-Erweiterung einrichten“ in die Zwischenablage.</p>
+<label for="adresse">Adresse des Myzel-Dienstes</label>
+<input id="adresse" type="text" placeholder="http://127.0.0.1:4747">
+<label for="schluessel">Schlüssel</label>
+<input id="schluessel" type="password" autocomplete="off">
+<div class="zeile"><input id="automatisch" type="checkbox"><span>Gespräche automatisch speichern, sobald eine Antwort fertig ist</span></div>
+<div class="zeile"><button id="speichern">Speichern</button><button id="pruefen" class="zweit">Verbindung prüfen</button></div>
+<div id="stand"></div>
+<script src="optionen.js"></script>
+</body>
+</html>

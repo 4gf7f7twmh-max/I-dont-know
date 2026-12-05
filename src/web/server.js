@@ -82,11 +82,13 @@ export async function starteWeb(myzel, { port = myzel.konfig.web?.port ?? 4747, 
     };
     try {
       if (!erlaubterHost(req.headers.host, tatsaechlicherPort)) return senden(403, { fehler: 'Host nicht erlaubt' });
-      const herkunft = req.headers.origin;
-      if (herkunft && !erlaubterHost(herkunft.replace(/^https?:\/\//, ''), tatsaechlicherPort)) return senden(403, { fehler: 'Fremde Herkunft' });
-      if (req.headers['sec-fetch-site'] === 'cross-site') return senden(403, { fehler: 'Fremde Herkunft' });
       const url = new URL(req.url, `http://${req.headers.host}`);
       const pfad = url.pathname;
+      const herkunft = req.headers.origin;
+      // Die Browser-Erweiterung (chrome-extension://…) darf nur /api/erweiterung/… erreichen, mit Schlüssel wie jede API-Anfrage.
+      const vonErweiterung = /^chrome-extension:\/\/[a-p]{32}$/.test(herkunft || '') && pfad.startsWith('/api/erweiterung/');
+      if (herkunft && !vonErweiterung && !erlaubterHost(herkunft.replace(/^https?:\/\//, ''), tatsaechlicherPort)) return senden(403, { fehler: 'Fremde Herkunft' });
+      if (req.headers['sec-fetch-site'] === 'cross-site' && !vonErweiterung) return senden(403, { fehler: 'Fremde Herkunft' });
 
       if (req.method === 'GET' && (pfad === '/' || pfad === '/index.html')) {
         return senden(200, baueOberflaeche({ schluessel }), { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': CSP });

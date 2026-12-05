@@ -3,7 +3,7 @@
 import { execFile } from 'node:child_process';
 import { request } from 'node:http';
 import { createServer } from 'node:net';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { delimiter, dirname, join } from 'node:path';
 
 export const STANDARD_PORT = 4747;
@@ -121,4 +121,17 @@ export function findeProgramme(namen, pfad) {
     }
   }
   return out;
+}
+
+/**
+ * Kopiert die Chrome-Erweiterung an einen festen Ort (<home>/erweiterung). Chrome lädt entpackte Erweiterungen
+ * von dort; der Ordner im App-Paket ändert sich mit jeder neuen App-Version, dieser bleibt.
+ */
+export function erweiterungKopieren(quelle, home) {
+  if (!existsSync(join(quelle, 'manifest.json'))) throw new Error(`Erweiterung fehlt in ${quelle}`);
+  const ziel = join(home, 'erweiterung');
+  rmSync(ziel, { recursive: true, force: true });
+  mkdirSync(ziel, { recursive: true });
+  cpSync(quelle, ziel, { recursive: true });
+  return ziel;
 }

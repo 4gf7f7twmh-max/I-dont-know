@@ -48,7 +48,7 @@ Myzel enthält deine Claude-Code-Gespräche, nach Vorhaben geordnet: Greed Stree
 
 Claude Desktop ist bereits verbunden. Frag dort zum Beispiel „Was weiß Myzel über Greed Street?“. Claude darf lesen und Neues ergänzen, aber nichts löschen und nichts sehen, was du als privat markiert hast. Nach einer Änderung an der Verbindung Claude Desktop einmal ganz beenden (⌘Q) und neu öffnen.
 
-Für Claude Code im Terminal: Claude Code installieren (`npm install -g @anthropic-ai/claude-code`), einmal `claude` starten und anmelden, danach `myzel mcp einrichten`. Mit `myzel mcp einrichten --probelauf` siehst du vorher, was eingetragen würde.
+Claude Code im Terminal ist ebenfalls installiert und verbunden (`claude mcp list` zeigt „myzel“). Nach einer neuen Installation trägt `myzel mcp einrichten` Myzel wieder bei Claude Code, Codex und Antigravity ein; mit `--probelauf` siehst du vorher, was sich ändern würde.
 
 ## Chats von ChatGPT, Gemini und claude.ai übernehmen
 
@@ -74,9 +74,20 @@ ChatGPT und Gemini erlauben keinem Programm, deine Chats direkt abzuholen. Jeder
 
 Die Chats landen im Projekt „allgemein“ und tragen als Quelle chatgpt, gemini oder claude. Ein anderes Standardprojekt stellst du in `~/.myzel/config.json` mit `"projekt": "<name>"` ein.
 
+### Ohne Export: die Browser-Erweiterung für Chrome
+
+Mit der Erweiterung landen Chats aus ChatGPT, Gemini und Claude direkt beim Chatten in Myzel. Das klappt, sobald eine Antwort fertig ist, ein Export ist nicht nötig. Einmal einrichten:
+
+1. In Myzel im App-Menü „Browser-Erweiterung einrichten …“ wählen und „Chrome und Ordner öffnen“ klicken. Der Schlüssel liegt danach in der Zwischenablage.
+2. In Chrome auf der Seite chrome://extensions oben rechts den Entwicklermodus einschalten.
+3. „Entpackte Erweiterung laden“ klicken und den Ordner `~/.myzel/erweiterung` wählen. Mit ⇧⌘. zeigt der Dateidialog versteckte Ordner.
+4. Die Optionen öffnen sich: Schlüssel mit ⌘V einfügen, „Verbindung prüfen“ klicken.
+
+Ab dann gilt: Ein Klick auf das Myzel-Symbol in der Chrome-Leiste speichert das offene Gespräch sofort. Markierten Text auf jeder Seite speicherst du mit Rechtsklick, „Markierung in Myzel speichern“. Ein grüner Haken am Symbol heißt gespeichert. Ein rotes Ausrufezeichen heißt, dass Myzel nicht läuft oder der Schlüssel falsch ist. Ändern ChatGPT, Gemini oder Claude den Aufbau ihrer Seiten, findet die Erweiterung die Nachrichten eventuell nicht mehr. Dann bleibt der Export als Weg. Nach einem Update der App den Menüpunkt erneut wählen und in chrome://extensions bei Myzel auf „Neu laden“ klicken.
+
 ### ChatGPT und Gemini als Agenten
 
-Damit Myzel selbst Fragen an diese Dienste stellen kann und sie das Gedächtnis nutzen, brauchen sie ihre Kommandozeilen. Für ChatGPT ist das Codex (`npm install -g @openai/codex`, dann `mkdir -p ~/.myzel/codex/konto1 && CODEX_HOME=~/.myzel/codex/konto1 codex login`). Für Gemini ist es die Antigravity-CLI `agy`. Danach `myzel mcp einrichten` und `myzel agenten`, um zu sehen, ob Myzel sie findet. Wie die Anmeldung bei einem Dienst genau abläuft, entscheidet der Anbieter und kann sich ändern.
+Damit Myzel selbst Fragen an diese Dienste stellen kann und sie das Gedächtnis nutzen, brauchen sie ihre Kommandozeilen. Für ChatGPT ist das Codex. Es ist installiert und eingetragen, es fehlt nur deine Anmeldung: `CODEX_HOME=~/.myzel/codex/konto1 codex login`. Für Gemini ist es die Antigravity-CLI `agy`. Danach `myzel mcp einrichten` und `myzel agenten`, um zu sehen, ob Myzel sie findet. Wie die Anmeldung bei einem Dienst genau abläuft, entscheidet der Anbieter und kann sich ändern.
 
 Ohne Kommandozeile geht es von Hand: Im Reiter Fragen den Agenten „manuell“ wählen. Myzel kopiert die Frage samt Vorwissen, du fügst sie bei ChatGPT, Gemini oder Perplexity ein und die Antwort zurück. Dann wird auch die Antwort gespeichert.
 

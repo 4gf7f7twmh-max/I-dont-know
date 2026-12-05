@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Myzel",
+  "version": "0.11.0",
+  "description": "Speichert Gespräche aus ChatGPT, Gemini und Claude sowie markierten Text im lokalen Myzel.",
+  "permissions": ["storage", "contextMenus", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": { "service_worker": "hintergrund.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*", "https://gemini.google.com/*", "https://claude.ai/*"],
+      "js": ["plattformen.js", "inhalt.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Dieses Gespräch in Myzel speichern" },
+  "options_page": "optionen.html"
+}

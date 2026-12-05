@@ -76,19 +76,19 @@ export function leseChatExport(daten, format = erkenneFormat(daten)) {
 }
 
 function alsText(g) {
-  const name = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini' }[g.quelle];
+  const name = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini' }[g.quelle] || g.quelle;
   return g.nachrichten.map((m) => `**${m.rolle === 'mensch' ? 'Frage' : name}:**\n${m.text.trim()}`).join('\n\n').slice(0, MAX_INHALT);
 }
 
-/** Importiert Gespräche; gibt { neu, aktualisiert, unveraendert, format } zurück. */
-export function chatExportImportieren(g, quelle, { projekt = 'allgemein', vertraulich = 'intern', format } = {}) {
-  const daten = typeof quelle === 'string' ? JSON.parse(readFileSync(quelle, 'utf8')) : quelle;
-  const fmt = format || erkenneFormat(daten);
-  const gespraeche = leseChatExport(daten, fmt).filter((x) => x.nachrichten.length);
-  const bericht = { format: fmt, neu: 0, aktualisiert: 0, unveraendert: 0, ids: [] };
+/**
+ * Speichert bereits gelesene Gespräche ({ quelle, id, titel, zeit, geaendert, nachrichten: [{ rolle, text, zeit }] }).
+ * Gibt { neu, aktualisiert, unveraendert, ids } zurück; import_id = quelle:id verhindert Doppelte.
+ */
+export function gespraecheImportieren(g, gespraeche, { projekt = 'allgemein', vertraulich = 'intern', tags = [] } = {}) {
+  const bericht = { neu: 0, aktualisiert: 0, unveraendert: 0, ids: [] };
   const finde = g.db.prepare("SELECT id FROM eintraege WHERE json_extract(metadaten, '$.import_id') = ?");
   g.transaktion(() => {
-    for (const x of gespraeche) {
+    for (const x of gespraeche.filter((y) => y.nachrichten?.length)) {
       const importId = `${x.quelle}:${x.id}`;
       const inhalt = alsText(x);
       const titel = (x.titel || x.nachrichten[0].text.split('\n')[0]).trim().slice(0, 120) || 'Gespräch';
@@ -101,11 +101,19 @@ export function chatExportImportieren(g, quelle, { projekt = 'allgemein', vertra
         continue;
       }
       const e = g.speichern({
-        art: 'kontext', titel, inhalt, projekt, quelle: x.quelle, vertraulich, tags: ['import', x.quelle],
-        metadaten: { import_id: importId, nachrichten: x.nachrichten.length }, erstellt_am: x.zeit, geaendert_am: x.geaendert || x.zeit, herkunft: 'import',
+        art: 'kontext', titel, inhalt, projekt, quelle: x.quelle, vertraulich, tags: ['import', x.quelle, ...tags],
+        metadaten: { import_id: importId, nachrichten: x.nachrichten.length, ...(x.url ? { url: x.url } : {}) },
+        erstellt_am: x.zeit, geaendert_am: x.geaendert || x.zeit, herkunft: 'import',
       });
       bericht.neu++; bericht.ids.push(e.id);
     }
   });
   return bericht;
+}
+
+/** Importiert Gespräche; gibt { neu, aktualisiert, unveraendert, format } zurück. */
+export function chatExportImportieren(g, quelle, { projekt = 'allgemein', vertraulich = 'intern', format } = {}) {
+  const daten = typeof quelle === 'string' ? JSON.parse(readFileSync(quelle, 'utf8')) : quelle;
+  const fmt = format || erkenneFormat(daten);
+  return { format: fmt, ...gespraecheImportieren(g, leseChatExport(daten, fmt), { projekt, vertraulich }) };
 }

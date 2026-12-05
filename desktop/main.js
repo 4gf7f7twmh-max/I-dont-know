@@ -1,13 +1,15 @@
 // Electron-Hauptprozess: eine Instanz, starteMyzel() → starteWeb() auf 4747 (läuft dort schon Myzel,
 // wird es mitbenutzt, sonst weicht die App aus), Fenster lädt die Oberfläche vom lokalen Dienst.
-import { app, BrowserWindow, Menu, dialog, shell, session, nativeTheme } from 'electron';
+import { app, BrowserWindow, Menu, dialog, shell, session, nativeTheme, clipboard } from 'electron';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 import {
   loginPfad, portWaehlen, erstelleProtokoll, fensterZustandLesen, fensterZustandSchreiben,
-  istEigeneAdresse, darfExternGeoeffnetWerden, findeProgramme, STANDARD_PORT,
+  istEigeneAdresse, darfExternGeoeffnetWerden, findeProgramme, STANDARD_PORT, erweiterungKopieren,
 } from '../src/desktop.js';
+import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const HOME = process.env.MYZEL_HOME || join(homedir(), '.myzel');
 const log = erstelleProtokoll(join(HOME, 'app.log'));
@@ -120,7 +122,7 @@ function menueBauen() {
       { label: 'Datenordner öffnen', click: () => shell.openPath(HOME) },
       { label: 'Protokoll öffnen', click: () => shell.openPath(log.datei) },
       { label: 'Bildschirmfoto speichern', accelerator: 'CmdOrCtrl+Shift+S', click: bildschirmfoto },
-      { label: 'Browser-Erweiterung einrichten', click: () => dialog.showMessageBox({ message: 'Die Browser-Erweiterung ist in diesem Nachbau nicht enthalten.', detail: 'Chats lassen sich über Notizen → Importieren als Export-Datei übernehmen.' }) },
+      { label: 'Browser-Erweiterung einrichten …', click: () => erweiterungEinrichten().catch((e) => { log.fehler('Erweiterung', e); dialog.showErrorBox('Browser-Erweiterung', String(e?.message || e)); }) },
       ...(!mac ? [{ label: 'Beim Anmelden öffnen', type: 'checkbox', checked: anmelden(), click: (m) => app.setLoginItemSettings({ openAtLogin: m.checked }) }, { type: 'separator' }, { role: 'quit', label: 'Beenden' }] : [{ type: 'separator' }, { role: 'close' }]),
     ] },
     { role: 'editMenu' },
@@ -128,6 +130,23 @@ function menueBauen() {
     { role: 'windowMenu' },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(vorlage));
+}
+
+// Kopiert die Erweiterung nach ~/.myzel/erweiterung, legt den Schlüssel in die Zwischenablage und erklärt die Schritte in Chrome.
+async function erweiterungEinrichten() {
+  const quelle = fileURLToPath(new URL('../erweiterung', import.meta.url));
+  const ziel = erweiterungKopieren(quelle, HOME);
+  const { ladeWebSchluessel } = await import('../src/web/server.js');
+  clipboard.writeText(zustand.web?.schluessel || ladeWebSchluessel(HOME).schluessel);
+  log.info(`Erweiterung nach ${ziel} kopiert`);
+  const { response } = await dialog.showMessageBox({
+    type: 'info', buttons: ['Chrome und Ordner öffnen', 'Schließen'], defaultId: 0,
+    message: 'Browser-Erweiterung einrichten',
+    detail: `Der Schlüssel liegt jetzt in der Zwischenablage.\n\n1. In Chrome chrome://extensions öffnen und oben rechts den Entwicklermodus einschalten.\n2. „Entpackte Erweiterung laden“ und den Ordner ${ziel} wählen.\n3. Die Optionen öffnen sich: Schlüssel mit ⌘V einfügen, „Verbindung prüfen“.\n\nDanach landen Gespräche aus ChatGPT, Gemini und Claude von selbst in Myzel, sobald eine Antwort fertig ist. Markierten Text speicherst du über das Kontextmenü.`,
+  });
+  if (response !== 0) return;
+  shell.openPath(ziel);
+  if (process.platform === 'darwin') execFile('open', ['-a', 'Google Chrome', 'chrome://extensions'], () => {});
 }
 
 async function bildschirmfoto() {
