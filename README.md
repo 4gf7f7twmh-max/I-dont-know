@@ -12,7 +12,7 @@ Ins Internet geht die App nur für die Schriften (Google Fonts) und, wenn ein AP
 
 ## Mit Claude Pro oder Max verbinden
 
-Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 54 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
+Sediment bringt einen MCP-Server mit. Claude Desktop und Claude Code, beide im Abo enthalten, verbinden sich damit und steuern Sediment über dieselben 59 Werkzeuge wie das Chatfeld der App. Ein API-Schlüssel ist dafür nicht nötig.
 
 Claude Desktop, Datei `claude_desktop_config.json` (Einstellungen, Entwickler, Konfiguration bearbeiten):
 
@@ -50,7 +50,7 @@ Hinweis: Der Browser trennt Daten nach Adresse. Wer vorher die Datei-Version gen
 - Lernkarten: jede Zeile `Frage :: Antwort` ist eine Karte, wiederholt nach einem einfachen Abstandsplan. Zeilen wie `Begriff: Erklärung` schlägt Sediment als Karten vor.
 - Kalender: Monatsansicht mit Einträgen je Tag, fälligen Aufgaben und Wiedervorlagen, dazu ein Wochenrückblick als Notiz und Gewohnheiten mit 30-Tage-Raster und Serie.
 - Notizen: als Karten, als sortierbare Tabelle oder als Bildergalerie. Der Bestandscheck unter „Mehr“ findet Verweise ins Leere, fast leere Notizen und gleiche Titel.
-- Fundstücke: Namen mit Anrede oder als @Name, Links nach Website, Zitate.
+- Fundstücke: Namen mit Anrede oder als @Name, Links nach Website, Zitate, E-Mail-Adressen, Telefonnummern, Orte und Abkürzungen.
 - Statistik: Kennzahlen, Serien, Verlauf pro Monat, Verteilung nach Ordner, Quelle, Wochentag und Tageszeit, Jahreskalender, Stimmungsverlauf aus Zeilen wie `Stimmung: 4`.
 - Hinzufügen: ChatGPT- und Claude-Export (`conversations.json`), Claude-Code- und Codex-Verläufe (`.jsonl`), Gemini aus Google Takeout, Evernote (`.enex`), Google Keep, WhatsApp (`.txt`), Telegram (`result.json`), X/Twitter (`tweets.js`), Mastodon (`outbox.json`), Browser-Lesezeichen, Kalender (`.ics`), Readwise, Anki, Notion, Obsidian Canvas, Simplenote, Jupyter, Pocket, Goodreads, Untertitel (`.srt`, `.vtt`), E-Mails (`.eml`), Kontakte (`.vcf`), RSS und Atom, Joplin, TiddlyWiki, Zotero, Discord, Slack, Messenger und Instagram, Day One, Roam (JSON), Kindle (`My Clippings.txt`), OPML, CSV, HTML, Markdown/Text einzeln oder als Ordner, ZIP-Archive mit all dem, Sediment-Sicherung (auch verschlüsselt).
 - Mehr: API-Schlüssel und Modell, 7 Themen, 7 Paletten, Schriftgröße, Ordner und Bereiche, Schlagwort-Schemata, eigene Schlagwörter umbenennen oder entfernen, Duplikate, Live-Aufzeichnung und Ordnerabgleich, Ausschlussregeln, SHA-256-Fingerabdruck, Suchen und Ersetzen über alle Notizen, Exporte (JSON, Markdown, CSV, ICS, PNG, eine HTML-Seite, OPML, ein Ordner als ZIP).
@@ -125,3 +125,4 @@ Originale werden nie verändert. Jede Bearbeitung oder Korrektur legt eine neue 
 - `js/x-check.js`: Bestandscheck, Zeitkapseln, Tabellen- und Bildansicht, Stilprüfung, Kartenvorschläge
 - `js/x-work.js`: Prioritäten, wiederkehrende Aufgaben, Textbausteine, Wortziel, Glossar, Demnächst, Später lesen, Ordnerstatistik
 - `js/x-calc.js`: Einbetten, Abschnittsverweise, Rechnen, Summen, Schreibanstöße, Suche im Eintrag, Zeilenwerkzeuge
+- `js/x-extract.js`: Kontakte, Orte, Abkürzungen, Geburtstage, Nummerieren, Inhaltsverzeichnis, Typografie, Notizvergleich, Mindmap, Papierkorb, Speicherplatz

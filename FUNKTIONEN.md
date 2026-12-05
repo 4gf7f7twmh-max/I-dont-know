@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 479 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29 und 24 in dreizehn Erweiterungsrunden), Sediment hat damit insgesamt 553. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 508 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24 und 29 in vierzehn Erweiterungsrunden), Sediment hat damit insgesamt 582. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -724,6 +724,53 @@ Lokale Befehle
 477. „Rechne 19,99 * 3“ und „Was ist 2^8?“
 478. „Summe“ für den offenen Eintrag
 479. „Schreibanstoß“
+
+## Vierzehnte Erweiterungsrunde (29)
+
+Fundstücke
+480. E-Mail-Adressen, mit mailto-Link
+481. Telefonnummern mit Vorwahl, mit tel-Link; Datumsangaben und kurze Zahlen fallen heraus
+482. Orte aus Zeilen wie „Ort:“, „Adresse:“, „Treffpunkt:“
+483. Abkürzungen mit Bedeutung aus „ABK (Erklärung)“ und „Erklärung (ABK)“, abgeglichen über die Anfangsbuchstaben
+
+Geburtstage
+484. Geburtstage aus „Geburtstag: 12.03.1990“ oder „Name – Geburtstag: 1990-03-12“ als Ring im Kalender, in jedem Jahr und beim Blättern
+485. Geburtstage unter „Demnächst“ mit Alter
+
+Schreiben
+486. Überschriften nummerieren (1, 1.1, …), ein zweiter Klick entfernt die Nummern
+487. Inhaltsverzeichnis aus den Überschriften unter den Titel setzen, ein erneuter Klick ersetzt das alte
+488. Typografie: „deutsche Anführungszeichen“, Apostroph, Auslassungspunkte, Bis-Strich zwischen Zahlen; Code bleibt unverändert
+489. Ablenkungsfrei schreiben: nur das Schreibfeld, Esc beendet
+
+Einträge
+490. Mit einer anderen Notiz vergleichen, wortweise mit Hervorhebung
+491. Gliederung als Mindmap
+
+Papierkorb und Speicher
+492. Eintrag in den Papierkorb legen, danach überall ausgeblendet, auch für Suche und KI
+493. Aus dem Papierkorb wiederherstellen
+494. Einzelnen Eintrag endgültig löschen
+495. Papierkorb leeren
+496. Speicherplatz: Datenmenge, Anteil eingebetteter Bilder, vom Browser belegter und freier Platz
+
+Suchoperatoren (Varianten, einzeln gezählt)
+497. `hat:email`
+498. `hat:telefon`
+499. `hat:ort`
+500. `hat:geburtstag`
+
+KI-Werkzeuge (jetzt 59)
+501. kontakte
+502. geburtstage
+503. abkuerzungen
+504. notizen_vergleichen
+505. papierkorb
+
+Lokale Befehle
+506. „Wer hat bald Geburtstag?“
+507. „Abkürzungen“
+508. „Wirf das weg“
 
 ## Schon vorher vorhanden (74)
 

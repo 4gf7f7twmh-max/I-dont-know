@@ -55,6 +55,11 @@ const TOOLS = [
     { name: 'summen', description: 'Summiert alle Beträge (€, EUR) und Zeitangaben (1:30 h, 2 h, 45 min) in einem Eintrag.', input_schema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
     { name: 'schreibanstoss', description: 'Eine zufällige Frage als Einstieg zum Schreiben.', input_schema: { type: 'object', properties: {} } },
     { name: 'abschnitt', description: 'Liefert den Abschnitt eines Eintrags unter einer Überschrift (bis zur nächsten gleich hohen). Eintrag per id oder titel.', input_schema: { type: 'object', properties: { id: { type: 'string' }, titel: { type: 'string' }, ueberschrift: { type: 'string' } }, required: ['ueberschrift'] } },
+    { name: 'kontakte', description: 'E-Mail-Adressen, Telefonnummern und Orte (Zeilen wie „Ort: …“) aus dem Bestand, mit Anzahl der Einträge.', input_schema: { type: 'object', properties: {} } },
+    { name: 'geburtstage', description: 'Geburtstage aus Zeilen wie „Geburtstag: 12.03.1990“, nach dem nächsten Termin sortiert, mit Alter.', input_schema: { type: 'object', properties: { tage: { type: 'number', description: 'Nur die nächsten N Tage, Standard 366' } } } },
+    { name: 'abkuerzungen', description: 'Abkürzungen mit ihrer Bedeutung aus „ABK (Erklärung)“ oder „Erklärung (ABK)“.', input_schema: { type: 'object', properties: {} } },
+    { name: 'notizen_vergleichen', description: 'Wortweiser Vergleich zweier Notizen: was nur in a, nur in b und in beiden steht.', input_schema: { type: 'object', properties: { id_a: { type: 'string' }, id_b: { type: 'string' } }, required: ['id_a', 'id_b'] } },
+    { name: 'papierkorb', description: 'Ohne id: Inhalt des Papierkorbs. Mit id: Eintrag in den Papierkorb legen, mit aktion "wiederherstellen" zurückholen. Endgültiges Löschen geht nur in der App.', input_schema: { type: 'object', properties: { id: { type: 'string' }, aktion: { type: 'string', enum: ['wegwerfen', 'wiederherstellen'] } } } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;

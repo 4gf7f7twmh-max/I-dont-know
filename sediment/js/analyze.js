@@ -26,7 +26,7 @@ a about above after again all also am an and any are as at be because been befor
     return S.current(e);
   }
   function isActive(e) {
-    if (e.excluded) return false;
+    if (e.excluded || e.trashed) return false;
     return !S.db.rules.some(r => !r.role && r.source === e.source);
   }
 

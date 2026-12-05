@@ -857,3 +857,19 @@ a.wl.nosec { text-decoration-style: dotted; opacity: .75; }
 mark.nf { background: rgba(192,192,192,.35); color: inherit; } mark.nf.cur { background: var(--gold); color: #0b0b0b; }
 .wbars { height: 110px; }
 #lineMsg { font-size: 12px; margin-left: 6px; align-self: center; }
+
+/* ---------- Runde 14 ---------- */
+.cday .bday { display: inline-block; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: transparent; border: 1.5px solid var(--gold); }
+details.mindmap { margin: 8px 0 12px; }
+details.mindmap summary { cursor: pointer; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+details.mindmap svg { margin-top: 6px; }
+details.mindmap path { fill: none; stroke: var(--silver, #c0c0c0); stroke-opacity: .5; stroke-width: 1; }
+details.mindmap circle { fill: var(--gold); }
+details.mindmap text { font-size: 11px; fill: var(--fg, #eee); }
+details.mindmap text.root { font-size: 13px; fill: var(--gold); }
+#cmpBox .diff { max-height: 320px; overflow: auto; }
+button.danger, .link.danger { color: #c96a6a; }
+body.zen #side, body.zen #panel { display: none !important; }
+body.zen #app { grid-template-columns: minmax(0, 1fr); }
+body.zen #v-schreiben { max-width: 760px; margin: 0 auto; }
+body.zen #writer { min-height: 78vh; font-size: 19px; line-height: 1.7; }
