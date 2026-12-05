@@ -934,3 +934,12 @@ body.hc a, body.hc .link { text-decoration: underline; }
 .calsoon .frow { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
 .calsoon .frow > span { flex: 1; }
 #holState { background: var(--panel); color: var(--ink); border: 1px solid var(--hair); border-radius: 4px; padding: 9px 10px; font: inherit; font-size: 13px; }
+
+/* ---------- Runde 18 ---------- */
+.wfind { border: 1px solid var(--hair); border-radius: 6px; background: var(--panel); padding: 8px 10px; margin-bottom: 8px; display: grid; gap: 6px; }
+.wfind .row { gap: 8px; align-items: center; }
+.wfind .field { flex: 1; min-width: 160px; }
+#wfCount { min-width: 80px; font-size: 12px; }
+.wstatus { font-size: 11px; letter-spacing: .03em; margin-top: 4px; text-align: right; font-variant-numeric: tabular-nums; }
+#tblSel { cursor: pointer; }
+#wTools select { background: var(--panel); color: var(--ink2); border: 1px solid var(--hair); border-radius: 4px; padding: 0 8px; height: 32px; font: inherit; font-size: 13px; }

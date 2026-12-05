@@ -2,7 +2,7 @@
 
 Diese Liste zählt nur Funktionen, die es im Code gibt und die getestet wurden. Varianten derselben Sache (jedes einzelne Thema, jeder Suchoperator) sind einzeln aufgeführt und markiert, damit die Zahl nachvollziehbar bleibt.
 
-Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 586 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22 und 35 in siebzehn Erweiterungsrunden), Sediment hat damit insgesamt 660. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
+Das Ziel „mindestens 1000 neue Funktionen“ ist nicht erreicht. Mit ehrlicher Zählung sind seit dem Auftrag 611 Funktionen dazugekommen (112, 49, 36, 39, 29, 27, 27, 27, 29, 26, 25, 29, 24, 29, 21, 22, 35 und 25 in achtzehn Erweiterungsrunden), Sediment hat damit insgesamt 685. Auf 1000 käme man nur, wenn man jede Kombination aus Tabellenachsen, Formen und Filtern als eigene Funktion zählt. Das wäre Augenwischerei.
 
 ## Vergleich mit mindcorpus
 
@@ -893,6 +893,45 @@ Lokale Befehle
 584. „Wann ist Ostern 2027?“
 585. „Feiertage 2027“ (mit dem eingestellten Bundesland)
 586. „Pomodoro starten“
+
+## Achtzehnte Erweiterungsrunde (25)
+
+Zeilen und Text im Schreibfeld
+587. Zeilen verschieben mit Alt+↑ und Alt+↓, auch mehrere markierte
+588. Zeilen duplizieren mit Alt+Umschalt+↑ und Alt+Umschalt+↓
+589. Markierte Zeilen mit Tab gemeinsam einrücken
+590. Ausrücken mit Umschalt+Tab
+591. Überschrift setzen mit Alt+1 bis Alt+6, Alt+0 entfernt sie
+592. Zeile zur Aufgabe machen und abhaken mit Alt+T, auch aus Aufzählung oder nummerierter Liste
+593. Zeilen verbinden mit Alt+J, Listenzeichen der angehängten Zeile fallen weg
+594. Markierung beim Tippen von Klammer, Anführungszeichen, `*`, `_`, `` ` ``, `~` oder `=` umschließen
+595. Link nach außen mit Alt+L, eine markierte Adresse wird zum Linkziel
+596. Fußnote einfügen mit der nächsten freien Nummer, Text am Ende
+597. Gehe zu Zeile mit Alt+G
+
+Suchen und Ersetzen im Schreibfeld
+598. Suchen mit Strg+F: Trefferzahl, vor und zurück mit Enter und Umschalt+Enter, Groß- und Kleinschreibung
+599. Ersetzen mit Strg+H, einzeln oder alle
+
+Statuszeile
+600. Cursorposition als Zeile und Spalte
+601. Wie oft das markierte Wort im Text vorkommt
+
+Tabellen im Schreibfeld
+602. Neue Tabelle einfügen
+603. Tabelle ausrichten, die Ausrichtung aus der Trennzeile bleibt
+604. Zeile darunter einfügen
+605. Spalte rechts einfügen
+606. Zeile löschen
+607. Spalte löschen
+608. Nach der Spalte unter dem Cursor sortieren, Zahlen werden erkannt, zweimal kehrt die Reihenfolge um
+609. Tab und Umschalt+Tab springen zwischen Zellen, am Ende kommt eine neue Zeile dazu
+
+KI-Werkzeuge (jetzt 65)
+610. `tabellen_ausrichten`: alle Tabellen eines Eintrags ausrichten, alte Fassung als Version
+
+Lokale Befehle
+611. „Tabellen ausrichten“
 
 ## Schon vorher vorhanden (74)
 

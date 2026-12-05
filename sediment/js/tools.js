@@ -65,6 +65,7 @@ const TOOLS = [
     { name: 'feiertage', description: 'Gesetzliche Feiertage in Deutschland für ein Jahr, bundesweit oder mit den Feiertagen eines Bundeslands (Kürzel wie BE, BY, NW).', input_schema: { type: 'object', properties: { jahr: { type: 'number' }, land: { type: 'string', description: 'Kürzel des Bundeslands, leer für bundesweit' } } } },
     { name: 'umrechnen', description: 'Rechnet Einheiten um: Länge, Masse, Volumen, Fläche, Temperatur, Geschwindigkeit, Zeit, Datenmenge. Beispiel: wert 5, von km, nach mi.', input_schema: { type: 'object', properties: { wert: { type: 'number' }, von: { type: 'string' }, nach: { type: 'string' } }, required: ['wert', 'von', 'nach'] } },
     { name: 'datum', description: 'Rechnet mit Daten: „heute + 30 Tage“, „24.12.2026 - heute“ (Tage dazwischen), „bis 1.1.2027“, „seit 3.10.2025“, „3.10.2027“ (Wochentag und Kalenderwoche).', input_schema: { type: 'object', properties: { ausdruck: { type: 'string' } }, required: ['ausdruck'] } },
+    { name: 'tabellen_ausrichten', description: 'Richtet alle Markdown-Tabellen eines Eintrags auf gleiche Spaltenbreite aus (Ausrichtung aus der Trennzeile bleibt) und legt die alte Fassung als Version ab.', input_schema: { type: 'object', properties: { id: { type: 'string', description: 'Eintrag, sonst der geöffnete' } } } },
     { name: 'rueckgaengig', description: 'Macht die letzte Änderung rückgängig.', input_schema: { type: 'object', properties: {} } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = TOOLS;
