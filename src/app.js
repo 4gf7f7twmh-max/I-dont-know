@@ -36,8 +36,8 @@ export const ROLLEN = ['einzeln', 'client', 'server'];
  * @param {object} [p.konfig]         eigene Konfiguration (überschreibt config.json)
  * @param {string} [p.rolle]          einzeln | client | server
  */
-export async function starteMyzel({ env = process.env, werkzeuge = {}, agentenErsatz = {}, konfig: eigene = null, rolle: rolleWunsch = null, quelle = 'mensch' } = {}) {
-  const konfig = ladeKonfiguration({ env, eigene });
+export async function starteMyzel({ env = process.env, werkzeuge = {}, agentenErsatz = {}, konfig: eigene = undefined, rolle: rolleWunsch = null, quelle = 'mensch' } = {}) {
+  const konfig = ladeKonfiguration({ env, eigene: eigene ?? undefined });
   sichereHome(konfig.home);
   const meldungen = [];
 
@@ -116,7 +116,9 @@ export async function starteMyzel({ env = process.env, werkzeuge = {}, agentenEr
     /** Ein Takt der Vektoren: erst zum echten Modell wechseln, wenn es wieder da ist, dann nachziehen. */
     async vektorTakt() {
       try { await vektor.nachverbinden(); } catch { /* bleibt lokal */ }
-      return vektor.imHintergrund();
+      const r = await vektor.imHintergrund();
+      try { hierarchie.aktualisieren(); } catch { /* nächster Takt */ }
+      return r;
     },
 
     async vollsicherungWennFaellig() {
