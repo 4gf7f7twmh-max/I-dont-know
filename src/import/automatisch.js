@@ -126,14 +126,18 @@ function jsonlDateien(ordner) {
 }
 
 // ---------- Eingangsordner ----------
-function kandidaten(ordner, tiefe = 4, out = []) {
+function kandidaten(ordner, tiefe = 4, out = [], fehler = []) {
   if (!existsSync(ordner) || out.length > 5000) return out;
   let liste;
-  try { liste = readdirSync(ordner, { withFileTypes: true }); } catch { return out; }
+  try { liste = readdirSync(ordner, { withFileTypes: true }); } catch (e) {
+    // Unter macOS verweigert der Datenschutz z. B. den Ordner Downloads mit EPERM: melden statt still übergehen.
+    if (e.code === 'EPERM' || e.code === 'EACCES') fehler.push(`${ordner}: kein Lesezugriff (Systemeinstellungen > Datenschutz & Sicherheit > Dateien und Ordner)`);
+    return out;
+  }
   for (const n of liste) {
     if (n.name.startsWith('.') || n.name === 'node_modules') continue;
     const p = join(ordner, n.name);
-    if (n.isDirectory() && tiefe > 0) kandidaten(p, tiefe - 1, out);
+    if (n.isDirectory() && tiefe > 0) kandidaten(p, tiefe - 1, out, fehler);
     else if (n.isFile() && (/\.zip$/i.test(n.name) || EXPORT_JSON.test(n.name))) out.push(p);
   }
   return out;
@@ -181,7 +185,7 @@ export function autoImport(g, { home, claudeCode = true, claudeOrdner = join(hom
   }
 
   for (const o of ordner) {
-    for (const datei of kandidaten(o, o.endsWith('Downloads') ? 2 : 4)) {
+    for (const datei of kandidaten(o, o.endsWith('Downloads') ? 2 : 4, [], bericht.fehler)) {
       try {
         const kennung = geaendert(datei);
         if (!kennung) continue;

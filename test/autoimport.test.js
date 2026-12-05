@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync, utimesSync } from 'node:fs';
+import { mkdirSync, writeFileSync, utimesSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { Gedaechtnis } from '../src/gedaechtnis/store.js';
@@ -98,5 +98,14 @@ test('Automatischer Import: Claude Code, ChatGPT-ZIP und Gemini-Takeout, ohne Do
     const r3 = autoImport(g, { home: t.home, claudeOrdner: claude, ordner: [eingang] });
     assert.equal(r3.neu, 1);
     assert.equal(r3.aktualisiert, 0);
+
+    // Ordner ohne Leserecht wird gemeldet, nicht still übergangen (als root greift chmod nicht)
+    if (process.getuid?.() !== 0) {
+      const gesperrt = join(t.home, 'gesperrt');
+      mkdirSync(gesperrt);
+      chmodSync(gesperrt, 0o000);
+      try { assert.match(autoImport(g, { home: t.home, claudeCode: false, ordner: [gesperrt] }).fehler.join(), /kein Lesezugriff/); }
+      finally { chmodSync(gesperrt, 0o700); }
+    }
   } finally { g.schliessen(); t.aufraeumen(); }
 });
