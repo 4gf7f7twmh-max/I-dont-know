@@ -13,6 +13,8 @@ const { chromium } = require('playwright');
 const ohneKi = { verfuegbar: async () => false, modelle: async () => [], erzeugen: async () => { throw new Error('aus'); }, einbetten: async () => { throw new Error('aus'); } };
 
 async function aufbau() {
+  // Browser zuerst: fehlt Chromium, scheitert der Test, bevor Myzel und der Web-Dienst offen sind.
+  const browser = await chromium.launch();
   const t = tempHome();
   const attrappe = new AttrappeAdapter('attrappe', { antwort: 'Die Antwort der Attrappe lautet 42.' });
   const m = await starteMyzel({ env: { MYZEL_HOME: t.home }, werkzeuge: { ollamaClient: ohneKi }, agentenErsatz: { attrappe } });
@@ -20,7 +22,6 @@ async function aufbau() {
   m.notizen.anlegen({ titel: 'Erste Notiz', koerper: 'Siehe [[Zweite Notiz]] und #tag', herkunft: 'mensch' });
   m.notizen.anlegen({ titel: 'Zweite Notiz', koerper: 'Inhalt', herkunft: 'mensch' });
   const w = await starteWeb(m, { port: 0 });
-  const browser = await chromium.launch();
   const seite = await browser.newPage();
   const fehler = [];
   seite.on('console', (n) => { if (n.type() === 'error') fehler.push(n.text()); });
@@ -63,13 +64,13 @@ test('Notiz öffnen, bearbeiten, speichern; Tastenkürzel wechseln Reiter', asyn
     await seite.click('#notiz-baum li:has-text("Erste Notiz")');
     await seite.waitForFunction(() => document.querySelector('#notiz-vorschau a.wikilink'));
     await seite.click('#notiz-editor .cm-content');
-    await seite.keyboard.press('Control+End');
+    await seite.keyboard.press('ControlOrMeta+End');
     await seite.keyboard.type('\nNeue Zeile aus dem Browser');
-    await seite.keyboard.press('Control+s');
+    await seite.keyboard.press('ControlOrMeta+s');
     await seite.waitForFunction(() => document.querySelector('#notiz-stand').textContent.startsWith('gespeichert'));
     const n = m.notizen.lesen('Erste Notiz');
     assert.match(n.text, /Neue Zeile aus dem Browser/);
-    await seite.keyboard.press('Control+4');
+    await seite.keyboard.press('ControlOrMeta+4');
     assert.ok(await seite.isVisible('#ansicht-graph'));
     assert.deepEqual(fehler, []);
   } finally { await ende(); }
