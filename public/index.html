@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Durak</title>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon.svg">
-<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -46,6 +46,7 @@
     <div id="lobbyCode" class="code-big">----</div>
     <button id="btnShare" class="btn">Einladungslink teilen</button>
     <div id="notice" class="notice hidden"></div>
+    <div id="hostNote" class="host-note hidden">Du bist Gastgeber: Das Spiel läuft über dein Handy. Lass diese Seite offen, bis ihr fertig seid. Wenn du sie schließt, pausiert das Spiel, bis du sie wieder öffnest.</div>
     <div class="panel">
       <h2 style="margin:0">Spieler <span id="pcount"></span></h2>
       <ul id="plist" class="plist"></ul>
@@ -86,6 +87,9 @@
 <div id="toast" class="toast"></div>
 <div id="conn" class="conn hidden">Verbindung wird hergestellt …</div>
 
-<script src="/app.js"></script>
+<script src="game.js"></script>
+<script src="room.js"></script>
+<script src="net.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

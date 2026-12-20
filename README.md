@@ -12,6 +12,16 @@ Handkarte antippen wählt sie aus, ein zweites Antippen spielt sie. Als Verteidi
 
 Gespielt wird Podkidnoy (alle dürfen dazulegen), Verschieben (Perevodnoy) lässt sich in der Lobby einschalten. Bis 6 Spieler mit 36 Karten, bis 8 mit 52, darüber mit mehreren Decks. Die Regeln stehen auch im Spiel unter „Spielregeln“.
 
+## Online spielen
+
+Das Spiel ist hier erreichbar, ohne eigenen Server:
+
+https://raw.githack.com/4gf7f7twmh-max/I-dont-know/claude/quirky-ramanujan-h1vsfx/public/index.html
+
+Die Seite wird von raw.githack.com direkt aus diesem Repository ausgeliefert. Neue Commits auf dem Branch sind nach wenigen Minuten online.
+
+So funktioniert es ohne Server: Das Handy des Gastgebers führt den Raum und prüft alle Züge. Die anderen Handys schicken ihre Züge über ein öffentliches MQTT-Relay (broker.emqx.io, ersatzweise broker.hivemq.com) an den Gastgeber. Jede Nachricht ist Ende-zu-Ende verschlüsselt (ECDH P-256 und AES-GCM), das Relay sieht also weder Karten noch Namen. Daraus folgt eine Einschränkung: Der Gastgeber muss die Seite offen lassen. Schließt er sie oder sperrt er das Handy, pausiert das Spiel, bis er zurück ist. Der Spielstand bleibt dabei auf seinem Handy gespeichert.
+
 ## Lokal starten
 
 Node.js 18 oder neuer:
@@ -23,7 +33,9 @@ npm start
 
 Danach läuft das Spiel auf http://localhost:3000. Im selben WLAN können die anderen über die IP-Adresse des Rechners mitspielen, zum Beispiel http://192.168.178.20:3000.
 
-## Online stellen (kostenlos bei Render)
+## Mit eigenem Server (kostenlos bei Render)
+
+Läuft die Seite über `server.js`, verwaltet der Server die Räume und der Gastgeber muss nicht online bleiben. Die Seite erkennt das automatisch.
 
 1. Auf https://render.com mit dem GitHub-Konto anmelden.
 2. „New“ und dann „Blueprint“ wählen, dieses Repository auswählen. Render liest die Datei `render.yaml` und richtet alles ein.
@@ -35,6 +47,9 @@ Jeder andere Anbieter, der Node.js mit WebSockets ausführt (Railway, Fly.io, ei
 
 ## Dateien
 
-- `game.js`: Spielregeln, der Server prüft jeden Zug
-- `server.js`: Webserver und WebSocket-Räume
-- `public/`: Oberfläche (HTML, CSS, JavaScript)
+- `public/game.js`: Spielregeln
+- `public/room.js`: Raumverwaltung, läuft im Node-Server oder im Browser des Gastgebers
+- `public/net.js`: Verbindung über WebSocket (eigener Server) oder verschlüsseltes MQTT-Relay (ohne Server)
+- `public/app.js`, `style.css`, `index.html`: Oberfläche
+- `public/vendor/mqtt.min.js`: MQTT.js 5.18.0
+- `server.js`: optionaler Node-Server

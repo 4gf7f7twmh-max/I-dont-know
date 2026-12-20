@@ -6,83 +6,70 @@ const SUIT_NAME = { S: 'Pik', H: 'Herz', D: 'Karo', C: 'Kreuz' };
 const RANK = (r) => ({ 11: 'B', 12: 'D', 13: 'K', 14: 'A' }[r] || String(r));
 const RED = (s) => s === 'H' || s === 'D';
 
-let ws = null;
 let S = null;            // letzter Zustand vom Server
 let selected = null;     // ausgewählte Handkarte (id)
 let sortByRank = localStorage.getItem('durak-sort') === 'rank';
-let reconnectDelay = 500;
-let wantSession = loadSession();
 let wakeLock = null;
 let prevMyTurn = false;
 let seenTable = new Set();
 let seenHand = new Set();
+let busy = false;
 
 const params = new URLSearchParams(location.search);
 const linkCode = (params.get('r') || '').toUpperCase().slice(0, 4);
-
-function loadSession() {
-  try { return JSON.parse(localStorage.getItem('durak-session')); } catch { return null; }
-}
-function saveSession(s) {
-  wantSession = s;
-  if (s) localStorage.setItem('durak-session', JSON.stringify(s));
-  else localStorage.removeItem('durak-session');
-}
+const linkBroker = params.get('b') != null ? Number(params.get('b')) : null;
 
 // ---------- Verbindung ----------
 
-function connect() {
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  ws = new WebSocket(`${proto}://${location.host}`);
-  ws.onopen = () => {
-    reconnectDelay = 500;
-    $('conn').classList.add('hidden');
-    if (wantSession && (!linkCode || linkCode === wantSession.code)) {
-      ws.send(JSON.stringify({ t: 'join', code: wantSession.code, token: wantSession.token, name: myName() }));
-    }
-  };
-  ws.onmessage = (ev) => onMessage(JSON.parse(ev.data));
-  ws.onclose = () => {
-    ws = null;
-    if (wantSession) $('conn').classList.remove('hidden');
-    setTimeout(connect, reconnectDelay);
-    reconnectDelay = Math.min(reconnectDelay * 2, 5000);
-  };
+const send = (msg) => Net.send(msg);
+
+function setUrl(code) {
+  const u = code ? new URL(Net.inviteUrl(code)) : new URL(location.href);
+  if (!code) { u.searchParams.delete('r'); u.searchParams.delete('b'); }
+  history.replaceState(null, '', u.pathname + u.search);
 }
 
-function send(msg) {
-  if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg));
-  else toast('Keine Verbindung, versuche es gleich nochmal.');
+function setBusy(on, text) {
+  busy = on;
+  for (const id of ['btnCreate', 'btnJoin', 'btnJoinLink']) $(id).disabled = on;
+  if (on) $('btnCreate').dataset.label = $('btnCreate').textContent;
+  $('conn').textContent = text || 'Verbinde …';
+  $('conn').classList.toggle('hidden', !on);
 }
 
 function onMessage(m) {
   switch (m.t) {
+    case 'conn':
+      $('conn').textContent = m.text || 'Verbinde …';
+      $('conn').classList.toggle('hidden', !!m.ok);
+      break;
     case 'joined':
-      saveSession({ code: m.code, token: m.token });
-      history.replaceState(null, '', `/?r=${m.code}`);
+      setBusy(false);
+      setUrl(m.code);
       break;
     case 'state':
+      setBusy(false);
+      $('conn').classList.add('hidden');
       S = m;
       render();
       break;
     case 'error':
-      if (/gibt es nicht/.test(m.msg) && wantSession && !S) {
-        saveSession(null);
-        showScreen('home');
-      }
+      setBusy(false);
+      if (m.gone && !S) showScreen('home');
       toast(m.msg);
       break;
     case 'kicked':
-      saveSession(null);
       S = null;
-      history.replaceState(null, '', '/');
+      setUrl(null);
       showScreen('home');
+      $('conn').classList.add('hidden');
       toast(m.msg);
       break;
     case 'left':
       S = null;
-      history.replaceState(null, '', '/');
+      setUrl(null);
       showScreen('home');
+      $('conn').classList.add('hidden');
       break;
   }
 }
@@ -179,7 +166,7 @@ async function keepAwake() {
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && S && S.game) keepAwake();
-  if (document.visibilityState === 'visible' && !ws) connect();
+  if (document.visibilityState === 'visible') Net.wake();
 });
 
 // ---------- Startseite ----------
@@ -215,11 +202,15 @@ function joinCode(code) {
   code = (code || '').toUpperCase().trim();
   if (code.length !== 4) { toast('Der Code hat 4 Buchstaben.'); return; }
   if (!rememberName()) return;
-  const token = wantSession && wantSession.code === code ? wantSession.token : undefined;
-  send({ t: 'join', code, name: myName(), token });
+  setBusy(true, `Suche Raum ${code} …`);
+  Net.join(code, myName(), code === linkCode ? linkBroker : null);
 }
 
-$('btnCreate').onclick = () => { if (rememberName()) send({ t: 'create', name: myName() }); };
+$('btnCreate').onclick = () => {
+  if (!rememberName()) return;
+  setBusy(true, 'Raum wird erstellt …');
+  Net.create(myName());
+};
 $('btnJoin').onclick = () => joinCode($('code').value);
 $('btnJoinLink').onclick = () => joinCode(linkCode);
 $('code').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinCode($('code').value); });
@@ -258,17 +249,17 @@ function renderLobby() {
   $('btnStart').disabled = n < 2;
   $('btnStart').textContent = n < 2 ? 'Warte auf Mitspieler …' : `Spiel starten (${n} Spieler)`;
   $('waitHost').classList.toggle('hidden', isHost);
+  $('hostNote').classList.toggle('hidden', !(isHost && Net.mode === 'mqtt'));
 }
 
 $('optTransfer').onchange = (e) => send({ t: 'opts', opts: { transfer: e.target.checked } });
 $('btnStart').onclick = () => send({ t: 'start' });
 $('btnLeave').onclick = () => {
   if (!confirm('Raum verlassen?')) return;
-  send({ t: 'leave' });
-  saveSession(null);
+  Net.leave();
 };
 $('btnShare').onclick = async () => {
-  const url = `${location.origin}/?r=${S.room.code}`;
+  const url = Net.inviteUrl(S.room.code);
   const text = `Spiel Durak mit mir! Raumcode ${S.room.code}`;
   if (navigator.share) {
     try { await navigator.share({ title: 'Durak', text, url }); return; } catch { /* abgebrochen */ }
@@ -324,7 +315,9 @@ function statusText() {
   const name = (id) => (g.players.find(x => x.id === id) || {}).name;
   const att = g.players.find(x => x.attacker);
   const def = g.players.find(x => x.defender);
+  if (g.over) return { text: 'Spiel vorbei.', mine: false };
   if (!p) return { text: 'Du schaust zu. In der nächsten Runde spielst du mit.', mine: false };
+  if (!att || !def) return { text: '', mine: false };
   if (p.out) return { text: `Du bist raus (Platz ${p.place}). Schau den anderen zu.`, mine: false };
   const unbeaten = g.table.filter(x => !x.d).length;
   if (p.defender) {
@@ -400,7 +393,6 @@ function renderGame() {
   const selInfo = selected ? play.get(selected) : null;
   const table = $('table');
   table.innerHTML = '';
-  table.classList.toggle('many', g.table.length > 4);
   if (g.table.length === 0) {
     table.appendChild(el('div', 'table-empty', g.over ? '' : 'Der Tisch ist leer.'));
   }
@@ -422,6 +414,7 @@ function renderGame() {
     }
     table.appendChild(pair);
   });
+  fitTable(table, g.table.length);
   seenTable = new Set(g.table.flatMap(pr => (pr.d ? [pr.a.id, pr.d.id] : [pr.a.id])));
   if (g.table.length > 0 && !g.over) {
     table.appendChild(el('div', 'table-hint', `${g.table.length} von max. ${g.limit} Angriffskarten`));
@@ -485,6 +478,20 @@ function renderGame() {
   // Spielende
   if (g.over) showResult();
   else if ($('overlay').dataset.kind === 'result') hideOverlay();
+}
+
+// Größte Kartenbreite, bei der alle Paare auf den Tisch passen
+function fitTable(table, n) {
+  const W = table.clientWidth - 28;
+  const H = table.clientHeight - 30;
+  const cap = Math.min(96, window.innerWidth * 0.2);
+  let best = 30;
+  for (let cols = 1; cols <= Math.max(1, n); cols++) {
+    const rows = Math.ceil(Math.max(1, n) / cols);
+    const tw = Math.min(W / (cols * 1.3 + (cols - 1) * 0.26), H / (rows * 1.78 + (rows - 1) * 0.22), cap);
+    if (tw > best) best = tw;
+  }
+  table.style.setProperty('--tw', `${Math.floor(best)}px`);
 }
 
 function addBtn(parent, label, cls, fn) {
@@ -595,8 +602,7 @@ $('btnMenu').onclick = () => {
   $('mLeave').onclick = () => {
     if (!confirm('Raum verlassen? Eine laufende Runde wird dann abgebrochen.')) return;
     hideOverlay();
-    send({ t: 'leave' });
-    saveSession(null);
+    Net.leave();
   };
   $('mClose').onclick = hideOverlay;
 };
@@ -645,5 +651,4 @@ function render() {
 window.addEventListener('resize', () => { if (S && S.game) renderGame(); });
 
 showScreen('home');
-if (wantSession) $('conn').classList.remove('hidden');
-connect();
+Net.init(onMessage);

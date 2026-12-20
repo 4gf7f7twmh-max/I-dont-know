@@ -5,11 +5,10 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
-const { DurakGame } = require('./game');
+const { Room } = require('./public/room.js');
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC = path.join(__dirname, 'public');
-const MAX_PLAYERS = 20;
 const ROOM_TTL = 6 * 60 * 60 * 1000; // leere/inaktive Räume nach 6 Stunden löschen
 
 const MIME = {
@@ -39,7 +38,7 @@ const server = http.createServer((req, res) => {
 });
 
 const wss = new WebSocketServer({ server, maxPayload: 8 * 1024 });
-const rooms = new Map();
+const rooms = new Map();   // code -> { room, conns: Map<memberId, {ws, token}>, lastActive }
 
 const rid = (n) => crypto.randomBytes(n).toString('hex');
 
@@ -53,172 +52,84 @@ function newCode() {
   return code;
 }
 
-function cleanName(n) {
-  const s = String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
-  return s || 'Spieler';
-}
-
 function send(ws, msg) {
   if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg));
 }
 
-function broadcast(room) {
-  room.lastActive = Date.now();
-  for (const m of room.members) {
-    if (!m.ws) continue;
-    send(m.ws, {
-      t: 'state',
-      room: {
-        code: room.code,
-        host: room.host,
-        opts: room.opts,
-        members: room.members.map(x => ({
-          id: x.id,
-          name: x.name,
-          online: !!x.ws,
-          playing: !!(room.game && room.game.idx(x.id) >= 0),
-        })),
-        notice: room.notice || null,
-        lastDurak: room.lastDurak || null,
-      },
-      me: m.id,
-      game: room.game ? room.game.view(m.id) : null,
-    });
-  }
-}
-
-function startGame(room) {
-  const ids = room.members.map(m => ({ id: m.id, name: m.name }));
-  if (ids.length < 2) throw new Error('Es braucht mindestens 2 Spieler.');
-  room.game = new DurakGame(ids, room.opts);
-  room.notice = null;
-}
-
-function leave(room, member, reason) {
-  room.members = room.members.filter(m => m !== member);
-  if (room.game && !room.game.over && room.game.idx(member.id) >= 0) {
-    room.game = null;
-    room.notice = `${member.name} ${reason}. Die Runde wurde abgebrochen.`;
-  }
-  if (room.host === member.id && room.members.length) room.host = room.members[0].id;
-  if (!room.members.length) rooms.delete(room.code);
-  else broadcast(room);
+function makeRoom() {
+  const code = newCode();
+  const entry = { conns: new Map(), lastActive: Date.now() };
+  entry.room = new Room(code, (id, msg) => {
+    const c = entry.conns.get(id);
+    if (c) send(c.ws, msg);
+  });
+  entry.room.onChange = () => { entry.lastActive = Date.now(); };
+  entry.room.onRemove = (id) => {
+    const c = entry.conns.get(id);
+    entry.conns.delete(id);
+    if (c && c.ws) setTimeout(() => c.ws.close(), 50);
+    if (!entry.room.members.length) rooms.delete(code);
+  };
+  rooms.set(code, entry);
+  return entry;
 }
 
 wss.on('connection', (ws) => {
   ws.isAlive = true;
   ws.on('pong', () => { ws.isAlive = true; });
-  let room = null;
-  let member = null;
+  let entry = null;
+  let memberId = null;
+
+  function attach(e, id, token) {
+    const old = e.conns.get(id);
+    if (old && old.ws && old.ws !== ws) {
+      send(old.ws, { t: 'kicked', msg: 'Du hast dich auf einem anderen Gerät oder Tab angemeldet.' });
+      old.ws.close();
+    }
+    e.conns.set(id, { ws, token });
+    entry = e;
+    memberId = id;
+    send(ws, { t: 'joined', code: e.room.code, token, id });
+    e.room.member(id).online = true;
+    e.room.broadcast();
+  }
 
   ws.on('message', (raw) => {
     let msg;
     try { msg = JSON.parse(raw); } catch { return; }
     try {
-      handle(msg);
+      if (msg.t === 'create') {
+        const e = makeRoom();
+        const id = rid(4);
+        e.room.addMember(id, msg.name);
+        attach(e, id, rid(16));
+      } else if (msg.t === 'join') {
+        const code = String(msg.code || '').toUpperCase().trim();
+        const e = rooms.get(code);
+        if (!e) throw new Error(`Raum ${code || '?'} gibt es nicht (mehr).`);
+        let id = null;
+        for (const [mid, c] of e.conns) if (msg.token && c.token === msg.token) id = mid;
+        if (id && e.room.member(id)) {
+          attach(e, id, msg.token);
+        } else {
+          id = rid(4);
+          e.room.addMember(id, msg.name);
+          attach(e, id, rid(16));
+        }
+      } else if (entry && memberId) {
+        entry.room.handle(memberId, msg);
+      }
     } catch (e) {
       send(ws, { t: 'error', msg: e.message || 'Fehler' });
     }
   });
 
-  function attach(r, m) {
-    if (m.ws && m.ws !== ws) {
-      send(m.ws, { t: 'kicked', msg: 'Du hast dich auf einem anderen Gerät oder Tab angemeldet.' });
-      m.ws.close();
-    }
-    m.ws = ws;
-    room = r;
-    member = m;
-    send(ws, { t: 'joined', code: r.code, token: m.token, id: m.id });
-    broadcast(r);
-  }
-
-  function handle(msg) {
-    switch (msg.t) {
-      case 'create': {
-        const code = newCode();
-        const m = { id: rid(4), token: rid(16), name: cleanName(msg.name), ws: null };
-        const r = { code, host: m.id, members: [m], game: null, opts: { transfer: false }, lastActive: Date.now() };
-        rooms.set(code, r);
-        attach(r, m);
-        break;
-      }
-      case 'join': {
-        const code = String(msg.code || '').toUpperCase().trim();
-        const r = rooms.get(code);
-        if (!r) throw new Error(`Raum ${code || '?'} gibt es nicht (mehr).`);
-        let m = msg.token && r.members.find(x => x.token === msg.token);
-        if (!m) {
-          if (r.members.length >= MAX_PLAYERS) throw new Error('Der Raum ist voll.');
-          m = { id: rid(4), token: rid(16), name: cleanName(msg.name), ws: null };
-          r.members.push(m);
-        }
-        attach(r, m);
-        break;
-      }
-      case 'leave': {
-        if (!room) return;
-        const r = room;
-        room = null;
-        leave(r, member, 'hat den Raum verlassen');
-        member = null;
-        send(ws, { t: 'left' });
-        break;
-      }
-      case 'rename': {
-        if (!room) return;
-        member.name = cleanName(msg.name);
-        broadcast(room);
-        break;
-      }
-      case 'opts': {
-        if (!room || room.host !== member.id) throw new Error('Nur der Gastgeber kann das ändern.');
-        room.opts = { transfer: !!msg.opts?.transfer };
-        broadcast(room);
-        break;
-      }
-      case 'start': {
-        if (!room || room.host !== member.id) throw new Error('Nur der Gastgeber kann starten.');
-        if (room.game && !room.game.over) throw new Error('Es läuft schon ein Spiel.');
-        startGame(room);
-        broadcast(room);
-        break;
-      }
-      case 'kick': {
-        if (!room || room.host !== member.id) throw new Error('Nur der Gastgeber kann Spieler entfernen.');
-        const target = room.members.find(x => x.id === msg.id);
-        if (!target || target === member) return;
-        send(target.ws, { t: 'kicked', msg: 'Der Gastgeber hat dich aus dem Raum entfernt.' });
-        if (target.ws) target.ws.close();
-        target.ws = null;
-        leave(room, target, 'wurde entfernt');
-        break;
-      }
-      case 'toLobby': {
-        if (!room || room.host !== member.id) throw new Error('Nur der Gastgeber kann das.');
-        if (room.game && room.game.over) room.lastDurak = room.game.durak;
-        room.game = null;
-        room.notice = null;
-        broadcast(room);
-        break;
-      }
-      case 'act': {
-        if (!room || !room.game) throw new Error('Es läuft kein Spiel.');
-        room.game.act(member.id, msg.a || {});
-        if (room.game.over) room.lastDurak = room.game.durak;
-        broadcast(room);
-        break;
-      }
-      case 'ping':
-        send(ws, { t: 'pong' });
-        break;
-    }
-  }
-
   ws.on('close', () => {
-    if (member && member.ws === ws) {
-      member.ws = null;
-      if (room) broadcast(room);
+    if (!entry) return;
+    const c = entry.conns.get(memberId);
+    if (c && c.ws === ws) {
+      c.ws = null;
+      entry.room.setOnline(memberId, false);
     }
   });
 });
@@ -231,9 +142,9 @@ setInterval(() => {
     ws.ping();
   }
   const now = Date.now();
-  for (const [code, r] of rooms) {
-    const anyOnline = r.members.some(m => m.ws);
-    if (!anyOnline && now - r.lastActive > ROOM_TTL) rooms.delete(code);
+  for (const [code, e] of rooms) {
+    const anyOnline = e.room.members.some(m => m.online);
+    if (!anyOnline && now - e.lastActive > ROOM_TTL) rooms.delete(code);
   }
 }, 30000);
 

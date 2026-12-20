@@ -1,3 +1,4 @@
+(function (root) {
 'use strict';
 
 // Durak-Spiellogik (Podkidnoy, optional Perevodnoy). Der Server ist die einzige Instanz,
@@ -327,4 +328,16 @@ class DurakGame {
   }
 }
 
-module.exports = { DurakGame, buildDeck };
+// Zustand speichern/wiederherstellen (für den Gastgeber im Browser)
+DurakGame.prototype.toJSON = function () {
+  return Object.assign({}, this, { passed: [...this.passed] });
+};
+DurakGame.restore = function (data) {
+  const g = Object.assign(Object.create(DurakGame.prototype), data);
+  g.passed = new Set(data.passed || []);
+  return g;
+};
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { DurakGame, buildDeck };
+else root.DurakGame = DurakGame;
+})(typeof self !== 'undefined' ? self : this);
