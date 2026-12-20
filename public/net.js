@@ -420,14 +420,19 @@ const Net = (() => {
       if (G && !G.client.connected) G.client.reconnect();
       if (G && G.joined) G.send({ t: 'ping' });
     },
+    // Einladungsdaten stehen im #-Teil, damit die Seite auch hinter
+    // htmlpreview.github.io (das die Query selbst braucht) funktioniert.
     inviteUrl(code) {
-      const u = new URL(location.href);
-      u.search = '';
-      u.hash = '';
-      u.searchParams.set('r', code);
-      if (mode === 'mqtt' && session && session.b != null) u.searchParams.set('b', session.b);
-      if (params.get('broker')) u.searchParams.set('broker', params.get('broker'));
-      return u.toString();
+      const base = location.href.split('#')[0];
+      const h = new URLSearchParams();
+      h.set('r', code);
+      if (mode === 'mqtt' && session && session.b != null) h.set('b', session.b);
+      return code ? `${base}#${h}` : base;
+    },
+    linkParams() {
+      const h = new URLSearchParams(location.hash.slice(1));
+      const get = (k) => h.get(k) != null ? h.get(k) : params.get(k);
+      return { code: (get('r') || '').toUpperCase().slice(0, 4), b: get('b') != null ? Number(get('b')) : null };
     },
   };
 })();

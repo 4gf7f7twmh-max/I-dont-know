@@ -16,9 +16,9 @@ Gespielt wird Podkidnoy (alle dürfen dazulegen), Verschieben (Perevodnoy) läss
 
 Das Spiel ist hier erreichbar, ohne eigenen Server:
 
-https://raw.githack.com/4gf7f7twmh-max/I-dont-know/claude/quirky-ramanujan-h1vsfx/public/index.html
+https://htmlpreview.github.io/?https://github.com/4gf7f7twmh-max/I-dont-know/blob/claude/quirky-ramanujan-h1vsfx/public/index.html
 
-Die Seite wird von raw.githack.com direkt aus diesem Repository ausgeliefert. Neue Commits auf dem Branch sind nach wenigen Minuten online.
+htmlpreview.github.io lädt die Dateien direkt aus diesem Repository. Neue Commits auf dem Branch sind nach etwa fünf Minuten online. Einladungslinks hängen den Raumcode hinter ein #, zum Beispiel `…/index.html#r=ABCD&b=0`.
 
 So funktioniert es ohne Server: Das Handy des Gastgebers führt den Raum und prüft alle Züge. Die anderen Handys schicken ihre Züge über ein öffentliches MQTT-Relay (broker.emqx.io, ersatzweise broker.hivemq.com) an den Gastgeber. Jede Nachricht ist Ende-zu-Ende verschlüsselt (ECDH P-256 und AES-GCM), das Relay sieht also weder Karten noch Namen. Daraus folgt eine Einschränkung: Der Gastgeber muss die Seite offen lassen. Schließt er sie oder sperrt er das Handy, pausiert das Spiel, bis er zurück ist. Der Spielstand bleibt dabei auf seinem Handy gespeichert.
 

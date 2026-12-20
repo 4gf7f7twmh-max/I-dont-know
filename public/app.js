@@ -15,18 +15,14 @@ let seenTable = new Set();
 let seenHand = new Set();
 let busy = false;
 
-const params = new URLSearchParams(location.search);
-const linkCode = (params.get('r') || '').toUpperCase().slice(0, 4);
-const linkBroker = params.get('b') != null ? Number(params.get('b')) : null;
+const { code: linkCode, b: linkBroker } = Net.linkParams();
 
 // ---------- Verbindung ----------
 
 const send = (msg) => Net.send(msg);
 
 function setUrl(code) {
-  const u = code ? new URL(Net.inviteUrl(code)) : new URL(location.href);
-  if (!code) { u.searchParams.delete('r'); u.searchParams.delete('b'); }
-  history.replaceState(null, '', u.pathname + u.search);
+  try { history.replaceState(null, '', Net.inviteUrl(code)); } catch { /* egal */ }
 }
 
 function setBusy(on, text) {
