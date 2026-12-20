@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0f3d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Durak</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<section id="home" class="screen">
+  <div class="home-box">
+    <div class="hero" id="hero"></div>
+    <h1>DURAK</h1>
+    <p class="sub">Das Kartenspiel für 2 bis 20 Leute, jeder am eigenen Handy.</p>
+    <div class="panel">
+    <label class="field">Dein Name
+      <input id="name" maxlength="16" autocomplete="nickname" placeholder="z. B. Anna">
+    </label>
+    <div id="joinHint" class="join-hint hidden"></div>
+    <button id="btnJoinLink" class="btn primary hidden">Beitreten</button>
+    <button id="btnCreate" class="btn primary">Neuen Raum erstellen</button>
+    <div class="or">oder mit Code beitreten</div>
+    <div class="row">
+      <input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <button id="btnJoin" class="btn">Beitreten</button>
+    </div>
+    </div>
+    <button id="btnRules" class="link">Spielregeln</button>
+  </div>
+</section>
+
+<section id="lobby" class="screen hidden">
+  <div class="lobby-box">
+    <div class="lobby-top">
+      <button id="btnLeave" class="link">Verlassen</button>
+    </div>
+    <div class="code-label">Raumcode</div>
+    <div id="lobbyCode" class="code-big">----</div>
+    <button id="btnShare" class="btn">Einladungslink teilen</button>
+    <div id="notice" class="notice hidden"></div>
+    <div class="panel">
+      <h2 style="margin:0">Spieler <span id="pcount"></span></h2>
+      <ul id="plist" class="plist"></ul>
+    </div>
+    <div class="panel">
+      <label class="toggle"><input type="checkbox" id="optTransfer"><span class="sw"></span><span>Verschieben erlaubt (Perevodnoy)</span></label>
+      <div class="opt-note" id="deckNote"></div>
+    </div>
+    <button id="btnStart" class="btn primary">Spiel starten</button>
+    <div id="waitHost" class="wait hidden">Warte, bis der Gastgeber startet</div>
+    <button id="btnRules2" class="link">Spielregeln</button>
+  </div>
+</section>
+
+<section id="game" class="screen hidden">
+  <header class="g-head">
+    <button id="btnMenu" class="icon-btn" aria-label="Menü">&#9776;</button>
+    <div class="g-code" id="gCode"></div>
+    <button id="btnSort" class="btn small">nach Wert</button>
+    <div class="g-deck">
+      <div id="trumpBox" class="trump-box"></div>
+      <div class="deck-info"><span id="deckCount">0</span> im Stapel</div>
+    </div>
+  </header>
+  <div id="opps" class="opps"></div>
+  <div id="table" class="table"></div>
+  <div class="g-controls">
+    <div class="g-info">
+      <div id="status" class="status"></div>
+      <div id="logline" class="logline"></div>
+    </div>
+    <div id="actions" class="actions"></div>
+  </div>
+  <div id="hand" class="hand"></div>
+</section>
+
+<div id="overlay" class="overlay hidden"><div class="ov-box" id="ovBox"></div></div>
+<div id="toast" class="toast"></div>
+<div id="conn" class="conn hidden">Verbindung wird hergestellt …</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "durak",
+  "version": "1.0.0",
+  "description": "Durak-Kartenspiel im Browser, Mehrspieler übers Handy",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4gf7f7twmh-max/I-dont-know.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/4gf7f7twmh-max/I-dont-know/issues"
+  },
+  "homepage": "https://github.com/4gf7f7twmh-max/I-dont-know#readme",
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
