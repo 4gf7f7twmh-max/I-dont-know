@@ -210,7 +210,7 @@ function setLink(l) {
   link = n;
   if (!same) emit(Object.assign({ t: 'link' }, link));
 }
-const session = (v) => { if (!second) save('hz-session', v); };
+const session = (v) => { if (!second) save('hz-session', v && Object.assign({ at: now() }, v)); };
 
 // ---------- Direktverbindung ----------
 // ln: { sig(obj) schickt Vermittlungsdaten übers Relay, got(obj) nimmt Nachrichten an }

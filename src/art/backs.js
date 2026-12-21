@@ -12,7 +12,7 @@ Art.THEME = {
   schwimmen:  { felt: '#0b5a63', felt2: '#04282f', neon: '#3fe3e6', back: '#0b5f6c', dark: '#052830', pop: '#ff7a59', sky: '#1597a5' },
   luegen:     { felt: '#24502f', felt2: '#0e2415', neon: '#8dff6a', back: '#2b5f35', dark: '#10240f', pop: '#ff5c8a', sky: '#4b9a3f' },
   poker:      { felt: '#0d5c3e', felt2: '#042a1c', neon: '#ffd34d', back: '#9b1c23', dark: '#06281b', pop: '#ff4b3a', sky: '#12805a' },
-  blackjack:  { felt: '#1d2147', felt2: '#0b0d22', neon: '#ff6fd0', back: '#23285c', dark: '#0c0e26', pop: '#ff6fd0', sky: '#39418f' },
+  blackjack:  { felt: '#30337a', felt2: '#141639', neon: '#ff6fd0', back: '#23285c', dark: '#0c0e26', pop: '#ff6fd0', sky: '#39418f' },
 };
 
 // ---------- Wappentiere und Zeichen der Spiele ----------

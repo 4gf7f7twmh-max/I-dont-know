@@ -59,10 +59,14 @@ Art.AV_NAME = ['Bär', 'Fuchs', 'Eule', 'Frosch', 'Mops', 'Hase', 'Wildschwein',
 const JOIN = 'stroke-linejoin="round" stroke-linecap="round"';
 Art.avatar = function (k) {
   k = ((k % FIG.length) + FIG.length) % FIG.length;
-  return `<svg viewBox="0 0 100 100" ${JOIN} aria-hidden="true"><g clip-path="url(#avc)"><circle cx="50" cy="50" r="50" fill="${BG[k]}"/><path d="M50 60 L-20 -30 L20 -40 Z M50 60 L50 -40 L90 -30 Z M50 60 L120 10 L130 50 Z M50 60 L-30 40 L-30 80 Z" fill="#fff" opacity=".1"/><g transform="translate(6 9) scale(.88)">${FIG[k]}</g></g></svg>`;
+  return `<svg viewBox="0 0 100 100" ${JOIN} aria-hidden="true" style="border-radius:50%;overflow:hidden"><g><circle cx="50" cy="50" r="50" fill="${BG[k]}"/><path d="M50 60 L-20 -30 L20 -40 Z M50 60 L50 -40 L90 -30 Z M50 60 L120 10 L130 50 Z M50 60 L-30 40 L-30 80 Z" fill="#fff" opacity=".1"/><g transform="translate(6 9) scale(.88)">${FIG[k]}</g></g></svg>`;
 };
-// Muss einmal im Dokument stehen
-Art.DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="avc"><circle cx="50" cy="50" r="50"/></clipPath></defs></svg>';
+
+// Kopfbedeckungen fürs Ergebnis: Narrenkappe für den Verlierer, Krone für den Sieger. Der Kopf sitzt unter y = 100.
+Art.HAT = {
+  narr: `<svg viewBox="0 0 160 110" ${JOIN} aria-hidden="true">${P('M44 100 C40 66 30 44 8 50 C2 26 34 14 58 44 C62 24 70 12 80 4 C90 12 98 24 102 44 C126 14 158 26 152 50 C130 44 120 66 116 100 Z', '#c3202a', 5)}${F('M80 7 C90 14 97 26 101 45 C92 60 88 78 88 98 L72 98 C72 78 68 60 59 45 C63 26 70 14 80 7 Z', '#1f5fa8')}${L('M59 45 C68 60 72 78 72 98 M101 45 C92 60 88 78 88 98', 4)}${P('M38 92 C60 82 100 82 122 92 L120 108 C98 98 62 98 40 108 Z', '#f2b84b', 5)}${[[8, 54], [80, 6], [152, 54]].map(([x, y]) => O(x, y, 8, 8, '#f2b84b', 4) + L(`M${x - 4} ${y + 2} h8`, 2.6)).join('')}</svg>`,
+  krone: `<svg viewBox="0 0 160 110" ${JOIN} aria-hidden="true">${P('M36 102 L24 36 L54 62 L80 14 L106 62 L136 36 L124 102 C98 92 62 92 36 102 Z', '#f2b84b', 5)}${F('M42 88 C66 80 94 80 118 88 L116 97 C94 90 66 90 44 97 Z', '#c8841f')}${[[24, 34, '#d8322c'], [80, 13, '#2566b8'], [136, 34, '#d8322c']].map(([x, y, c]) => O(x, y, 7, 7, c, 4)).join('')}${O(80, 72, 7, 9, '#d8322c', 3.5)}</svg>`,
+};
 
 // ---------- Wurfgeschosse ----------
 const svg = (s) => `<svg viewBox="0 0 100 100" ${JOIN} aria-hidden="true">${s}</svg>`;
@@ -80,7 +84,7 @@ Art.ICON = {
   close: I('<path d="M6 6l12 12M18 6L6 18"/>'),
   back: I('<path d="M14.5 5.5L8 12l6.5 6.5"/>'),
   share: I('<path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1"/>'),
-  gear: I('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'),
+  gear: I('<path d="M4 7h7.5M16.5 7H20M4 17h3.5M12.5 17H20"/><circle cx="14" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/>'),
   book: I('<path d="M4 5.5C7 4 10 4.4 12 6c2-1.6 5-2 8-.5V19c-3-1.4-6-1-8 .5C10 18 7 17.6 4 19z"/><path d="M12 6v13.5"/>'),
   talk: I('<path d="M4 5h16v11h-9l-4.5 4V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
   plus: I('<path d="M12 5v14M5 12h14"/>'),

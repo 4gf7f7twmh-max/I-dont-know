@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a08">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hinterzimmer">
+<meta name="format-detection" content="telephone=no">
+<title>Hinterzimmer: Durak, Mau-Mau und mehr mit Freunden</title>
+<meta name="description" content="Sieben Kartenspiele für 2 bis 20 Leute, jeder am eigenen Handy. Ohne Konto, ohne Installation.">
+<link rel="icon" href="/*ICON*/">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="safe"></div>
+<main id="home" class="view" hidden>
+  <header class="top">
+    <button id="who" class="whoami" aria-label="Name und Figur ändern"></button>
+    <div id="net" class="net"></div>
+    <button id="gear" class="round" aria-label="Einstellungen"></button>
+  </header>
+  <div id="invite" class="invite" hidden>
+    <button id="share" class="btn small"></button>
+    <button id="qr" class="btn small paper" aria-label="QR-Code zeigen"></button>
+  </div>
+  <button id="prev" class="nav" aria-label="Voriges Spiel"></button>
+  <button id="next" class="nav" aria-label="Nächstes Spiel"></button>
+  <section id="panel" class="panel"></section>
+</main>
+<main id="table" class="view" hidden>
+  <div id="labels"></div>
+  <div id="seats"></div>
+  <header class="hud">
+    <button id="menu" class="round" aria-label="Menü"></button>
+    <div id="info"></div>
+    <button id="talk" class="round" aria-label="Sprüche und Wurfgeschosse"></button>
+  </header>
+  <div id="bar"></div>
+  <div id="pick" hidden></div>
+</main>
+<div id="stamp" aria-live="polite"></div>
+<div id="over" hidden></div>
+<div id="sheet" hidden></div>
+<div id="toast" role="status"></div>
+<div id="boot"><p>Hinterzimmer</p></div>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<!--SCRIPTS-->
+</body>
+</html>
