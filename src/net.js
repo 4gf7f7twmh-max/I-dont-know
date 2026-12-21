@@ -560,7 +560,7 @@ async function takeOver(g) {
   const was = h.room.member(old);
   h.room.join(myId, profile.name, profile.av);
   h.room.host = myId;
-  if (b.t === 'take' && was) { if (h.room.inGame(old)) { was.gone = true; } else h.room.members = h.room.members.filter(m => m.id !== old); }
+  if (b.t === 'take' && was) { if (h.room.inGame(old)) { was.gone = true; if (h.room.game.quit) { h.room.game.quit(h.room.game.idx(old)); h.room.settle(); } } else h.room.members = h.room.members.filter(m => m.id !== old); }
   h.room.v++;
   h.room.fx({ k: 'host', id: myId });
   session({ code, host: true });

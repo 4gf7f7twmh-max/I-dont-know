@@ -8,9 +8,11 @@ const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 const font = (f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64')}) format("woff2")`;
 const face = (name, weight, file) => `@font-face{font-family:"${name}";font-weight:${weight};font-display:block;src:${font(file)}}`;
 
-const JS = ['core.js',
-  ...['durak', 'maumau', 'praesident', 'schwimmen', 'luegen', 'poker', 'blackjack'].map(g => `games/${g}.js`),
-  'room.js', 'net.js', 'art/deck.js', 'art/backs.js', 'art/figures.js', 'gfx.js', 'table.js', 'audio.js', 'home.js', 'qr.js', 'ui.js', 'play.js', 'app.js'];
+const { KARTEN, PARTY } = require('./src/list.js');
+const JS = ['core.js', 'party.js',
+  ...PARTY.filter(g => fs.existsSync(path.join(dir, 'content', g + '.js'))).map(g => `content/${g}.js`),
+  ...KARTEN.concat(PARTY).map(g => `games/${g}.js`),
+  'room.js', 'net.js', 'art/deck.js', 'art/backs.js', 'art/signs.js', 'art/figures.js', 'gfx.js', 'mesh.js', 'dice.js', 'props.js', 'table.js', 'audio.js', 'home.js', 'qr.js', 'ui.js', 'play.js', 'stage.js', ...PARTY.map(g => `look/${g}.js`), 'app.js'];
 
 const fonts = [
   face('Grenze Gotisch', '100 900', 'gotisch.woff2'), face('Grenze', 700, 'grenze-700.woff2'), face('Grenze', 800, 'grenze-800.woff2'),
@@ -23,7 +25,7 @@ const js = JS.map(f => slim(read(f))).join('\n');
 // Die Vorschauseite ersetzt diese Zeichenfolgen, deshalb dürfen sie im Code nicht vorkommen
 for (const bad of [/<\/?script/i, /<head/i]) if (bad.test(js)) throw new Error(`Im Code steht ${bad}, das stört beim Einbetten.`);
 const icon = `data:image/svg+xml,${encodeURIComponent(read('icon.svg').trim())}`;
-const css = read('style.css').replace('/*FONTS*/', () => fonts).split('\n').filter(Boolean).join('\n');
+const css = (read('style.css') + read('party.css')).replace('/*FONTS*/', () => fonts).split('\n').filter(Boolean).join('\n');
 const html = read('index.html')
   .replace('/*ICON*/', () => icon)
   .replace('/*CSS*/', () => css)

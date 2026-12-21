@@ -10,6 +10,8 @@ const GRACE = 6000;          // so lange warten wir auf jemanden ohne Verbindung
 const TEMPI = [0, 60, 30, 15];
 // Wie lange Computergegner überlegen: Grundzeit, Zufall obendrauf, Mindestabstand zwischen zwei Zügen am Tisch, Dauer der Pausen
 const BOT = [[2500, 1500, 2000, 1.35], [1600, 1100, 1450, 1], [750, 600, 650, 0.65]];
+// Partyspiele: Tempo streckt oder kürzt die Zeit jeder Phase
+const STRETCH = { 0: 0, 60: 1.7, 30: 1, 15: 0.65 };
 const AVATARS = 12;
 const NAMES = ['Kalle', 'Uschi', 'Atze', 'Moni', 'Horst', 'Renate', 'Manni', 'Trude', 'Ede', 'Gisela', 'Günni', 'Doris',
   'Keule', 'Biggi', 'Paule', 'Hilde', 'Rudi', 'Elli', 'Fiete', 'Mandy'];
@@ -42,7 +44,9 @@ class Room {
     this.q = 0;              // laufende Nummer der Zustände
     this.v = 1;              // Version der Raumdaten
     this.sent = new Map();   // was jedes Mitglied zuletzt bekommen hat
-    this.due = { wait: 0, seat: {} };
+    this.due = { wait: 0, seat: {}, phase: null };
+    this.used = {};          // schon gestellte Fragen und Aufgaben je Spiel
+    this.intro = null;       // Erklärrunde vor dem Start
     this.timer = null;
     this.onChange = null;    // nach jeder Änderung, zum Speichern
     this.onRemove = null;    // (id) jemand ist endgültig weg
@@ -89,6 +93,7 @@ class Room {
       m.gone = false;
       m.auto = false;
       m.strikes = 0;
+      if (this.inGame(id) && this.game.back) this.game.back(this.game.idx(id));
     }
     this.sent.delete(id);
     this.v++;
@@ -122,7 +127,7 @@ class Room {
   drop(id) {
     const m = this.member(id);
     if (!m) return;
-    if (this.inGame(id)) { m.gone = true; m.on = false; } else this.members.splice(this.members.indexOf(m), 1);
+    if (this.inGame(id)) { m.gone = true; m.on = false; if (this.game.quit) { this.game.quit(this.game.idx(id)); this.settle(); } } else this.members.splice(this.members.indexOf(m), 1);
     this.sent.delete(id);
     this.v++;
     if (this.host === id) {
@@ -143,12 +148,16 @@ class Room {
   }
 
   // ---------- Partie ----------
+  enough() {
+    const G = HZ.games[this.gid], who = this.members.filter(m => !m.gone && (m.bot || m.on));
+    if (who.length < G.min) throw new Error(`${G.name} braucht mindestens ${G.min} Leute. Hol einen Computergegner dazu.`);
+  }
   start() {
     if (this.running()) throw new Error('Es läuft schon eine Partie.');
     const G = HZ.games[this.gid];
+    this.enough();
     this.members = this.members.filter(m => !m.gone);
     let who = this.members.filter(m => m.bot || m.on);
-    if (who.length < G.min) throw new Error(`${G.name} braucht mindestens ${G.min} Leute. Hol einen Computergegner dazu.`);
     if (who.length > G.max) {
       // Zu viele: Menschen zuerst, und wer letztes Mal zugeschaut hat, ist jetzt dran.
       const rate = (m) => (m.bot ? 2 : 0) + (m.sat ? 0 : 1);
@@ -157,10 +166,12 @@ class Room {
     }
     for (const m of this.members) { m.sat = !who.includes(m); m.strikes = 0; }
     const ids = who.map(m => m.id), opts = HZ.clone(this.opts[this.gid] || {});
+    this.intro = null;
+    if (G.party) { opts.bot = who.map(m => !!m.bot); opts.used = this.used[this.gid]; }
     if (this.gid === 'praesident' && this.last && this.last.length === ids.length && ids.every(id => this.last.includes(id))) opts.prev = this.last.slice();
     this.game = new G.Engine(ids, opts);
     this.no++;
-    this.due = { wait: 0, seat: {} };
+    this.due = { wait: 0, seat: {}, phase: null };
     this.v++;
     this.settle();
   }
@@ -170,6 +181,7 @@ class Room {
     const g = this.game;
     if (!g || !g.over || g.booked) return;
     g.booked = true;
+    if (g.used) this.used[g.constructor.id] = g.used;
     const r = g.result || {};
     const w = this.member(r.winner), l = this.member(r.loser);
     if (w) w.w++;
@@ -199,7 +211,8 @@ class Room {
 
   plan() {
     const g = this.game, now = this.env.now();
-    if (!g || g.over) { this.due = { wait: 0, seat: {} }; return; }
+    if (!g || g.over) { this.due = { wait: 0, seat: {}, phase: null }; return; }
+    if (HZ.games[g.constructor.id].party) { this.planParty(g, now); return; }
     if (g.wait) {
       if (!this.due.wait) this.due.wait = now + g.wait * BOT[this.speed][3] * this.pace();
       this.due.seat = {};
@@ -224,12 +237,30 @@ class Room {
     this.due.seat = seat;
   }
 
+  planParty(g, now) {
+    const D = this.due, G = HZ.games[g.constructor.id];
+    if (g.wait) { if (!D.wait) D.wait = now + g.wait; D.seat = {}; D.phase = null; return; }
+    D.wait = 0;
+    const f = g.hard ? 1 : STRETCH[this.tempo], lim = Math.round((g.limit || 0) * f);
+    if (!D.phase || D.phase.no !== g.ph || D.phase.raw !== g.limit) { D.phase = { no: g.ph, raw: g.limit, limit: lim, at: lim ? now + lim : Infinity }; D.seat = {}; }
+    const old = D.seat, seat = {};
+    for (const a of g.actors()) {
+      const m = this.member(g.ids[a.i]), was = old[a.i], kind = !m || m.bot || m.gone ? 'bot' : !m.on ? 'off' : 'human';
+      if (was && was.kind === kind) { seat[a.i] = was; continue; }
+      let ms = Infinity;
+      if (kind === 'bot') { const [t, r] = G.think || [1600, 3800]; ms = (t + HZ.random() * r) * BOT[this.speed][3]; if (lim) ms = Math.min(ms, lim * (0.45 + HZ.random() * 0.4)); } else if (kind === 'off') ms = Math.max(400, m.off + 14000 - now);
+      seat[a.i] = { kind, at: now + ms, limit: 0, k: g.k };
+    }
+    D.seat = seat;
+  }
+
   arm() {
     if (this.timer) this.env.clear(this.timer);
     this.timer = null;
     if (this.closed || !this.game || this.game.over) return;
     let at = this.due.wait || Infinity;
     for (const i in this.due.seat) at = Math.min(at, this.due.seat[i].at);
+    if (this.due.phase) at = Math.min(at, this.due.phase.at);
     if (at === Infinity) return;
     this.timer = this.env.set(() => { this.timer = null; this.tick(); }, Math.max(0, at - this.env.now()));
   }
@@ -240,7 +271,7 @@ class Room {
     let changed = false;
     if (g.wait) {
       if (this.due.wait && this.due.wait <= now) { this.due.wait = 0; g.advance(); this.lastAt = this.env.now(); this.lastBy = -1; changed = true; }
-    } else {
+    } else if (this.due.phase && this.due.phase.no === g.ph && this.due.phase.at <= now) { this.due.phase = null; g.timeUp(); changed = true; } else {
       for (const a of g.actors()) {
         const d = this.due.seat[a.i];
         if (!d || d.at > now) continue;
@@ -254,6 +285,13 @@ class Room {
   playFor(a, d) {
     const g = this.game, G = HZ.games[g.constructor.id], id = g.ids[a.i], m = this.member(id);
     delete this.due.seat[a.i];
+    if (G.party) {
+      const b = d.kind === 'bot' ? G.bot(HZ.clone(g.view(id)), g) : null;
+      if (b && b.later) { this.due.seat[a.i] = Object.assign({}, d, { at: this.env.now() + b.later }); return false; }
+      if (b) { try { g.act(id, b); return true; } catch (e) { /* dann eben gar nichts */ } }
+      g.skip(a.i);
+      return true;
+    }
     if (d.kind === 'human' && m && a.must) {
       m.strikes++;
       if (m.strikes >= 2) { m.auto = true; this.v++; }
@@ -280,7 +318,7 @@ class Room {
   // ---------- Nachrichten ----------
   info() {
     return {
-      code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, speed: this.speed, no: this.no, log: this.log.slice(-12),
+      code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, speed: this.speed, no: this.no, log: this.log.slice(-12), intro: this.intro,
       members: this.members.map(m => ({ id: m.id, name: m.name, av: m.av, bot: m.bot, on: !!m.on, auto: !m.bot && !!m.auto, gone: !!m.gone, w: m.w, l: m.l })),
     };
   }
@@ -292,7 +330,7 @@ class Room {
     if (!s || s.v !== this.v) msg.r = this.info();
     const g = this.game;
     if (g) {
-      const view = Object.assign({}, g.view(id));
+      const full = !s || s.no !== this.no || !s.v, view = Object.assign({}, g.view(id, full));
       const from = s ? (s.no === this.no ? s.k : 0) : g.k;
       view.ev = view.ev.filter(e => e.k > from);
       view.no = this.no;
@@ -300,6 +338,7 @@ class Room {
       msg.g = view;
       const now = this.env.now(), left = {};
       for (const i in this.due.seat) { const d = this.due.seat[i]; if (d.limit) left[i] = [Math.max(0, Math.round(d.at - now)), d.limit]; }
+      if (this.due.phase && this.due.phase.limit) left.all = [Math.max(0, Math.round(this.due.phase.at - now)), this.due.phase.limit];
       msg.left = left;
     }
     this.sent.set(id, { v: this.v, no: this.no, k: g ? g.k : 0 });
@@ -365,13 +404,15 @@ class Room {
         if (!HZ.games[msg.g]) return;
         this.gid = msg.g;
         this.game = null;
+        this.intro = null;
         this.v++;
         break;
       case 'opt': {
         this.needHost(id);
         const G = HZ.games[msg.g];
-        if (!G || !G.options.some(o => o.key === msg.key)) return;
-        this.opts[msg.g][msg.key] = !!msg.on;
+        const o = G && G.options.find(x => x.key === msg.key);
+        if (!o) return;
+        if (o.choices) { if (!Number.isInteger(msg.val) || !o.choices[msg.val]) return; this.opts[msg.g][msg.key] = msg.val; } else this.opts[msg.g][msg.key] = !!msg.on;
         this.v++;
         break;
       }
@@ -380,6 +421,7 @@ class Room {
         if (!TEMPI.includes(msg.s)) return;
         this.tempo = msg.s;
         this.due.seat = {};
+        this.due.phase = null;
         this.v++;
         break;
       case 'speed':
@@ -411,7 +453,36 @@ class Room {
       }
       case 'start':
         this.needHost(id);
+        // Wer das Spiel noch nicht kennt, bekommt es erst erklärt
+        if (msg.intro && !this.intro && !this.running() && this.humans().some(x => x.on && !(x.seen && x.seen[this.gid]))) {
+          this.enough();
+          this.game = null;
+          this.intro = { g: this.gid, ok: [] };
+          this.v++;
+          break;
+        }
         this.start();
+        break;
+      case 'seen':
+        // Das Gerät meldet, welche Spiele hier schon erklärt wurden
+        m.seen = m.seen || {};
+        for (const g of Array.isArray(msg.list) ? msg.list.slice(0, 60) : []) if (HZ.games[g]) m.seen[g] = 1;
+        return;
+      case 'ready': {
+        m.seen = m.seen || {};
+        if (this.intro) m.seen[this.intro.g] = 1;
+        if (!this.intro || this.intro.ok.includes(id)) return;
+        this.intro.ok.push(id);
+        this.v++;
+        if (this.humans().every(x => !x.on || (x.seen && x.seen[this.intro.g]))) this.start();
+        break;
+      }
+      case 'skip':
+        // Der Gastgeber drückt aufs Tempo, wenn jemand eingeschlafen ist
+        this.needHost(id);
+        if (!this.running() || !this.game.timeUp) return;
+        if (this.game.wait) { this.due.wait = 0; this.game.advance(); } else this.game.timeUp();
+        this.settle();
         break;
       case 'stop':
         // Poker und Blackjack werden sofort abgerechnet, andere Spiele ohne Wertung abgebrochen
@@ -423,6 +494,7 @@ class Room {
         this.needHost(id);
         this.needPause();
         this.game = null;
+        this.intro = null;
         this.v++;
         break;
       case 'say':
@@ -445,17 +517,22 @@ class Room {
 
   // ---------- Speichern und Übergeben ----------
   toJSON() {
-    const { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v } = this;
-    return { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, g: game ? game.constructor.id : null,
+    const { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, used, intro } = this;
+    const D = this.due.phase, clock = D && D.limit ? { no: D.no, raw: D.raw, limit: D.limit, rest: Math.max(0, D.at - this.env.now()) } : null;
+    return { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, used, intro, clock, g: game ? game.constructor.id : null,
       members: this.members.map(m => { const c = Object.assign({}, m); delete c.said; return c; }) };
   }
   static restore(d, out, env) {
     const r = new Room(d.code, out, env);
     if (d.speed !== undefined) r.speed = d.speed;
+    if (d.used) r.used = HZ.clone(d.used);
+    if (d.intro) r.intro = HZ.clone(d.intro);
     for (const k of ['host', 'gid', 'tempo', 'no', 'log', 'last', 'blocked', 'q', 'v', 'members']) r[k] = HZ.clone(d[k] === undefined ? null : d[k]);
     for (const g in d.opts) if (r.opts[g]) Object.assign(r.opts[g], d.opts[g]);
     r.game = d.game ? HZ.restoreGame(d.g, HZ.clone(d.game)) : null;
     const now = r.env.now();
+    // Die laufende Phase behält ihre Restzeit
+    if (d.clock && r.game) r.due.phase = { no: d.clock.no, raw: d.clock.raw, limit: d.clock.limit, at: now + d.clock.rest };
     for (const m of r.members) if (!m.bot) { m.on = false; m.off = now; }
     r.v++;
     // Großer Sprung, damit die Gäste diesen Stand annehmen, auch wenn sie schon weiter waren

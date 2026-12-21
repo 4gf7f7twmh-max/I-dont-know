@@ -43,7 +43,7 @@ class Player {
   b.send({ t: 'start' });
   await until(() => b.err, 'nur der Gastgeber startet');
   let games = 0, back = false;
-  for (const g of HZ.order) {
+  for (const g of HZ.order.filter(x => !HZ.games[x].party)) {
     a.send({ t: 'game', g }); a.send({ t: 'bot' }); a.send({ t: 'start' });
     await until(() => a.g && a.g.g === g && !a.g.over && b.g && b.g.g === g, g + ' startet');
     if (g === 'poker' || g === 'blackjack') setTimeout(() => a.send({ t: 'stop' }), 900);

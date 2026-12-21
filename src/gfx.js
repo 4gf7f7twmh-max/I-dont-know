@@ -18,7 +18,7 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+7.1;a
 
 // Unbewegter Hintergrund, wird nur bei Größen- oder Spielwechsel neu gerechnet
 const FS_STATIC = `precision highp float;varying vec2 v;uniform vec2 u_size;uniform float u_mode,u_px;uniform vec4 u_cam;uniform vec2 u_rot;uniform vec4 u_tab;uniform float u_unit;
-uniform vec3 u_felt,u_felt2,u_neon;uniform vec4 u_sign;uniform sampler2D u_print;uniform vec4 u_pr;${NOISE}
+uniform vec3 u_felt,u_felt2,u_neon,u_eyeT,u_lampT;uniform vec4 u_sign;uniform sampler2D u_print;uniform vec4 u_pr;${NOISE}
 vec2 plane(vec2 s){float c=u_rot.y,n=u_rot.x;float t=(n*(u_cam.w-u_cam.y)+c*u_cam.z)/(n*(s.y-u_cam.y)+c*u_cam.z);
  return vec2(t*(s.x-u_cam.x),(u_cam.w-(u_cam.y+t*(s.y-u_cam.y)))/c);}
 vec4 table(vec2 s){
@@ -31,6 +31,10 @@ vec4 table(vec2 s){
   vec3 c=mix(u_felt2,u_felt,.55+.5*cloud);c*=.86+.26*fib;
   vec2 pu=(q-u_pr.xy)/u_pr.zw*.5+.5;
   if(pu.x>0.&&pu.x<1.&&pu.y>0.&&pu.y<1.){float m=texture2D(u_print,vec2(pu.x,pu.y)).a;float worn=.55+.45*smoothstep(.3,.62,fbm(q*.03/U+3.));c=mix(c,c*1.7+vec3(.09,.07,.03),m*.34*worn);}
+  // Feine Wollfasern, blank gewetzte Stellen und alte Glasränder
+  float wool=vn(vec2(q.x*.9+vn(q*.21/U)*9.,q.y*.16)/U*2.)*.5+vn(vec2(q.x*.14,q.y*.8+vn(q*.17/U+4.)*8.)/U*2.)*.5;c*=.90+.22*wool;
+  float rub=smoothstep(.56,.80,fbm(q*.0052/U+11.));c=mix(c,c*1.22+vec3(.018,.012,.01),rub*.5);
+  for(int i=0;i<5;i++){float f=float(i);vec2 o=(vec2(hash(vec2(f,2.3+u_felt.r*7.)),hash(vec2(f,8.1+u_felt.g*5.)))-.5)*hb*1.62;float rr=(19.+6.*hash(vec2(f,4.)))*U;float dd=length(p-o)-rr;float ring=exp(-dd*dd/(3.4*U*U))+.35*exp(-(dd+4.*U)*(dd+4.*U)/(2.*U*U));float gap=smoothstep(.32,.6,vn(vec2(atan(p.y-o.y,p.x-o.x)*1.4+f*3.,f)));c*=1.-.15*ring*gap;}
   float st=abs(sd+15.*U);float dash=smoothstep(.35,.55,abs(fract(arc/(11.*U))-.5)*2.);
   c=mix(c,vec3(.93,.74,.42),smoothstep(1.5*U,.4*U,st)*(1.-dash)*.62);
   c*=1.-.55*smoothstep(-26.*U,0.,sd);
@@ -38,9 +42,13 @@ vec4 table(vec2 s){
  }
  if(sd<rail){
   float t=sd/rail;float bev=sin(t*3.14159);
-  float grain=fbm(vec2(arc*.012/U,sd*.34/U+arc*.004/U))*.7+.3*vn(vec2(arc*.09/U,sd*1.6/U));
-  vec3 w=mix(vec3(.13,.045,.026),vec3(.42,.17,.075),grain);
-  w*=.34+.92*bev;
+  float warp=vn(vec2(arc*.018/U,sd*.05/U))*6.;float grain=fbm(vec2(arc*.012/U,(sd+warp)*.34/U+arc*.004/U))*.62+.26*vn(vec2(arc*.09/U,sd*1.6/U))+.12*vn(vec2(arc*.5/U,sd*3.2/U));
+  vec3 w=mix(vec3(.12,.040,.022),vec3(.47,.19,.080),grain);
+  // Gerundete Leiste: Normale aus dem Profil, Glanz vom Licht der Lampe
+  vec2 gd=d.x>0.&&d.y>0.?normalize(d):(d.x>d.y?vec2(1.,0.):vec2(0.,1.));gd*=sign(p);
+  vec3 nn=normalize(vec3(-gd*cos(t*3.14159)*.95,.32+bev));vec3 pos=vec3(q,18.*U*bev);vec3 ll=normalize(u_lampT-pos),ee=normalize(u_eyeT-pos),hh=normalize(ll+ee);
+  float df=max(dot(nn,ll),0.),spc=pow(max(dot(nn,hh),0.),26.);w*=.20+1.25*df;w+=vec3(1.,.78,.50)*spc*(.55+.5*grain)*.62;
+  float low=smoothstep(1.,.0,bev);w*=1.-.35*low*low;
   float inlay=smoothstep(1.7*U,.6*U,abs(sd-7.5*U));w=mix(w,vec3(.86,.62,.26),inlay*.85);
   float nail=length(vec2(mod(arc,44.*U)-22.*U,sd-22.*U));w=mix(w,vec3(.95,.74,.36)*(1.15-nail/(4.4*U)*.5),smoothstep(3.9*U,2.9*U,nail));
   float edge=smoothstep(0.,2.5*U,sd)*smoothstep(rail,rail-2.5*U,sd);
@@ -77,7 +85,7 @@ vec4 home(vec2 s){
 void main(){gl_FragColor=u_mode<.5?home(v):table(v);}`;
 
 // Bewegtes Licht über dem Hintergrund
-const FS_BG = `precision highp float;varying vec2 v;uniform vec2 u_size;uniform float u_mode,u_t,u_flick,u_unit,u_dim;uniform vec4 u_cam;uniform vec2 u_rot;uniform vec4 u_pool,u_sign;uniform vec3 u_neon;uniform sampler2D u_tex,u_smoke;
+const FS_BG = `precision highp float;varying vec2 v;uniform vec2 u_size;uniform float u_mode,u_t,u_flick,u_unit,u_dim;uniform vec3 u_tint;uniform vec4 u_cam;uniform vec2 u_rot;uniform vec4 u_pool,u_sign;uniform vec3 u_neon;uniform sampler2D u_tex,u_smoke;
 void main(){vec2 s=v;vec4 t=texture2D(u_tex,vec2(s.x/u_size.x,1.-s.y/u_size.y));vec3 c;
  float n1=texture2D(u_smoke,s/u_size.x*vec2(.55,.42)+vec2(u_t*.006,u_t*.011)).r,n2=texture2D(u_smoke,s/u_size.x*vec2(.9,.6)+vec2(-u_t*.009,u_t*.005)).r;float smoke=n1*n2*2.2;
  if(u_mode<.5){
@@ -96,8 +104,11 @@ void main(){vec2 s=v;vec4 t=texture2D(u_tex,vec2(s.x/u_size.x,1.-s.y/u_size.y));
   float sp=exp(-r2*.9);c+=t.a*vec3(1.,.8,.52)*sp*.42*step(.06,t.a);
   float top=1.-smoothstep(0.,u_size.y*.3,s.y);c+=u_neon*top*(.045+.09*t.a)*u_flick;
   c+=vec3(1.,.84,.6)*smoke*(.022+.075*L);
+  // Unscharfe Lichter der Kneipe hinter dem Tisch
+  float wall=1.-smoothstep(.0,.03,t.a);if(wall>0.&&s.y<u_size.y*.42){float U=u_unit;vec3 bk=vec3(0.);for(int i=0;i<11;i++){float f=float(i);float h1=fract(sin(f*91.7+3.1)*4375.5),h2=fract(sin(f*47.3+1.7)*2934.7),h3=fract(sin(f*13.9+5.3)*7311.9);
+   vec2 o=vec2(h1*u_size.x,(-6.+h2*112.)*U);float rr=(7.+h3*17.)*U;float dd=length(s-o)/rr;float disc=smoothstep(1.,.86,dd)*(.62+.38*smoothstep(.4,.95,dd));vec3 k=h3>.68?u_neon*u_flick:h3>.34?vec3(1.,.62,.28):vec3(1.,.40,.18);bk+=k*disc*(.05+.11*h1)*(.8+.2*sin(u_t*(.3+h2)+f*2.));}c+=bk*wall;}
  }
- vec2 vg=s/u_size-.5;c*=1.-dot(vg,vg)*(u_mode<.5?.95:.62);c*=u_dim;
+ vec2 vg=s/u_size-.5;c*=1.-dot(vg,vg)*(u_mode<.5?.95:.62);c*=u_dim*u_tint;
  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
  gl_FragColor=vec4(c,1.);}`;
 
@@ -135,6 +146,7 @@ void main(){float k=v_m.x;vec4 o;
   c*=vec3(.30,.28,.32)+u_warm*max(dot(n,l),0.)/(1.+pow(far*.00105,4.))*.82;c+=pow(max(dot(n,normalize(l+e)),0.),90.)*.10;c*=v_c.x;a*=v_c.z;o=vec4(c*a,a);
  }else if(k<9.5){vec4 t=texture2D(u_neonT,v_uv);vec3 c=u_neon*(t.g*.95+t.r*.5)+vec3(1.,.93,.86)*t.r*1.05;float off=t.b*.20;o=vec4(c*u_flick*v_c.w+vec3(.35,.3,.3)*off*(1.-u_flick)*v_c.w,clamp(t.b*.55,0.,1.)*v_c.w);
  }else if(k<10.5){float d=length(v_q);float g=max(0.,1.-d);g=g*g*v_c.w;o=vec4(v_c.rgb*g,g*v_m.y);
+ }else if(k>11.5){float a=(1.-smoothstep(.55,1.,abs(v_q.y)))*(1.-smoothstep(.86,1.,abs(v_q.x)))*v_c.w;o=vec4(v_c.rgb*a,a);
  }else{float a=max(0.,1.-abs(v_q.x));float w=max(0.,1.-abs(v_q.y));float g=a*a*w*w;o=vec4((v_c.rgb+vec3(.6)*g)*g*v_c.w*1.5,0.);}
  gl_FragColor=o;}`;
 
@@ -144,7 +156,7 @@ const MAXQ = 9000;
 const G = HZ.Gfx = {
   ok: false, W: 0, H: 0, dpr: 1, unit: 1, mode: 'home', cam: { cx: 0, cy: 0, P: 1100, y0: 0, s: 0, c: 1 },
   neon: [1, 0.3, 0.2], neonTo: [1, 0.3, 0.2], flick: 1, dim: 1, dimTo: 1, shake: 0, sx: 0, sy: 0,
-  lamp: { x: 0, y: 0, z: 0, a: 0, w: 0 }, time: 0, parts: [], ready: { atlas: 0, posters: 0 }, quality: 1, lite: false,
+  lamp: { x: 0, y: 0, z: 0, a: 0, w: 0 }, tint: [1, 1, 1], tintTo: [1, 1, 1], time: 0, parts: [], ready: { atlas: 0, posters: 0 }, quality: 1, lite: false,
 };
 let gl, two, progS, progB, progI, quad, vbo, ibo, data, count = 0, fbo, tex = {}, aniso, derivs = true, canvas;
 
@@ -190,7 +202,7 @@ G.hex = hex;
 // ---------- Start ----------
 G.init = function (cv) {
   canvas = cv;
-  const o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: false };
+  const o = { alpha: false, antialias: false, depth: true, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: false };
   try { gl = cv.getContext('webgl2', o); two = !!gl; if (!gl) { gl = cv.getContext('webgl', o); derivs = gl && gl.getExtension('OES_standard_derivatives'); } } catch (e) { gl = null; }
   if (!gl || !derivs) return false;
   try { start(); } catch (e) { console.error(e); return false; }
@@ -203,6 +215,7 @@ function start() {
   progI = shader(VS, FS_STATIC);
   progB = shader(VS, FS_BG);
   progS = shader(VS_S, FS_S);
+  if (G.solidInit) G.solidInit(gl, shader);
   quad = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quad);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -288,21 +301,29 @@ G.paint = function* (four) {
   mip();
   G.ready.atlas++;
 };
-G.paintPosters = function* (names) {
-  const [a, f] = scratch(Art.PW, Art.PH);
-  for (let k = 0; k < GAMES.length; k++) {
-    for (const x of [a, f]) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, Art.PW, Art.PH); }
-    Art.poster(a, f, GAMES[k], names[GAMES[k]]);
-    const img = pack(a, f, Art.PW, Art.PH);
-    gl.bindTexture(gl.TEXTURE_2D, tex.posters);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, (k % 4) * Art.PW, Math.floor(k / 4) * Art.PH, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    yield;
+// Der Bogen fasst acht Plakate. Gemalt wird, was gleich zu sehen ist, das älteste muss weichen.
+const shown = [];            // [{ id, cell, at }]
+let stampNo = 0;
+G.posterCell = function (id) { const x = shown.find(q => q.id === id); if (!x) return -1; x.at = ++stampNo; return x.cell; };
+G.paintPoster = function (id, name, keep) {
+  let x = shown.find(q => q.id === id);
+  if (!x) {
+    if (shown.length < 8) { x = { cell: shown.length }; shown.push(x); } else { const free = shown.filter(q => !keep || !keep.includes(q.id)); if (!free.length) return false; x = free.reduce((a, b) => (b.at < a.at ? b : a)); }
+    x.id = id;
   }
+  x.at = ++stampNo;
+  const [a, f] = posterPad = posterPad || scratch(Art.PW, Art.PH);
+  for (const g of [a, f]) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, Art.PW, Art.PH); }
+  Art.poster(a, f, id, name);
   gl.bindTexture(gl.TEXTURE_2D, tex.posters);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, (x.cell % 4) * Art.PW, Math.floor(x.cell / 4) * Art.PH, gl.RGBA, gl.UNSIGNED_BYTE, pack(a, f, Art.PW, Art.PH));
   gl.generateMipmap(gl.TEXTURE_2D);
-  G.ready.posters = 1;
+  G.ready.posters++;
+  return true;
 };
+G.dropPosters = () => { shown.length = 0; };
+let posterPad = null;
 // Neonschild: Rot = Röhre, Grün = Schein, Blau = Glas im ausgeschalteten Zustand
 G.sign = function (text) {
   const w = 1024, h = 320, c = document.createElement('canvas');
@@ -401,6 +422,7 @@ function renderStatic() {
   gl.uniform3fv(u.u_felt, G.feltA || [0.3, 0.05, 0.1]);
   gl.uniform3fv(u.u_felt2, G.feltB || [0.15, 0.02, 0.05]);
   gl.uniform3fv(u.u_neon, G.neonTo);
+  { const Y = c.y0 - c.cy; gl.uniform3f(u.u_eyeT, 0, Y * c.c - c.P * c.s, Y * c.s + c.P * c.c); gl.uniform3f(u.u_lampT, 0, G.lamp.v0 || 0, 620 * G.unit); }
   const q = G.signAt || [0, 0, 1, 0];
   gl.uniform4f(u.u_sign, q[0], q[1], q[2], q[3]);
   const p = G.printAt || [0, 0, 1, 1];
@@ -553,6 +575,8 @@ G.chip = function (u, v, h, r, color, a) {
     count++;
   }
 };
+// Strich auf dem Tisch von (u0, v0) nach (u1, v1), halbe Breite w
+G.stroke = function (u0, v0, u1, v1, w, h, col, a) { const du = u1 - u0, dv = v1 - v0, l = Math.hypot(du, dv) || 1; G.decal((u0 + u1) / 2, (v0 + v1) / 2, h, l / 2 + w, col, a, 12, 0, undefined, -Math.atan2(dv, du), w); };
 G.chipShadow = (u, v, r, a) => G.decal(u, v, 0.1, r * 1.5, [0, 0, 0], a || 0.55, 10, 1);
 G.neonSign = function (x, y, z, w, a) {
   if (count >= MAXQ) return;
@@ -610,7 +634,7 @@ G.frame = function (dt, draw) {
   L.w += (-L.a * 5.2 - L.w * 0.42) * dt;
   L.w += Math.sin(G.time * 0.47) * 0.0042 * dt * 60 * (G.lite ? 0 : 1);
   L.a += L.w * dt;
-  for (let k = 0; k < 3; k++) G.neon[k] += (G.neonTo[k] - G.neon[k]) * Math.min(1, dt * 5);
+  for (let k = 0; k < 3; k++) { G.neon[k] += (G.neonTo[k] - G.neon[k]) * Math.min(1, dt * 5); G.tint[k] += (G.tintTo[k] - G.tint[k]) * Math.min(1, dt * 2.2); }
   G.dim += (G.dimTo - G.dim) * Math.min(1, dt * 7);
   G.shake *= Math.exp(-dt * 9);
   const sh = G.shake > 0.2 ? G.shake : 0;
@@ -628,6 +652,7 @@ G.frame = function (dt, draw) {
   gl.uniform1f(u.u_flick, G.flick);
   gl.uniform1f(u.u_unit, G.unit);
   gl.uniform1f(u.u_dim, G.dim);
+  gl.uniform3fv(u.u_tint, G.tint);
   gl.uniform4f(u.u_cam, c.cx + G.sx, c.cy + G.sy, c.P, c.y0 + G.sy);
   gl.uniform2f(u.u_rot, c.s, c.c);
   const p = G.pool || [0, 0, 1, 1];
@@ -640,29 +665,45 @@ G.frame = function (dt, draw) {
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
   count = 0;
+  cmds.length = 0;
   if (draw) draw();
   drawParts();
-  if (!count) return;
-  gl.useProgram(progS.p);
+  if (!count && !cmds.length) return;
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-  gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, count * 4 * STRIDE));
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-  const at = [['a_p', 4, 0], ['a_uv', 4, 4], ['a_n', 3, 8], ['a_w', 3, 11], ['a_c', 4, 14], ['a_m', 4, 18]];
-  for (const [nm, n, off] of at) { const loc = gl.getAttribLocation(progS.p, nm); if (loc >= 0) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, STRIDE * 4, off * 4); } }
-  const w = progS.u;
-  gl.uniform3f(w.u_lamp, L.x, L.y, L.z);
-  gl.uniform3f(w.u_eye, c.cx, c.cy, c.P);
-  gl.uniform3fv(w.u_neon, G.neon);
-  gl.uniform3f(w.u_warm, 1.0 * G.dim, 0.95 * G.dim, 0.85 * G.dim);
-  gl.uniform1f(w.u_t, G.time);
-  gl.uniform1f(w.u_flick, G.flick);
-  gl.uniform1f(w.u_unit, G.unit);
-  bind(w.u_atlas, 0, tex.atlas);
-  bind(w.u_post, 1, tex.posters);
-  bind(w.u_neonT, 2, tex.neon);
-  gl.drawElements(gl.TRIANGLES, count * 6, gl.UNSIGNED_SHORT, 0);
+  if (count) { gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, count * 4 * STRIDE)); }
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  frameNo++;
   G.quads = count;
+  let from = 0, fresh = true;
+  const quads = (to) => {
+    if (to <= from) return;
+    gl.useProgram(progS.p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    for (const [nm, n, off] of ATTR) { const loc = gl.getAttribLocation(progS.p, nm); if (loc >= 0) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, STRIDE * 4, off * 4); } }
+    const w = progS.u;
+    if (fresh) {
+      fresh = false;
+      gl.uniform3f(w.u_lamp, L.x, L.y, L.z);
+      gl.uniform3f(w.u_eye, c.cx, c.cy, c.P);
+      gl.uniform3fv(w.u_neon, G.neon);
+      gl.uniform3f(w.u_warm, 1.0 * G.dim * G.tint[0], 0.95 * G.dim * G.tint[1], 0.85 * G.dim * G.tint[2]);
+      gl.uniform1f(w.u_t, G.time);
+      gl.uniform1f(w.u_flick, G.flick);
+      gl.uniform1f(w.u_unit, G.unit);
+    }
+    bind(w.u_atlas, 0, tex.atlas);
+    bind(w.u_post, 1, tex.posters);
+    bind(w.u_neonT, 2, tex.neon);
+    gl.drawElements(gl.TRIANGLES, (to - from) * 6, gl.UNSIGNED_SHORT, from * 12);
+    from = to;
+  };
+  for (const o of cmds) { quads(o.at); G.drawSolid(o, frameNo); }
+  quads(count);
 };
+// Reihenfolge der Zeichenbefehle: Körper liegen über allem, was vorher gezeichnet wurde
+const cmds = [], ATTR = [['a_p', 4, 0], ['a_uv', 4, 4], ['a_n', 3, 8], ['a_w', 3, 11], ['a_c', 4, 14], ['a_m', 4, 18]];
+let frameNo = 0;
+G.solid = function (o) { o.at = count; cmds.push(o); };
 })(globalThis.HZ);

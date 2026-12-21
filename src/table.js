@@ -18,6 +18,7 @@ const T = HZ.Table = {
 
 // ---------- Aufstellung ----------
 T.layout = function (v) {
+  if (HZ.games[v.g].party) return partyLayout(v);
   const W = G.W, H = G.H, s = T.safe, port = H >= W * 0.95, n = v.seats.length, me = v.me;
   const U = port ? clamp(Math.min(W / 390, (H - s.t - s.b) / 740), 0.72, 1.6) : clamp(Math.min(W / 900, (H - s.t - s.b) / 500), 0.66, 1.55);
   const rest = me >= 0 ? n - 1 : n, L = { W, H, U, port, seat: [] };
@@ -72,9 +73,46 @@ T.layout = function (v) {
   L.y1 = L.barY - 12 * U;
   L.cx = cx; L.cy = (L.y0 + L.y1) / 2;
   L.dropY = L.handTop - 6 * U;
+  return room(L);
+};
+// Partyspiele: entweder sitzen alle im Kreis (ring) oder als Reihe am oberen Rand (bench), damit die Mitte frei ist
+function partyLayout(v) {
+  const W = G.W, H = G.H, s = T.safe, port = H >= W * 0.95, n = v.seats.length, me = v.me, ring = HZ.Play.GAME[v.g].mode(v) === 'ring';
+  const U = port ? clamp(Math.min(W / 390, (H - s.t - s.b) / 740), 0.72, 1.6) : clamp(Math.min(W / 900, (H - s.t - s.b) / 440), 0.66, 1.55);
+  const L = { W, H, U, port, seat: [], party: true, ring, rows: 1, per: 9, hw: 90 * U, rowGap: 0, handY: H + 200, handTop: H, dropY: H };
+  L.barH = 54 * U;
+  L.barY = H - s.b - L.barH - (port ? 12 : 6) * U;
+  L.barX = port ? 0 : Math.max(0, W / 2 - 390 * U);
+  const cx = W / 2, order = Array.from({ length: n }, (_, k) => (me >= 0 ? (me + k) % n : k));
+  if (ring) {
+    const S = L.size = (n <= 5 ? 62 : n <= 8 ? 55 : n <= 12 ? 47 : n <= 16 ? 40 : 35) * U;
+    const yT = s.t + S / 2 + (port ? 66 : 24) * U, yB = L.barY - S / 2 - (port ? 30 : 16) * U, a = port ? W / 2 - S / 2 - 14 * U - Math.max(s.l, s.r) : Math.min(W / 2 - S - 60 * U, 330 * U), b = (yB - yT) / 2, cy = (yT + yB) / 2;
+    // Gleiche Abstände auf der Ellipse
+    const N = 240, len = [0];
+    const pt = (k) => { const w = PI / 2 + k / N * 2 * PI; return [cx + Math.cos(w) * a, cy + Math.sin(w) * b]; };
+    for (let k = 1; k <= N; k++) { const p = pt(k - 1), q = pt(k); len[k] = len[k - 1] + Math.hypot(q[0] - p[0], q[1] - p[1]); }
+    order.forEach((i, k) => { const d = len[N] * k / n; let j = 0; while (len[j + 1] < d) j++; const p = pt(j + (d - len[j]) / Math.max(1e-6, len[j + 1] - len[j])); L.seat[i] = { x: p[0], y: p[1], s: S, side: 0, mine: i === me, ring: true }; });
+    L.x0 = 14 * U + s.l; L.x1 = W - 14 * U - s.r; L.y0 = yT + S / 2 + 26 * U; L.y1 = yB - S / 2 - 8 * U;
+    L.cx = cx; L.cy = cy; L.ra = a; L.rb = b;
+  } else {
+    const x0 = (port ? 8 : 62) * U + s.l, x1 = W - (port ? 8 : 62) * U - s.r, w = x1 - x0;
+    let S = 44 * U, per = Math.floor(w / (S * 1.32));
+    if (n > per) { S = 40 * U; per = Math.floor(w / (S * 1.28)); }
+    if (n > per * 2) { S = 34 * U; per = Math.floor(w / (S * 1.25)); }
+    if (n > per * 2 && !port) { S = 28 * U; per = Math.floor(w / (S * 1.2)); }
+    L.size = S;
+    const rows = Math.ceil(n / per), each = Math.ceil(n / rows), step = Math.min(w / each, S * 1.75), yy = s.t + (port ? 56 : 8) * U + S / 2, rh = S + (port ? 27 : 20) * U;
+    order.forEach((i, k) => { const r = Math.floor(k / each), m = r < rows - 1 ? each : n - each * (rows - 1); L.seat[i] = { x: (x0 + x1) / 2 + ((k % each) - (m - 1) / 2) * step, y: yy + r * rh, s: S, side: 0, mine: i === me }; });
+    L.x0 = 12 * U + s.l + (port ? 0 : 0); L.x1 = W - 12 * U - s.r; L.y0 = yy + (rows - 1) * rh + S / 2 + (port ? 28 : 22) * U; L.y1 = L.barY - 8 * U;
+    L.cx = cx; L.cy = (L.y0 + L.y1) / 2;
+  }
+  L.me = { x: cx, y: L.barY, s: L.size };
+  return room(L);
+}
+// Kamera, Tischplatte und Licht zur Aufstellung
+function room(L) {
+  const { W, H, U, port, cx } = L, s = T.safe;
   T.L = L;
-
-  // Kamera, Tischplatte und Licht
   G.unit = U;
   G.setCam({ cx, cy: H * (port ? 0.42 : 0.40), P: (port ? 1150 : 1000) * U, tilt: port ? 0.70 : 0.66, y0: H + 30 * U });
   const fy = s.t + (port ? 118 : 74) * U, far = G.toTable(cx, fy)[1], near = -90 * U;
@@ -90,7 +128,7 @@ T.layout = function (v) {
   // Freie Breite auf einer Höhe: Randplätze zählen nur, wo sie auch sitzen
   L.span = (y, h) => { let a = 14 * U + s.l, b = W - 14 * U - s.r; L.seat.forEach(q => { if (q && q.side && Math.abs(q.y - y) < h + q.s * 0.75) { if (q.side < 0) a = Math.max(a, q.x + q.s / 2 + 12 * U); else b = Math.min(b, q.x - q.s / 2 - 12 * U); } }); return Math.min(cx - a, b - cx); };
   return L;
-};
+}
 
 // ---------- Lage der Karten ----------
 // Alle Hilfen geben eine Ziellage in Weltkoordinaten zurück.
@@ -212,6 +250,7 @@ function handItems(list, v, L, deck, ctx) {
 }
 
 const S = {};
+S.party = (v, L, ctx) => { const ui = HZ.Play.GAME[v.g]; if (ui.deco) ctx.deco = (t) => ui.deco(HZ.Play.v || v, T.L, t); if (ui.over) ctx.over = (t) => ui.over(HZ.Play.v || v, T.L, t); if (ui.items) return ui.items(v, L, ctx, { flat, up, deckItems, jit, seatPose }); return []; };
 
 S.durak = (v, L, ctx) => {
   const it = [], U = L.U, over = v.over;
@@ -355,6 +394,8 @@ S.poker = (v, L, ctx) => {
     v.seats.forEach((s, i) => { if (s.bet && !v.show) { const p = betSpot(i, L); chips(p[0], p[1], s.bet, L.px(i === v.me ? 14 : 11, p[1]), 2); } });
     if (v.pot - paid > 0 || (v.pot && v.show)) chips(L.cx - 46 * U, py + 4 * U, v.show ? v.pot : v.pot - paid, L.px(13, py), 1);
   };
+  v.seats.forEach((s, i) => { const p = betSpot(i, L); ctx.keep.push([p[0], p[1], 30 * U]); });
+  ctx.keep.push([L.cx, py, 60 * U]);
   v.seats.forEach((s, i) => { if (s.bet && !v.show) { const p = betSpot(i, L); ctx.label('b' + i, p[0] + (i === v.me ? 34 * U : 0), p[1] + (i === v.me ? -2 * U : 21 * U), s.bet, 'bet'); } });
   if (v.pot) ctx.label('pot', L.cx + (v.pot - paid > 0 || v.show ? 14 * U : 0), py, `<small>Pot</small> ${v.pot}`, 'pot');
   return it;
@@ -377,6 +418,7 @@ S.blackjack = (v, L, ctx) => {
     }));
   });
   ctx.trash = flat(L.x0 - (L.port ? 30 : -30) * U, by - 40 * U, w * 0.7, -0.4, 20, PI);
+  v.seats.forEach((s, i) => { const q = L.seat[i]; if (i === v.me) ctx.keep.push([L.port ? L.cx : L.cx - 150 * U, L.y1 - 26 * U, 54 * U]); else ctx.keep.push([q.side ? q.x : q.x + q.s * 0.78, q.side ? q.y - q.s * 0.86 : q.y + 2 * U, 20 * U]); });
   ctx.deco = () => { v.seats.forEach((s, i) => { const b = s.hands && s.hands.length ? s.hands.reduce((a, h) => a + h.bet, 0) : s.bet; if (!b) return; if (i === v.me) chips(L.port ? L.cx : L.cx - 150 * U, L.y1 - 26 * U, b, L.px(16, L.y1 - 26 * U), 3); else { const q = L.seat[i], cy = q.side ? q.y - q.s * 0.86 : q.y + 2 * U; chips(q.side ? q.x : q.x + q.s * 0.78, cy, b, L.px(9.5, cy), 1); } }); };
   const sum = (cs) => { let s = 0, a = 0; for (const c of cs) { if (!c) continue; const r = HZ.rank(c); s += r === 14 ? 11 : Math.min(10, r); if (r === 14) a++; } while (s > 21 && a) { s -= 10; a--; } return s; };
   T.sum = sum;
@@ -396,7 +438,9 @@ T.set = function (v, evs, name) {
   const ctx = { evs, first, src: {}, fresh, lost: was.filter(c => !v.hand.includes(c)), trash: null, name, boardWas: old && !first && old.board ? old.board.length : 0 };
   const labels = [];
   ctx.label = (k, x, y, html, cls) => labels.push({ k, x, y, html, cls });
-  const items = S[v.g](v, L, ctx);
+  ctx.keep = [];
+  const items = (S[v.g] || S.party)(v, L, ctx);
+  if (HZ.Props) HZ.Props.place(v, L, items, labels, ctx.keep, L.party && !L.ring);
   T.deco = ctx.deco; T.over = ctx.over; T.labels = labels;
   sync(items, () => (ctx.trash ? Object.assign({}, ctx.trash) : null), first && !evs.some(e => e.e === 'deal' || e.e === 'hand'));
   for (const c of [...T.sel]) if (!v.hand.includes(c)) T.sel.delete(c);
@@ -409,7 +453,7 @@ T.relayout = function (name) {
   T.set(T.view, [], name);
   for (const e of T.ents.values()) { Object.assign(e.cur, e.to); e.t = 1; }
 };
-T.clear = function () { T.view = null; T.ents.clear(); T.leaving.length = 0; T.labels = []; T.sel.clear(); T.aim = null; T.drag = null; T.hover = null; T.deco = T.over = null; };
+T.clear = function () { if (HZ.Props) HZ.Props.clear(); T.view = null; T.ents.clear(); T.leaving.length = 0; T.labels = []; T.sel.clear(); T.aim = null; T.drag = null; T.hover = null; T.deco = T.over = null; };
 
 // ---------- Bewegung ----------
 const ease = (t) => 1 - Math.pow(1 - t, 2.2);
@@ -430,6 +474,7 @@ T.update = function (dt) {
   const L = T.L;
   if (!T.view) return;
   T.busy = 0;
+  if (HZ.Props) { HZ.Props.update(dt); T.busy += HZ.Props.busy; }
   for (const e of T.ents.values()) {
     step(e, dt);
     if (e.t < 1) T.busy++;
@@ -486,6 +531,7 @@ let order = [];
 T.draw = function () {
   if (!T.view) return;
   const back = G.backOf(T.view.g);
+  if (HZ.Props) HZ.Props.draw();
   if (T.deco) T.deco(G.time);
   order.length = 0;
   for (const e of T.ents.values()) { e.z = e.ord + (e.t < 1 && e.arc > 0 && e.wait <= 0 && e.ord < 1000 ? 1000 : 0) + (T.hover === e.c && e.kind === 'hand' ? 500 : 0) + (T.drag && T.drag.e === e ? 5000 : 0); order.push(e); }

@@ -5,7 +5,7 @@
 const UI = HZ.UI, { $, esc, btn, toast, does, sheet } = UI;
 const G = HZ.Gfx, T = HZ.Table, A = HZ.Audio, M = HZ.Home, P = HZ.Play, Net = HZ.Net, Art = HZ.Art, I = Art.ICON, Prefs = HZ.Prefs;
 const Q = new URLSearchParams(location.search);
-const POSTER = Object.fromEntries(HZ.order.map(id => [id, id === 'poker' ? 'Hold’em' : HZ.games[id].name]));
+M.names = Object.fromEntries(HZ.order.map(id => [id, id === 'poker' ? 'Hold’em' : HZ.games[id].name]));
 
 const App = HZ.App = { scr: '', room: null, joining: '', plan: null };
 const known = {};
@@ -50,7 +50,7 @@ function fx(m) {
   const later = (f) => setTimeout(f, 80);
   if (m.k === 'join') later(() => { if (!App.isMe(m.id) && App.scr) { toast(`${App.name(m.id)} ist da.`); A.go('clink'); } });
   else if (m.k === 'host') later(() => toast(App.isMe(m.id) ? 'Du bist jetzt der Gastgeber.' : `${App.name(m.id)} ist jetzt der Gastgeber.`));
-  else if (m.k === 'slow') { P.pop(m.id, 'Zeit um', 'bad'); if (App.isMe(m.id)) toast(m.auto ? 'Der Computer spielt für dich weiter, bis du wieder tippst.' : 'Zeit um. Der Computer hat für dich gespielt.', true); } else if (m.k === 'say') { P.pop(m.id, HZ.SAYS[m.n], 'say'); A.go('tap'); } else if (m.k === 'throw') P.throwAt(m.id, m.to, m.n);
+  else if (m.k === 'slow') { P.pop(m.id, 'Zeit um', 'bad'); if (App.isMe(m.id)) toast(m.auto ? 'Der Computer spielt für dich weiter, bis du wieder tippst.' : 'Zeit um. Der Computer hat für dich gespielt.', true); } else if (m.k === 'say') { P.pop(m.id, HZ.SAYS[m.n], 'say'); A.go('tap'); if (m.n === 0 && App.scr === 'table') HZ.Props.cheers(); } else if (m.k === 'throw') P.throwAt(m.id, m.to, m.n);
 }
 function setHash(code) { try { history.replaceState(history.state, '', location.href.split('#')[0] + (code ? '#r=' + code : '')); } catch (e) { /* in manchen Vorschauen gesperrt */ } }
 const codeIn = () => { const m = location.hash.match(/r=([a-z]{4})/i); return m ? m[1].toUpperCase() : ''; };
@@ -122,12 +122,23 @@ function panel() {
   if (!App.joining) p.querySelector('.blurb').innerHTML = `<span>${esc(g.short)}</span><b>${g.min === g.max ? g.min : `${g.min} bis ${g.max}`} Leute</b>`;
 }
 M.onpick = (id, live) => {
+  lastIn[M.cat] = id;
   if (App.scr === 'home') { Prefs.game = id; HZ.savePrefs(); panel(); } else if (App.scr === 'lobby' && !live && App.amHost() && App.room.gid !== id) { Prefs.game = id; HZ.savePrefs(); Net.send({ t: 'game', g: id }); }
 };
 M.onopen = (id) => { A.go('tap'); UI.rules(id); };
 does.rules = (x) => UI.rules(x || (App.scr === 'table' ? P.v.g : App.scr === 'lobby' ? App.room.gid : M.game));
 does.who = () => UI.profile('Wer bist du?', 'Fertig', (name, av) => { if (App.room) Net.send({ t: 'me', name, av }); panel(); });
 does.gear = () => (App.scr === 'home' ? UI.settings() : menu());
+// Reiter unter dem Schild
+const lastIn = {};           // zuletzt gewähltes Spiel je Rubrik
+M.oncat = (c) => { const n = $('cats'); if (n.dataset.c === c) return; n.dataset.c = c; for (const b of n.children) b.classList.toggle('on', b.dataset.x === c); };
+does.cat = (c) => {
+  if (M.lock || M.cat === c) return;
+  const ids = HZ.order.filter(id => (HZ.games[id].cat || 'karten') === c), id = lastIn[c] && ids.includes(lastIn[c]) ? lastIn[c] : ids[0];
+  M.show(id, true);
+  M.blink([[0, 0.15], [0.07, 0.9], [0.12, 0.2], [0.2, 1]]);
+  M.onpick(id, false);
+};
 does.prev = () => M.step(-1);
 does.next = () => M.step(1);
 const named = (title, label, f, intro) => { if (Prefs.name) f(); else UI.profile(title, label, () => { panel(); f(); }, intro); };
@@ -154,6 +165,7 @@ function begin() {
 
 // ---------- Lobby ----------
 const TEMPO = { 0: 'Ohne Zeitlimit', 60: '60 s je Zug', 30: '30 s je Zug', 15: '15 s je Zug' };
+const ZEIT = { 0: 'Ohne Uhr', 60: 'Viel Zeit', 30: 'Normale Zeit', 15: 'Wenig Zeit' };
 const guests = new Map();
 function lobby() {
   if (App.scr !== 'lobby' || !App.room || $('home').hidden) return;
@@ -169,7 +181,7 @@ function lobby() {
   if (!p.querySelector('.crowd')) { p.innerHTML = '<div class="pills"></div><div class="crowd"></div><div class="foot"></div>'; guests.clear(); }
   const [pills, crowd, foot] = p.children;
   const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
-  set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
+  set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
   const seen = new Set();
   for (const m of r.members) {
     seen.add(m.id);
@@ -188,10 +200,13 @@ function lobby() {
   } else if (add) add.remove();
   const n = r.members.filter(m => m.bot || m.on).length, less = g.min - n;
   const boss = r.members.find(m => m.id === r.host);
-  set(foot, host ? (less > 0 ? `<div class="wait">Noch ${less === 1 ? 'einer fehlt' : less + ' fehlen'}. Lad jemanden ein oder nimm einen Computer.</div>` : btn('start', 'Karten geben', 'big'))
-    + (n > g.max ? `<div class="wait">${g.max} spielen, ${n - g.max} schauen zu und sind danach dran.</div>` : '') : `<div class="wait">${esc(boss ? boss.name : 'Der Gastgeber')} gibt gleich die Karten.</div>`);
+  set(foot, host ? (less > 0 ? `<div class="wait">Noch ${less === 1 ? 'einer fehlt' : less + ' fehlen'}. Lad jemanden ein oder nimm einen Computer.</div>` : btn('start', g.go || (g.party ? 'Los geht’s' : 'Karten geben'), 'big'))
+    + (n > g.max ? `<div class="wait">${g.max} spielen, ${n - g.max} schauen zu und sind danach dran.</div>` : '') : `<div class="wait">${esc(boss ? boss.name : 'Der Gastgeber')} ${g.party ? 'startet gleich.' : 'gibt gleich die Karten.'}</div>`);
 }
-does.opt = (key) => Net.send({ t: 'opt', g: App.room.gid, key, on: !App.room.opts[App.room.gid][key] });
+does.opt = (key) => {
+  const g = App.room.gid, o = HZ.games[g].options.find(x => x.key === key), now = App.room.opts[g][key];
+  if (o.choices) { const n = (now + 1) % o.choices.length; Net.send({ t: 'opt', g, key, val: n }); if (o.choices[n][1]) toast(`${o.choices[n][0]}: ${o.choices[n][1]}`); } else { Net.send({ t: 'opt', g, key, on: !now }); if (!now) toast(`${o.name}: ${o.hint}`); }
+};
 const SPEED = ['Computer gemütlich', 'Computer normal', 'Computer flott'];
 does.speed = () => { const s = [1, 2, 0][App.room.speed]; Prefs.speed = s; HZ.savePrefs(); Net.send({ t: 'speed', s }); toast(['Die Computer lassen sich jetzt viel Zeit.', 'Die Computer spielen in normalem Tempo.', 'Die Computer spielen jetzt flott.'][s]); };
 does.tempo = () => { const o = [30, 15, 0, 60], s = o[(o.indexOf(App.room.tempo) + 1) % 4]; Net.send({ t: 'tempo', s }); };
@@ -340,6 +355,7 @@ const nextFrame = () => new Promise(r => requestAnimationFrame(r));
 async function boot() {
   for (const [id, icon] of [['gear', 'gear'], ['prev', 'back'], ['next', 'back'], ['menu', 'menu'], ['talk', 'talk']]) { UI.icon(id, icon); $(id).dataset.do = id; }
   for (const id of ['who', 'share', 'qr']) $(id).dataset.do = id;
+  $('cats').innerHTML = HZ.CATS.map(([c, n]) => `<button data-do="cat" data-x="${c}">${n}</button>`).join('');
   A.on = Prefs.sound; A.music = Prefs.music;
   G.lite = Prefs.lite;
   if (fixed) G.quality = +Q.get('q') || 1;
@@ -348,9 +364,9 @@ async function boot() {
   const fonts = ['700 70px Grenze', '800 70px Grenze', '300 70px "Grenze Gotisch"', '600 70px "Grenze Gotisch"', '700 70px "Grenze Gotisch"', '800 70px "Grenze Gotisch"', '500 16px "Barlow SC"', '600 16px "Barlow SC"', '700 16px "Barlow SC"'];
   if (document.fonts) await Promise.race([Promise.all(fonts.map(f => document.fonts.load(f, 'Aä7'))), new Promise(r => setTimeout(r, 4000))]);
   G.resize(true);
-  for (const _ of G.paintPosters(POSTER)) { void _; await nextFrame(); }
-  G.onrestore = () => { G.theme(App.scr === 'table' && P.v ? P.v.g : M.game); for (const _ of G.paintPosters(POSTER)) void _; const s = M.text; M.text = ''; M.sign(s); paintCards(); finishCards(); size(true); };
   M.show(Prefs.game, true);
+  while (M.paint()) await nextFrame();
+  G.onrestore = () => { G.theme(App.scr === 'table' && P.v ? P.v.g : M.game); G.dropPosters(); M.paint(true); const s = M.text; M.text = ''; M.sign(s); paintCards(); finishCards(); size(true); };
   G.neon = G.neonTo.slice();
   size(true);
   show('home');

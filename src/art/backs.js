@@ -121,7 +121,7 @@ const EM = {
   durak: { a: '#c3202a', b: '#1f5fa8', pop: '#f2b84b' }, maumau: { a: '#ffb93b', b: '#5b3f8c', pop: '#ffb93b' }, praesident: { a: '#b01f2c', b: '#7f1420', pop: '#ffd166' },
   schwimmen: { a: '#0f6e84', b: '#2aa9b8', pop: '#f04e37' }, luegen: { a: '#7a2d8f', b: '#3f9a4b', pop: '#ff5c8a' }, poker: { a: '#0d5c3e', b: '#12805a', pop: '#d8322c' }, blackjack: { a: '#23285c', b: '#39418f', pop: '#ff6fd0' },
 };
-Art.emblem = (p, id, x, y, s) => p.at(x, y, s, 0, () => { p.both(g => { g.lineJoin = 'round'; g.lineCap = 'round'; }); E[id](p, EM[id] || tint(id)); });
+Art.emblem = (p, id, x, y, s) => p.at(x, y, s, 0, () => { p.both(g => { g.lineJoin = 'round'; g.lineCap = 'round'; }); (E[id] || E.durak)(p, EM[id] || tint(id)); });
 
 // ---------- Rückseite ----------
 Art.back = function (g, f, id) {
@@ -160,7 +160,7 @@ Art.back = function (g, f, id) {
 // Hochformat 512 x 720, alte Kneipenreklame: Strahlen, Emblem, Name im Band.
 Art.PW = 512; Art.PH = 720;
 Art.poster = function (g, f, id, name) {
-  const T = Art.THEME[id], p = new Pen(g, f), W = Art.PW, H = Art.PH;
+  const T = Art.THEME[id] || Art.THEME.durak, p = new Pen(g, f), W = Art.PW, H = Art.PH;
   p.both(x => { x.lineJoin = 'round'; x.lineCap = 'round'; });
   const all = new Path2D(); all.rect(0, 0, W, H);
   p.fill(all, C.cream);
@@ -182,9 +182,13 @@ Art.poster = function (g, f, id, name) {
   p.form(`M34 528 C150 508 ${W - 150} 508 ${W - 34} 528 L${W - 34} 640 C${W - 150} 620 150 620 34 640 Z`, C.gold, 6);
   p.line(`M44 538 C156 519 ${W - 156} 519 ${W - 44} 538 M44 629 C156 610 ${W - 156} 610 ${W - 44} 629`, C.ink, 2);
   p.both((x, k) => {
-    let size = 104; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    do { x.font = `800 ${size}px "Grenze Gotisch"`; size -= 4; } while (x.measureText(name).width > W - 104 && size > 30);
-    x.fillStyle = k ? '#000' : C.ink; x.fillText(name, W / 2, 572 + (size + 4) * 0.27);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = k ? '#000' : C.ink;
+    const words = name.split(' '), two = name.length > 15;
+    let a = name, b = '';
+    if (two) { let best = 99; for (let i = 1; i < words.length; i++) { const l = words.slice(0, i).join(' '), r = words.slice(i).join(' '), d = Math.max(l.length, r.length); if (d < best) { best = d; a = l; b = r; } } }
+    let size = two ? 60 : 104;
+    do { x.font = `800 ${size}px "Grenze Gotisch"`; size -= 4; } while (Math.max(x.measureText(a).width, x.measureText(b).width) > W - 104 && size > 30);
+    if (b) { x.fillText(a, W / 2, 565); x.fillText(b, W / 2, 565 + (size + 4) * 0.88); } else x.fillText(a, W / 2, 572 + (size + 4) * 0.27);
   });
   p.line(box, C.ink, 6);
 };

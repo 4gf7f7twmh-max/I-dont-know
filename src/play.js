@@ -34,7 +34,7 @@ P.show = function (evs, neu) {
   L = v.me >= 0 ? def.legal(v) : { play: {}, btn: [] };
   P.v = v; P.L = L;
   const ui = GAME[v.g], any = Object.keys(L.play).length, must = v.me >= 0 && ui.must();
-  T.playable = v.g === 'poker' || v.g === 'blackjack' || (v.g === 'durak' && any && me().passed) ? null : any ? L.play : must ? {} : null;
+  T.playable = def.party || v.g === 'poker' || v.g === 'blackjack' || (v.g === 'durak' && any && me().passed) ? null : any ? L.play : must ? {} : null;
   T.quiet = !!T.playable && v.hand.every(c => L.play[c]);
   T.canDrag = !!any;
   T.set(v, evs, nm);
@@ -47,7 +47,24 @@ P.show = function (evs, neu) {
   wasMine = now;
   if (ui.open && now) ui.open(neu);
 };
-P.clear = function () { sv = v = L = null; P.v = null; T.clear(); closePick(); for (const [, e] of els) e.remove(); els.clear(); for (const [, e] of labs) e.remove(); labs.clear(); $('bar').innerHTML = ''; sig = ''; };
+// Partyspiele melden sich hier mit ihrer Oberfläche an, was fehlt, kommt aus den Vorgaben
+P.add = function (id, ui, ev) {
+  GAME[id] = Object.assign({
+    mode: () => 'bench',
+    must: () => { const m = me(); return !!m && m.ask && !m.done && !v.hold; },
+    turn: (i) => v.seats[i].ask && !v.seats[i].done,
+    seat: (s) => ({ out: s.gone, tg: s.pts ? `${s.pts}` : '' }),
+    hint: () => '', btns: () => [], stage: () => '', spot() {}, tap() {},
+  }, ui);
+  EV[id] = ev || {};
+};
+// Zug aus der Bühne: das Spiel darf ihn ablehnen
+P.party = function (type, val) { if (!v || v.over) return false; const g = GAME[v.g]; if (g[type]) return g[type](val); return act({ type, x: val }); };
+P.act = (a) => act(a);
+P.me = me; P.mine = mine; P.nm = nm; P.at = at; P.list = list; P.redraw = () => { if (v) paint(); };
+P.left = () => (clocks.all ? Math.max(0, clocks.all[0] - (performance.now() - clockAt)) : 0);
+P.span = () => (clocks.all ? clocks.all[1] : 0);
+P.clear = function () { const ui = v && GAME[v.g]; if (ui && ui.leave) ui.leave(); if (HZ.Stage) { HZ.Stage.morph($('stage'), ''); HZ.Stage.hush(); } $('table').classList.remove('party'); sv = v = L = null; P.v = null; T.clear(); closePick(); for (const [, e] of els) e.remove(); els.clear(); for (const [, e] of labs) e.remove(); labs.clear(); $('bar').innerHTML = ''; sig = ''; };
 P.relayout = function () { if (!v) return; T.relayout(nm); paint(); };
 // Der Gastgeber hat einen Zug abgelehnt: alles wieder an den richtigen Platz
 P.refused = function () { if (sv) P.show([]); };
@@ -392,14 +409,14 @@ function seats() {
     }
     const x = ui.seat(s, i), turn = !v.over && !v.hold && ui.turn(i), c = clocks[i], away = m.gone || m.on === false;
     if (e.av !== m.av) { e.av = m.av; e.p.av.innerHTML = Art.avatar(m.av); }
-    e.className = `seat${q.me ? ' me' : ''}${turn ? ' turn' : ''}${turn && c ? ' timed' : ''}${x.out ? ' out' : ''}${away ? ' off' : ''}${small ? ' tiny' : ''}${q.side ? ' side' : ''}`;
+    e.className = `seat${q.me ? ' me' : ''}${q.mine ? ' own' : ''}${x.done === undefined ? (s.done ? ' done' : '') : x.done ? ' done' : ''}${x.mark ? ' ' + x.mark : ''}${turn ? ' turn' : ''}${turn && c ? ' timed' : ''}${x.out ? ' out' : ''}${away ? ' off' : ''}${small ? ' tiny' : ''}${q.side ? ' side' : ''}`;
     e.style.setProperty('--s', q.s + 'px');
     e.style.setProperty('--at', `translate(${q.x}px,${q.y}px)`);
     e.style.transform = `translate(${q.x}px,${q.y}px)`;
-    put(e.p.nm, nm(s.id));
+    put(e.p.nm, x.nm || nm(s.id));
     put(e.p.ct, x.ct === undefined ? '' : String(x.ct));
     put(e.p.bd, x.bd ? String(x.bd) : '');
-    const auto = !m.bot && (m.auto || away) && !x.out;
+    const auto = !m.bot && (m.auto || away) && (!x.out || s.gone);
     const tag = auto ? (away ? 'ist weg' : 'Autopilot') : x.tg || '';
     if (x.dots !== undefined && x.dots > 0 && !tag) { const h = '<i></i>'.repeat(x.dots); if (e.dots !== h) { e.dots = h; e.p.tg.innerHTML = h; } e.p.tg.className = 'tg dots'; } else { e.dots = ''; put(e.p.tg, tag); e.p.tg.className = 'tg ' + (auto ? '' : x.cls && tag ? x.cls : ''); }
     ring(e.p.fg, turn && c ? c : null);
@@ -439,6 +456,7 @@ let sig = '', clockEnd = 0;
 function bar() {
   const U = T.L.U, b = $('bar'), ui = GAME[v.g];
   let bt = v.over || v.me < 0 ? [] : ui.btns(), text = v.over ? '' : flash || ui.hint();
+  const party = HZ.games[v.g].party;
   if (v.me < 0 && !v.over) text = `Du schaust zu. ${text}`;
   if (P.picker === 'bet') bt = [];
   const wide = bt.length >= 3 || (bt.length === 2 && G.W < 370 * U + 1 && text.length > 34);
@@ -452,9 +470,10 @@ function bar() {
   h.className = 'hint' + (flash ? ' bad' : must ? ' mine' : '') + (wide ? ' above' : '');
   b.style.top = T.L.barY + 'px';
   b.style.height = T.L.barH + 'px';
-  b.style.paddingLeft = (v.me >= 0 ? 68 * U : 14 * U) + T.safe.l + 'px';
+  b.classList.toggle('solo', !text && bt.length > 0);
+  b.style.paddingLeft = (v.me >= 0 && !party ? 68 * U : 14 * U) + T.safe.l + 'px';
   // Eigene Uhr
-  const k = v.me >= 0 && !v.over && !v.hold ? clocks[v.me] : null;
+  const k = v.over || v.hold ? null : clocks.all || (v.me >= 0 ? clocks[v.me] : null);
   c.hidden = !k;
   if (k) {
     const rest = Math.max(0, k[0] - (performance.now() - clockAt)), end = performance.now() + rest, i = c.firstChild;
@@ -463,13 +482,15 @@ function bar() {
   placePick();
 }
 P.tick = function () { // zweimal je Sekunde: letzte Sekunden anmahnen
-  if (!v || !clockEnd || v.over) return;
+  if (!v || v.over) return;
+  if (GAME[v.g].tick) GAME[v.g].tick();
+  if (!clockEnd) return;
   const rest = clockEnd - performance.now();
   if (rest < 5200 && rest > 300 && GAME[v.g].must() && performance.now() - warned > 950) { warned = performance.now(); A.go('slow'); A.haptic(12); }
 };
 
 function head() {
-  const g = HZ.games[v.g], l = Net.link, sub = { durak: () => `Trumpf ${HZ.SUIT_NAME[v.trump]}`, maumau: () => (v.dir < 0 ? 'andersrum' : ''), poker: () => `Hand ${v.handNo}, Blinds ${v.sb} und ${v.bb}`, blackjack: () => `Runde ${v.round} von ${v.rounds}`, schwimmen: () => `Runde ${v.round}` }[v.g];
+  const g = HZ.games[v.g], l = Net.link, sub = { durak: () => `Trumpf ${HZ.SUIT_NAME[v.trump]}`, maumau: () => (v.dir < 0 ? 'andersrum' : ''), poker: () => `Hand ${v.handNo}, Blinds ${v.sb} und ${v.bb}`, blackjack: () => `Runde ${v.round} von ${v.rounds}`, schwimmen: () => `Runde ${v.round}` }[v.g] || GAME[v.g].sub || (g.party && v.rounds ? () => `Runde ${Math.max(1, v.round)} von ${v.rounds}` : null);
   const code = HZ.App.room && HZ.App.room.code;
   const html = `<b>${esc(g.name)}</b>${l.ok ? esc([sub ? sub() : '', code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
   const e = $('info');
@@ -480,7 +501,17 @@ function paint() {
   document.documentElement.style.setProperty('--u', T.L.U);
   $('stamp').style.setProperty('--sy', T.L.cy + 'px');
   $('table').classList.toggle('full', !T.L.port && v.seats.length > 9);
+  const ui = GAME[v.g], party = !!HZ.games[v.g].party, tb = $('table');
+  tb.classList.toggle('party', party);
+  tb.classList.toggle('ring', party && !!T.L.ring);
+  tb.classList.toggle('wide', !T.L.port);
   seats(); labels(); bar(); head();
+  if (party) {
+    const s = $('stage'), L2 = T.L;
+    s.style.cssText = `left:${L2.x0}px;top:${L2.y0}px;width:${L2.x1 - L2.x0}px;height:${Math.max(60, L2.y1 - L2.y0)}px`;
+    const neu = HZ.Stage.morph(s, v.over && !ui.keep ? s._html || '' : ui.stage() || '');
+    if (ui.after) ui.after(s, neu);
+  }
 }
 
 // ---------- Sprechblasen ----------
@@ -532,6 +563,7 @@ T.on.land = (e, kind) => {
   A.go(kind === 'trump' ? 'trump' : 'slap', e.ord >= 2000 ? 0.7 : 1);
   if (c.p < 0.5) return;
   const big = kind === 'trump';
+  if (HZ.Props) HZ.Props.bump(big ? 0.5 : 0.10);
   FX.dust(c, G.lite ? 2 : big ? 9 : 5);
   G.kick((c.x < G.cam.cx ? -1 : 1) * (big ? 0.42 : 0.13));
   if (big) { G.shake = Math.max(G.shake, 5 * U); FX.ring(c, 64 * U, G.neon.slice(), 0.9); FX.sparks(c.x, c.y, c.z, G.lite ? 8 : 26, [1, 0.72, 0.32]); A.haptic([14, 24, 30]); } else A.haptic(own(e) ? 12 : 7);
@@ -542,7 +574,7 @@ const GOLD = [1, 0.78, 0.3];
 const cheer = (id, n) => { const q = P.spotOf(id); if (q) FX.confetti(n, q.x, q.y); };
 function event(e, all) {
   const U = T.L.U, cx = T.L.cx, cy = T.L.cy, pop = P.pop, f = EV[v.g] && EV[v.g][e.e];
-  if (e.e === 'deal' && v.g !== 'blackjack') A.go('shuffle');
+  if (e.e === 'deal' && v.g !== 'blackjack' && !HZ.games[v.g].party) A.go('shuffle');
   if (f) f(e, { U, cx, cy, pop, all });
 }
 const EV = {

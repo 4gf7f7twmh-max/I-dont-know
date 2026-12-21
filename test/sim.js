@@ -49,7 +49,7 @@ function randomAction(G, v) {
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let bad = 0;
-for (const id of HZ.order) {
+for (const id of HZ.order.filter(g => !HZ.games[g].party)) {
   if (ONLY && ONLY !== 'all' && ONLY !== id) continue;
   const G = HZ.games[id], st = { games: 0, steps: 0, max: 0, players: {}, noLoser: 0, bytes: 0, vw: 0 };
   const t0 = Date.now();

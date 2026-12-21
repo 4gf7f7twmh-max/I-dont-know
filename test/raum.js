@@ -31,7 +31,8 @@ function setup(seed, humans, bots) {
 const throws = (f, re) => assert.throws(f, re);
 
 // 1. Jedes Spiel läuft mit Computergegnern und einem Menschen, der ab und zu selbst zieht, bis zum Ende.
-for (const gid of HZ.order) for (let seed = 1; seed <= 12; seed++) {
+const KARTEN = HZ.order.filter(g => !HZ.games[g].party);
+for (const gid of KARTEN) for (let seed = 1; seed <= 12; seed++) {
   const S = setup(seed * 31, 2, 1 + (seed % 4));
   S.room.handle('h0', { t: 'game', g: gid });
   S.room.handle('h0', { t: 'tempo', s: [15, 30, 60][seed % 3] });
@@ -170,7 +171,7 @@ console.log('Partien mit Uhr, Schläfern und Übergabe ok');
 // 7. Größe der Nachrichten
 {
   const S = setup(16, 1, 5);
-  for (const g of HZ.order) {
+  for (const g of KARTEN) {
     S.box.h0 = [];
     S.room.handle('h0', { t: 'game', g });
     S.room.handle('h0', { t: 'start' });
