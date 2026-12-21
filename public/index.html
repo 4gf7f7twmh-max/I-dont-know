@@ -547,9 +547,9 @@ return nx >= 0 && nx !== i && this.p[nx].hand.length >= this.table.length + 1;
 }
 settle() {
 if (!this.table.length) return;
-if (this.taking) { if (!this.waiting().length) this.wait = 650; return; }
+if (this.taking) { if (!this.waiting().length) this.wait = 1500; return; }
 if (open(this.table)) return;
-if (!this.p[this.def].hand.length || !this.waiting().length) this.wait = 750;
+if (!this.p[this.def].hand.length || !this.waiting().length) this.wait = 1700;
 }
 step() {
 const d = this.def, def = this.p[d], cards = [];
@@ -723,7 +723,7 @@ this.begin();
 can(i) { return this.p[i].hand.filter(c => fits(c, this.pile[this.pile.length - 1], this.color, this.pend)); }
 begin() {
 this.drawn = null;
-if (!this.can(this.turn).length) this.wait = this.pend ? 950 : 700;
+if (!this.can(this.turn).length) this.wait = this.pend ? 1800 : 1400;
 }
 draw(i, n) {
 const p = this.p[i];
@@ -1015,7 +1015,7 @@ this.order.push(this.ids[i]);
 p.out = this.order.length;
 this.ev('out', { p: this.ids[i], place: p.out });
 }
-if (this.p.filter(x => !x.out).length <= 1) { this.wait = 900; this.next2 = 'end'; return; }
+if (this.p.filter(x => !x.out).length <= 1) { this.wait = 1500; this.next2 = 'end'; return; }
 this.forward();
 }
 forward() {
@@ -1023,7 +1023,7 @@ const t = this.trick;
 let j = this.turn;
 for (;;) {
 j = this.next(j, k => k === t.by || (!this.p[k].out && !this.passed.includes(k)));
-if (j === t.by || j < 0) { this.wait = 850; this.next2 = 'clear'; return; }
+if (j === t.by || j < 0) { this.wait = 1800; this.next2 = 'clear'; return; }
 if (this.canBeat(j)) { this.turn = j; return; }
 this.passed.push(j);
 this.ev('pass', { p: this.ids[j], auto: true });
@@ -1211,7 +1211,7 @@ const gone = lose.filter(i => this.p[i].lives === 0);
 if (gone.length === live.length) lose = [];
 this.show = { hit: hit === null ? null : this.ids[hit], fire: hit !== null && vals[hit] === 33, lose: lose.map(i => this.ids[i]) };
 this.ev('show', { hit: this.show.hit, v: hit === null ? null : vals[hit], lose: this.show.lose, fire: this.show.fire });
-this.wait = 5200;
+this.wait = 6500;
 }
 step() {
 const lose = this.show.lose.map(id => this.idx(id));
@@ -1339,7 +1339,7 @@ if (!last) throw new Error('Es liegt noch nichts da.');
 const lie = last.cards.some(c => rank(c) !== this.claim);
 this.reveal = { cards: last.cards, by: last.by, caller: this.ids[i], lie, claim: this.claim };
 this.ev('call', { p: this.ids[i], to: last.by, lie, cards: last.cards });
-this.wait = 3000;
+this.wait = 4200;
 return;
 }
 if (a.type !== 'lay') throw new Error('Unbekannter Zug.');
@@ -1555,13 +1555,13 @@ return x;
 }
 nextTurn() {
 const live = this.contenders();
-if (live.length === 1) { this.wait = 700; this.todo = 'fold'; return; }
+if (live.length === 1) { this.wait = 1300; this.todo = 'fold'; return; }
 const need = (k) => { const p = this.p[k]; return this.inHand(k) && p.chips > 0 && (!p.acted || p.bet < this.cur); };
 const j = this.next(this.turn, need);
 const canAct = live.filter(k => this.p[k].chips > 0);
 if (j < 0 || (canAct.length === 1 && this.p[canAct[0]].bet >= this.cur)) {
 this.runout = canAct.length <= 1;
-this.wait = this.runout ? (this.street === 0 && !this.board.length ? 1500 : 1300) : 650;
+this.wait = this.runout ? (this.street === 0 && !this.board.length ? 2000 : 1900) : 1300;
 this.todo = 'street';
 return;
 }
@@ -1607,7 +1607,7 @@ this.street++;
 const n = this.street === 1 ? 3 : 1;
 for (let k = 0; k < n; k++) this.board.push(this.deck.pop());
 this.ev('board', { street: this.street, n });
-if (this.runout) { this.wait = this.street === 3 ? 1600 : 1300; this.todo = 'street'; return; }
+if (this.runout) { this.wait = this.street === 3 ? 2100 : 1800; this.todo = 'street'; return; }
 this.turn = this.dealer;
 this.nextTurn();
 }
@@ -1641,7 +1641,7 @@ winners.push({ id: this.ids[i], n: gain[i], name: byFold ? null : handName(evals
 this.show = { fold: byFold, winners, names: Object.fromEntries(Object.entries(evals).map(([i, e]) => [this.ids[i], handName(e)])) };
 for (const p of this.p) { p.bet = 0; }
 this.ev('win', { w: winners.map(w => ({ p: w.id, n: w.n, name: w.name })), fold: byFold });
-this.wait = byFold ? 1900 : 5200;
+this.wait = byFold ? 2600 : 6500;
 this.todo = 'next';
 }
 afterHand() {
@@ -1798,7 +1798,7 @@ const n = Math.min(p.chips, Math.max(MIN, Math.round(+a.n || 0)));
 p.bet = p.last = n;
 p.chips -= n;
 this.ev('bet', { p: this.ids[i], n });
-if (this.live().every(k => this.p[k].bet)) this.wait = 450;
+if (this.live().every(k => this.p[k].bet)) this.wait = 700;
 return;
 }
 if (p.done) throw new Error('Du bist fertig, warte auf die anderen.');
@@ -1835,7 +1835,7 @@ if (p.at >= p.hands.length) p.done = true;
 this.check();
 }
 check() {
-if (this.live().every(k => this.p[k].done)) { this.phase = 'bank'; this.wait = 900; }
+if (this.live().every(k => this.p[k].done)) { this.phase = 'bank'; this.wait = 1200; }
 }
 step() {
 if (this.phase === 'bet') {
@@ -1852,9 +1852,9 @@ this.check();
 return;
 }
 if (this.phase === 'bank') {
-if (this.hidden) { this.hidden = false; this.ev('flip', {}); this.wait = 900; return; }
+if (this.hidden) { this.hidden = false; this.ev('flip', {}); this.wait = 1300; return; }
 const need = this.live().some(i => this.p[i].hands.some(h => total(h.cards).s <= 21 && !(natural(h.cards) && this.p[i].hands.length === 1)));
-if (need && total(this.bank).s < 17) { this.bank.push(this.take()); this.ev('bankhit', {}); this.wait = 850; return; }
+if (need && total(this.bank).s < 17) { this.bank.push(this.take()); this.ev('bankhit', {}); this.wait = 1300; return; }
 this.pay();
 return;
 }
@@ -1884,7 +1884,7 @@ p.win = back - put;
 }
 this.phase = 'pay';
 this.ev('pay', { r: this.live().map(i => ({ p: this.ids[i], n: this.p[i].win })) });
-this.wait = 3600;
+this.wait = 4200;
 }
 stop() {
 if (this.over) return;
@@ -1947,7 +1947,7 @@ if (t.s >= 12) return { type: strong || (t.s === 12 && up < 4) ? 'hit' : 'stand'
 return { type: 'hit' };
 }
 HZ.register({
-id: 'blackjack', name: 'Blackjack', min: 1, max: 20, Engine: Blackjack, legal, predict, bot, total, natural,
+id: 'blackjack', name: 'Blackjack', min: 1, max: 20, Engine: Blackjack, legal, predict, bot, total, natural, together: true,
 short: 'Alle gleichzeitig gegen die Bank. Keiner wartet auf keinen.',
 options: [{ key: 'long', name: 'Lange Partie', hint: '15 statt 8 Runden', def: false }],
 rules: [
@@ -1965,6 +1965,7 @@ rules: [
 const MAX = 20;
 const GRACE = 6000;          // so lange warten wir auf jemanden ohne Verbindung
 const TEMPI = [0, 60, 30, 15];
+const BOT = [[2500, 1500, 2000, 1.35], [1600, 1100, 1450, 1], [750, 600, 650, 0.65]];
 const AVATARS = 12;
 const NAMES = ['Kalle', 'Uschi', 'Atze', 'Moni', 'Horst', 'Renate', 'Manni', 'Trude', 'Ede', 'Gisela', 'Günni', 'Doris',
 'Keule', 'Biggi', 'Paule', 'Hilde', 'Rudi', 'Elli', 'Fiete', 'Mandy'];
@@ -1983,6 +1984,9 @@ this.host = null;
 this.gid = 'durak';
 this.opts = {};
 this.tempo = 30;
+this.speed = 1;          // Computergegner: 0 gemütlich, 1 normal, 2 flott
+this.lastAt = 0;         // wann zuletzt etwas am Tisch passiert ist, und durch wen
+this.lastBy = -1;
 this.game = null;
 this.no = 0;             // laufende Nummer der Partie
 this.log = [];           // [{ g, win, lose }]
@@ -2131,19 +2135,20 @@ plan() {
 const g = this.game, now = this.env.now();
 if (!g || g.over) { this.due = { wait: 0, seat: {} }; return; }
 if (g.wait) {
-if (!this.due.wait) this.due.wait = now + g.wait * this.pace();
+if (!this.due.wait) this.due.wait = now + g.wait * BOT[this.speed][3] * this.pace();
 this.due.seat = {};
 return;
 }
 this.due.wait = 0;
-const old = this.due.seat, seat = {}, pace = this.pace();
+const old = this.due.seat, seat = {}, pace = this.pace(), B = BOT[this.speed], bots = g.ids.filter(id => this.isAuto(this.member(id))).length;
+const gap = (HZ.games[g.constructor.id].together ? Math.min(B[2] * 0.4, 4000 / Math.max(1, bots)) : B[2]) * pace;
 for (const a of g.actors()) {
 const m = this.member(g.ids[a.i]), was = old[a.i];
 const kind = this.isAuto(m) ? 'bot' : !m.on ? 'off' : 'human';
 const mark = kind + (a.must ? 'm' : a.quick ? 'q' : 'i');
-if (was && was.mark === mark && !(was.at === Infinity && was.k !== g.k)) { seat[a.i] = was; continue; }
+if (was && was.mark === mark && !(was.at === Infinity && was.k !== g.k)) { if (kind === 'bot') was.at = Math.max(was.at, this.lastAt + gap); seat[a.i] = was; continue; }
 let ms = Infinity, limit = 0;
-if (kind === 'bot') ms = (a.must ? 420 + HZ.random() * 560 : a.quick ? 300 + HZ.random() * 520 : 900 + HZ.random() * 1300) * pace;
+if (kind === 'bot') ms = Math.max((B[0] + HZ.random() * B[1]) * (a.must ? 1 : a.quick ? 0.85 : 1.3) * (this.lastBy === a.i ? 0.75 : 1) * pace, this.lastAt + gap - now);
 else if (kind === 'off') ms = a.idle ? Infinity : Math.max(400, m.off + GRACE - now);
 else if (this.tempo && a.must) ms = limit = this.tempo * 1000;
 else if (this.tempo && a.quick) ms = limit = Math.min(10000, Math.max(5000, this.tempo * 333));
@@ -2165,7 +2170,7 @@ const g = this.game, now = this.env.now() + 2;
 if (this.closed || !g || g.over) return;
 let changed = false;
 if (g.wait) {
-if (this.due.wait && this.due.wait <= now) { this.due.wait = 0; g.advance(); changed = true; }
+if (this.due.wait && this.due.wait <= now) { this.due.wait = 0; g.advance(); this.lastAt = this.env.now(); this.lastBy = -1; changed = true; }
 } else {
 for (const a of g.actors()) {
 const d = this.due.seat[a.i];
@@ -2194,14 +2199,14 @@ for (const c in L.play) for (const mv of L.play[c]) if (!mv.any && !mv.group) tr
 for (const t of L.btn) tries.push({ type: t });
 }
 for (const t of tries) {
-try { g.act(id, t); return true; } catch (e) { /* nächster Versuch */ }
+try { g.act(id, t); this.lastAt = this.env.now(); this.lastBy = a.i; return true; } catch (e) { /* nächster Versuch */ }
 }
 this.due.seat[a.i] = Object.assign({}, d, { at: a.must ? this.env.now() + 1500 : Infinity, k: g.k });
 return false;
 }
 info() {
 return {
-code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, no: this.no, log: this.log.slice(-12),
+code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, speed: this.speed, no: this.no, log: this.log.slice(-12),
 members: this.members.map(m => ({ id: m.id, name: m.name, av: m.av, bot: m.bot, on: !!m.on, auto: !m.bot && !!m.auto, gone: !!m.gone, w: m.w, l: m.l })),
 };
 }
@@ -2253,6 +2258,8 @@ m.strikes = 0;
 const i = this.game.idx(id);
 this.game.act(id, msg.a && typeof msg.a === 'object' ? msg.a : {});
 delete this.due.seat[i];
+this.lastAt = this.env.now();
+this.lastBy = i;
 this.settle();
 break;
 }
@@ -2293,6 +2300,12 @@ this.needHost(id);
 if (!TEMPI.includes(msg.s)) return;
 this.tempo = msg.s;
 this.due.seat = {};
+this.v++;
+break;
+case 'speed':
+this.needHost(id);
+if (!BOT[msg.s]) return;
+this.speed = msg.s;
 this.v++;
 break;
 case 'bot':
@@ -2349,12 +2362,13 @@ default: return;
 this.flush();
 }
 toJSON() {
-const { code, host, gid, opts, tempo, game, no, log, last, blocked, q, v } = this;
-return { code, host, gid, opts, tempo, game, no, log, last, blocked, q, v, g: game ? game.constructor.id : null,
+const { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v } = this;
+return { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, g: game ? game.constructor.id : null,
 members: this.members.map(m => { const c = Object.assign({}, m); delete c.said; return c; }) };
 }
 static restore(d, out, env) {
 const r = new Room(d.code, out, env);
+if (d.speed !== undefined) r.speed = d.speed;
 for (const k of ['host', 'gid', 'tempo', 'no', 'log', 'last', 'blocked', 'q', 'v', 'members']) r[k] = HZ.clone(d[k] === undefined ? null : d[k]);
 for (const g in d.opts) if (r.opts[g]) Object.assign(r.opts[g], d.opts[g]);
 r.game = d.game ? HZ.restoreGame(d.g, HZ.clone(d.game)) : null;
@@ -4348,11 +4362,12 @@ function sync(items, exit, first) {
 const seen = new Set();
 let news = 0;
 for (const it of items) {
-let e = T.ents.get(it.k);
+let e = T.ents.get(it.k), fresh = false;
 if (!e && it.was) { e = T.ents.get(it.was); if (e) { T.ents.delete(it.was); e.k = it.k; T.ents.set(it.k, e); if (T.drag && T.drag.e === e) T.drag = null; } }
 if (!e) {
 e = new Ent(it.k, it.c, Object.assign({}, it.from && !(first && it.still) ? it.from : it.pose));
 T.ents.set(it.k, e);
+fresh = !first;
 news++;
 }
 seen.add(it.k);
@@ -4362,7 +4377,8 @@ e.kind = it.kind || '';
 e.tap = it.tap;
 e.mark = it.mark || 0;
 e.noShadow = it.flatShadow === false;
-e.go(it.pose, it);
+const far = fresh && it.from && it.c && !it.dur && !it.still;
+if (e.go(it.pose, far ? Object.assign({}, it, { dur: 430 }) : it) && far) e.look = 1;
 }
 for (const [k, e] of T.ents) if (!seen.has(k)) {
 T.ents.delete(k);
@@ -4623,6 +4639,7 @@ if (p && ok && !T.quiet) { lift = 9 * L.U; hot = 1; }
 if (T.sel.has(e.c) || (T.aim && T.aim.card === e.c)) lift = 30 * L.U;
 if (T.hover === e.c) { lift = Math.max(lift, 34 * L.U); big = 1.24; }
 }
+if (e.look && e.t >= 1) { e.look -= dt / 1.3; if (e.look <= 0) e.look = 0; else hot = Math.min(1, e.look * 2.2); }
 if (e.mark || (T.aim && e.tap && T.aim.spots.includes(e.tap)) || (T.glow && e.tap && T.glow.includes(e.tap))) hot = 1;
 c.dim += (dim - c.dim) * k; c.hot += (hot - c.hot) * k; c.lift += (lift - c.lift) * (1 - Math.exp(-dt * 24)); c.big += (big - c.big) * (1 - Math.exp(-dt * 24));
 c.bump = Math.max(0, (c.bump || 0) - dt * 3.2);
@@ -4996,7 +5013,7 @@ const Art = HZ.Art, I = Art.ICON;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
-const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3 }, load('hz-prefs', {}));
+const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1 }, load('hz-prefs', {}));
 if (!Prefs.name) Prefs.name = HZ.cleanName(load('durak-name', '') || '');
 if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * 12);
 if (!HZ.games[Prefs.game]) Prefs.game = 'durak';
@@ -5778,7 +5795,7 @@ const g = m.g;
 P.state(g, m.left);
 if (m.r) P.repaint();
 if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && !$('over').hidden) results(true); } else if (!$('over').hidden) $('over').hidden = true;
-if (UI.open === 'menue' && menu.run !== !g.over) menu();
+if (UI.open === 'menue' && (menu.run !== !g.over || menu.speed !== App.room.speed)) menu();
 }
 function fx(m) {
 const later = (f) => setTimeout(f, 80);
@@ -5874,6 +5891,7 @@ const p = App.plan;
 App.plan = null;
 if (!p) return;
 Net.send({ t: 'game', g: p.g });
+Net.send({ t: 'speed', s: Prefs.speed });
 if (!p.solo) return;
 const n = Math.max(1, Math.min(HZ.games[p.g].max - 1, Math.max(HZ.games[p.g].min - 1, Prefs.bots)));
 for (let k = 0; k < n; k++) Net.send({ t: 'bot' });
@@ -5895,7 +5913,7 @@ $('prev').hidden = $('next').hidden = !host;
 if (!p.querySelector('.crowd')) { p.innerHTML = '<div class="pills"></div><div class="crowd"></div><div class="foot"></div>'; guests.clear(); }
 const [pills, crowd, foot] = p.children;
 const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
-set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${TEMPO[r.tempo]}</button>`);
+set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
 const seen = new Set();
 for (const m of r.members) {
 seen.add(m.id);
@@ -5918,6 +5936,8 @@ set(foot, host ? (less > 0 ? `<div class="wait">Noch ${less === 1 ? 'einer fehlt
 + (n > g.max ? `<div class="wait">${g.max} spielen, ${n - g.max} schauen zu und sind danach dran.</div>` : '') : `<div class="wait">${esc(boss ? boss.name : 'Der Gastgeber')} gibt gleich die Karten.</div>`);
 }
 does.opt = (key) => Net.send({ t: 'opt', g: App.room.gid, key, on: !App.room.opts[App.room.gid][key] });
+const SPEED = ['Computer gemütlich', 'Computer normal', 'Computer flott'];
+does.speed = () => { const s = [1, 2, 0][App.room.speed]; Prefs.speed = s; HZ.savePrefs(); Net.send({ t: 'speed', s }); toast(['Die Computer lassen sich jetzt viel Zeit.', 'Die Computer spielen in normalem Tempo.', 'Die Computer spielen jetzt flott.'][s]); };
 does.tempo = () => { const o = [30, 15, 0, 60], s = o[(o.indexOf(App.room.tempo) + 1) % 4]; Net.send({ t: 'tempo', s }); };
 does.bot = () => { A.go('clink'); Net.send({ t: 'bot' }); };
 does.guest = (id) => { if (App.isMe(id)) does.who(); else P.talk(id); };
@@ -5938,8 +5958,9 @@ const row = (act, icon, label, hint, x) => `<button class="row" data-do="${act}"
 function menu() {
 const r = App.room, v = App.scr === 'table' ? P.v : null, run = !!v && !v.over, host = App.amHost();
 menu.run = run;
+menu.speed = r.speed;
 sheet(run ? 'Pause' : 'Raum', row('rules', 'book', 'Regeln') + (r.code ? row('share', 'share', 'Freunde einladen', `Raum ${r.code}`) + row('qr', 'qr', 'QR-Code zeigen') : row('share', 'share', 'Freunde dazuholen', 'Öffnet einen Raum mit Code'))
-+ row('score', 'score', 'Strichliste') + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
++ (host && r.members.some(m => m.bot) ? row('speed', 'bot', SPEED[r.speed], 'Antippen ändert, wie schnell sie legen') : '') + row('score', 'score', 'Strichliste') + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
 + (run && host ? (v.g === 'poker' || v.g === 'blackjack' ? row('stop', 'close', 'Jetzt abrechnen', 'Wer die meisten Chips hat, gewinnt') : row('stop', 'close', 'Partie abbrechen', 'Ohne Wertung zurück in den Raum')) : '')
 + row('leave', 'door', Net.mode === 'solo' ? 'Zur Startseite' : 'Raum verlassen', run && Net.mode !== 'solo' ? 'Für dich spielt der Computer weiter' : ''), { id: 'menue' });
 }

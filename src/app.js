@@ -44,7 +44,7 @@ function game(m) {
   P.state(g, m.left);
   if (m.r) P.repaint();
   if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && !$('over').hidden) results(true); } else if (!$('over').hidden) $('over').hidden = true;
-  if (UI.open === 'menue' && menu.run !== !g.over) menu();
+  if (UI.open === 'menue' && (menu.run !== !g.over || menu.speed !== App.room.speed)) menu();
 }
 function fx(m) {
   const later = (f) => setTimeout(f, 80);
@@ -145,6 +145,7 @@ function begin() {
   App.plan = null;
   if (!p) return;
   Net.send({ t: 'game', g: p.g });
+  Net.send({ t: 'speed', s: Prefs.speed });
   if (!p.solo) return;
   const n = Math.max(1, Math.min(HZ.games[p.g].max - 1, Math.max(HZ.games[p.g].min - 1, Prefs.bots)));
   for (let k = 0; k < n; k++) Net.send({ t: 'bot' });
@@ -168,7 +169,7 @@ function lobby() {
   if (!p.querySelector('.crowd')) { p.innerHTML = '<div class="pills"></div><div class="crowd"></div><div class="foot"></div>'; guests.clear(); }
   const [pills, crowd, foot] = p.children;
   const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
-  set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${TEMPO[r.tempo]}</button>`);
+  set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
   const seen = new Set();
   for (const m of r.members) {
     seen.add(m.id);
@@ -191,6 +192,8 @@ function lobby() {
     + (n > g.max ? `<div class="wait">${g.max} spielen, ${n - g.max} schauen zu und sind danach dran.</div>` : '') : `<div class="wait">${esc(boss ? boss.name : 'Der Gastgeber')} gibt gleich die Karten.</div>`);
 }
 does.opt = (key) => Net.send({ t: 'opt', g: App.room.gid, key, on: !App.room.opts[App.room.gid][key] });
+const SPEED = ['Computer gemütlich', 'Computer normal', 'Computer flott'];
+does.speed = () => { const s = [1, 2, 0][App.room.speed]; Prefs.speed = s; HZ.savePrefs(); Net.send({ t: 'speed', s }); toast(['Die Computer lassen sich jetzt viel Zeit.', 'Die Computer spielen in normalem Tempo.', 'Die Computer spielen jetzt flott.'][s]); };
 does.tempo = () => { const o = [30, 15, 0, 60], s = o[(o.indexOf(App.room.tempo) + 1) % 4]; Net.send({ t: 'tempo', s }); };
 does.bot = () => { A.go('clink'); Net.send({ t: 'bot' }); };
 does.guest = (id) => { if (App.isMe(id)) does.who(); else P.talk(id); };
@@ -213,8 +216,9 @@ const row = (act, icon, label, hint, x) => `<button class="row" data-do="${act}"
 function menu() {
   const r = App.room, v = App.scr === 'table' ? P.v : null, run = !!v && !v.over, host = App.amHost();
   menu.run = run;
+  menu.speed = r.speed;
   sheet(run ? 'Pause' : 'Raum', row('rules', 'book', 'Regeln') + (r.code ? row('share', 'share', 'Freunde einladen', `Raum ${r.code}`) + row('qr', 'qr', 'QR-Code zeigen') : row('share', 'share', 'Freunde dazuholen', 'Öffnet einen Raum mit Code'))
-    + row('score', 'score', 'Strichliste') + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
+    + (host && r.members.some(m => m.bot) ? row('speed', 'bot', SPEED[r.speed], 'Antippen ändert, wie schnell sie legen') : '') + row('score', 'score', 'Strichliste') + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
     + (run && host ? (v.g === 'poker' || v.g === 'blackjack' ? row('stop', 'close', 'Jetzt abrechnen', 'Wer die meisten Chips hat, gewinnt') : row('stop', 'close', 'Partie abbrechen', 'Ohne Wertung zurück in den Raum')) : '')
     + row('leave', 'door', Net.mode === 'solo' ? 'Zur Startseite' : 'Raum verlassen', run && Net.mode !== 'solo' ? 'Für dich spielt der Computer weiter' : ''), { id: 'menue' });
 }

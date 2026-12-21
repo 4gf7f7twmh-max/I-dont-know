@@ -51,7 +51,7 @@ class Blackjack extends HZ.Game {
       p.bet = p.last = n;
       p.chips -= n;
       this.ev('bet', { p: this.ids[i], n });
-      if (this.live().every(k => this.p[k].bet)) this.wait = 450;
+      if (this.live().every(k => this.p[k].bet)) this.wait = 700;
       return;
     }
     if (p.done) throw new Error('Du bist fertig, warte auf die anderen.');
@@ -89,7 +89,7 @@ class Blackjack extends HZ.Game {
   }
 
   check() {
-    if (this.live().every(k => this.p[k].done)) { this.phase = 'bank'; this.wait = 900; }
+    if (this.live().every(k => this.p[k].done)) { this.phase = 'bank'; this.wait = 1200; }
   }
 
   step() {
@@ -107,9 +107,9 @@ class Blackjack extends HZ.Game {
       return;
     }
     if (this.phase === 'bank') {
-      if (this.hidden) { this.hidden = false; this.ev('flip', {}); this.wait = 900; return; }
+      if (this.hidden) { this.hidden = false; this.ev('flip', {}); this.wait = 1300; return; }
       const need = this.live().some(i => this.p[i].hands.some(h => total(h.cards).s <= 21 && !(natural(h.cards) && this.p[i].hands.length === 1)));
-      if (need && total(this.bank).s < 17) { this.bank.push(this.take()); this.ev('bankhit', {}); this.wait = 850; return; }
+      if (need && total(this.bank).s < 17) { this.bank.push(this.take()); this.ev('bankhit', {}); this.wait = 1300; return; }
       this.pay();
       return;
     }
@@ -141,7 +141,7 @@ class Blackjack extends HZ.Game {
     }
     this.phase = 'pay';
     this.ev('pay', { r: this.live().map(i => ({ p: this.ids[i], n: this.p[i].win })) });
-    this.wait = 3600;
+    this.wait = 4200;
   }
 
   stop() {
@@ -211,7 +211,7 @@ function bot(v) {
 }
 
 HZ.register({
-  id: 'blackjack', name: 'Blackjack', min: 1, max: 20, Engine: Blackjack, legal, predict, bot, total, natural,
+  id: 'blackjack', name: 'Blackjack', min: 1, max: 20, Engine: Blackjack, legal, predict, bot, total, natural, together: true,
   short: 'Alle gleichzeitig gegen die Bank. Keiner wartet auf keinen.',
   options: [{ key: 'long', name: 'Lange Partie', hint: '15 statt 8 Runden', def: false }],
   rules: [

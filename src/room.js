@@ -8,6 +8,8 @@
 const MAX = 20;
 const GRACE = 6000;          // so lange warten wir auf jemanden ohne Verbindung
 const TEMPI = [0, 60, 30, 15];
+// Wie lange Computergegner überlegen: Grundzeit, Zufall obendrauf, Mindestabstand zwischen zwei Zügen am Tisch, Dauer der Pausen
+const BOT = [[2500, 1500, 2000, 1.35], [1600, 1100, 1450, 1], [750, 600, 650, 0.65]];
 const AVATARS = 12;
 const NAMES = ['Kalle', 'Uschi', 'Atze', 'Moni', 'Horst', 'Renate', 'Manni', 'Trude', 'Ede', 'Gisela', 'Günni', 'Doris',
   'Keule', 'Biggi', 'Paule', 'Hilde', 'Rudi', 'Elli', 'Fiete', 'Mandy'];
@@ -29,6 +31,9 @@ class Room {
     this.gid = 'durak';
     this.opts = {};
     this.tempo = 30;
+    this.speed = 1;          // Computergegner: 0 gemütlich, 1 normal, 2 flott
+    this.lastAt = 0;         // wann zuletzt etwas am Tisch passiert ist, und durch wen
+    this.lastBy = -1;
     this.game = null;
     this.no = 0;             // laufende Nummer der Partie
     this.log = [];           // [{ g, win, lose }]
@@ -196,19 +201,21 @@ class Room {
     const g = this.game, now = this.env.now();
     if (!g || g.over) { this.due = { wait: 0, seat: {} }; return; }
     if (g.wait) {
-      if (!this.due.wait) this.due.wait = now + g.wait * this.pace();
+      if (!this.due.wait) this.due.wait = now + g.wait * BOT[this.speed][3] * this.pace();
       this.due.seat = {};
       return;
     }
     this.due.wait = 0;
-    const old = this.due.seat, seat = {}, pace = this.pace();
+    const old = this.due.seat, seat = {}, pace = this.pace(), B = BOT[this.speed], bots = g.ids.filter(id => this.isAuto(this.member(id))).length;
+    // Zwischen zwei Zügen bleibt Zeit zum Hinschauen. Spielen alle gleichzeitig, darf es dichter werden.
+    const gap = (HZ.games[g.constructor.id].together ? Math.min(B[2] * 0.4, 4000 / Math.max(1, bots)) : B[2]) * pace;
     for (const a of g.actors()) {
       const m = this.member(g.ids[a.i]), was = old[a.i];
       const kind = this.isAuto(m) ? 'bot' : !m.on ? 'off' : 'human';
       const mark = kind + (a.must ? 'm' : a.quick ? 'q' : 'i');
-      if (was && was.mark === mark && !(was.at === Infinity && was.k !== g.k)) { seat[a.i] = was; continue; }
+      if (was && was.mark === mark && !(was.at === Infinity && was.k !== g.k)) { if (kind === 'bot') was.at = Math.max(was.at, this.lastAt + gap); seat[a.i] = was; continue; }
       let ms = Infinity, limit = 0;
-      if (kind === 'bot') ms = (a.must ? 420 + HZ.random() * 560 : a.quick ? 300 + HZ.random() * 520 : 900 + HZ.random() * 1300) * pace;
+      if (kind === 'bot') ms = Math.max((B[0] + HZ.random() * B[1]) * (a.must ? 1 : a.quick ? 0.85 : 1.3) * (this.lastBy === a.i ? 0.75 : 1) * pace, this.lastAt + gap - now);
       else if (kind === 'off') ms = a.idle ? Infinity : Math.max(400, m.off + GRACE - now);
       else if (this.tempo && a.must) ms = limit = this.tempo * 1000;
       else if (this.tempo && a.quick) ms = limit = Math.min(10000, Math.max(5000, this.tempo * 333));
@@ -232,7 +239,7 @@ class Room {
     if (this.closed || !g || g.over) return;
     let changed = false;
     if (g.wait) {
-      if (this.due.wait && this.due.wait <= now) { this.due.wait = 0; g.advance(); changed = true; }
+      if (this.due.wait && this.due.wait <= now) { this.due.wait = 0; g.advance(); this.lastAt = this.env.now(); this.lastBy = -1; changed = true; }
     } else {
       for (const a of g.actors()) {
         const d = this.due.seat[a.i];
@@ -263,7 +270,7 @@ class Room {
       for (const t of L.btn) tries.push({ type: t });
     }
     for (const t of tries) {
-      try { g.act(id, t); return true; } catch (e) { /* nächster Versuch */ }
+      try { g.act(id, t); this.lastAt = this.env.now(); this.lastBy = a.i; return true; } catch (e) { /* nächster Versuch */ }
     }
     // Nichts zu tun, bis sich am Tisch etwas ändert
     this.due.seat[a.i] = Object.assign({}, d, { at: a.must ? this.env.now() + 1500 : Infinity, k: g.k });
@@ -273,7 +280,7 @@ class Room {
   // ---------- Nachrichten ----------
   info() {
     return {
-      code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, no: this.no, log: this.log.slice(-12),
+      code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, speed: this.speed, no: this.no, log: this.log.slice(-12),
       members: this.members.map(m => ({ id: m.id, name: m.name, av: m.av, bot: m.bot, on: !!m.on, auto: !m.bot && !!m.auto, gone: !!m.gone, w: m.w, l: m.l })),
     };
   }
@@ -330,6 +337,8 @@ class Room {
         const i = this.game.idx(id);
         this.game.act(id, msg.a && typeof msg.a === 'object' ? msg.a : {});
         delete this.due.seat[i];
+        this.lastAt = this.env.now();
+        this.lastBy = i;
         this.settle();
         break;
       }
@@ -371,6 +380,12 @@ class Room {
         if (!TEMPI.includes(msg.s)) return;
         this.tempo = msg.s;
         this.due.seat = {};
+        this.v++;
+        break;
+      case 'speed':
+        this.needHost(id);
+        if (!BOT[msg.s]) return;
+        this.speed = msg.s;
         this.v++;
         break;
       case 'bot':
@@ -430,12 +445,13 @@ class Room {
 
   // ---------- Speichern und Übergeben ----------
   toJSON() {
-    const { code, host, gid, opts, tempo, game, no, log, last, blocked, q, v } = this;
-    return { code, host, gid, opts, tempo, game, no, log, last, blocked, q, v, g: game ? game.constructor.id : null,
+    const { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v } = this;
+    return { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, g: game ? game.constructor.id : null,
       members: this.members.map(m => { const c = Object.assign({}, m); delete c.said; return c; }) };
   }
   static restore(d, out, env) {
     const r = new Room(d.code, out, env);
+    if (d.speed !== undefined) r.speed = d.speed;
     for (const k of ['host', 'gid', 'tempo', 'no', 'log', 'last', 'blocked', 'q', 'v', 'members']) r[k] = HZ.clone(d[k] === undefined ? null : d[k]);
     for (const g in d.opts) if (r.opts[g]) Object.assign(r.opts[g], d.opts[g]);
     r.game = d.game ? HZ.restoreGame(d.g, HZ.clone(d.game)) : null;

@@ -93,7 +93,7 @@ class Praesident extends HZ.Game {
       p.out = this.order.length;
       this.ev('out', { p: this.ids[i], place: p.out });
     }
-    if (this.p.filter(x => !x.out).length <= 1) { this.wait = 900; this.next2 = 'end'; return; }
+    if (this.p.filter(x => !x.out).length <= 1) { this.wait = 1500; this.next2 = 'end'; return; }
     this.forward();
   }
 
@@ -103,7 +103,7 @@ class Praesident extends HZ.Game {
     let j = this.turn;
     for (;;) {
       j = this.next(j, k => k === t.by || (!this.p[k].out && !this.passed.includes(k)));
-      if (j === t.by || j < 0) { this.wait = 850; this.next2 = 'clear'; return; }
+      if (j === t.by || j < 0) { this.wait = 1800; this.next2 = 'clear'; return; }
       if (this.canBeat(j)) { this.turn = j; return; }
       this.passed.push(j);
       this.ev('pass', { p: this.ids[j], auto: true });

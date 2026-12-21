@@ -100,14 +100,14 @@ class Poker extends HZ.Game {
 
   nextTurn() {
     const live = this.contenders();
-    if (live.length === 1) { this.wait = 700; this.todo = 'fold'; return; }
+    if (live.length === 1) { this.wait = 1300; this.todo = 'fold'; return; }
     const need = (k) => { const p = this.p[k]; return this.inHand(k) && p.chips > 0 && (!p.acted || p.bet < this.cur); };
     const j = this.next(this.turn, need);
     const canAct = live.filter(k => this.p[k].chips > 0);
     // Kann nur noch einer setzen und er schuldet nichts, wird durchgedeckt.
     if (j < 0 || (canAct.length === 1 && this.p[canAct[0]].bet >= this.cur)) {
       this.runout = canAct.length <= 1;
-      this.wait = this.runout ? (this.street === 0 && !this.board.length ? 1500 : 1300) : 650;
+      this.wait = this.runout ? (this.street === 0 && !this.board.length ? 2000 : 1900) : 1300;
       this.todo = 'street';
       return;
     }
@@ -157,7 +157,7 @@ class Poker extends HZ.Game {
     const n = this.street === 1 ? 3 : 1;
     for (let k = 0; k < n; k++) this.board.push(this.deck.pop());
     this.ev('board', { street: this.street, n });
-    if (this.runout) { this.wait = this.street === 3 ? 1600 : 1300; this.todo = 'street'; return; }
+    if (this.runout) { this.wait = this.street === 3 ? 2100 : 1800; this.todo = 'street'; return; }
     this.turn = this.dealer;
     this.nextTurn();
   }
@@ -194,7 +194,7 @@ class Poker extends HZ.Game {
     this.show = { fold: byFold, winners, names: Object.fromEntries(Object.entries(evals).map(([i, e]) => [this.ids[i], handName(e)])) };
     for (const p of this.p) { p.bet = 0; }
     this.ev('win', { w: winners.map(w => ({ p: w.id, n: w.n, name: w.name })), fold: byFold });
-    this.wait = byFold ? 1900 : 5200;
+    this.wait = byFold ? 2600 : 6500;
     this.todo = 'next';
   }
 

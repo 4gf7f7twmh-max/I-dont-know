@@ -146,11 +146,12 @@ function sync(items, exit, first) {
   const seen = new Set();
   let news = 0;
   for (const it of items) {
-    let e = T.ents.get(it.k);
+    let e = T.ents.get(it.k), fresh = false;
     if (!e && it.was) { e = T.ents.get(it.was); if (e) { T.ents.delete(it.was); e.k = it.k; T.ents.set(it.k, e); if (T.drag && T.drag.e === e) T.drag = null; } }
     if (!e) {
       e = new Ent(it.k, it.c, Object.assign({}, it.from && !(first && it.still) ? it.from : it.pose));
       T.ents.set(it.k, e);
+      fresh = !first;
       news++;
     }
     seen.add(it.k);
@@ -160,7 +161,9 @@ function sync(items, exit, first) {
     e.tap = it.tap;
     e.mark = it.mark || 0;
     e.noShadow = it.flatShadow === false;
-    e.go(it.pose, it);
+    // Karten der anderen fliegen etwas langsamer und leuchten kurz nach, damit man sieht, was gelegt wurde
+    const far = fresh && it.from && it.c && !it.dur && !it.still;
+    if (e.go(it.pose, far ? Object.assign({}, it, { dur: 430 }) : it) && far) e.look = 1;
   }
   for (const [k, e] of T.ents) if (!seen.has(k)) {
     T.ents.delete(k);
@@ -439,6 +442,7 @@ T.update = function (dt) {
       if (T.sel.has(e.c) || (T.aim && T.aim.card === e.c)) lift = 30 * L.U;
       if (T.hover === e.c) { lift = Math.max(lift, 34 * L.U); big = 1.24; }
     }
+    if (e.look && e.t >= 1) { e.look -= dt / 1.3; if (e.look <= 0) e.look = 0; else hot = Math.min(1, e.look * 2.2); }
     if (e.mark || (T.aim && e.tap && T.aim.spots.includes(e.tap)) || (T.glow && e.tap && T.glow.includes(e.tap))) hot = 1;
     c.dim += (dim - c.dim) * k; c.hot += (hot - c.hot) * k; c.lift += (lift - c.lift) * (1 - Math.exp(-dt * 24)); c.big += (big - c.big) * (1 - Math.exp(-dt * 24));
     c.bump = Math.max(0, (c.bump || 0) - dt * 3.2);

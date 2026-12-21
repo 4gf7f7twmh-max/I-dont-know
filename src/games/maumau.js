@@ -40,7 +40,7 @@ class MauMau extends HZ.Game {
   // Zugbeginn: Wer nichts Passendes hat, zieht von allein.
   begin() {
     this.drawn = null;
-    if (!this.can(this.turn).length) this.wait = this.pend ? 950 : 700;
+    if (!this.can(this.turn).length) this.wait = this.pend ? 1800 : 1400;
   }
 
   draw(i, n) {

@@ -51,7 +51,7 @@ class Luegen extends HZ.Game {
       const lie = last.cards.some(c => rank(c) !== this.claim);
       this.reveal = { cards: last.cards, by: last.by, caller: this.ids[i], lie, claim: this.claim };
       this.ev('call', { p: this.ids[i], to: last.by, lie, cards: last.cards });
-      this.wait = 3000;
+      this.wait = 4200;
       return;
     }
     if (a.type !== 'lay') throw new Error('Unbekannter Zug.');

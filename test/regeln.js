@@ -52,7 +52,7 @@ real.forEach((r, i) => assert(Math.abs(pct[i] - r) < Math.max(0.12, r * 0.05), `
   assert.equal(g.sbAt, g.dealer); assert.equal(g.turn, g.dealer);
   g.act(g.ids[g.turn], { type: 'call' });
   assert.notEqual(g.turn, g.dealer); assert(!g.wait, 'Big Blind darf noch erhöhen');
-  g.act(g.ids[g.turn], { type: 'call' }); assert.equal(g.wait, 650); g.advance();
+  g.act(g.ids[g.turn], { type: 'call' }); assert.equal(g.wait, 1300); g.advance();
   assert.equal(g.board.length, 3); assert.notEqual(g.turn, g.dealer);
 }
 // Schwimmen

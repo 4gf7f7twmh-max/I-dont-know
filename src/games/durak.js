@@ -139,9 +139,9 @@ class Durak extends HZ.Game {
 
   settle() {
     if (!this.table.length) return;
-    if (this.taking) { if (!this.waiting().length) this.wait = 650; return; }
+    if (this.taking) { if (!this.waiting().length) this.wait = 1500; return; }
     if (open(this.table)) return;
-    if (!this.p[this.def].hand.length || !this.waiting().length) this.wait = 750;
+    if (!this.p[this.def].hand.length || !this.waiting().length) this.wait = 1700;
   }
 
   step() {

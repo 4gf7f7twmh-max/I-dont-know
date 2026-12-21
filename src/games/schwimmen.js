@@ -87,7 +87,7 @@ class Schwimmen extends HZ.Game {
     if (gone.length === live.length) lose = [];
     this.show = { hit: hit === null ? null : this.ids[hit], fire: hit !== null && vals[hit] === 33, lose: lose.map(i => this.ids[i]) };
     this.ev('show', { hit: this.show.hit, v: hit === null ? null : vals[hit], lose: this.show.lose, fire: this.show.fire });
-    this.wait = 5200;
+    this.wait = 6500;
   }
 
   step() {
