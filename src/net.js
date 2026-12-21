@@ -280,10 +280,12 @@ function localRoom(data, code) {
   return h;
 }
 // Der Raum liegt auch im Speicher des Browsers, damit ein Neuladen nichts kaputt macht.
-function keepRoom(h) {
+function keepNow(h) {
   clearTimeout(h.keep);
-  h.keep = setTimeout(() => { if (H === h && !h.room.closed) save(roomKey(h.code), { at: now(), ep: h.ep, rid: h.rid, d: slim(h.room) }); }, 120);
+  h.keep = 0;
+  if (H === h && !h.room.closed) save(roomKey(h.code), { at: now(), ep: h.ep, rid: h.rid, d: slim(h.room) });
 }
+function keepRoom(h) { if (!h.keep) h.keep = setTimeout(() => keepNow(h), 120); }
 function slim(room) {
   const d = room.toJSON();
   if (d.game) { d.game = Object.assign({}, d.game, { events: [] }); }
@@ -595,8 +597,8 @@ function transmit(msg) {
 function serverSend(msg) { if (S && S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(msg)); }
 function serverConnect(first) {
   const s = S = { first, delay: 400, q: 0 };
-  let token = load('hz-token');
-  if (!token) save('hz-token', token = rndText(24));
+  let token = second ? null : load('hz-token');
+  if (!token) { token = rndText(24); if (!second) save('hz-token', token); }
   mode = 'server';
   const open = () => {
     if (S !== s) return;
@@ -739,5 +741,10 @@ const Net = HZ.Net = {
   },
   load, save,
 };
-if (root.document) document.addEventListener('visibilitychange', () => { if (!document.hidden) Net.wake(); });
+// Beim Verlassen der Seite sofort sichern, danach ist es zu spät
+const secure = () => { if (H && mode === 'host') keepNow(H); };
+if (root.document) {
+  document.addEventListener('visibilitychange', () => { if (document.hidden) secure(); else Net.wake(); });
+  root.addEventListener('pagehide', secure);
+}
 })(globalThis.HZ);

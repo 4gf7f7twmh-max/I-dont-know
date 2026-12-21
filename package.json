@@ -1,10 +1,12 @@
 {
-  "name": "durak",
-  "version": "1.0.0",
-  "description": "Durak-Kartenspiel im Browser, Mehrspieler übers Handy",
+  "name": "hinterzimmer",
+  "version": "2.0.0",
+  "description": "Sieben Kartenspiele im Browser, jeder am eigenen Handy",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node build.js",
+    "test": "node test/regeln.js && node test/raum.js && node test/sim.js 20 all 1 && node test/server.js"
   },
   "repository": {
     "type": "git",

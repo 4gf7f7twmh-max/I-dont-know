@@ -442,6 +442,8 @@ class Room {
     const now = r.env.now();
     for (const m of r.members) if (!m.bot) { m.on = false; m.off = now; }
     r.v++;
+    // Großer Sprung, damit die Gäste diesen Stand annehmen, auch wenn sie schon weiter waren
+    r.q = (r.q || 0) + 1000;
     return r;
   }
 }

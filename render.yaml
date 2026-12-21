@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: durak
+    name: hinterzimmer
     runtime: node
     plan: free
     buildCommand: npm install
