@@ -12,7 +12,7 @@ export const hinten = (F) => { F.camFn = null; F.dir = PI; F.snap = true; };
 
 export const K1 = {
   id: 1, titel: 'Kellerkinder', datum: 'Januar 1998', look: 'billig', music: 'keller', at: [-20.6, 0, PI / 2], build: buildK1,
-  fall: { h0: 170, h1: 152, f0: 44, f1: 40, t0: 5.9, t1: 5.5, len: 1500, first: 560, seed: 1, dens: 0.8, kinds: ['gondel', 'mast', 'schuessel', 'tauben', 'balkon'], lade: 'Der Vorstand wird entlassen', roof: 1,
+  fall: { h0: 170, h1: 152, f0: 44, f1: 40, t0: 5.9, t1: 4.0, len: 1500, first: 560, seed: 1, dens: 0.8, kinds: ['gondel', 'mast', 'schuessel', 'tauben', 'balkon'], lade: 'Der Vorstand wird entlassen', roof: 1,
     async run(S, F, g, run) {
       const fem = run.fem, n = fem ? 'Rica' : 'Rico'; F.steer = false; F.mood = 'scream'; g.audio.play('scheibe', null, 1); g.audio.play('aua', null, 1); await S.card('31. DEZEMBER 1999, 23:59 UHR UND 50 SEKUNDEN', '44. STOCK', 'Ein Fenster geht auf. Es war eins, das nicht aufgeht.', 3.2); frontal(F, 1); S.fade(false, 0.5);
       await S.wait(0.7); await S.vo(`Das da bin ich. ${n} Raffke, ${fem ? 'Vorstandsvorsitzende' : 'Vorstandsvorsitzender'}. Seit ungefähr einer Sekunde im Außendienst.`); await S.vo('Bis zum Bürgersteig sind es 170 Meter. 5,9 Sekunden. So lange braucht ein Zahnarzt, um 50.000 Mark zu überweisen. Ich hab die Zeit gestoppt.'); frontal(F, -1, { fov: 44 }); F.mood = 'smug'; F.a.an.setFace('smug');

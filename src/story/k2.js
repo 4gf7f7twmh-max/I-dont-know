@@ -11,7 +11,7 @@ const beifall = (S, Z, k = 1) => { S.g.audio.play('applaus', null, k); for (cons
 
 export const K2 = {
   id: 2, titel: 'Kaufen, Mutti!', datum: 'Oktober 1998', look: 'business', music: 'wurst', at: [-17.9, 4.8, PI / 2], build: buildK2,
-  fall: { h0: 154, h1: 127, f0: 40, f1: 33, t0: 5.5, t1: 4.7, len: 1250, first: 240, seed: 2, dens: 1, kinds: ['gondel', 'neon', 'mast', 'schuessel', 'balkon', 'tauben'], lade: 'Das Fernsehprogramm wird getestet',
+  fall: { h0: 154, h1: 127, f0: 40, f1: 33, t0: 4.0, t1: 2.9, len: 1250, first: 240, seed: 2, dens: 1, kinds: ['gondel', 'neon', 'mast', 'schuessel', 'balkon', 'tauben'], lade: 'Das Fernsehprogramm wird getestet',
     async run(S, F, g, run) {
       S.fade(false, 0.4); frontal(F, 1); await S.vo('40. Stock. Ich falle jetzt seit 1,9 Sekunden. Bis hierhin läuft es besser als der Neue Markt.'); hinten(F); await S.vo('Verdächtige Nummer eins: Nadja Luft, meine PR-Beraterin. Die Frau verkauft dir einen Autounfall als Begegnung mit neuen Leuten.'); await S.vo('Sie stand zwei Meter hinter mir, als das Fenster aufging. Mit einem Sektglas in der Hand. Voll. Nadja lässt nie ein volles Glas stehen. Da stimmt was nicht.'); await S.vo('Kennengelernt hab ich sie beim Fernsehen. An dem Abend ist ein Professor gestorben. Die Einschaltquote war sensationell.'); void run;
     },

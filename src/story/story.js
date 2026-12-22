@@ -2,6 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { Actor } from '../game/actor.js';
 import { Enemy } from '../game/enemies.js';
+import { Beast, BEAST } from '../game/beast.js';
 import { CAST, praktikant, extra, raffke, KUNDEN_LOOK } from '../gfx/cast.js';
 import { soften } from './barks.js';
 import { el, clamp, damp, angleDamp, wrapPi, pick } from '../core/util.js';
@@ -31,7 +32,7 @@ export class Story {
   }
   abort(why = ABORT) { const L = this.W.splice(0); this.token++; this.clearUi(); for (const w of L) w.rej(why); this.g.audio.hush(); }
   clearUi() { this.eSub.textContent = ''; this.eCh.textContent = ''; this.eCard.className = 'card'; this.eCard.textContent = ''; this.eSkip.style.display = 'none'; this.cutOn = false; this.fast = false; this.g.hud.cine(false); this.g.locked = false; }
-  begin() { this.A = {}; this.W.length = 0; this.onSkip = null; this.skipLine = false; this.partner = null; this.g.lastFoe = null; this.g.onKillHook = null; this.g.noLoot = false; this.clearUi(); }
+  begin() { this.g.engine.fx.trip = 0; this.A = {}; this.W.length = 0; this.onSkip = null; this.skipLine = false; this.partner = null; this.g.lastFoe = null; this.g.onKillHook = null; this.g.noLoot = false; this.clearUi(); }
   wait(t) { if (this.auto) t = Math.min(t, 0.1); let q = 0; return this.hold((dt) => (q += dt) >= t || (this.fast && this.cutOn)); }
   real(t) { if (this.auto) t = Math.min(t, 0.1); let q = 0; return this.hold((dt, raw) => (q += raw) >= t || (this.fast && this.cutOn)); }
   until(f, max = 1e9) { let q = 0; return this.hold((dt) => { q += dt; return f() ? 1 : q > max ? -1 : 0; }).then((r) => r === 1); }
@@ -40,7 +41,7 @@ export class Story {
   npc(key, x, z, yaw = 0, o = {}) {
     const id = o.id || key; let a = this.A[id]; if (a && !a.gone && !a.dead) { a.guide = null; a.moving = false; a.wish.set(0, 0, 0); return a.place(x, z, yaw, o.y); } const w = WHO[key] || (key.startsWith('prakt') ? WHO.prakt : null) || {}, cfg = o.look || this.look(key); a = new Npc(cfg, Object.assign({ name: w.name || 'Mitarbeiter', voice: w.v || { p: cfg.fem ? 1.45 : 0.95, r: 1 } }, o)); a.who = key; this.L.add(a); a.place(x, z, yaw, o.y); this.A[id] = a; if (o.idle) a.idle(o.idle); if (o.face) a.an.setFace(a.mood = o.face); return a;
   }
-  enemy(type, x, z, o = {}) { const e = new Enemy(type, o.n === undefined ? (R() * 7) | 0 : o.n, Object.assign({ aware: true, yaw: o.yaw }, o)); this.L.add(e); e.place(x, z, o.yaw || 0, o.y); if (o.hpK) e.hp = e.maxHp = e.maxHp * o.hpK; if (o.weapon) e.setWeapon(o.weapon); return e; }
+  enemy(type, x, z, o = {}) { const e = BEAST[type] ? new Beast(type, o) : new Enemy(type, o.n === undefined ? (R() * 7) | 0 : o.n, Object.assign({ aware: true, yaw: o.yaw }, o)); this.L.add(e); e.place(x, z, o.yaw || 0, o.y); if (o.hpK) e.hp = e.maxHp = e.maxHp * o.hpK; if (o.weapon) e.setWeapon(o.weapon); return e; }
   put(a) { if (a && !a.gone) this.L.remove(a); for (const k in this.A) if (this.A[k] === a) delete this.A[k]; }
   act(w) { if (!w) return null; if (typeof w !== 'string') return w; if (w === 'raffke') return this.P; return this.A[w] && !this.A[w].gone ? this.A[w] : null; }
   // Gehen, notfalls ankommen lassen
