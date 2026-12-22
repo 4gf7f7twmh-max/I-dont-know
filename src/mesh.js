@@ -135,6 +135,8 @@ function blob(seg, f) {
   s.grid(seg, seg * 2, (r, c) => { const a = 0.0001 + r * (PI - 0.0002), b = c * 2 * PI, h = 0.02, p = at(a, b), u = at(a + h, b), v = at(a, b + h), x = u.map((q, k) => q - p[k]), y = v.map((q, k) => q - p[k]); let n = norm([x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]); if (n[0] * p[0] + n[1] * p[1] + n[2] * p[2] < 0) n = n.map(q => -q); return [p, n, [c, r]]; });
   return s;
 }
+// Kopie einer Form gedreht, skaliert und verschoben anhängen
+function merge(s, o, m, k, at) { const b = s.n; for (let q = 0; q < o.n; q++) { const j = q * 8, p = R.at(m, [o.v[j], o.v[j + 1], o.v[j + 2]]), n = R.at(m, [o.v[j + 3], o.v[j + 4], o.v[j + 5]]); s.add([p[0] * k + at[0], p[1] * k + at[1], p[2] * k + at[2]], n, [o.v[j + 6], o.v[j + 7]]); } for (const i of o.i) s.i.push(b + i); }
 const arc = (n, f) => Array.from({ length: n + 1 }, (_, k) => f(k / n));
 // Fläche in Richtung der Normalen ausrichten, damit Vorder- und Rückseite stimmen
 function orient(s) {
@@ -169,6 +171,26 @@ const MAKE = {
   // Kronkorken: gewölbt, mit 21 Zacken
   cap: () => lathe([[0.001, 0.36], [0.55, 0.355], [0.78, 0.33], [0.88, 0.27], [0.93, 0.16], [1.0, 0.0], [1.0, 0.0], [0.94, 0.02], [0.86, 0.2], [0.001, 0.26]], 84, (a, y, r) => (r > 0.85 && y < 0.22 ? 1 + 0.055 * Math.cos(a * 21) * (0.24 - y) / 0.24 : 1)),
   ball: () => blob(14, () => [1, 1, 1]),
+  // Teelicht: dickes Glas, Wachs darin
+  glas: () => lathe([[0.001, 0.07], [0.33, 0.07], [0.33, 0.07], [0.35, 0.0], [0.385, 0.02], [0.40, 0.08], [0.43, 0.6], [0.45, 0.96], [0.44, 1.0], [0.415, 0.985], [0.405, 0.94]], 32),
+  wachs: () => lathe([[0.001, 0.0], [0.375, 0.0], [0.375, 0.0], [0.392, 0.93], [0.392, 1.0], [0.36, 0.95], [0.20, 0.90], [0.001, 0.89]], 28),
+  schale: () => lathe([[0.001, 0.04], [0.30, 0.04], [0.31, 0.0], [0.37, 0.0], [0.40, 0.05], [0.63, 0.17], [0.86, 0.36], [0.98, 0.52], [1.0, 0.58], [0.975, 0.60], [0.93, 0.57], [0.80, 0.38], [0.56, 0.21], [0.30, 0.12], [0.001, 0.10]], 40),
+  // Erdnüsse als ein Haufen, damit es ein einziger Zeichenbefehl bleibt
+  nuesse: () => {
+    const s = new Shape(), rnd = HZ.seeded(5), one = blob(6, (d) => { const w = 1 - 0.30 * Math.exp(-d[0] * d[0] * 11); return [1.62, w * 0.78, w * 0.78]; });
+    for (let k = 0; k < 30; k++) { const a = k * 2.4, q = Math.sqrt((k + 0.4) / 30) * 0.70, top = 0.30 + (1 - q * q) * 0.24; merge(s, one, R.mul(R.y(rnd() * 6.3), R.z((rnd() - 0.5) * 0.9)), 0.118 + rnd() * 0.022, [Math.cos(a) * q, top + (rnd() - 0.5) * 0.07 + (k < 5 ? 0.06 : 0), Math.sin(a) * q]); }
+    return s;
+  },
+  // Einzelne Nüsse daneben
+  nuss: () => blob(8, (d) => { const w = 1 - 0.30 * Math.exp(-d[0] * d[0] * 11); return [1.62, w * 0.78, w * 0.78]; }),
+  stangen: () => { const s = new Shape(), rnd = HZ.seeded(9); for (let k = 0; k < 13; k++) { const a = k * 2.4 + rnd(), q = 0.10 + 0.20 * Math.sqrt(k / 13), b = a + (rnd() - 0.5) * 1.6, o = 0.26 + rnd() * 0.16, H = 1.5 + rnd() * 0.42, p0 = [Math.cos(a + PI) * q * 0.7, 0.10, Math.sin(a + PI) * q * 0.7], p1 = [Math.cos(b) * o * 1.35, H, Math.sin(b) * o * 1.35]; tube([p0, [0, 1, 2].map(j => (p0[j] + p1[j]) / 2), p1, [0, 1, 2].map(j => p1[j] + (p1[j] - p0[j]) * 0.012)], (t) => (t > 0.98 ? 0.012 : 0.050), 7, s); } return s; },
+  // Streichholzschachtel und Zettel: Flächen mit Bild
+  kiste: () => { const s = new Shape(), w = 1, h = 0.30, d = 0.62, U = [0.2676, 0.4570, 0.334, 0.562], S = [0.2676, 0.4570, 0.590, 0.645], f = (a, b, c, e, n, t) => { const o = [a, b, c, e].map((p, k) => s.add(p, n, [t[k % 2 ? 1 : 0], t[k > 1 ? 3 : 2]])); s.quad(o[0], o[1], o[2], o[3]); };
+    f([-w, h, d], [w, h, d], [-w, h, -d], [w, h, -d], [0, 1, 0], U); f([-w, h, -d], [w, h, -d], [-w, -h, -d], [w, -h, -d], [0, 0, -1], S); f([w, h, d], [-w, h, d], [w, -h, d], [-w, -h, d], [0, 0, 1], S); f([w, h, -d], [w, h, d], [w, -h, -d], [w, -h, d], [1, 0, 0], S); f([-w, h, d], [-w, h, -d], [-w, -h, d], [-w, -h, -d], [-1, 0, 0], S); return s; },
+  zettel: () => { const s = new Shape(); s.grid(10, 2, (r, c) => { const y = 0.02 + 0.16 * Math.pow(Math.max(0, r - 0.62) / 0.38, 2) + 0.05 * Math.pow(Math.max(0, 0.25 - r) / 0.25, 2), g = r > 0.62 ? 0.36 * (r - 0.62) / 0.38 : r < 0.25 ? -0.2 * (0.25 - r) / 0.25 : 0; return [[(c - 0.5) * 1.44, y, (0.5 - r) * 2], norm([0, 1, g]), [0.4805 + c * 0.1953, 0.334 + r * 0.566]]; }); return s; },
+  stift: () => lathe([[0.001, 0.0], [0.055, 0.0], [0.055, 0.0], [0.055, 1.62]], 6),
+  spitze: () => lathe([[0.055, 1.62], [0.016, 1.80]], 6),
+  mine: () => lathe([[0.017, 1.797], [0.001, 1.85]], 6),
 };
 
 let gl, prog, skin = null, bound = null;
@@ -219,6 +241,16 @@ function paintSkin() {
   txt.forEach((ch, k) => { g.save(); g.rotate(k / txt.length * 2 * PI); g.translate(0, -88); g.fillText(ch, 0, 0); g.restore(); });
   g.globalAlpha = 0.9; g.save(); g.scale(0.92, 0.92); g.fillStyle = '#b3202b'; g.fill(new Path2D(Art.SUIT.H)); g.restore();
   g.restore();
+  // Streichholzschachtel: Deckel 194 x 117, darunter die Reibfläche
+  g.fillStyle = '#c3281f'; g.fillRect(270, 168, 204, 126); g.strokeStyle = '#f4d48a'; g.lineWidth = 3; g.strokeRect(281, 178, 182, 104);
+  g.fillStyle = '#f7ebcd'; g.font = '700 31px "Grenze Gotisch"'; g.fillText('Zündhölzer', 372, 204); g.font = '700 13px "Barlow SC"'; g.fillText('40 STÜCK, HINTERZIMMER', 372, 269);
+  g.fillStyle = '#ffc23a'; g.beginPath(); g.moveTo(372, 217); g.bezierCurveTo(392, 236, 390, 256, 372, 257); g.bezierCurveTo(354, 256, 356, 240, 366, 232); g.bezierCurveTo(368, 240, 373, 236, 372, 217); g.fill();
+  g.fillStyle = '#3d2417'; g.fillRect(270, 296, 204, 40); for (let k = 0; k < 420; k++) { g.fillStyle = k % 2 ? 'rgba(255,190,140,.16)' : 'rgba(0,0,0,.3)'; g.fillRect(270 + (k * 37) % 202, 297 + (k * 17) % 37, 2, 2); }
+  // Zechzettel 200 x 290
+  g.fillStyle = '#f3e7c8'; g.fillRect(490, 168, 206, 296); g.fillStyle = 'rgba(120,80,30,.10)'; for (let k = 0; k < 9; k++) g.fillRect(490, 214 + k * 26, 206, 1.5);
+  g.save(); g.fillStyle = '#23305e'; g.font = '700 33px "Grenze Gotisch"'; g.fillText('Zeche', 592, 194); g.textAlign = 'left'; g.font = '600 19px "Barlow SC"';
+  [['Radler', 4], ['Brause', 7], ['Brezeln', 3], ['Durst', 12]].forEach(([n, z], k) => { const y = 228 + k * 40; g.fillText(n, 504, y); g.strokeStyle = '#23305e'; g.lineWidth = 2.2; for (let q = 0; q < z; q++) { const x = 578 + Math.floor(q / 5) * 40 + (q % 5) * 6; g.beginPath(); if (q % 5 === 4) { g.moveTo(x - 29, y + 7); g.lineTo(x - 3, y - 8); } else { g.moveTo(x + 1, y - 9); g.lineTo(x - 1, y + 8); } g.stroke(); } });
+  g.fillText('macht: morgen', 540, 398); g.strokeStyle = 'rgba(120,70,20,.35)'; g.lineWidth = 5; g.beginPath(); g.arc(650, 440, 34, 2.6, 5.9); g.stroke(); g.restore();
   const t = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, t);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -335,6 +367,43 @@ Thing.cup = function (u, v, h, s, r) {
   G.solid({ mesh: 'cupin', mat: 0, u, v, h, s, r, col: [0.16, 0.07, 0.04], col2: [0.16, 0.07, 0.04], par: [0.1, 0, 4, 0] });
   G.solid({ mesh: 'cup', mat: 7, u, v, h, s, r, col: [0.46, 0.20, 0.09], par: [0.32, 0, 0.055, 0.90] });
 };
+// Kerze im Glas. an: 0 aus bis 1 brennt
+Thing.kerze = function (u, v, s, an, seed, a) {
+  const t = G.time, f = an * (0.86 + 0.09 * Math.sin(t * 9.1 + seed * 7) + 0.07 * Math.sin(t * 23.7 + seed * 3) * Math.sin(t * 3.3 + seed)), warm = [1, 0.52, 0.16];
+  a = a === undefined ? 1 : a;
+  Thing.shade(u, v, s * 0.78, s * 0.6, 0.5 * a); Thing.shade(u, v, s * 0.52, 0, 0.55 * a);
+  if (f > 0.02) G.decal(u, v, 0.4, s * 2.5, warm, 0.30 * f * a, 3, 0);
+  G.solid({ mesh: 'wachs', mat: 0, u, v, h: s * 0.07, s, sy: 0.50, col: [0.98, 0.90 - 0.04 * an, 0.74 - 0.14 * an], col2: [1, 0.86, 0.62], par: [0.25, 0, 4, 0.5], a });
+  G.solid({ mesh: 'cord', mat: 0, u, v, h: s * 0.50, s: s * 0.022, sy: 6.5, col: [0.08, 0.06, 0.05], par: [0.1, 0, 1, 0], a });
+  G.solid({ mesh: 'glas', mat: 2, u, v, h: 0, s, col: [0.62 + 0.25 * f, 0.14 + 0.13 * f, 0.07], col2: [1, 0.35, 0.10], a: 0.42 * a });
+  if (f > 0.02) { const [x, y, z] = G.world(u, v, s * 0.86), k = s * G.screen(x, y, z)[2]; void k; G.spot(x, y, z, s * 1.55, warm, 0.34 * f * a, 3, 0); G.spot(x, y - s * 0.06, z + 1, s * 0.27, [1, 1, 1], Math.min(1, f * 1.15) * a, 13, seed, undefined, 0, s * 0.40 * (0.8 + 0.25 * f)); }
+};
+Thing.schale = function (u, v, s, turn, a) {
+  a = a === undefined ? 1 : a;
+  Thing.shade(u, v, s * 1.35, s * 0.5, 0.6 * a); Thing.shade(u, v, s * 0.9, 0, 0.55 * a);
+  const r = R.y(turn || 0);
+  G.solid({ mesh: 'schale', mat: 0, u, v, h: 0, s, r, col: [0.36, 0.17, 0.075], col2: [0.55, 0.29, 0.13], par: [0.72, 0, 5, 1], both: true, a });
+  G.solid({ mesh: 'nuesse', mat: 0, u, v, h: 0, s, r, col: [0.80, 0.56, 0.28], col2: [0.62, 0.38, 0.16], par: [0.10, 0, 11, 0.75], a });
+  [[1.32, 0.35, 0.9], [1.18, -0.55, 2.2], [-1.2, -0.72, 0.4]].forEach(([x, z, w], k) => { const nu = u + x * s, nv = v + z * s; if (k === 2 && !turn) return; Thing.shade(nu, nv, s * 0.24, 2, 0.5 * a); G.solid({ mesh: 'nuss', mat: 0, u: nu, v: nv, h: s * 0.10, s: s * 0.13, r: R.y(w), col: [0.82, 0.58, 0.30], col2: [0.62, 0.38, 0.16], par: [0.10, 0, 2.2, 0.8], a }); });
+};
+Thing.stangen = function (u, v, s, turn, a) {
+  a = a === undefined ? 1 : a;
+  Thing.shade(u, v, s * 0.95, s * 1.1, 0.5 * a); Thing.shade(u, v, s * 0.55, 0, 0.55 * a);
+  const r = R.y(turn || 0);
+  G.solid({ mesh: 'stangen', mat: 0, u, v, h: 0, s, r, col: [0.60, 0.29, 0.10], col2: [0.95, 0.84, 0.66], par: [0.45, 0, 19, 0.55], a });
+  G.solid({ mesh: 'glas', mat: 2, u, v, h: 0, s, r, col: [0.52, 0.60, 0.62], col2: [0.9, 0.86, 0.75], a: 0.22 * a });
+};
+Thing.kiste = function (u, v, s, turn, a) { Thing.shade(u, v, s * 1.25, s * 0.4, 0.6 * (a === undefined ? 1 : a), -turn || 0, s * 0.9); G.solid({ mesh: 'kiste', mat: 6, u, v, h: s * 0.31, s, r: R.y(turn || 0), par: [0.18, 0, 0, 0], a }); };
+Thing.zettel = function (u, v, s, turn, a) {
+  const al = a === undefined ? 1 : a, r = R.y(turn || 0);
+  Thing.shade(u, v, s * 0.98, 4, 0.55 * al, -turn || 0, s * 1.25);
+  G.solid({ mesh: 'zettel', mat: 6, u, v, h: 0.3, s, r, par: [0.04, 0, 0, 0], both: true, a });
+  const q = R.mul(R.y((turn || 0) + 0.5), R.z(-PI / 2)), o = R.at(q, [0, -0.9 * s, 0]), pu = u + o[0] + s * 0.25, pv = v + o[2] - s * 0.2, h = s * 0.12;
+  G.solid({ mesh: 'stift', mat: 0, u: pu, v: pv, h, s, r: q, col: [0.92, 0.66, 0.10], col2: [0.92, 0.66, 0.10], par: [0.7, 0, 1, 0], a });
+  G.solid({ mesh: 'spitze', mat: 0, u: pu, v: pv, h, s, r: q, col: [0.86, 0.66, 0.42], par: [0.1, 0, 1, 0], a });
+  G.solid({ mesh: 'mine', mat: 0, u: pu, v: pv, h, s, r: q, col: [0.10, 0.10, 0.14], par: [0.5, 0, 1, 0], a });
+};
+Thing.stapel = function (u, v, s, turn, a) { Thing.shade(u, v, s * 1.2, s * 0.3, 0.6); for (let k = 0; k < 5; k++) G.solid({ mesh: 'disc', mat: 6, u: u + Math.sin(k * 2.1 + turn) * s * 0.05, v: v + Math.cos(k * 1.7 + turn) * s * 0.05, h: 0.2 + k * s * 0.042, s, r: R.y(turn + k * 0.9), par: [0.06, 0, 0, 0], a }); };
 Thing.potato = function (u, v, h, s, r, heat) { G.solid({ mesh: 'potato', mat: 5, u, v, h, s, r, par: [0.1, 0, 0, heat || 0] }); };
 Thing.lamp = function (u, v, h, s, tilt) {
   const r = R.z(tilt || 0), top = R.at(r, [0, 0.85 * s, 0]);

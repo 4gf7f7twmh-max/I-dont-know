@@ -37,7 +37,7 @@ function spots(i, L) {
 Pr.place = function (v, L, items, labels, keep, bare) {
   const seen = new Set();
   if (!Pr.on || !v) { Pr.mugs.clear(); return; }
-  if (bare) { for (const m of Pr.mugs.values()) m.hide = true; return; }
+  if (bare) { obstacles(v, L, items, labels, keep); for (const m of Pr.mugs.values()) m.hide = true; return; }
   const U = L.U;
   obstacles(v, L, items, labels, keep);
   const small = v.seats.length > 9;
@@ -62,13 +62,100 @@ Pr.place = function (v, L, items, labels, keep, bare) {
   });
   for (const k of [...Pr.mugs.keys()]) if (!seen.has(k)) Pr.mugs.delete(k);
 };
-Pr.clear = () => Pr.mugs.clear();
+Pr.clear = () => { Pr.mugs.clear(); kram = []; kramKey = ''; for (const c of G.candles) c[2] = 0; };
+
+// ---------- Kleinkram: Kerze, Erdnüsse, Salzstangen, Zettel. Steht nur, wo gerade Platz ist, sonst rutscht er weg ----------
+// k: Art, n: Größe, r: Platzbedarf, dy: wie weit das Ding nach oben ragt
+const KRAM = [{ k: 'kerze', n: 47, r: 24, dy: 20 }, { k: 'schale', n: 37, r: 40, dy: 8 }, { k: 'stangen', n: 40, r: 25, dy: 42 }, { k: 'krug', n: 42, r: 28, dy: 30 }, { k: 'zettel', n: 29, r: 34, dy: 4 }, { k: 'stapel', n: 27, r: 29, dy: 4 }, { k: 'kiste', n: 22, r: 24, dy: 6 }];
+let kram = [], kramKey = '', rects = [], runde = [];
+const hash = (s) => { let h = 11; for (let k = 0; k < s.length; k++) h = (h * 33 + s.charCodeAt(k)) | 0; return h >>> 0; };
+function platz(x, y, q, U) {
+  const r = q.r * U, up = q.dy * U;
+  if (!onFelt(x, y, r * 0.8)) return false;
+  for (const o of runde) if (Math.hypot(o[0] - x, (o[1] - (y - up * 0.4)) * 1.1) < o[2] + r) return false;
+  for (const b of rects) if (x + r > b[0] && x - r < b[2] && y + r * 0.8 > b[1] && y - r * 0.6 - up < b[3]) return false;
+  for (const o of kram) if (o !== q && o.sx !== undefined && !o.hide && Math.hypot(o.sx - x, (o.sy - y) * 1.2) < (o.r + q.r + 5) * U) return false;
+  return true;
+}
+Pr.kram = function (v, L, boxes) {
+  if (!Pr.on || G.lite || !v) { kram = []; kramKey = ''; for (const c of G.candles) c[2] = 0; return; }
+  const U = L.U, key = `${v.g}/${v.no}/${L.W}x${L.H}`;
+  if (boxes) rects = boxes;
+  runde = obst.filter(o => o[3] !== 'kram');
+  if (kramKey !== key) {
+    kramKey = key;
+    const h = hash(key), rnd = HZ.seeded(h % 99991 + 1), list = KRAM.slice(1);
+    // Kerze immer zuerst, der Rest in jeder Partie anders
+    for (let k = list.length - 1; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [list[k], list[j]] = [list[j], list[k]]; }
+    kram = [KRAM[0], ...list.slice(0, L.port ? 5 : 4), Object.assign({ zwei: 1 }, KRAM[0])].map((q, i) => Object.assign({ a: 0, hide: true, bad: 9, an: 1, on: true, turn: rnd() * 6.28, seed: rnd() * 9, side: (h + i + (q.zwei ? 1 : 0)) % 2, i }, q));
+  }
+  const top = L.y0 + 6 * U, bot = (L.party ? L.barY - 34 * U : L.barY - 10 * U), W = L.W, rows = L.port ? 13 : 6;
+  for (const q of kram) {
+    if (q.sx !== undefined && !q.hide && platz(q.sx, q.sy, q, U)) { q.bad = 0; continue; }
+    q.bad++;
+    if (!q.hide && q.bad < 2 && !boxes) continue;
+    // Plätze am linken und rechten Rand, erst die Ecken, dann die Mitte
+    let best = null;
+    const ed = q.r * U * 0.72;
+    for (let j = 0; j < rows * 2 && !best; j++) {
+      const w = j >> 1, row = (w % 2 ? (w + 1) / 2 : rows - 1 - w / 2) + (q.i % 3) * 2, y = bot - ((row % rows) / (rows - 1)) * (bot - top), left = ((j + q.side) % 2) === 0;
+      let x = left ? ed : W - ed;
+      // Im Querformat biegt sich der Tisch an den Enden ein: so weit nach innen rücken, bis das Ding auf dem Tuch steht
+      for (let z = 0; z < 9 && !onFelt(x, y, q.r * U * 0.8); z++) x += (left ? 1 : -1) * 16 * U;
+      if (platz(x, y, q, U)) best = [x, y];
+    }
+    if (!best) { q.hide = true; q.sx = undefined; continue; }
+    const [u, w] = G.toTable(best[0], best[1]);
+    if (q.hide && q.a < 0.05) { q.u = u; q.v = w; }
+    q.sx = best[0]; q.sy = best[1]; q.tu = u; q.tv = w; q.s = L.px(q.n, best[1]); q.hide = false; q.bad = 0;
+  }
+};
+function kramStep(dt) {
+  let n = 0;
+  for (const q of kram) {
+    if (q.tu === undefined) continue;
+    const k = 1 - Math.exp(-dt * 5.5), go = q.hide ? 0 : 1;
+    q.u += (q.tu - q.u) * k; q.v += (q.tv - q.v) * k;
+    if (Math.abs(go - q.a) > 0.004) { q.a += (go - q.a) * (1 - Math.exp(-dt * (go ? 7 : 11))); Pr.busy++; } else q.a = go;
+    if (Math.abs(q.tu - q.u) + Math.abs(q.tv - q.v) > 0.6) Pr.busy++;
+    if (q.k === 'kerze') {
+      q.an += ((q.on ? 1 : 0) - q.an) * (1 - Math.exp(-dt * (q.on ? 5 : 14)));
+      if (n < 2) { const c = G.candles[n++], t = G.time; c[0] = q.u; c[1] = q.v; c[3] = 118 * HZ.Table.L.U * (1 + 0.03 * Math.sin(t * 5.1 + q.seed)); c[2] = 0.40 * q.a * q.an * (0.88 + 0.07 * Math.sin(t * 9.1 + q.seed * 7) + 0.06 * Math.sin(t * 23.7 + q.seed * 3) * Math.sin(t * 3.3 + q.seed)); }
+    }
+  }
+  while (n < 2) G.candles[n++][2] = 0;
+}
+function kramDraw() {
+  for (const q of kram) {
+    if (q.a < 0.02 || !q.s) continue;
+    const s = q.s * (0.75 + 0.25 * q.a), a = q.a > 0.98 ? undefined : q.a;
+    if (q.k === 'kerze') X.kerze(q.u, q.v, s, q.an, q.seed, a);
+    else if (q.k === 'krug') { X.coaster(q.u + s * 0.1, q.v - s * 0.1, s * 0.6, q.turn, 0); X.mug(q.u, q.v, s, { level: 0.35 + (q.seed % 1) * 0.5, turn: q.turn, a: a === undefined ? 1 : a }); } else X[q.k](q.u, q.v, s, q.k === 'zettel' || q.k === 'kiste' ? (q.turn - 3.14) * 0.16 : q.turn, a);
+  }
+}
+// Antippen: Kerze auspusten und wieder anzünden, Nuss aus der Schale hüpfen lassen, Krug zum Mund
+Pr.tap = function (x, y) {
+  const U = G.unit, A = HZ.Audio, FX = HZ.Play && HZ.Play.FX;
+  for (const q of kram) {
+    if (q.hide || q.a < 0.5 || Math.hypot(q.sx - x, (q.sy - q.dy * U * 0.5) - y) > (q.r + 12) * U) continue;
+    if (q.k === 'kerze') {
+      q.on = !q.on; A.go(q.on ? 'kratz' : 'whoosh', 0.5);
+      if (!q.on) for (let k = 0; k < 7; k++) G.emit({ x: q.sx, y: q.sy - 26 * U, z: 30, vx: (Math.random() - 0.5) * 12, vy: -26 - Math.random() * 22, d: 0.5, r: 4 * U, gr: 11 * U, c: [0.55, 0.52, 0.5], a: 0.20, life: 1.5 + Math.random(), kind: 10, m1: 0.5, sway: k + 1 });
+    } else if (q.k === 'schale') { A.go('tap', 0.8); A.go('tick', 0.7, 0.07); for (let k = 0; k < 3; k++) G.emit({ x: q.sx, y: q.sy - 14 * U, z: 20, vx: (Math.random() - 0.5) * 170 * U, vy: -190 * U - Math.random() * 90 * U, g: 620 * U, r: 4.2 * U, asp: 0.55, c: [0.82, 0.58, 0.3], a: 1, life: 0.85, kind: 5, spin: 9 }); } else if (q.k === 'krug') A.go('clink', 0.6); else if (q.k === 'stangen') { A.go('tick', 0.8); A.go('tick', 0.5, 0.05); } else A.go('tap', 0.6);
+    A.haptic(8);
+    if (FX && q.k === 'krug') FX.stars(q.sx, q.sy - 30 * U, 4, [1, 0.85, 0.5]);
+    return true;
+  }
+  for (const [id, m] of Pr.mugs) if (!m.hide && Math.hypot(m.sx - x, m.sy - 14 * U - y) < 30 * U) { Pr.sip(id); A.go('tap', 0.5); return true; }
+  return false;
+};
 Pr.bump = function (p) { for (const m of Pr.mugs.values()) m.lv += (Math.random() < 0.5 ? -1 : 1) * p * (1.6 + Math.random()); };
 Pr.sip = function (id, big) { const m = Pr.mugs.get(id); if (m && !m.act && !m.hide && m.a > 0.9) m.act = { k: 'sip', t: 0, n: big ? 0.3 : 0.10 }; };
 // Alle heben die Krüge und stoßen in der Mitte an
 Pr.cheers = function () { let n = 0; for (const m of Pr.mugs.values()) if (!m.hide) { m.act = { k: 'prost', t: 0, n: 0.12 }; n++; } if (n) { HZ.Audio.go('clink', 1, 0.42); HZ.Audio.go('clink', 1, 0.52); } };
 Pr.update = function (dt) {
   Pr.busy = 0;
+  kramStep(dt);
   for (const [id, m] of Pr.mugs) {
     const k = 1 - Math.exp(-dt * 7);
     m.a += ((m.hide ? 0 : 1) - m.a) * (1 - Math.exp(-dt * 9));
@@ -85,11 +172,22 @@ Pr.update = function (dt) {
     } else if ((m.next -= dt) < 0) { m.next = 26 + Math.random() * 60; if (m.level < 0.14) m.act = { k: 'neu', t: 0, n: 0 }; else if (!G.lite) Pr.sip(id); }
   }
 };
+// Staub im Lampenlicht, allein aus der Zeit gerechnet
+function staub(L) {
+  if (G.lite) return;
+  const U = L.U, t = G.time;
+  for (let k = 0; k < 16; k++) {
+    const f = (t * (0.021 + 0.004 * (k % 5)) + k * 0.137) % 1, x = L.cx + Math.sin(k * 2.7 + t * 0.21 + Math.sin(t * 0.13 + k) * 1.4) * (40 + 13 * (k % 7) + f * 60) * U, y = L.H * (0.06 + 0.62 * ((k * 0.618 + f) % 1));
+    G.spot(x, y, 60 + (k % 6) * 22, (0.9 + (k % 3) * 0.45) * U, [1, 0.84, 0.58], 0.42 * Math.sin(f * PI) * (0.6 + 0.4 * Math.sin(t * 1.3 + k * 2)), 3, 0);
+  }
+}
 const sm = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 Pr.draw = function () {
   const L = HZ.Table.L;
   if (!L || !Pr.on) return;
   const U = L.U, cam = G.cam;
+  staub(L);
+  kramDraw();
   for (const m of Pr.mugs.values()) {
     if (m.a < 0.03 || !m.s) continue;
     const q = L.seat[m.seat];

@@ -21,6 +21,7 @@ const FS_STATIC = `precision highp float;varying vec2 v;uniform vec2 u_size;unif
 uniform vec3 u_felt,u_felt2,u_neon,u_eyeT,u_lampT;uniform vec4 u_sign;uniform sampler2D u_print;uniform vec4 u_pr;${NOISE}
 vec2 plane(vec2 s){float c=u_rot.y,n=u_rot.x;float t=(n*(u_cam.w-u_cam.y)+c*u_cam.z)/(n*(s.y-u_cam.y)+c*u_cam.z);
  return vec2(t*(s.x-u_cam.x),(u_cam.w-(u_cam.y+t*(s.y-u_cam.y)))/c);}
+float vor(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(float(x),float(y));vec2 o=vec2(hash(i+g),hash(i+g+17.))-f+g;float d=dot(o,o);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(b)-sqrt(a);}
 vec4 table(vec2 s){
  vec2 q=plane(s);vec2 p=vec2(q.x,q.y-u_tab.x);vec2 hb=u_tab.yz;float r=u_tab.w;
  vec2 d=abs(p)-hb+r;float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-r;
@@ -54,6 +55,25 @@ vec4 table(vec2 s){
   float edge=smoothstep(0.,2.5*U,sd)*smoothstep(rail,rail-2.5*U,sd);
   return vec4(w*edge,clamp(pow(bev,3.)*.75+inlay*.3,0.,1.));
  }
+ // Gepolsterte Armlehne aus Leder, vorne breit und zu den Seiten hin schmaler
+ float lw=150.*U*smoothstep(.2,-.65,p.y/hb.y);
+ if(sd<rail+lw){
+  float e=sd-rail,t=clamp(e/max(lw,1.),0.,1.);
+  vec2 gd=d.x>0.&&d.y>0.?normalize(d):(d.x>d.y?vec2(1.,0.):vec2(0.,1.));gd*=sign(p);
+  float k=min(1.,t*2.4+.10);float h=sin(k*1.5708);
+  float fold=vn(vec2(arc*.022/U,e*.012/U))*.6+vn(vec2(arc*.07/U+9.,e*.03/U))*.4;
+  float gr=smoothstep(.02,.30,vor(q/(3.4*U)+fold*.6));float fine=vn(q*2.4/U);
+  vec3 c=mix(vec3(.115,.040,.026),vec3(.36,.150,.085),.25+.55*fold+.2*fine);c=mix(c,u_felt*.8,.16);
+  c*=.62+.38*gr;
+  vec3 nn=normalize(vec3(-gd*(.9*cos(k*1.5708)-.35*smoothstep(.55,1.,t)),.42+h));nn=normalize(nn+vec3((vn(q*.9/U)-.5)*.16,(vn(q*.9/U+5.)-.5)*.16,0.)*gr);
+  vec3 pos=vec3(q,20.*U*h),ll=normalize(u_lampT-pos),ee=normalize(u_eyeT-pos),hh=normalize(ll+ee);
+  float df=max(dot(nn,ll),0.),sp=pow(max(dot(nn,hh),0.),12.);c*=.26+1.25*df;c+=vec3(1.,.74,.48)*sp*.20*(.5+.5*gr);
+  // Doppelnaht mit hellem Garn
+  for(int i=0;i<2;i++){float y=e-(9.+float(i)*6.)*U;c*=1.-.5*exp(-y*y/(5.*U*U));float dash=smoothstep(.22,.32,abs(fract(arc/(8.*U)+float(i)*.5)-.5));c=mix(c,vec3(.90,.70,.42)*(.55+.6*df),smoothstep(1.15*U,.35*U,abs(y))*dash*.85);}
+  c*=smoothstep(0.,5.*U,e)*.75+.25;c*=1.-.8*smoothstep(.80,1.,t);
+  return vec4(c,.10+.26*h*gr);
+ }
+ sd-=lw;
  // Raum hinter dem Tisch: dunkle Täfelung
  float px=s.x/(62.*U),e=abs(fract(px)-.5);float pan=smoothstep(.46,.5,e);
  vec3 wall=mix(vec3(.105,.05,.035),vec3(.17,.08,.05),fbm(vec2(s.x*.05,s.y*.008)/U));
@@ -85,8 +105,8 @@ vec4 home(vec2 s){
 void main(){gl_FragColor=u_mode<.5?home(v):table(v);}`;
 
 // Bewegtes Licht über dem Hintergrund
-const FS_BG = `precision highp float;varying vec2 v;uniform vec2 u_size;uniform float u_mode,u_t,u_flick,u_unit,u_dim;uniform vec3 u_tint;uniform vec4 u_cam;uniform vec2 u_rot;uniform vec4 u_pool,u_sign;uniform vec3 u_neon;uniform sampler2D u_tex,u_smoke;
-void main(){vec2 s=v;vec4 t=texture2D(u_tex,vec2(s.x/u_size.x,1.-s.y/u_size.y));vec3 c;
+const FS_BG = `precision highp float;varying vec2 v;uniform vec2 u_size;uniform float u_mode,u_t,u_flick,u_unit,u_dim;uniform vec3 u_tint;uniform vec4 u_cam;uniform vec2 u_rot;uniform vec4 u_pool,u_sign,u_c1,u_c2;uniform vec3 u_neon;uniform sampler2D u_tex,u_smoke;
+void main(){vec2 s=v;vec4 t=texture2D(u_tex,vec2(s.x/u_size.x,1.-s.y/u_size.y));vec3 c,own=vec3(0.);
  float n1=texture2D(u_smoke,s/u_size.x*vec2(.55,.42)+vec2(u_t*.006,u_t*.011)).r,n2=texture2D(u_smoke,s/u_size.x*vec2(.9,.6)+vec2(-u_t*.009,u_t*.005)).r;float smoke=n1*n2*2.2;
  if(u_mode<.5){
   vec2 d=s-u_sign.xy;float dd=dot(d/vec2(1.55,1.),d/vec2(1.55,1.));float U=u_unit;
@@ -104,11 +124,16 @@ void main(){vec2 s=v;vec4 t=texture2D(u_tex,vec2(s.x/u_size.x,1.-s.y/u_size.y));
   float sp=exp(-r2*.9);c+=t.a*vec3(1.,.8,.52)*sp*.42*step(.06,t.a);
   float top=1.-smoothstep(0.,u_size.y*.3,s.y);c+=u_neon*top*(.045+.09*t.a)*u_flick;
   c+=vec3(1.,.84,.6)*smoke*(.022+.075*L);
+  // Kerzen: warmer Schein auf Tuch und Holz
+  vec2 k1=(q-u_c1.xy)/u_c1.w,k2=(q-u_c2.xy)/u_c2.w;float g1=u_c1.z/pow(1.+dot(k1,k1),1.4),g2=u_c2.z/pow(1.+dot(k2,k2),1.4);
+  own=(t.rgb*vec3(2.1,1.08,.42)+t.a*vec3(1.,.56,.22)*.22)*(g1+g2);
+  // Kegel der Lampe im Dunst
+  float wy=(46.+s.y/u_unit*.40)*u_unit,cx=abs(s.x-u_cam.x-u_pool.x*s.y/u_size.y*.7)/wy;c+=vec3(1.,.80,.52)*smoothstep(1.,.1,cx)*exp(-s.y/(u_size.y*.42))*(.035+.16*smoke);
   // Unscharfe Lichter der Kneipe hinter dem Tisch
   float wall=1.-smoothstep(.0,.03,t.a);if(wall>0.&&s.y<u_size.y*.42){float U=u_unit;vec3 bk=vec3(0.);for(int i=0;i<11;i++){float f=float(i);float h1=fract(sin(f*91.7+3.1)*4375.5),h2=fract(sin(f*47.3+1.7)*2934.7),h3=fract(sin(f*13.9+5.3)*7311.9);
    vec2 o=vec2(h1*u_size.x,(-6.+h2*112.)*U);float rr=(7.+h3*17.)*U;float dd=length(s-o)/rr;float disc=smoothstep(1.,.86,dd)*(.62+.38*smoothstep(.4,.95,dd));vec3 k=h3>.68?u_neon*u_flick:h3>.34?vec3(1.,.62,.28):vec3(1.,.40,.18);bk+=k*disc*(.05+.11*h1)*(.8+.2*sin(u_t*(.3+h2)+f*2.));}c+=bk*wall;}
  }
- vec2 vg=s/u_size-.5;c*=1.-dot(vg,vg)*(u_mode<.5?.95:.62);c*=u_dim*u_tint;
+ vec2 vg=s/u_size-.5;c*=1.-dot(vg,vg)*(u_mode<.5?.95:.62);c=c*u_dim*u_tint+own*u_dim;
  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
  gl_FragColor=vec4(c,1.);}`;
 
@@ -146,6 +171,8 @@ void main(){float k=v_m.x;vec4 o;
   c*=vec3(.30,.28,.32)+u_warm*max(dot(n,l),0.)/(1.+pow(far*.00105,4.))*.82;c+=pow(max(dot(n,normalize(l+e)),0.),90.)*.10;c*=v_c.x;a*=v_c.z;o=vec4(c*a,a);
  }else if(k<9.5){vec4 t=texture2D(u_neonT,v_uv);vec3 c=u_neon*(t.g*.95+t.r*.5)+vec3(1.,.93,.86)*t.r*1.05;float off=t.b*.20;o=vec4(c*u_flick*v_c.w+vec3(.35,.3,.3)*off*(1.-u_flick)*v_c.w,clamp(t.b*.55,0.,1.)*v_c.w);
  }else if(k<10.5){float d=length(v_q);float g=max(0.,1.-d);g=g*g*v_c.w;o=vec4(v_c.rgb*g,g*v_m.y);
+ }else if(k>12.5){float y=(1.-v_q.y)*.5,x=v_q.x+(sin(u_t*7.3+y*5.+v_m.y*9.)*.16+sin(u_t*17.1+y*9.+v_m.y*5.)*.07)*y*y;float w=.62*sqrt(max(y,0.))*pow(max(1.-y,0.),.72)*1.9+.001;float d=abs(x)/w;float a=smoothstep(1.,.45,d)*smoothstep(0.,.10,y)*smoothstep(1.,.80,y);float core=smoothstep(.85,.0,d)*smoothstep(.04,.30,y)*smoothstep(.95,.35,y);
+  vec3 c=mix(vec3(1.,.36,.05),vec3(1.,.93,.62),core)*1.35;c=mix(c,vec3(.18,.34,1.),smoothstep(.24,.04,y)*.75);o=vec4(c*a*v_c.w,a*.35*v_c.w);
  }else if(k>11.5){float a=(1.-smoothstep(.55,1.,abs(v_q.y)))*(1.-smoothstep(.86,1.,abs(v_q.x)))*v_c.w;o=vec4(v_c.rgb*a,a);
  }else{float a=max(0.,1.-abs(v_q.x));float w=max(0.,1.-abs(v_q.y));float g=a*a*w*w;o=vec4((v_c.rgb+vec3(.6)*g)*g*v_c.w*1.5,0.);}
  gl_FragColor=o;}`;
@@ -156,7 +183,7 @@ const MAXQ = 9000;
 const G = HZ.Gfx = {
   ok: false, W: 0, H: 0, dpr: 1, unit: 1, mode: 'home', cam: { cx: 0, cy: 0, P: 1100, y0: 0, s: 0, c: 1 },
   neon: [1, 0.3, 0.2], neonTo: [1, 0.3, 0.2], flick: 1, dim: 1, dimTo: 1, shake: 0, sx: 0, sy: 0,
-  lamp: { x: 0, y: 0, z: 0, a: 0, w: 0 }, tint: [1, 1, 1], tintTo: [1, 1, 1], time: 0, parts: [], ready: { atlas: 0, posters: 0 }, quality: 1, lite: false,
+  lamp: { x: 0, y: 0, z: 0, a: 0, w: 0 }, tint: [1, 1, 1], tintTo: [1, 1, 1], time: 0, parts: [], candles: [[0, 0, 0, 1], [0, 0, 0, 1]], ready: { atlas: 0, posters: 0 }, quality: 1, lite: false,
 };
 let gl, two, progS, progB, progI, quad, vbo, ibo, data, count = 0, fbo, tex = {}, aniso, derivs = true, canvas;
 
@@ -661,6 +688,7 @@ G.frame = function (dt, draw) {
   const q = G.signAt || [0, 0, 1, 0];
   gl.uniform4f(u.u_sign, q[0], q[1], q[2], q[3]);
   gl.uniform3fv(u.u_neon, G.neon);
+  { const a = G.candles[0], b = G.candles[1]; gl.uniform4f(u.u_c1, a[0], a[1], a[2], a[3]); gl.uniform4f(u.u_c2, b[0], b[1], b[2], b[3]); }
   bind(u.u_tex, 0, fbo.t);
   bind(u.u_smoke, 1, tex.smoke);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

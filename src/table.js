@@ -115,7 +115,7 @@ function room(L) {
   T.L = L;
   G.unit = U;
   G.setCam({ cx, cy: H * (port ? 0.42 : 0.40), P: (port ? 1150 : 1000) * U, tilt: port ? 0.70 : 0.66, y0: H + 30 * U });
-  const fy = s.t + (port ? 118 : 74) * U, far = G.toTable(cx, fy)[1], near = -90 * U;
+  const fy = s.t + (port ? 118 : 74) * U, far = G.toTable(cx, fy)[1], near = (port ? 112 : 104) * U;
   const a = G.toTable(W * (port ? 0.985 : 0.9), fy)[0] + 18 * U, b = (far - near) / 2;
   G.table = [(far + near) / 2, a, b, Math.min(a, b) * (port ? 0.62 : 0.8)];
   const m = G.toTable(cx, L.cy);
@@ -441,6 +441,7 @@ T.set = function (v, evs, name) {
   ctx.keep = [];
   const items = (S[v.g] || S.party)(v, L, ctx);
   if (HZ.Props) HZ.Props.place(v, L, items, labels, ctx.keep, L.party && (!L.ring || (HZ.Play.GAME[v.g].bare && HZ.Play.GAME[v.g].bare(v))));
+  if (HZ.Props && !L.party) HZ.Props.kram(v, L, []);
   T.deco = ctx.deco; T.over = ctx.over; T.labels = labels;
   sync(items, () => (ctx.trash ? Object.assign({}, ctx.trash) : null), first && !evs.some(e => e.e === 'deal' || e.e === 'hand'));
   for (const c of [...T.sel]) if (!v.hand.includes(c)) T.sel.delete(c);
@@ -597,7 +598,7 @@ T.up = function (x, y, id, cancel) {
   if (cancel) return;
   if (p.mode === 'tap' && p.e && performance.now() - p.t < 480) T.on.tap(p.e.c, null);
   else if (p.mode === 'spot' && Math.hypot(x - p.x, y - p.y) < 24) T.on.spot(p.spot);
-  else if (p.mode === 'none') T.on.spot(null);
+  else if (p.mode === 'none' && !(HZ.Props && Math.hypot(x - p.x, y - p.y) < 14 && HZ.Props.tap(x, y))) T.on.spot(null);
 };
 T.on.lift = T.on.scrub = () => {};
 })(globalThis.HZ);

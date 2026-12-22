@@ -483,7 +483,9 @@ function bar() {
 }
 P.ink = (m) => { const g = v && GAME[v.g]; if (g && g.ink) g.ink(m); };
 P.tick = function () { // zweimal je Sekunde: letzte Sekunden anmahnen
-  if (!v || v.over) return;
+  if (!v) return;
+  boxes();
+  if (v.over) return;
   if (GAME[v.g].tick) GAME[v.g].tick();
   if (!clockEnd) return;
   const rest = clockEnd - performance.now();
@@ -515,7 +517,25 @@ function paint() {
     const size = `${s.clientWidth}x${s.clientHeight}`;
     if (neu || s._size !== size) { s._size = size; fit(s); }
     if (ui.after) ui.after(s, neu);
+    clearTimeout(boxes.t); boxes.t = setTimeout(boxes, 320);
   }
+}
+// Wo liegt gerade Oberfläche? Der Kleinkram auf dem Tisch weicht ihr aus
+function boxes() {
+  if (!v || !T.view || !HZ.games[v.g].party || HZ.App.scr !== 'table') return;
+  const out = [], g = GAME[v.g], L = T.L;
+  const walk = (e, d) => {
+    if (out.length > 46) return;
+    const r = e.getBoundingClientRect();
+    if (r.width < 3 || r.height < 3) return;
+    const c = getComputedStyle(e);
+    if (c.visibility === 'hidden' || +c.opacity < 0.05) return;
+    if (d < 5 && e.children.length && !(e instanceof SVGElement) && c.backgroundColor === 'rgba(0, 0, 0, 0)' && c.backgroundImage === 'none' && c.borderTopWidth === '0px' && ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) { for (const x of e.children) walk(x, d + 1); return; }
+    out.push([r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]);
+  };
+  for (const e of $('stage').children) if (!/\b(arrows)\b/.test(e.getAttribute('class') || '')) walk(e, 0);
+  if (g.deco && !g.frei) out.push([L.cx - 128 * L.U, L.cy - 128 * L.U, L.cx + 128 * L.U, L.cy + 128 * L.U]);
+  HZ.Props.kram(v, L, out);
 }
 // Passt der Inhalt nicht auf die Bühne (quer gehaltenes Handy, viele Leute), wird alles darauf etwas kleiner
 function fit(s) {
