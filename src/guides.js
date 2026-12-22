@@ -319,5 +319,35 @@ F.busfahrer = [
   ['Von vorn', 'Ein Fehler kostet einen Kilometer und die Fahrt beginnt neu. Es gewinnt, wer die wenigsten Kilometer hat.', () => [
     card('S5', 60, 120).to(2.6, -60, 120), card('HJ', 115, 120).to(2.7, -60, 120), card('HA', 170, 120).in(1).to(3.4, 60, 120), no(196, 80).in(1.5).out(3), tag('+1 km', 250, 120, 'red').in(1.8), text('Zurück auf Anfang', 170, 30, 26).in(2.2)]],
 ];
+const kugel = (n, x, y, c, w) => S.svg(`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${c}" ${LN}/><circle cx="30" cy="30" r="16" fill="#fffaf0"/><text x="30" y="38" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="23" fill="${K}">${n}</text></svg>`, x, y, w || 50, w || 50, 0, 3);
+const loskarte = (x, y, w, z, st) => S.svg(`<svg viewBox="0 0 132 150"><rect x="3" y="3" width="126" height="144" rx="8" fill="#fffdf4" ${LN}/><rect x="9" y="9" width="114" height="26" rx="4" fill="#d3372a"/><text x="66" y="30" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="23" fill="#fff">Bingo</text>${z.map((n, k) => `<g transform="translate(${10 + (k % 3) * 38} ${40 + Math.floor(k / 3) * 35})"><rect width="36" height="33" rx="4" fill="${st && st.includes(k) ? '#ffe27a' : '#fff'}" stroke="#cdbd98" stroke-width="1.5"/><text x="18" y="24" text-anchor="middle" font-family="Barlow SC" font-weight="800" font-size="21" fill="${K}">${n}</text>${st && st.includes(k) ? '<circle cx="18" cy="16.500" r="13" fill="rgba(211,40,60,.62)"/>' : ''}</g>`).join('')}</svg>`, x, y, w, w * 150 / 132, 0, 2);
+F.bingo = [
+  ['Kugeln', 'Der Wirt zieht alle paar Sekunden eine Kugel. Steht die Zahl auf deiner Karte, tipp sie an.', () => [
+    loskarte(230, 108, 146, [3, 14, 22, 7, 16, 25, 9, 18, 30]), kugel(16, 74, 60, '#2566c8', 62).in(0.4), tag('Das halbe Skatblatt', 82, 116).in(0.7), tap(230, 116, 1.6), loskarte(230, 108, 146, [3, 14, 22, 7, 16, 25, 9, 18, 30], [4]).in(2)]],
+  ['Selber rufen', 'Drei in einer Reihe, auch schräg? Dann drück sofort auf Bingo. Das Spiel sagt dir nicht Bescheid.', () => [
+    loskarte(110, 104, 146, [3, 14, 22, 7, 16, 25, 9, 18, 30], [2, 4, 6]), btn('Bingo!', 262, 120, 'red').in(0.7), tap(262, 124, 1.4), text('+3', 262, 58, 40).in(1.9)]],
+  ['Verrufen', 'Wer ohne volle Reihe ruft, muss zwei Kugeln lang aussetzen.', () => [
+    loskarte(110, 104, 146, [3, 14, 22, 7, 16, 25, 9, 18, 30], [2, 4]), btn('Bingo!', 262, 74, 'red'), tap(262, 78, 0.7), no(262, 130).in(1.2), tag('Setzt aus', 262, 176, 'red').in(1.5)]],
+];
+const karo = (l, f) => S.svg(`<svg viewBox="0 0 172 172"><rect x="2" y="2" width="168" height="168" rx="5" fill="#fffdf5" ${LN}/><path d="M${[14, 38, 62, 86, 110, 134, 158].map(q => `${q} 4V168M4 ${q}H168`).join('M')}" stroke="#bcd3ea" stroke-width="1.2"/>${(f || []).map(([x, y, c]) => `<rect x="${17 + x * 48}" y="${17 + y * 48}" width="42" height="42" fill="${c}" opacity=".35"/>`).join('')}${l.map(([x, y, a, b, c]) => `<path d="M${14 + x * 48} ${14 + y * 48}L${14 + a * 48} ${14 + b * 48}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`).join('')}${[0, 1, 2, 3].flatMap(x => [0, 1, 2, 3].map(y => `<circle cx="${14 + x * 48}" cy="${14 + y * 48}" r="4.6" fill="${K}"/>`)).join('')}</svg>`, 118, 107, 190, 190, 0, 2);
+const BL = '#2456b8', RO = '#d2322a', K3 = [[0, 0, 1, 0, BL], [0, 0, 0, 1, RO], [1, 0, 1, 1, BL], [2, 1, 3, 1, RO], [1, 2, 1, 3, BL]];
+F.kaestchen = [
+  ['Ein Strich', 'Reihum zeichnet jeder einen Strich zwischen zwei Punkte. Finger aufs Papier, schieben, loslassen.', () => [
+    karo(K3.slice(0, 3)), av('me', 276, 70, 54), av(8, 276, 150, 44), tap(166, 78, 1), karo(K3.slice(0, 4)).in(1.6)]],
+  ['Kästchen zu', 'Wer den vierten Strich setzt, bekommt das Kästchen und ist gleich noch mal dran.', () => [
+    karo(K3), av('me', 276, 90, 58), tap(72, 78, 0.9), karo(K3.concat([[0, 1, 1, 1, BL]]), [[0, 0, BL]]).in(1.5), tag('+1, noch mal!', 276, 150).in(1.8)]],
+  ['Aufpassen', 'Hat ein Kästchen schon zwei Striche, setz nicht den dritten. Den vierten macht sonst der Nächste.', () => [
+    karo([[1, 1, 2, 1, BL], [1, 1, 1, 2, RO]]), av('me', 276, 60, 46), karo([[1, 1, 2, 1, BL], [1, 1, 1, 2, RO], [2, 1, 2, 2, BL]]).in(1), no(186, 100).in(1.2).out(2.4), av(8, 276, 150, 54).in(1.8), karo([[1, 1, 2, 1, BL], [1, 1, 1, 2, RO], [2, 1, 2, 2, BL], [1, 2, 2, 2, RO]], [[1, 1, RO]]).in(2.5)]],
+];
+const setzer = (w, x, y, c) => S.svg(`<svg viewBox="0 0 ${w.length * 30} 40">${[...w].map((b, k) => `<rect x="${k * 30 + 2}" y="2" width="26" height="36" rx="4" fill="${b === '_' ? 'rgba(12,6,5,.6)' : c || '#fff6e2'}" stroke="${b === '_' ? '#fff6e2' : K}" stroke-width="2"/>${b === '_' ? '' : `<text x="${k * 30 + 15}" y="29" text-anchor="middle" font-family="Barlow SC" font-weight="800" font-size="25" fill="${K}">${b}</text>`}`).join('')}</svg>`, x, y, w.length * 28, 37, 0, 3);
+const kippel = (n, weg) => S.svg(`<svg viewBox="0 0 140 130"><g ${weg ? 'transform="rotate(64 70 116)"' : ''}><path d="M30 10V74M104 10V74" stroke="${K}" stroke-width="14"/><path d="M30 10V74M104 10V74M30 24H104" stroke="#8a5423" stroke-width="7"/><svg x="32" y="0" width="72" height="78" viewBox="0 0 130 140">${Art.WIRT.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg><rect x="20" y="72" width="94" height="12" rx="3" fill="#c0803c" ${LN}/><path d="M32 84V122" stroke="${K}" stroke-width="13"/><path d="M32 84V120" stroke="#8a5423" stroke-width="7"/><path d="M92 84H108V${100}L${108 - n * 2} 103L108 106V122H92Z" fill="#a5672c" ${LN}/></g>${weg ? '' : `<path d="M${108 - n * 2} 98L138 94V110L${108 - n * 2} 107Z" fill="#dfe5ee" ${LN}/>`}</svg>`, 78, 100, 150, 139, 0, 2);
+F.galgen = [
+  ['Buchstaben raten', 'Wer dran ist, tippt einen Buchstaben an. Kommt er vor, gibt es Punkte und du bist noch mal dran.', () => [
+    kippel(0), tag('Ein Tier', 242, 34), setzer('_____', 242, 80), sign('E', 206, 150, '#fff6e2', K, 44), tap(206, 154, 0.8), setzer('___E_', 242, 80).in(1.4), tag('+1, noch mal', 262, 180).in(1.7)]],
+  ['Die Säge', 'Kommt der Buchstabe nicht vor, wird am Stuhl vom Wirt gesägt und der Nächste ist dran.', () => [
+    kippel(1).out(1.5), kippel(4).in(1.5).wob(2), setzer('___E_', 242, 80), sign('X', 206, 150, '#fff6e2', K, 44), tap(206, 154, 0.7), no(250, 150).in(1.3)]],
+  ['Rumms', 'Nach acht Schnitten bricht der Stuhl und alle Punkte aus der Runde sind weg. Löst das Wort vorher!', () => [
+    kippel(7).out(1.2), kippel(8, 1).in(1.2), text('Rumms!', 236, 60, 36).in(1.4), tag('Punkte weg', 236, 120, 'red').in(1.9)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

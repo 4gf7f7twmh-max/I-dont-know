@@ -68,7 +68,7 @@ P.add('busfahrer', {
   pyramide() { for (let k = 0; k < 10; k++) A.go('deal', 1, k * 0.09); },
   dreh() { A.go('slap'); },
   geben(e) { if (e.p.some(P.mine)) { A.go('turn'); A.haptic([25, 25, 50]); } },
-  gab(e, x) { e.l.forEach(([a, b, n], k) => setTimeout(() => { A.go('coins' in P.FX ? 'chip' : 'tap'); x.pop(b, `+${n} km`, 'bad'); if (P.mine(b)) { A.haptic(80); G.shake = 5; } void a; }, 300 + k * 420)); },
+  gab(e, x) { e.l.forEach(([a, b, n], k) => setTimeout(() => { A.go('chip'); x.pop(b, `+${n} km`, 'bad'); if (P.mine(b)) { A.haptic(80); G.shake = 5; } void a; }, 300 + k * 420)); },
   fahrer(e) { A.go('hupe'); A.go('crowd', 1, 0.4); G.shake = 6; if (P.mine(e.p)) A.haptic([120, 60, 200]); },
   los() { A.go('hupe'); },
   fahrt(e, x) { A.go('slap'); setTimeout(() => { if (e.ok) { A.go('turn'); if (e.n >= 5) { A.go('win'); P.FX.confetti(120); } } else { A.go('lose', 0.6); G.shake = 7; x.pop(e.p, '+1 km', 'bad'); if (P.mine(e.p)) A.haptic([80, 40, 120]); } }, 420); },

@@ -79,6 +79,8 @@ const SND = {
   patsch: (t) => { for (const d of [0, 0.20]) { hiss(t + d, 'bandpass', 1500, 520, 0.8, 0.62, 0.001, 0.07); hiss(t + d, 'highpass', 4000, 2200, 0.5, 0.2, 0.001, 0.025); tone(t + d, 'sine', 230, 90, 0.3, 0.001, 0.07); } },
   schnee: (t) => { hiss(t, 'lowpass', 1500, 380, 0.7, 0.5, 0.002, 0.10); for (let k = 0; k < 9; k++) hiss(t + 0.03 + k * 0.024, 'highpass', 5200 - k * 260, 3800, 0.8, 0.10 - k * 0.008, 0.001, 0.026, 0); },
   knall: (t) => { hiss(t, 'highpass', 1200, 700, 0.5, 0.62, 0.001, 0.05); tone(t, 'sine', 420, 80, 0.5, 0.001, 0.09); for (let k = 0; k < 12; k++) hiss(t + 0.08 + Math.random() * 0.8, 'bandpass', 3600 + Math.random() * 2600, 3000, 2, 0.045, 0.001, 0.03, 0); },
+  scratch: (t, p) => { hiss(t, 'bandpass', 3400, 2300, 1.6, 0.16 * (p || 1), 0.01, 0.17); hiss(t + 0.02, 'highpass', 5200, 4200, 0.8, 0.05 * (p || 1), 0.01, 0.13); },
+  saege: (t, p) => { for (let k = 0; k < 4; k++) hiss(t + k * 0.17, 'bandpass', k % 2 ? 1500 : 2300, k % 2 ? 950 : 1700, 2.6, 0.34 * (p || 1), 0.025, 0.12); },
   hupe: (t, p) => { for (const f of [277, 349]) { tone(t, 'sawtooth', f, f, 0.12 * (p || 1), 0.012, 0.16, 1, 1500); tone(t + 0.24, 'sawtooth', f, f, 0.12 * (p || 1), 0.012, 0.34, 1, 1500); } },
   flatter: (t) => { for (let k = 0; k < 16; k++) hiss(t + k * 0.042, 'bandpass', 1300 + (k % 2) * 700 + k * 40, 1100, 1.1, 0.15 - k * 0.006, 0.006, 0.026, 0); },
   burn: (t) => { hiss(t, 'lowpass', 300, 2600, 0.8, 0.34, 0.12, 0.5); for (let k = 0; k < 8; k++) hiss(t + 0.1 + Math.random() * 0.5, 'highpass', 4000, 3000, 0.8, 0.08, 0.001, 0.02, 0); },
