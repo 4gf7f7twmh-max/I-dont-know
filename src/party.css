@@ -707,6 +707,7 @@ button.satz:active{transform:scale(.97)}
 .wide #stage:has(.kof){flex-flow:column wrap;align-content:center;column-gap:calc(28px*var(--u))}
 .seat .tg.gut{padding:.02em .6em .1em;border-radius:99px;background:#2f8f4e;color:#fff;text-shadow:none}
 /* Hütchenspiel */
+.fang.huet{width:min(97vw,780px*var(--u))}
 .hutfuss{position:absolute;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(3px*var(--u));pointer-events:none;animation:hutf .3s .95s both}
 @keyframes hutf{from{opacity:0;transform:translate(-50%,10px)}}
 .hutfuss>*{width:calc(30px*var(--u));height:calc(30px*var(--u))}
@@ -725,3 +726,30 @@ button.satz:active{transform:scale(.97)}
 .gradzahl{position:absolute;left:50%;top:calc(8px*var(--u));transform:translateX(-50%);font:700 calc(30px*var(--u))/1 var(--goth);color:#fff;text-shadow:0 0 12px var(--c),0 0 26px var(--c),0 2px 4px #000;white-space:nowrap;pointer-events:none;animation:grad .28s both}
 @keyframes grad{from{transform:translateX(-50%) scale(1.5);opacity:.2}}
 .seat .tg.k0,.seat .tg.k1{background:#2a5fd0;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k2{background:#3d9aa8;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k3{background:#e0a02a;color:#241504;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k4{background:#e0432a;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k5{background:#2f8f4e;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}
+/* Schiffe versenken */
+.see0{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);width:100%;aspect-ratio:1;border:calc(3px*var(--u)) solid #0b2236;border-radius:calc(12px*var(--u));overflow:hidden;background:repeating-radial-gradient(ellipse 34px 10px at 50% 120%,rgba(255,255,255,.07) 0 2px,transparent 3px 12px),linear-gradient(160deg,#2f8fd0,#12507f 62%,#0c3659);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 0 26px rgba(0,20,40,.6);transition:box-shadow .3s}
+.see0.an{box-shadow:0 0 0 calc(3px*var(--u)) var(--gold),0 0 26px rgba(255,200,80,.45),inset 0 0 26px rgba(0,20,40,.6)}
+.see0 .z{position:relative;z-index:2;aspect-ratio:1;border:0 solid rgba(255,255,255,.2);border-right-width:1px;border-bottom-width:1px;background:none;padding:0}
+.see0 button.z:active,.see0 .wahl{background:rgba(255,211,77,.42)}
+.see0 .wahl::after{content:'';position:absolute;inset:14%;border:calc(3px*var(--u)) solid var(--gold);border-radius:50%;animation:ziel .8s linear infinite alternate}
+@keyframes ziel{from{transform:scale(1.08)}to{transform:scale(.82)}}
+.see0 .wasser::before{content:'';position:absolute;inset:32%;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 calc(4px*var(--u)) rgba(255,255,255,.18)}
+.see0 .frei::before{content:'';position:absolute;inset:43%;border-radius:50%;background:rgba(255,255,255,.38)}
+.see0 .treffer::before,.see0 .wrack::before{content:'';position:absolute;inset:12%;background:conic-gradient(from 10deg,#ff5a2a 0 12%,#ffd34d 12% 20%,#ff5a2a 20% 38%,#ffd34d 38% 46%,#ff5a2a 46% 62%,#ffd34d 62% 71%,#ff5a2a 71% 88%,#ffd34d 88%);clip-path:polygon(50% 0,62% 30%,92% 14%,76% 44%,100% 62%,68% 64%,64% 100%,46% 70%,16% 92%,28% 60%,0 46%,32% 36%,18% 8%,44% 28%)}
+.see0 .treffer::before{animation:glut .7s ease-in-out infinite alternate}
+@keyframes glut{from{transform:scale(.88)}to{transform:scale(1.06)}}
+.see0 .wrack::before{filter:grayscale(.6) brightness(.6)}
+.schiff{position:absolute;z-index:1;padding:3px;box-sizing:border-box}
+.schiff u{position:relative;display:block;width:100%;height:100%;border:calc(2px*var(--u)) solid #101833;border-radius:22% 46% 46% 22%/50%;background:linear-gradient(#aebccb,#6b7a8d 55%,#4c5a6c)}
+.schiff.hoch u{border-radius:50%/22% 22% 46% 46%;background:linear-gradient(90deg,#aebccb,#6b7a8d 55%,#4c5a6c)}
+.schiff.n1 u{border-radius:44%}
+.schiff u::before{content:'';position:absolute;inset:30% 26%;border-radius:4px;background:#e9eef4;box-shadow:inset 0 0 0 1.5px #101833}
+.schiff.hoch u::before{inset:26% 30%}
+.schiff.kaputt u{background:#262b36;opacity:.85}.schiff.kaputt u::before{background:#3a4150}
+.seeschlacht{display:flex;flex-direction:column;align-items:center;gap:calc(10px*var(--u));width:100%}
+.fremd{width:min(88vw,43vh)}.hafen.gross{width:min(84vw,46vh)}.hafen.klein{width:min(46vw,21vh)}
+.seekopf{margin:0 0 calc(5px*var(--u));font-weight:600;font-size:calc(15px*var(--u));color:var(--cream);text-shadow:0 1px 4px #000}.seekopf b{font:600 calc(20px*var(--u))/1 var(--goth)}
+.hafen .seekopf{font-size:calc(13px*var(--u))}
+.flott{display:flex;justify-content:center;gap:calc(9px*var(--u));margin-top:calc(8px*var(--u))}
+.flott i{width:calc(13px*var(--u)*var(--l));height:calc(10px*var(--u));border-radius:30% 50% 50% 30%/50%;background:#c4d0dc;border:1.5px solid #101833}.flott i.weg{background:#d3372a;opacity:.55}
+@media (orientation:landscape){.seeschlacht{flex-direction:row;justify-content:center;align-items:flex-end;gap:calc(34px*var(--u))}.fremd{width:min(42vw,54vh)}.hafen.klein{width:min(26vw,36vh)}.hafen.gross{width:min(50vw,56vh)}}

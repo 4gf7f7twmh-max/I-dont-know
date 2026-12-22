@@ -236,7 +236,7 @@ does.lobby = () => { $('over').hidden = true; Net.send({ t: 'lobby' }); };
 does.talk = () => P.talk();
 does.share = async () => {
   if (Net.mode === 'solo') { named('Wer bist du?', 'Raum öffnen', async () => { await ready; Net.create(App.profile()).catch(blocked); if (Prefs.name) Net.send({ t: 'me', name: Prefs.name, av: Prefs.av }); }); return; }
-  const url = App.url(), text = `Kartenrunde: ${HZ.games[App.room.gid].name}, Raum ${App.room.code}`;
+  const url = App.url(), text = `Komm ins Hinterzimmer! Wir spielen ${HZ.games[App.room.gid].name}, Raum ${App.room.code}`;
   if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: 'Hinterzimmer', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); toast('Link kopiert. Schick ihn in eure Gruppe.'); } catch (e) { does.qr(); }
 };

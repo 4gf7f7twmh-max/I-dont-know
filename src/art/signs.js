@@ -30,6 +30,7 @@ Object.assign(Art.THEME, {
   busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
   huetchen:    { felt: '#7a2430', felt2: '#33090f', neon: '#ffcf5a', back: '#8e2b38', dark: '#2c0a10', pop: '#ffd34d', sky: '#d0503f' },
   topf:        { felt: '#2c4a5e', felt2: '#0f1e2a', neon: '#ff8a4a', back: '#35607a', dark: '#0c1a24', pop: '#ffc94d', sky: '#4f8fb3' },
+  schiffe:     { felt: '#123f63', felt2: '#061a2c', neon: '#6fd3ff', back: '#175a8c', dark: '#051524', pop: '#ff8a4a', sky: '#3b9bd6' },
   stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
   galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
   werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
@@ -269,6 +270,13 @@ Object.assign(E, {
     p.form('M-72 -14 C-66 -46 66 -46 72 -14 Z', '#ef8a4c', 5.2, L); p.ball(0, -46, 11, C.gold, 4.4); p.line('M-46 -26 C-28 -34 -10 -37 6 -37', 'rgba(255,255,255,.6)', 5);
     p.at(52, -48, 1, 0.72, () => { p.form('M-7 -8 L7 -8 L6 -66 C6 -74 -6 -74 -6 -66 Z', '#b9793c', 4.6, L); p.form('M0 -14 C20 -12 24 14 14 30 C8 40 -8 40 -14 30 C-24 14 -20 -12 0 -14 Z', '#cf9150', 4.8, L); });
     for (const [x, y, r] of [[-78, -44, 0.5], [-88, -66, 0.2]]) p.at(x, y, 1, r, () => p.line('M0 0 C8 -10 -8 -18 0 -28', t.pop, 7));
+  },
+  schiffe(p, t) {
+    p.form('M-20 -30 L-6 -30 L-6 -62 L10 -62 L10 -30 L30 -30 L30 -6 L-34 -6 L-34 -18 L-20 -18 Z', '#dfe6ee', 4.8, L);
+    p.form('M-6 -62 L10 -62 L10 -50 L-6 -50 Z', '#d3372a', 4, L); p.line('M30 -22 L62 -34', L, 11); p.line('M30 -22 L60 -33', '#8b93a5', 5); for (const x of [-22, -4, 14]) p.dot(x, -18, 4.4, '#5fb8e8');
+    p.form('M-88 -8 L86 -8 L66 38 L-66 38 Z', '#5c6b80', 5.4, L); p.fill('M-80 -2 L78 -2 L74 8 L-76 8 Z', 'rgba(255,255,255,.28)'); p.fill('M-70 26 L70 26 L66 38 L-66 38 Z', '#d3372a');
+    for (const [x, y] of [[74, -58], [88, -40]]) p.at(x, y, 1, 0.4, () => { p.line('M-9 0 L9 0 M0 -9 L0 9', t.pop, 6); });
+    p.form('M-104 40 C-88 24 -72 24 -56 38 S-24 52 -8 38 40 24 56 38 88 52 104 38 L104 84 L-104 84 Z', '#2f8fd0', 4.8, L); p.line('M-88 60 C-74 50 -62 50 -48 60 M-20 62 C-6 52 6 52 20 62 M46 60 C60 50 72 50 86 60', 'rgba(255,255,255,.7)', 4.4);
   },
   stiche(p, t) {
     for (const [a, s, c] of [[-0.42, 'D', C.red], [0, 'S', L], [0.42, 'H', C.red]]) p.at(0, 70, 1, a, () => { p.form('M-34 -148 Q-34 -156 -26 -156 L26 -156 Q34 -156 34 -148 L34 -52 Q34 -44 26 -44 L-26 -44 Q-34 -44 -34 -52 Z', C.cream, 4.6, L); p.at(0, -104, 0.5, 0, () => p.fill(Art.SUIT[s], c)); });

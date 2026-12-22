@@ -396,7 +396,7 @@ for (let n = 0; n < 10; n++) GAME.stiche['b' + n] = () => act({ type: 'bid', n }
 does.bet = (n) => GAME.blackjack.bet(n);
 
 T.on.tap = (c, drop) => { if (!v || v.me < 0 || v.over) return false; const g = GAME[v.g]; return g.tap ? g.tap(c, drop) : false; };
-T.on.spot = (s) => { if (!v || v.me < 0 || v.over) return; GAME[v.g].spot(s); };
+T.on.spot = (s) => { if (!v || v.me < 0 || v.over) return; const g = GAME[v.g]; if (g.spot) g.spot(s); };
 T.on.lift = () => { A.go('tick'); };
 T.on.scrub = () => { A.go('tick'); A.haptic(4); };
 

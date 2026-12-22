@@ -407,5 +407,17 @@ F.topf = [
   ['Topf!', 'Alle suchen gleichzeitig. Der Erste bekommt drei Punkte, der Zweite zwei, danach gibt es einen.', () => [
     topfbild(170, 92, 104).in(0.5), text('Topf!', 170, 28, 34).in(0.9), av('me', 70, 172, 44), tag('+3', 112, 172).in(1.2), av(6, 180, 172, 44), tag('+2', 222, 172).in(1.7), av(9, 278, 172, 44), tag('+1', 318, 172).in(2.2)]],
 ];
+const see = (x, y, w, m) => S.svg(`<svg viewBox="0 0 120 120"><rect x="3" y="3" width="114" height="114" rx="10" fill="#1f6fa8" ${LN}/>${[1, 2, 3].map(k => `<path d="M${3 + k * 28.500} 3V117M3 ${3 + k * 28.500}H117" stroke="rgba(255,255,255,.28)" stroke-width="2"/>`).join('')}${m || ''}</svg>`, x, y, w, w, 0, 1);
+const boot = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="#93a3b5" stroke="${K}" stroke-width="3"/>`;
+F.schiffe = [
+  ['Deine Flotte', 'Deine Schiffe liegen schon im Wasser. Gefällt dir das nicht, verteilst du sie neu.', () => [
+    see(110, 104, 170, boot(7, 7, 80, 22) + boot(64, 64, 22, 50) + boot(7, 64, 22, 22)), btn('Neu verteilen', 262, 84, 'paper').in(0.4), btn('Passt so', 262, 138).in(0.7), tap(1.4, 262, 140)]],
+  ['Alle feuern', 'Tipp auf ein Feld im Meer deines Nachbarn. Alle schießen gleichzeitig, keiner muss warten.', () => [
+    av('me', 44, 104, 44), see(170, 104, 164), arrow(74, 104, 100, 104, 0), tap(0.8, 192, 84), peng(192, 84, 44).in(1.2), tag('Treffer!', 288, 60).in(1.4), chip(150, 124, '#d8eefb', 18).in(2.2), tag('Wasser', 288, 140, 'paper').in(2.4)]],
+  ['Versenkt', 'Ein Treffer bringt einen Punkt, ein versenktes Schiff zwei dazu. Neben einem Schiff liegt nie ein zweites.', () => [
+    see(130, 104, 170, boot(36, 36, 78, 22).replace('#93a3b5', '#3a4150')), peng(104, 84, 34), peng(144, 84, 34), peng(184, 84, 34).in(0.9), text('Versenkt!', 268, 74, 26).in(1.2), tag('+3', 268, 122).in(1.6)]],
+  ['Wer schwimmt noch?', 'Ohne Schiffe bist du raus, und dein Jäger bekommt deinen Nachbarn als Ziel. Der Letzte gewinnt zehn Punkte extra.', () => [
+    av(6, 66, 100, 50), av(9, 170, 100, 50).big(1.2, 0.8), av('me', 274, 100, 54), arrow(98, 92, 136, 92, 0).out(1.2), no(192, 72, 28).in(1.1), arrow(98, 78, 240, 78, -40).in(1.6), tag('neues Ziel', 170, 32).in(1.9)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

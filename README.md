@@ -1,26 +1,40 @@
-# Durak
+# Hinterzimmer
 
-Durak als Web-Spiel für 2 bis 20 Leute. Jeder spielt am eigenen Handy im Browser, eine App muss niemand installieren.
-
-## So spielt ihr
-
-1. Eine Person öffnet die Seite, gibt ihren Namen ein und tippt auf „Neuen Raum erstellen“.
-2. Mit „Einladungslink teilen“ geht der Link per WhatsApp, Signal usw. an die anderen. Alternativ tippen sie den vierstelligen Raumcode ein.
-3. Wenn alle drin sind, startet der Gastgeber das Spiel.
-
-Handkarte antippen wählt sie aus, ein zweites Antippen spielt sie. Als Verteidiger tippst du erst deine Karte und dann die Tischkarte, die du schlagen willst. Wer die Seite neu lädt oder kurz die Verbindung verliert, landet automatisch wieder im selben Spiel.
-
-Gespielt wird Podkidnoy (alle dürfen dazulegen), Verschieben (Perevodnoy) lässt sich in der Lobby einschalten. Bis 6 Spieler mit 36 Karten, bis 8 mit 52, darüber mit mehreren Decks. Die Regeln stehen auch im Spiel unter „Spielregeln“.
+41 Spiele im Browser, jeder am eigenen Handy. Acht Kartenspiele auf einem 3D-Tisch, dazu Partyspiele, Ratespiele und Würfelspiele. Es braucht kein Konto und keine Installation. Die Seite ist eine einzige Datei von rund 1,3 MB.
 
 ## Online spielen
 
-Das Spiel ist hier erreichbar, ohne eigenen Server:
-
 https://htmlpreview.github.io/?https://github.com/4gf7f7twmh-max/I-dont-know/blob/claude/quirky-ramanujan-h1vsfx/public/index.html
 
-htmlpreview.github.io lädt die Dateien direkt aus diesem Repository. Neue Commits auf dem Branch sind nach etwa fünf Minuten online. Einladungslinks hängen den Raumcode hinter ein #, zum Beispiel `…/index.html#r=ABCD&b=0`.
+htmlpreview.github.io lädt die Datei direkt aus diesem Repository. Neue Commits auf dem Branch sind nach etwa fünf Minuten online.
 
-So funktioniert es ohne Server: Das Handy des Gastgebers führt den Raum und prüft alle Züge. Die anderen Handys schicken ihre Züge über ein öffentliches MQTT-Relay (broker.emqx.io, ersatzweise broker.hivemq.com) an den Gastgeber. Jede Nachricht ist Ende-zu-Ende verschlüsselt (ECDH P-256 und AES-GCM), das Relay sieht also weder Karten noch Namen. Daraus folgt eine Einschränkung: Der Gastgeber muss die Seite offen lassen. Schließt er sie oder sperrt er das Handy, pausiert das Spiel, bis er zurück ist. Der Spielstand bleibt dabei auf seinem Handy gespeichert.
+1. Eine Person tippt auf „Mit Freunden spielen“ und schickt den Link mit „Einladen“ in die Gruppe. Den QR-Code oder den vierstelligen Raumcode gibt es auch.
+2. Die anderen öffnen den Link und sind im Raum. Freie Plätze lassen sich mit Computergegnern füllen.
+3. Vor jedem Spiel, das jemand noch nicht kennt, erklärt es der Wirt in einem kurzen Film. Die Regeln stehen immer hinter dem Fragezeichen oben.
+
+Wer die Seite neu lädt oder kurz kein Netz hat, landet wieder am selben Platz. In der Zwischenzeit spielt der Computer weiter.
+
+## Die Spiele
+
+Karten: Durak, Mau-Mau, Präsident, Stiche raten, Schwimmen, Lügen, Poker, Blackjack.
+
+Party: Wahrheit oder Pflicht, Ich hab noch nie, Wer würde eher, Heiße Kartoffel, Reise nach Jerusalem, Hütchenspiel, Topfschlagen, Zwei wahr eins gelogen, Wer war’s, Busfahrer, Bingo, Falscher Fuffziger, Werwolf, Scharade.
+
+Grips: Entweder oder, Wer bin ich, Wackelstuhl, Käsekästchen, Schiffe versenken, Pärchen, Koffer packen, Kneipenquiz, Pi mal Daumen, Flunkerlexikon, Zwei Dumme ein Gedanke, Stadt Land Fluss, Kritzelei, Stille Post.
+
+Würfel und Reflexe: Schnick Schnack Schnuck, Mäxchen, Zehntausend, Lügenbecher, Kneipensport.
+
+Die meisten Spiele gehen mit bis zu 20 Leuten. Wo weniger passen, steht es auf dem Plakat. Beim Spieleabend stellt ihr mehrere Spiele zusammen, die Punkte werden addiert und am Ende gibt es eine Siegerehrung.
+
+Beim Poker und Blackjack geht es um Spielchips ohne Geldwert.
+
+## Wie es ohne Server funktioniert
+
+Das Handy des Gastgebers führt den Raum und prüft jeden Zug. Die anderen verbinden sich direkt mit ihm (WebRTC). Klappt das im Mobilfunknetz nicht, laufen die Nachrichten über ein öffentliches MQTT-Relay: broker.hivemq.com, broker.emqx.io oder test.mosquitto.org, je nachdem, welches schneller antwortet. Alle Nachrichten sind zwischen den Handys verschlüsselt (ECDH P-256 und AES-GCM), das Relay kann weder Karten noch Namen lesen.
+
+Ein zweites Handy bekommt laufend eine Sicherung des Spielstands. Geht der Gastgeber, übernimmt es sofort. Bricht seine Verbindung ohne Abschied ab, dauert das rund zehn Sekunden.
+
+Die Relays sind kostenlose Dienste ohne Zusage. Sind alle drei gestört, kommt kein Raum zustande. Gegen den Computer lässt sich trotzdem spielen.
 
 ## Lokal starten
 
@@ -31,25 +45,22 @@ npm install
 npm start
 ```
 
-Danach läuft das Spiel auf http://localhost:3000. Im selben WLAN können die anderen über die IP-Adresse des Rechners mitspielen, zum Beispiel http://192.168.178.20:3000.
+Danach läuft das Spiel auf http://localhost:3000. Im selben WLAN spielen die anderen über die IP-Adresse des Rechners mit. Läuft die Seite über `server.js`, führt der Server die Räume, und niemand muss sein Handy offen lassen. Die Seite erkennt das selbst.
 
-## Mit eigenem Server (kostenlos bei Render)
+Für einen eigenen Server im Netz liegt eine `render.yaml` bei: auf https://render.com anmelden, „New“ und „Blueprint“ wählen, dieses Repository aussuchen.
 
-Läuft die Seite über `server.js`, verwaltet der Server die Räume und der Gastgeber muss nicht online bleiben. Die Seite erkennt das automatisch.
+## Entwickeln
 
-1. Auf https://render.com mit dem GitHub-Konto anmelden.
-2. „New“ und dann „Blueprint“ wählen, dieses Repository auswählen. Render liest die Datei `render.yaml` und richtet alles ein.
-3. Nach ein paar Minuten gibt es eine Adresse wie https://durak-xxxx.onrender.com. Die an Freunde schicken, fertig.
+`node build.js` baut aus `src/` die eine Datei `public/index.html`. Fremder Code steckt nicht darin, bis auf die Schriften Grenze, Grenze Gotisch und Barlow (SIL Open Font License).
 
-Der kostenlose Render-Tarif legt den Server nach etwa 15 Minuten ohne Besucher schlafen. Der erste Aufruf danach dauert dann rund eine halbe Minute. Laufende Räume gehen dabei verloren, während eines Spiels passiert das nicht, weil die Verbindungen offen sind.
+- `src/games/`: Regeln und Computergegner, je Spiel eine Datei
+- `src/look/`: Aussehen und Bedienung der Partyspiele
+- `src/content/`: Fragen, Wörter und Aufgaben
+- `src/room.js`, `src/net.js`: Raum und Verbindung
+- `src/gfx.js`, `src/mesh.js`, `src/table.js`: 3D-Tisch, Gegenstände, Karten
+- `src/guides.js`: die Erklärfilme
+- `src/musik.js`, `src/audio.js`: Musikbox und Geräusche, alles im Gerät erzeugt
 
-Jeder andere Anbieter, der Node.js mit WebSockets ausführt (Railway, Fly.io, ein eigener Server), funktioniert genauso: `npm install`, dann `npm start`. Der Port kommt aus der Umgebungsvariable `PORT`.
+Ein neues Partyspiel braucht `src/games/<id>.js`, `src/look/<id>.js`, einen Film in `src/guides.js`, Farben und Zeichen in `src/art/signs.js` und einen Eintrag in `src/list.js`.
 
-## Dateien
-
-- `public/game.js`: Spielregeln
-- `public/room.js`: Raumverwaltung, läuft im Node-Server oder im Browser des Gastgebers
-- `public/net.js`: Verbindung über WebSocket (eigener Server) oder verschlüsseltes MQTT-Relay (ohne Server)
-- `public/app.js`, `style.css`, `index.html`: Oberfläche
-- `public/vendor/mqtt.min.js`: MQTT.js 5.18.0
-- `server.js`: optionaler Node-Server
+`npm test` spielt alle Spiele mit Computergegnern durch und prüft Regeln, Raum und Server. Einzelne Partyspiele: `node test/party.js 10 huetchen,topf`.
