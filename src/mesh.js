@@ -172,6 +172,10 @@ const MAKE = {
   // Kronkorken: gewölbt, mit 21 Zacken
   cap: () => lathe([[0.001, 0.36], [0.55, 0.355], [0.78, 0.33], [0.88, 0.27], [0.93, 0.16], [1.0, 0.0], [1.0, 0.0], [0.94, 0.02], [0.86, 0.2], [0.001, 0.26]], 84, (a, y, r) => (r > 0.85 && y < 0.22 ? 1 + 0.055 * Math.cos(a * 21) * (0.24 - y) / 0.24 : 1)),
   ball: () => blob(14, () => [1, 1, 1]),
+  // Kochtopf, Deckel und Kochlöffel
+  topf: () => lathe([[0.001, 0.0], [0.42, 0.0], [0.47, 0.03], [0.485, 0.08], [0.485, 0.60], [0.515, 0.625], [0.515, 0.66], [0.465, 0.665], [0.455, 0.12], [0.001, 0.10]], 44),
+  topfd: () => lathe([[0.525, 0.0], [0.535, 0.02], [0.52, 0.04], [0.33, 0.13], [0.09, 0.175], [0.06, 0.20], [0.105, 0.26], [0.085, 0.315], [0.001, 0.33]], 44),
+  loeffel: () => lathe([[0.001, 0.0], [0.09, 0.02], [0.15, 0.11], [0.165, 0.22], [0.13, 0.36], [0.065, 0.48], [0.044, 0.62], [0.046, 1.6], [0.036, 1.66], [0.001, 1.67]], 22),
   // Teelicht: dickes Glas, Wachs darin
   glas: () => lathe([[0.001, 0.07], [0.33, 0.07], [0.33, 0.07], [0.35, 0.0], [0.385, 0.02], [0.40, 0.08], [0.43, 0.6], [0.45, 0.96], [0.44, 1.0], [0.415, 0.985], [0.405, 0.94]], 32),
   wachs: () => lathe([[0.001, 0.0], [0.375, 0.0], [0.375, 0.0], [0.392, 0.93], [0.392, 1.0], [0.36, 0.95], [0.20, 0.90], [0.001, 0.89]], 28),
@@ -414,6 +418,14 @@ Thing.hocker = function (u, v, s, col, h, r) {
   G.solid({ mesh: 'beine', mat: 10, u, v, h, s, r, col: [0.42, 0.25, 0.12], par: [0.35, 0, 0, 0] });
   G.solid({ mesh: 'polster', mat: 7, u, v, h, s, r, col, par: [0.3, 0, 0.93, 0.93] });
 };
+Thing.topf = function (u, v, s, offen, a) {
+  const o = offen || 0, cu = [0.95, 0.50, 0.28], r = R.y(0.5);
+  Thing.shade(u, v, s * 0.86, s * 0.35, 0.7); Thing.shade(u, v, s * 0.6, 0, 0.6);
+  for (const k of [-1, 1]) { const q = R.at(R.y(0.35), [k * 0.55 * s, 0, 0]); G.solid({ mesh: 'ball', mat: 8, u: u + q[0], v: v + q[2], h: s * 0.50, s: s * 0.105, r, col: [0.86, 0.66, 0.32], par: [0.9, 1, 0, 0], a }); }
+  G.solid({ mesh: 'topf', mat: 8, u, v, h: 0, s, r, col: cu, par: [0.9, 1, 0, 0], both: true, a });
+  G.solid({ mesh: 'topfd', mat: 8, u: u + o * s * 0.34, v: v - o * s * 0.10, h: s * (0.655 + o * 0.62), s, r: R.mul(R.z(-o * 0.75), r), col: cu, par: [0.9, 1, 0, 0], both: true, a });
+};
+Thing.loeffel = function (u, v, h, s, r) { Thing.shade(u, v, s * 0.24, h, 0.55 / (1 + h / s)); G.solid({ mesh: 'loeffel', mat: 10, u, v, h, s, r, col: [0.74, 0.50, 0.27], par: [0.35, 0, 0, 0] }); };
 Thing.potato = function (u, v, h, s, r, heat) { G.solid({ mesh: 'potato', mat: 5, u, v, h, s, r, par: [0.1, 0, 0, heat || 0] }); };
 Thing.lamp = function (u, v, h, s, tilt) {
   const r = R.z(tilt || 0), top = R.at(r, [0, 0.85 * s, 0]);

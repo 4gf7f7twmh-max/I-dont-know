@@ -396,5 +396,16 @@ F.huetchen = [
   ['Alle tippen', 'Stehen die Becher still, tippt jeder gleichzeitig. Richtig bringt zwei Punkte, der Schnellste bekommt einen dazu.', () => [
     rot1(66, 142, 30).in(2, 66, 142), becher(66, 118, 74).to(2, 66, 50), becher(170, 118, 74), becher(274, 118, 74), tap(1, 66, 122), av('me', 66, 190, 40).in(1.3), av(6, 274, 190, 40).in(1.6), ok(92, 176, 26).in(2.4), no(300, 176, 26).in(2.6), text('+3', 124, 60, 30).in(2.6)]],
 ];
+const topfbild = (x, y, w) => S.svg(`<svg viewBox="0 0 100 90"><path d="M14 40C2 38 2 56 14 55M86 40C98 38 98 56 86 55" fill="none" ${LN}/><path d="M14 34H86L82 76C80 86 20 86 18 76Z" fill="#d9703a" ${LN}/><path d="M10 34C14 14 86 14 90 34Z" fill="#ef8a4c" ${LN}/><circle cx="50" cy="13" r="7" fill="#e3aa3e" ${LN}/></svg>`, x, y, w || 80, (w || 80) * 0.9, 0, 4);
+const loeffel = (x, y, w) => S.svg(`<svg viewBox="0 0 60 120"><path d="M25 50L27 6C27 1 33 1 33 6L35 50Z" fill="#b9793c" ${LN}/><path d="M30 46C48 48 52 78 44 98C38 112 22 112 16 98C8 78 12 48 30 46Z" fill="#cf9150" ${LN}/></svg>`, x, y, w || 40, (w || 40) * 2, 0, 6);
+const fleck = (x, y, c, w) => S.svg(`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${c}" opacity=".35"/><circle cx="30" cy="30" r="17" fill="${c}" opacity=".8"/></svg>`, x, y, w || 54, w || 54, 0, 1);
+F.topf = [
+  ['Wo steht der Topf?', 'Irgendwo auf dem Tisch steht ein Topf. Ihr habt die Augen verbunden und seht ihn nicht.', () => [
+    topfbild(232, 108, 84).out(1.3), text('?', 110, 108, 54).in(1.6), text('?', 232, 108, 54).in(1.8), av('me', 170, 186, 42)]],
+  ['Klopfen', 'Tipp auf den Tisch, dann schlägt dein Löffel zu. Blau ist kalt, Gelb ist warm, Rot ist heiß.', () => [
+    loeffel(70, 60, 34).to(1.2, 160, 74).to(2.2, 214, 52), fleck(70, 100, '#2a6fe0').in(0.5), tag('eiskalt', 70, 146).in(0.6), fleck(160, 114, '#f2bd14').in(1.6), tag('warm', 160, 160).in(1.7), fleck(214, 92, '#ff3b1f').in(2.6), tag('heiß!', 262, 140).in(2.7)]],
+  ['Topf!', 'Alle suchen gleichzeitig. Der Erste bekommt drei Punkte, der Zweite zwei, danach gibt es einen.', () => [
+    topfbild(170, 92, 104).in(0.5), text('Topf!', 170, 28, 34).in(0.9), av('me', 70, 172, 44), tag('+3', 112, 172).in(1.2), av(6, 180, 172, 44), tag('+2', 222, 172).in(1.7), av(9, 278, 172, 44), tag('+1', 318, 172).in(2.2)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

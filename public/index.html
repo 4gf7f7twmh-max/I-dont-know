@@ -415,7 +415,7 @@ button.prow:active{background:var(--gold)}
 /* ---------- Bühne der Partyspiele ---------- */
 #stage{position:absolute;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(12px*var(--u));pointer-events:none;text-align:center;perspective:900px}
 .party #stage{display:flex}
-#stage button,#stage form,#stage input,#stage canvas,#stage .hit{pointer-events:auto}
+#stage button,#stage form,#stage input,#stage textarea,#stage canvas,#stage .hit,#stage [data-grab],#stage [data-do]{pointer-events:auto}
 .party .seat{transition:transform .55s cubic-bezier(.3,1.25,.5,1)}
 .party.ring .seat .nm{font-size:calc(13.5px*var(--u))}
 .seat.own .av{border-color:var(--gold)}
@@ -1102,7 +1102,13 @@ button.satz:active{transform:scale(.97)}
 @keyframes wirtwackel{from{transform:rotate(-5deg) translateX(-3px)}to{transform:rotate(5deg) translateX(3px)}}
 .wirtda p{position:relative;margin:0;max-width:calc(190px*var(--u));padding:calc(8px*var(--u)) calc(13px*var(--u)) calc(9px*var(--u));border:calc(2.5px*var(--u)) solid var(--ink);border-radius:calc(14px*var(--u));background:#fff;color:var(--ink);font-weight:600;font-size:calc(15px*var(--u));line-height:1.22;animation:sprich .25s both;transform-origin:left center}
 @keyframes sprich{from{opacity:0;transform:scale(.7)}}
-.wirtda.neben{flex-direction:column-reverse;gap:calc(6px*var(--u));max-width:calc(150px*var(--u))}.wirtda.neben .kopf{width:calc(74px*var(--u))}.wirtda.neben p{font-size:calc(13px*var(--u));max-width:calc(140px*var(--u));transform-origin:center bottom}</style>
+.wirtda.neben{flex-direction:column-reverse;gap:calc(6px*var(--u));max-width:calc(150px*var(--u))}.wirtda.neben .kopf{width:calc(74px*var(--u))}.wirtda.neben p{font-size:calc(13px*var(--u));max-width:calc(140px*var(--u));transform-origin:center bottom}
+/* Topfschlagen */
+.topffeld{position:absolute;pointer-events:auto;border-radius:calc(26px*var(--u));border:calc(2px*var(--u)) dashed rgba(255,240,210,.22);touch-action:none}
+.topffeld.zu{border-color:rgba(255,240,210,.08)}
+.gradzahl{position:absolute;left:50%;top:calc(8px*var(--u));transform:translateX(-50%);font:700 calc(30px*var(--u))/1 var(--goth);color:#fff;text-shadow:0 0 12px var(--c),0 0 26px var(--c),0 2px 4px #000;white-space:nowrap;pointer-events:none;animation:grad .28s both}
+@keyframes grad{from{transform:translateX(-50%) scale(1.5);opacity:.2}}
+.seat .tg.k0,.seat .tg.k1{background:#2a5fd0;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k2{background:#3d9aa8;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k3{background:#e0a02a;color:#241504;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k4{background:#e0432a;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}.seat .tg.k5{background:#2f8f4e;color:#fff;padding:.05em .5em;border-radius:99px;text-shadow:none}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -5599,6 +5605,84 @@ HZ.games.huetchen.platz = platz;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+const NAH = [0.085, 0.17, 0.28, 0.42, 0.60];                  // Abstand zum Topf, das Feld ist 1 breit und 1 hoch
+const stufe = (d) => { for (let k = 0; k < NAH.length; k++) if (d < NAH[k]) return 5 - k; return 0; };
+const WORT = ['eiskalt', 'kalt', 'lauwarm', 'warm', 'heiß', 'Topf!'];
+class Topf extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [5, 8][this.opts.len || 0];
+this.neu();
+}
+neu() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+const alt = this.ort;
+do this.ort = [0.1 + HZ.random() * 0.8, 0.1 + HZ.random() * 0.8]; while (alt && Math.hypot(alt[0] - this.ort[0], alt[1] - this.ort[1]) < 0.3);
+this.hits = this.ids.map(() => []);
+this.zahl = this.ids.map(() => 0);
+this.fund = [];
+this.to('bereit');
+this.wait = this.round === 1 ? 2400 : 1700;
+this.ev('bereit', {});
+}
+play(i, a) {
+if (this.phase !== 'such' || a.type !== 'klopf') throw new Error('Moment noch.');
+if (!this.ask.includes(i) || this.in[i] !== undefined) throw new Error('Du hast ihn schon.');
+const x = Math.max(0, Math.min(1, +a.x || 0)), y = Math.max(0, Math.min(1, +a.y || 0)), h = stufe(Math.hypot(x - this.ort[0], y - this.ort[1])), l = this.hits[i];
+l.push([Math.round(x * 1000) / 1000, Math.round(y * 1000) / 1000, h]);
+if (l.length > 14) l.shift();
+this.zahl[i]++;
+this.ev('klopf', { p: this.ids[i], h });
+if (h < 5) return;
+this.fund.push(i);
+this.add(i, Math.max(1, 4 - this.fund.length));
+this.ev('fund', { p: this.ids[i], n: this.fund.length });
+if (this.fund.length === 1) this.limit = 8000;
+this.put(i, 1);
+}
+step() {
+if (this.phase === 'bereit') { this.to('such', { ask: this.all(), limit: 40000, hard: true }); this.ev('such', {}); return; }
+if (this.phase === 'zeig') this.neu();
+}
+full() {
+if (this.phase !== 'such') return;
+this.to('zeig');
+this.wait = 3600;
+this.ev('zeig', { l: this.fund.map(i => this.ids[i]) });
+}
+see(i, full) {
+const zeig = this.phase === 'zeig', hat = this.fund.includes(i);
+return { meine: i >= 0 ? this.hits[i] : [], warm: this.hits.map(l => (l.length ? l[l.length - 1][2] : -1)), zahl: this.zahl, fund: this.fund, ort: zeig || hat || i < 0 || full ? this.ort : null };
+}
+}
+HZ.party({
+id: 'topf', name: 'Topfschlagen', cat: 'party', min: 1, max: 20, Engine: Topf, think: [620, 1050],
+short: 'Augen zu und mit dem Kochlöffel suchen. Kalt, warm, heiß, Topf!',
+options: [{ key: 'len', name: 'Länge', def: 0, choices: [['5 Runden', 'Rund zwei Minuten'], ['8 Runden', 'Rund vier Minuten']] }],
+rules: [
+'Irgendwo auf dem Tisch steht ein Topf. Weil ihr die Augen verbunden habt, seht ihr ihn nicht.',
+'Tipp auf den Tisch, dann schlägt dein Kochlöffel dort hin. Alle suchen gleichzeitig denselben Topf.',
+'Die Farbe sagt dir, wie nah du bist: Blau ist kalt, Gelb ist warm, Rot ist heiß.',
+'Wer den Topf zuerst trifft, bekommt drei Punkte, der Zweite zwei, alle danach einen.',
+'Nach dem ersten Treffer haben die anderen noch acht Sekunden.',
+],
+soft: () => true,
+bot: (v) => {
+const s = v.seats[v.me];
+if (v.phase !== 'such' || !s.ask || s.done) return null;
+let best = null, wert = -1;
+for (let k = 0; k < (v.meine.length < 2 ? 1 : 10); k++) {
+const x = HZ.random(), y = HZ.random(), w = v.meine.reduce((n, [a, b, h]) => n + (stufe(Math.hypot(x - a, y - b)) === h ? 1 : 0), 0) + HZ.random() * 0.5;
+if (w > wert) { wert = w; best = [x, y]; }
+}
+return { type: 'klopf', x: best[0], y: best[1] };
+},
+});
+Object.assign(HZ.games.topf, { stufe, WORT });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 class Wahr extends HZ.Party {
 constructor(ids, opts) {
 super(ids, opts);
@@ -9963,6 +10047,7 @@ werbin:      { felt: '#1b466b', felt2: '#081c2e', neon: '#ffe14d', back: '#1f5f9
 stuhl:       { felt: '#5e1f52', felt2: '#290a24', neon: '#ffb35a', back: '#83286f', dark: '#270820', pop: '#ffd34d', sky: '#bb4399' },
 busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
 huetchen:    { felt: '#7a2430', felt2: '#33090f', neon: '#ffcf5a', back: '#8e2b38', dark: '#2c0a10', pop: '#ffd34d', sky: '#d0503f' },
+topf:        { felt: '#2c4a5e', felt2: '#0f1e2a', neon: '#ff8a4a', back: '#35607a', dark: '#0c1a24', pop: '#ffc94d', sky: '#4f8fb3' },
 stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
 galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
 werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
@@ -10170,6 +10255,13 @@ b(-62, 34, 0.84, 0, '#8a4a20'); b(62, 34, 0.84, 0, '#8a4a20');
 p.ball(0, 62, 19, '#e0332a', 4.6);
 b(8, -30, 0.94, 0.34, '#a5562a');
 p.line('M-70 -40 A78 60 0 0 1 -34 -74', t.pop, 8); p.form('M-40 -88 L-14 -78 L-34 -58 Z', t.pop, 3.6, L);
+},
+topf(p, t) {
+p.form('M-74 -4 C-94 -8 -94 22 -72 20 M74 -4 C94 -8 94 22 72 20', 'rgba(0,0,0,0)', 9, L);
+p.form('M-66 -14 L66 -14 L60 60 C58 78 -58 78 -60 60 Z', '#d9703a', 5.4, L); p.fill('M-54 -6 L-36 -6 L-38 64 L-50 58 Z', 'rgba(255,255,255,.35)');
+p.form('M-72 -14 C-66 -46 66 -46 72 -14 Z', '#ef8a4c', 5.2, L); p.ball(0, -46, 11, C.gold, 4.4); p.line('M-46 -26 C-28 -34 -10 -37 6 -37', 'rgba(255,255,255,.6)', 5);
+p.at(52, -48, 1, 0.72, () => { p.form('M-7 -8 L7 -8 L6 -66 C6 -74 -6 -74 -6 -66 Z', '#b9793c', 4.6, L); p.form('M0 -14 C20 -12 24 14 14 30 C8 40 -8 40 -14 30 C-24 14 -20 -12 0 -14 Z', '#cf9150', 4.8, L); });
+for (const [x, y, r] of [[-78, -44, 0.5], [-88, -66, 0.2]]) p.at(x, y, 1, r, () => p.line('M0 0 C8 -10 -8 -18 0 -28', t.pop, 7));
 },
 stiche(p, t) {
 for (const [a, s, c] of [[-0.42, 'D', C.red], [0, 'S', L], [0.42, 'H', C.red]]) p.at(0, 70, 1, a, () => { p.form('M-34 -148 Q-34 -156 -26 -156 L26 -156 Q34 -156 34 -148 L34 -52 Q34 -44 26 -44 L-26 -44 Q-34 -44 -34 -52 Z', C.cream, 4.6, L); p.at(0, -104, 0.5, 0, () => p.fill(Art.SUIT[s], c)); });
@@ -11157,6 +11249,9 @@ trophy: () => { const s = lathe([[0.001, 0.10], [0.24, 0.10], [0.25, 0.13], [0.2
 plinth: () => lathe([[0.001, 0.0], [0.30, 0.0], [0.30, 0.0], [0.30, 0.10], [0.285, 0.115], [0.001, 0.115]], 4, null, (c, y) => [c, y]),
 cap: () => lathe([[0.001, 0.36], [0.55, 0.355], [0.78, 0.33], [0.88, 0.27], [0.93, 0.16], [1.0, 0.0], [1.0, 0.0], [0.94, 0.02], [0.86, 0.2], [0.001, 0.26]], 84, (a, y, r) => (r > 0.85 && y < 0.22 ? 1 + 0.055 * Math.cos(a * 21) * (0.24 - y) / 0.24 : 1)),
 ball: () => blob(14, () => [1, 1, 1]),
+topf: () => lathe([[0.001, 0.0], [0.42, 0.0], [0.47, 0.03], [0.485, 0.08], [0.485, 0.60], [0.515, 0.625], [0.515, 0.66], [0.465, 0.665], [0.455, 0.12], [0.001, 0.10]], 44),
+topfd: () => lathe([[0.525, 0.0], [0.535, 0.02], [0.52, 0.04], [0.33, 0.13], [0.09, 0.175], [0.06, 0.20], [0.105, 0.26], [0.085, 0.315], [0.001, 0.33]], 44),
+loeffel: () => lathe([[0.001, 0.0], [0.09, 0.02], [0.15, 0.11], [0.165, 0.22], [0.13, 0.36], [0.065, 0.48], [0.044, 0.62], [0.046, 1.6], [0.036, 1.66], [0.001, 1.67]], 22),
 glas: () => lathe([[0.001, 0.07], [0.33, 0.07], [0.33, 0.07], [0.35, 0.0], [0.385, 0.02], [0.40, 0.08], [0.43, 0.6], [0.45, 0.96], [0.44, 1.0], [0.415, 0.985], [0.405, 0.94]], 32),
 wachs: () => lathe([[0.001, 0.0], [0.375, 0.0], [0.375, 0.0], [0.392, 0.93], [0.392, 1.0], [0.36, 0.95], [0.20, 0.90], [0.001, 0.89]], 28),
 schale: () => lathe([[0.001, 0.04], [0.30, 0.04], [0.31, 0.0], [0.37, 0.0], [0.40, 0.05], [0.63, 0.17], [0.86, 0.36], [0.98, 0.52], [1.0, 0.58], [0.975, 0.60], [0.93, 0.57], [0.80, 0.38], [0.56, 0.21], [0.30, 0.12], [0.001, 0.10]], 40),
@@ -11377,6 +11472,14 @@ Thing.shade(u, v, s * 0.95, s * 0.5 + h, 0.62);
 G.solid({ mesh: 'beine', mat: 10, u, v, h, s, r, col: [0.42, 0.25, 0.12], par: [0.35, 0, 0, 0] });
 G.solid({ mesh: 'polster', mat: 7, u, v, h, s, r, col, par: [0.3, 0, 0.93, 0.93] });
 };
+Thing.topf = function (u, v, s, offen, a) {
+const o = offen || 0, cu = [0.95, 0.50, 0.28], r = R.y(0.5);
+Thing.shade(u, v, s * 0.86, s * 0.35, 0.7); Thing.shade(u, v, s * 0.6, 0, 0.6);
+for (const k of [-1, 1]) { const q = R.at(R.y(0.35), [k * 0.55 * s, 0, 0]); G.solid({ mesh: 'ball', mat: 8, u: u + q[0], v: v + q[2], h: s * 0.50, s: s * 0.105, r, col: [0.86, 0.66, 0.32], par: [0.9, 1, 0, 0], a }); }
+G.solid({ mesh: 'topf', mat: 8, u, v, h: 0, s, r, col: cu, par: [0.9, 1, 0, 0], both: true, a });
+G.solid({ mesh: 'topfd', mat: 8, u: u + o * s * 0.34, v: v - o * s * 0.10, h: s * (0.655 + o * 0.62), s, r: R.mul(R.z(-o * 0.75), r), col: cu, par: [0.9, 1, 0, 0], both: true, a });
+};
+Thing.loeffel = function (u, v, h, s, r) { Thing.shade(u, v, s * 0.24, h, 0.55 / (1 + h / s)); G.solid({ mesh: 'loeffel', mat: 10, u, v, h, s, r, col: [0.74, 0.50, 0.27], par: [0.35, 0, 0, 0] }); };
 Thing.potato = function (u, v, h, s, r, heat) { G.solid({ mesh: 'potato', mat: 5, u, v, h, s, r, par: [0.1, 0, 0, heat || 0] }); };
 Thing.lamp = function (u, v, h, s, tilt) {
 const r = R.z(tilt || 0), top = R.at(r, [0, 0.85 * s, 0]);
@@ -14280,6 +14383,17 @@ becher(66, 118, 74).to(1.6, 170, 118), becher(170, 118, 74).to(0.4, 274, 118).to
 ['Alle tippen', 'Stehen die Becher still, tippt jeder gleichzeitig. Richtig bringt zwei Punkte, der Schnellste bekommt einen dazu.', () => [
 rot1(66, 142, 30).in(2, 66, 142), becher(66, 118, 74).to(2, 66, 50), becher(170, 118, 74), becher(274, 118, 74), tap(1, 66, 122), av('me', 66, 190, 40).in(1.3), av(6, 274, 190, 40).in(1.6), ok(92, 176, 26).in(2.4), no(300, 176, 26).in(2.6), text('+3', 124, 60, 30).in(2.6)]],
 ];
+const topfbild = (x, y, w) => S.svg(`<svg viewBox="0 0 100 90"><path d="M14 40C2 38 2 56 14 55M86 40C98 38 98 56 86 55" fill="none" ${LN}/><path d="M14 34H86L82 76C80 86 20 86 18 76Z" fill="#d9703a" ${LN}/><path d="M10 34C14 14 86 14 90 34Z" fill="#ef8a4c" ${LN}/><circle cx="50" cy="13" r="7" fill="#e3aa3e" ${LN}/></svg>`, x, y, w || 80, (w || 80) * 0.9, 0, 4);
+const loeffel = (x, y, w) => S.svg(`<svg viewBox="0 0 60 120"><path d="M25 50L27 6C27 1 33 1 33 6L35 50Z" fill="#b9793c" ${LN}/><path d="M30 46C48 48 52 78 44 98C38 112 22 112 16 98C8 78 12 48 30 46Z" fill="#cf9150" ${LN}/></svg>`, x, y, w || 40, (w || 40) * 2, 0, 6);
+const fleck = (x, y, c, w) => S.svg(`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${c}" opacity=".35"/><circle cx="30" cy="30" r="17" fill="${c}" opacity=".8"/></svg>`, x, y, w || 54, w || 54, 0, 1);
+F.topf = [
+['Wo steht der Topf?', 'Irgendwo auf dem Tisch steht ein Topf. Ihr habt die Augen verbunden und seht ihn nicht.', () => [
+topfbild(232, 108, 84).out(1.3), text('?', 110, 108, 54).in(1.6), text('?', 232, 108, 54).in(1.8), av('me', 170, 186, 42)]],
+['Klopfen', 'Tipp auf den Tisch, dann schlägt dein Löffel zu. Blau ist kalt, Gelb ist warm, Rot ist heiß.', () => [
+loeffel(70, 60, 34).to(1.2, 160, 74).to(2.2, 214, 52), fleck(70, 100, '#2a6fe0').in(0.5), tag('eiskalt', 70, 146).in(0.6), fleck(160, 114, '#f2bd14').in(1.6), tag('warm', 160, 160).in(1.7), fleck(214, 92, '#ff3b1f').in(2.6), tag('heiß!', 262, 140).in(2.7)]],
+['Topf!', 'Alle suchen gleichzeitig. Der Erste bekommt drei Punkte, der Zweite zwei, danach gibt es einen.', () => [
+topfbild(170, 92, 104).in(0.5), text('Topf!', 170, 28, 34).in(0.9), av('me', 70, 172, 44), tag('+3', 112, 172).in(1.2), av(6, 180, 172, 44), tag('+2', 222, 172).in(1.7), av(9, 278, 172, 44), tag('+1', 318, 172).in(2.2)]],
+];
 void sign; void hid;
 })(globalThis.HZ);
 (function (HZ) {
@@ -15246,6 +15360,89 @@ setTimeout(() => P.redraw && P.redraw(), 1100);
 },
 });
 void $; void esc; void letzt;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, T = HZ.Table, A = HZ.Audio, G = HZ.Gfx, X = G.Thing, St = HZ.Stage, R = G.rot;
+const V = () => P.v, { stufe, WORT } = HZ.games.topf;
+const GLUT = [[0.12, 0.30, 1], [0.16, 0.42, 1], [0.20, 0.78, 0.86], [1, 0.72, 0.14], [1, 0.26, 0.06], [0.4, 1, 0.45]];
+const HEX = ['#2a5fd0', '#2a6fe0', '#3d9aa8', '#e0a02a', '#ff4a24', '#46d070'];
+let schlag = null, sperre = 0, offen = 0, zeigt = 0;
+function geo(L) { const U = L.U, s = Math.min(G.W - 22 * U, L.y1 - L.y0 - (L.port ? 26 : 8) * U, 420 * U), cy = (L.y0 + L.y1) / 2 + (L.port ? 6 : 2) * U; return { x: L.cx - s / 2, y: cy - s / 2, s, at: (x, y) => G.toTable(L.cx - s / 2 + x * s, cy - s / 2 + y * s) }; }
+const frei = () => { schlag = null; sperre = 0; offen = 0; zeigt = 0; };
+const suche = () => { const v = V(); return v.phase === 'such' && v.me >= 0 && v.seats[v.me].ask && !v.fund.includes(v.me); };
+P.add('topf', {
+frei: true,
+must: suche,
+turn: () => false,
+seat: (s, i) => { const v = V(), h = v.warm[i], n = v.fund.indexOf(i), such = v.phase === 'such'; return { out: s.gone, tg: such ? (n >= 0 ? `${n + 1}.` : h >= 0 ? WORT[h] : '') : `${s.pts} P.`, cls: such ? (n >= 0 ? 'k5' : h >= 0 ? 'k' + h : '') : '', done: false, mark: v.phase === 'zeig' && n === 0 ? 'star' : '' }; },
+sub: () => `Runde ${V().round} von ${V().rounds}`,
+hint() {
+const v = V(), n = v.fund.indexOf(v.me);
+if (v.phase === 'bereit') return 'Der Topf wird versteckt.';
+if (v.phase === 'zeig') return '';
+if (n >= 0) return n ? `Gefunden als ${n + 1}. Die anderen suchen noch.` : 'Du warst zuerst da!';
+if (v.fund.length) return 'Schnell, die Zeit läuft ab!';
+return v.meine.length ? '' : 'Tipp auf den Tisch und such den Topf.';
+},
+btns: () => [],
+stage() {
+const v = V(), l = v.meine[v.meine.length - 1], an = suche();
+return `<div class="topffeld ${an ? '' : 'zu'}" data-grab="topf" data-k="feld"></div>${an && l ? `<div class="gradzahl" data-k="g${v.zahl[v.me]}" style="--c:${HEX[l[2]]}">${WORT[l[2]]}</div>` : ''}${v.phase === 'zeig' && !v.fund.length ? '<div class="stagehead" data-k="kein">Keiner hat ihn gefunden</div>' : ''}`;
+},
+after(el) {
+const g = geo(T.L), r = el.getBoundingClientRect(), f = el.querySelector('.topffeld'), z = el.querySelector('.gradzahl');
+if (f) Object.assign(f.style, { left: g.x - r.left + 'px', top: g.y - r.top + 'px', width: g.s + 'px', height: g.s + 'px' });
+if (z) Object.assign(z.style, { left: T.L.cx - r.left + 'px', top: g.y - r.top + 10 * T.L.U + 'px' });
+},
+deco(v, L, t) {
+const g = geo(L), U = L.U, now = performance.now(), da = v.ort && (v.phase === 'zeig' || v.fund.includes(v.me) || v.me < 0), dunkel = v.phase === 'such' && !da, s = Math.min(118 * U, g.s * 0.34);
+G.tintTo = v.over ? [1, 1, 1] : dunkel ? [0.30, 0.34, 0.52] : v.phase === 'bereit' ? [0.55, 0.58, 0.78] : [1, 1, 1];
+v.meine.forEach(([x, y, h], k) => {
+const [a, b] = g.at(x, y), neu = k === v.meine.length - 1, c = GLUT[h], f = neu ? 1 : 0.30 + 0.45 * (k / v.meine.length), r = g.s * (0.10 + h * 0.012);
+G.decal(a, b, 0.6 + k * 0.01, r * (neu ? 1.7 + 0.1 * Math.sin(t * 7) : 1.35), c, (dunkel ? 0.62 : 0.4) * f, 3, 0);
+G.decal(a, b, 0.7 + k * 0.01, r * 0.55, [Math.min(1, c[0] + 0.4), Math.min(1, c[1] + 0.35), Math.min(1, c[2] + 0.3)], 0.55 * f, 3, 0);
+});
+if (da) {
+const [a, b] = g.at(v.ort[0], v.ort[1]);
+if (!zeigt) zeigt = now;
+const e = (now - zeigt) / 1000, sprung = e < 0.5 ? 1 + 0.22 * Math.sin(Math.min(1, e / 0.5) * Math.PI) : 1;
+offen += ((e > 0.25 ? 1 : 0) - offen) * 0.16;
+G.decal(a, b, 0.5, s * (1.35 + 0.08 * Math.sin(t * 4)), [1, 0.68, 0.28], 0.55, 3, 0);
+X.topf(a, b, s * sprung, offen);
+if (Math.random() < 0.05) { const p = G.fromTable(a, b, s * 0.7); P.FX.stars(p[0], p[1], 2, [1, 0.8, 0.4]); }
+}
+if (v.me >= 0 && v.phase !== 'zeig' && !v.fund.includes(v.me)) {
+const l = schlag || { x: 0.5, y: 0.5, at: -9999 }, a = (now - l.at) / 1000, [p, q] = g.at(l.x, l.y), S = 132 * U;
+const h = a < 0.07 ? 0.5 * (1 - a / 0.07) : a < 0.42 ? Math.sin((a - 0.07) / 0.35 * Math.PI / 2) * 0.42 : 0.42 + Math.sin(t * 2.6) * 0.03, w = a < 0.42 ? 0 : Math.sin(t * 2.1) * 0.05;
+X.loeffel(p, q, h * S, S, R.mul(R.z(-0.55 + w), R.x(0.42 - h * 0.5)));
+}
+},
+items: () => [],
+grab(art, x, y, name, el) {
+if (art !== 'down' || !suche()) return;
+const now = performance.now(), r = el.getBoundingClientRect(), a = Math.max(0, Math.min(1, x / r.width)), b = Math.max(0, Math.min(1, y / r.height));
+if (now < sperre) return;
+sperre = now + 330;
+schlag = { x: a, y: b, at: now };
+A.go('fist', 0.8); A.haptic(18);
+P.act({ type: 'klopf', x: Math.round(a * 1000) / 1000, y: Math.round(b * 1000) / 1000 });
+},
+leave: () => { frei(); G.tintTo = [1, 1, 1]; },
+}, {
+bereit() { frei(); A.go('cupdown'); A.go('clink', 0.5, 0.3); },
+such() { A.go('turn'); A.haptic(30); stamp('Such!', { ms: 600, cls: 'soft' }); },
+klopf(e) { if (P.mine(e.p)) { const v = V(), g = geo(T.L), l = v.meine[v.meine.length - 1]; if (l) P.FX.ring({ x: g.x + l[0] * g.s, y: g.y + l[1] * g.s }, g.s * 0.17, GLUT[e.h], 0.9); if (e.h === 4) { A.go('trump', 0.6); A.haptic([20, 20, 40]); } else if (e.h === 3) A.go('tap'); } else A.go('knock', 0.25); },
+fund(e, x) {
+const me = P.mine(e.p);
+A.go('bell'); x.pop(e.p, `${e.n}. +${Math.max(1, 4 - e.n)}`, 'good');
+if (me) { stamp('Topf!', { ms: 1100, sound: 'sting' }); A.haptic([40, 30, 90]); const v = V(), g = geo(T.L), o = v.ort || [0.5, 0.5]; P.FX.confetti(e.n === 1 ? 110 : 50, g.x + o[0] * g.s, g.y + o[1] * g.s); G.shake = 6; }
+else if (e.n === 1 && suche()) { stamp(`${P.nm(e.p)}\nhat ihn!`, { ms: 900, cls: 'soft' }); A.go('slow'); }
+},
+zeig(e) { A.go('drum', 0.6); if (!e.l.length) A.go('lose', 0.6); },
+});
+void esc; void St; void stufe;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';

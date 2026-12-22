@@ -29,6 +29,7 @@ Object.assign(Art.THEME, {
   stuhl:       { felt: '#5e1f52', felt2: '#290a24', neon: '#ffb35a', back: '#83286f', dark: '#270820', pop: '#ffd34d', sky: '#bb4399' },
   busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
   huetchen:    { felt: '#7a2430', felt2: '#33090f', neon: '#ffcf5a', back: '#8e2b38', dark: '#2c0a10', pop: '#ffd34d', sky: '#d0503f' },
+  topf:        { felt: '#2c4a5e', felt2: '#0f1e2a', neon: '#ff8a4a', back: '#35607a', dark: '#0c1a24', pop: '#ffc94d', sky: '#4f8fb3' },
   stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
   galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
   werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
@@ -261,6 +262,13 @@ Object.assign(E, {
     p.ball(0, 62, 19, '#e0332a', 4.6);
     b(8, -30, 0.94, 0.34, '#a5562a');
     p.line('M-70 -40 A78 60 0 0 1 -34 -74', t.pop, 8); p.form('M-40 -88 L-14 -78 L-34 -58 Z', t.pop, 3.6, L);
+  },
+  topf(p, t) {
+    p.form('M-74 -4 C-94 -8 -94 22 -72 20 M74 -4 C94 -8 94 22 72 20', 'rgba(0,0,0,0)', 9, L);
+    p.form('M-66 -14 L66 -14 L60 60 C58 78 -58 78 -60 60 Z', '#d9703a', 5.4, L); p.fill('M-54 -6 L-36 -6 L-38 64 L-50 58 Z', 'rgba(255,255,255,.35)');
+    p.form('M-72 -14 C-66 -46 66 -46 72 -14 Z', '#ef8a4c', 5.2, L); p.ball(0, -46, 11, C.gold, 4.4); p.line('M-46 -26 C-28 -34 -10 -37 6 -37', 'rgba(255,255,255,.6)', 5);
+    p.at(52, -48, 1, 0.72, () => { p.form('M-7 -8 L7 -8 L6 -66 C6 -74 -6 -74 -6 -66 Z', '#b9793c', 4.6, L); p.form('M0 -14 C20 -12 24 14 14 30 C8 40 -8 40 -14 30 C-24 14 -20 -12 0 -14 Z', '#cf9150', 4.8, L); });
+    for (const [x, y, r] of [[-78, -44, 0.5], [-88, -66, 0.2]]) p.at(x, y, 1, r, () => p.line('M0 0 C8 -10 -8 -18 0 -28', t.pop, 7));
   },
   stiche(p, t) {
     for (const [a, s, c] of [[-0.42, 'D', C.red], [0, 'S', L], [0.42, 'H', C.red]]) p.at(0, 70, 1, a, () => { p.form('M-34 -148 Q-34 -156 -26 -156 L26 -156 Q34 -156 34 -148 L34 -52 Q34 -44 26 -44 L-26 -44 Q-34 -44 -34 -52 Z', C.cream, 4.6, L); p.at(0, -104, 0.5, 0, () => p.fill(Art.SUIT[s], c)); });
