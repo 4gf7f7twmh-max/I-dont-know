@@ -22,7 +22,7 @@ A.unlock = function () {
     room = ac.createGain(); room.gain.value = 0.16; room.connect(v); v.connect(out);
   }
   if (ac.state === 'suspended') ac.resume();
-  if (A.music && !band) A.play(true);
+  if (A.music) A.play(true);
 };
 const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
 function hiss(t, type, f0, f1, q, peak, a, d, wet) {
@@ -96,35 +96,7 @@ A.go = function (name, p, delay) {
   try { SND[name](t + 0.001, p); } catch (e) { /* Ton ist nie wichtig genug für einen Absturz */ }
 };
 
-// ---------- Kneipenmusik: Kontrabass, Besen, Klavier. Wird laufend neu gespielt. ----------
-let band = null;
-const BLUES = [[0, 'm'], [0, 'm'], [0, 'm'], [0, '7'], [5, 'm'], [5, 'm'], [0, 'm'], [0, 'm'], [8, '7'], [7, '7'], [0, 'm'], [7, '7']];
-A.play = function (on) {
-  A.music = on;
-  if (!on || !ac) { if (band) { clearInterval(band.iv); const g = band.g; g.gain.linearRampToValueAtTime(0.0001, ac.currentTime + 0.4); band = null; } return; }
-  if (band) return;
-  const g = ac.createGain(); g.gain.value = 0.0001; g.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1.5); g.connect(out); g.connect(room);
-  const b = band = { g, beat: 0, at: ac.currentTime + 0.2, prev: 45 };
-  const q = 60 / 104, hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  const pluck = (t, m, v) => { const o = ac.createOscillator(), h = ac.createGain(), f = ac.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = hz(m); f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(180, t + 0.4); env(h, t, 0.006, 0.34 * v, 0.46); o.connect(f); f.connect(h); h.connect(g); o.start(t); o.stop(t + 0.6); };
-  const brush = (t, v, d) => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), h = ac.createGain(); s.buffer = noise; f.type = 'bandpass'; f.frequency.value = 6800; f.Q.value = 0.6; env(h, t, 0.008, 0.055 * v, d); s.connect(f); f.connect(h); h.connect(g); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.1); };
-  const keys = (t, ms, v, d) => { for (const m of ms) { const o = ac.createOscillator(), h = ac.createGain(), f = ac.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = hz(m) * (1 + (Math.random() - 0.5) * 0.002); f.type = 'lowpass'; f.frequency.value = 1500; env(h, t, 0.006, 0.05 * v, d); o.connect(f); f.connect(h); h.connect(g); o.start(t); o.stop(t + d + 0.1); } };
-  b.iv = setInterval(() => {
-    if (document.hidden) { b.at = Math.max(b.at, ac.currentTime + 0.1); return; }
-    while (b.at < ac.currentTime + 0.5) {
-      const bar = Math.floor(b.beat / 4) % 12, i = b.beat % 4, [root, kind] = BLUES[bar], R = 45 + root - (root > 6 ? 12 : 0), t = b.at + Math.random() * 0.006;
-      const nx = 45 + BLUES[(bar + 1) % 12][0], tones = kind === 'm' ? [0, 3, 7, 10, 12] : [0, 4, 7, 10, 12];
-      let m = i === 0 ? R : i === 3 ? nx - (nx > 51 ? 12 : 0) + (Math.random() < 0.5 ? 1 : -1) : R + tones[1 + Math.floor(Math.random() * 3)];
-      if (m === b.prev) m += 12 * (m < 48 ? 1 : -1);
-      b.prev = m;
-      pluck(t, m, i === 0 ? 1 : 0.82);
-      brush(t, i % 2 ? 1.15 : 0.6, i % 2 ? 0.12 : 0.2);
-      if (i % 2) brush(t + q * 0.66, 0.5, 0.05);
-      if (Math.random() < (i === 1 ? 0.5 : i === 3 ? 0.28 : 0.08)) keys(t + q * (Math.random() < 0.5 ? 0.66 : 0), tones.slice(1, 4).map(x => x + R + 24 - (R > 50 ? 12 : 0)), 1, 0.16 + Math.random() * 0.5);
-      if (i === 0 && bar % 4 === 2 && Math.random() < 0.6) { const pent = [0, 3, 5, 6, 7, 10, 12], s = 69; let k = 3 + Math.floor(Math.random() * 3); for (let n = 0; n < 5; n++) { keys(t + q * (n * 0.5 + (n % 2 ? 0.16 : 0)), [s + pent[k]], 1.3, 0.2); k = Math.max(0, Math.min(6, k + (Math.random() < 0.6 ? -1 : 1))); } }
-      b.at += q; b.beat++;
-    }
-  }, 120);
-};
+// Für die Musikbox
+A.kanal = () => (ac ? { ac, out, room, noise } : null);
 A.haptic = function (p) { if (HZ.Prefs && !HZ.Prefs.vib) return; try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* gibt es nicht überall */ } };
 })(globalThis.HZ);

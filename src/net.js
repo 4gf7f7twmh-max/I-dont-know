@@ -300,13 +300,15 @@ function backup(h) {
   if (h.bak) return;
   const ln = deputy(h);
   if (!ln) return;
-  const gap = ln.dc ? 200 : 2500;
+  const gap = ln.dc ? Math.max(200, (h.bakN || 0) / 30) : Math.max(2500, (h.bakN || 0) / 4);
   h.bak = setTimeout(() => {
     h.bak = null;
     const l = deputy(h);
     if (H !== h || !l || h.room.closed) return;
     h.bakAt = now();
-    l.send({ t: 'bak', ep: h.ep, rid: h.rid, d: slim(h.room) });
+    const d = slim(h.room);
+    h.bakN = JSON.stringify(d).length;
+    l.send({ t: 'bak', ep: h.ep, rid: h.rid, d });
   }, Math.max(0, (h.bakAt || 0) + gap - now()));
 }
 

@@ -252,7 +252,7 @@ function menu() {
   menu.run = run;
   menu.speed = r.speed;
   sheet(run ? 'Pause' : 'Raum', row('rules', 'book', 'So geht’s', 'Film und alle Regeln') + (r.code ? row('share', 'share', 'Freunde einladen', `Raum ${r.code}`) + row('qr', 'qr', 'QR-Code zeigen') : row('share', 'share', 'Freunde dazuholen', 'Öffnet einen Raum mit Code'))
-    + (host && r.members.some(m => m.bot) ? row('speed', 'bot', SPEED[r.speed], 'Antippen ändert, wie schnell sie legen') : '') + row('score', 'score', 'Strichliste') + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
+    + (host && r.members.some(m => m.bot) ? row('speed', 'bot', SPEED[r.speed], 'Antippen ändert, wie schnell sie legen') : '') + row('score', 'score', 'Strichliste') + row('box', 'note', 'Musikbox', UI.platte()) + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
     + (run && host ? (v.g === 'poker' || v.g === 'blackjack' ? row('stop', 'close', 'Jetzt abrechnen', 'Wer die meisten Chips hat, gewinnt') : row('stop', 'close', 'Partie abbrechen', 'Ohne Wertung zurück in den Raum')) : '')
     + row('leave', 'door', Net.mode === 'solo' ? 'Zur Startseite' : 'Raum verlassen', run && Net.mode !== 'solo' ? 'Für dich spielt der Computer weiter' : ''), { id: 'menue' });
 }

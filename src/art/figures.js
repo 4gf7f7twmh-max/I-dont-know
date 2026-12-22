@@ -141,6 +141,7 @@ Art.ICON = {
   close: I('<path d="M6 6l12 12M18 6L6 18"/>'),
   back: I('<path d="M14.5 5.5L8 12l6.5 6.5"/>'),
   share: I('<path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1"/>'),
+  note: I('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
   gear: I('<path d="M4 7h7.5M16.5 7H20M4 17h3.5M12.5 17H20"/><circle cx="14" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/>'),
   book: I('<path d="M4 5.5C7 4 10 4.4 12 6c2-1.6 5-2 8-.5V19c-3-1.4-6-1-8 .5C10 18 7 17.6 4 19z"/><path d="M12 6v13.5"/>'),
   talk: I('<path d="M4 5h16v11h-9l-4.5 4V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
