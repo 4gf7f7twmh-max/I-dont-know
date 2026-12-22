@@ -2,11 +2,8 @@
 import { Level } from '../game/level.js';
 import { STL, BLK, RED, GLD, WHT, WDD, MT, SP, FAB, WD, signMat, paintMat, gCyl, gSph, gTor, gBox } from '../gfx/kit.js';
 import { PI, TAU } from '../core/util.js';
-import { stube } from './sets.js';
+import { stube, schlund } from './sets.js';
 import { CALLS } from '../story/calls.js';
-
-// Wer in den Kessel fliegt, spart Heizkosten
-const ofen = (L) => (a) => { if (a.isBoss) { if (a.beaten || a.ofenT > L.time) return; a.ofenT = L.time + 2.5; L.fx.fireball(a.center, 0.9); L.sound('feuerstoss', a.center, 1); a.damage({ amount: 34, dir: L.g.player ? a.dirTo(L.g.player).clone() : a.center, kind: 'ofen', part: 'chest', push: 8, up: 2, stun: 9, from: L.g.player }); return; } if (a.isPlayer) { if (a.ofenT > L.time) return; a.ofenT = L.time + 0.8; L.sound('feuerstoss', a.center, 1); a.damage({ amount: 14, dir: a.forward().clone().negate().setZ(1), kind: 'ofen', part: 'chest', push: 8, up: 1 }); return; } if (a.verheizt || a.canHit === false) return; a.verheizt = true; L.fx.fireball(a.center, 1.3); L.sound('feuerstoss', a.center, 1); L.sound('bumm', a.center, 0.5); for (let i = 0; i < 3; i++) L.fx.puff(a.center, 0x2a2420, 0.9, 0.7, 2.4, 6, { up: 1.6 }); const by = a.lastHit && a.lastHit.from; if (!a.dead) { a.hp = 0; a.die({ kind: 'ofen', dir: a.forward().clone(), push: 0.5, clean: true, from: by }); } L.fx.after(0.12, () => { if (!a.gone) { a.keep = false; L.remove(a); } }); };
 
 export function buildK1(game) {
   const L = new Level(game, {
@@ -65,5 +62,5 @@ export function buildK1(game) {
   L.props.add('eimer', -5.9, 0, 2.6); L.props.add('eimer', 2.1, 0, 4.4); for (const [x, z] of [[-2.2, -3.2], [6.8, 5.4], [-9.8, 1.2], [13.9, 3.5]]) L.props.add('flasche', x, x > 13 ? 0.77 : 0, z); L.props.add('topf', -10.9, 0, 2.4); L.props.add('topf', 11.0, 0, 6.9); for (let i = 0; i < 5; i++) L.props.add('ordner', r.range(-9, 9), 0, r.range(4.6, 7), r() * TAU);
   // Wohnzimmer der Kundschaft, weit draußen
   L.seats = {}; [...Object.keys(CALLS).map((c) => [c, CALLS[c].set]), ['erna', 'bieder']].forEach(([c, set], i) => { L.seats[c] = stube(k, -27 + i * 6, 46, set); });
-  L.hazard(0, -5.45, 0.75, 'ofen', { h: 1.3, fn: ofen(L) }); L.finish(); return L;
+  L.hazard(0, -5.45, 0.75, 'ofen', { h: 1.3, fn: schlund(L, 'ofen', { out: [0, 1] }) }); L.finish(); return L;
 }

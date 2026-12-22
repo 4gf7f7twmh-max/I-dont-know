@@ -2,6 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { createCharacter, B } from '../gfx/character.js';
 import { Animator, Ragdoll, HOLD, getClip } from '../gfx/anim.js';
+import { makeTier, TierAnim } from '../gfx/tier.js';
 import { weaponMesh } from './weapons.js';
 import { clamp, damp, angleDamp, wrapPi, pick, lerp, TAU } from '../core/util.js';
 import { soften } from '../story/barks.js';
@@ -10,7 +11,7 @@ const V = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(
 let NID = 1;
 export class Actor {
   constructor(cfg, o = {}) {
-    this.id = o.id || 'a' + NID++; this.ch = createCharacter(cfg); this.an = new Animator(this.ch); this.cfg = this.ch.cfg; this.pos = this.ch.root.position; this.vel = new THREE.Vector3(); this.imp = new THREE.Vector3(); this.wish = new THREE.Vector3(); this.center = new THREE.Vector3();
+    this.id = o.id || 'a' + NID++; this.ch = cfg.tier ? makeTier(cfg.tier) : createCharacter(cfg); this.an = cfg.tier ? new TierAnim(this.ch) : new Animator(this.ch); this.cfg = this.ch.cfg; this.pos = this.ch.root.position; this.vel = new THREE.Vector3(); this.imp = new THREE.Vector3(); this.wish = new THREE.Vector3(); this.center = new THREE.Vector3();
     const c = this.cfg; this.yaw = o.yaw || 0; this.r = 0.27 * clamp(c.girth + c.belly * 0.15, 0.95, 1.5) * c.h; this.h = 1.78 * c.h; this.name = o.name || ''; this.team = o.team || 'x'; this.maxHp = this.hp = o.hp || 100; this.poise = o.poise || 20; this.stag = 0; this.mass = o.mass || clamp(c.girth * c.h, 0.8, 1.7);
     this.state = 'free'; this.st = 0; this.dead = false; this.gone = false; this.inv = 0; this.accel = 11; this.turn = 12; this.grounded = true; this.wounds = 0; this.bloody = 0; this.talkT = 0; this.voice = o.voice || { p: c.fem ? 1.45 : 1, r: 1 }; this.lookAt = null; this.noclip = false; this.immortal = !!o.immortal; this.weapon = null; this.ghost = 0; this.hitFlash = 0;
     if (o.weapon) this.setWeapon(o.weapon); this.ch.root.rotation.y = this.yaw;
@@ -37,7 +38,7 @@ export class Actor {
     if (this.dead || this.gone || this.inv > 0) return 0; if (this.state === 'script' && !d.force) return 0; const f = this.filter ? this.filter(d) : true; if (f !== true) return f || 0;
     const L = this.L, g = L.g, dir = d.dir || V.set(0, 0, 1), amt = d.amount * (this.armor || 1); this.hp -= amt; this.lastHit = d; this.stag += amt * (d.stun || 1); this.hitFlash = 0.5; this.sinceHit = 0;
     const part = d.part || 'chest', hy = part === 'head' ? this.h * 0.9 : part === 'leg' ? this.h * 0.35 : this.h * 0.68, hp = V2.set(this.pos.x - dir.x * this.r * 0.7, this.pos.y + hy, this.pos.z - dir.z * this.r * 0.7); if (this.rag) hp.copy(this.center);
-    const bl = d.bloodless ? 0 : clamp(amt / 16, 0.35, 3); if (bl) { L.fx.blood(hp, dir, bl, 2.6 + (d.push || 1) * 0.35); this.wound(part, dir, clamp(0.045 + amt * 0.0016, 0.05, 0.13)); this.bloody = Math.min(1, this.bloody + amt / 260); this.ch.u.uBlood.value = this.bloody * (g.opt.gore ? 1 : 0); if (part === 'head' && amt > 9 && R() < 0.35) L.fx.teeth(this.headPos(V), dir, 1 + (R() * 3 | 0)); }
+    const bl = d.bloodless ? 0 : clamp(amt / 16, 0.35, 3); if (bl) { L.fx.blood(hp, dir, bl, 2.6 + (d.push || 1) * 0.35); this.wound(part, dir, clamp(0.045 + amt * 0.0016, 0.05, 0.13)); this.bloody = Math.min(this.isBoss ? 0.32 : this.isPlayer ? 0.42 : 0.8, this.bloody + amt / 260); this.ch.u.uBlood.value = this.bloody * (g.opt.gore ? 1 : 0); if (part === 'head' && amt > 9 && R() < 0.35) L.fx.teeth(this.headPos(V), dir, 1 + (R() * 3 | 0)); }
     if (g.onHit) g.onHit(this, d, amt, hp); this.voiceHit(amt);
     if (this.hp <= 0) { if (this.immortal || (this.onZero && this.onZero(d) === false)) { this.hp = Math.max(1, this.hp); } else { this.die(d); return amt; } }
     this.react(d, amt); return amt;

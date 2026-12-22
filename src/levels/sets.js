@@ -1,5 +1,6 @@
 // Kleine Kulissen für Telefonate: Wohnzimmer, Praxis, Stall. Drei Wände, ein Sessel, ein Mensch.
-import { STL, BLK, RED, GLD, WHT, WDD, WOD, GRN, MT, SP, FAB, WD, signMat, paintMat, gCyl, gSph, gTor, gBox } from '../gfx/kit.js';
+import * as THREE from '../../vendor/three.module.min.js';
+import { STL, BLK, RED, GLD, WHT, WDD, WOD, GRN, MT, SP, FAB, WD, signMat, paintMat, gCyl, gSph, gTor, gBox, gCone } from '../gfx/kit.js';
 import { PI, TAU } from '../core/util.js';
 const STYLE = {
   bieder: ['tapete', 'teppichrot', 0xffc070, 0x6a4a2a], praxis: ['fliesen', 'bodenfliesen', 0xe8f8ff, 0x7ab0b8], amt: ['putzgruen', 'bodenfliesen', 0xe8f0d0, 0x5a6a5a], pfarr: ['putz', 'parkett', 0xffb870, 0x4a1a2a], stall: ['holz', 'beton', 0xffb050, 0x6a4a20], villa: ['putz', 'parkett', 0xffd090, 0x3a1030], bude: ['tapete', 'parkett', 0xc060ff, 0x2a3a6a], bunker: ['beton', 'beton', 0xffe0a0, 0x4a5236],
@@ -24,4 +25,32 @@ export function stube(k, x, z, style = 'bieder') {
   });
   q.x = x; q.z = z; return q;
 }
-void GRN; void RED; void BLK; void gTor; void TAU;
+
+
+// Schild oder Plakat an die Wand
+export const post = (k, t, x, y, z, yaw, w, h, o) => k.at(x, 0, z, yaw, () => k.quad(signMat(t, Object.assign({ w: 512, h: Math.round(512 * h / w) }, o)), w, h, 0, y, 0));
+// Maschine mit Appetit: Gegner sind weg, Bosse verlieren Haut, der Spieler bekommt eine Verwarnung
+const FRESS = {
+  ofen: { boss: 34, me: 14, fx: (L, p, k) => { L.fx.fireball(p, 0.9 + k * 0.4); L.sound('feuerstoss', p, 1); if (k) { L.sound('bumm', p, 0.5); for (let i = 0; i < 3; i++) L.fx.puff(p, 0x2a2420, 0.9, 0.7, 2.4, 6, { up: 1.6 }); } } },
+  wolf: { boss: 46, me: 22, fx: (L, p, k) => { L.fx.meat(p, k ? 34 : 8, 5); L.fx.blood(p, new THREE.Vector3(0, 1, 0), k ? 3 : 1.2, 6); L.sound('knochen', p, 1); L.sound('matsch', p, 1); if (k) { L.sound('saegestart', p, 0.7); for (let i = 1; i < 6; i++) L.fx.after(i * 0.12, () => { L.fx.meat(p, 9, 6); L.fx.blood(p, new THREE.Vector3(Math.random() - 0.5, 1, Math.random() - 0.5), 1.6, 6); L.sound('matsch', p, 0.7); }); } } },
+  schredder: { boss: 46, me: 20, fx: (L, p, k) => { L.fx.paper(p, k ? 26 : 8, 4, 5); L.fx.blood(p, new THREE.Vector3(0, 1, 0), k ? 3 : 1.2, 5); L.sound('knochen', p, 1); L.sound('papier', p, 1); if (k) for (let i = 1; i < 5; i++) L.fx.after(i * 0.13, () => { L.fx.meat(p, 8, 5); L.fx.paper(p, 8, 4, 5); L.sound('matsch', p, 0.7); }); } },
+};
+export const schlund = (L, kind, o = {}) => { const F = FRESS[kind]; return (a, h) => {
+  const g = L.g, away = () => { const d = new THREE.Vector3((o.out ? o.out[0] : a.pos.x - h.x), 0, (o.out ? o.out[1] : a.pos.z - h.z)); return d.lengthSq() < 0.01 ? d.set(0, 0, 1) : d.normalize(); };
+  if (a.isBoss) { if (a.beaten || a.fressT > L.time || a.state === 'script') return; a.fressT = L.time + 2.5; F.fx(L, a.center, 0); if (o.onBoss) o.onBoss(a); a.damage({ amount: F.boss, dir: away(), kind, part: 'chest', push: 8, up: 2, stun: 9, from: g.player }); return; }
+  if (a.isPlayer) { if (a.fressT > L.time) return; a.fressT = L.time + 0.8; F.fx(L, a.center, 0); a.damage({ amount: F.me, dir: away(), kind, part: 'chest', push: 9, up: 1, knock: false }); return; }
+  if (a.verheizt || a.canHit === false || a.team === 'n') return; a.verheizt = true; F.fx(L, a.center, 1); const by = a.lastHit && a.lastHit.from; if (!a.dead) { a.hp = 0; a.die({ kind, dir: a.forward().clone(), push: 0.5, clean: true, from: by }); } L.fx.after(0.1, () => { if (!a.gone) { a.keep = false; L.remove(a); } }); }; };
+// Loch im Boden, Fahrstuhlschacht, Balkon: der Rest ist Schwerkraft
+export const kulisse = (key, art) => paintMat('kulisse_' + key, 1024, 512, (g, w, h) => {
+  const G = { abend: ['#2a1a4a', '#c0407a', '#ff9a40', '#ffd890'], herbst: ['#3a3a5a', '#b0603a', '#f0913a', '#ffd9a0'], nacht: ['#050618', '#101838', '#2a2450', '#6a3a5a'], grau: ['#4a5260', '#7a828c', '#a0a6ac', '#c0c2c0'] }[art || key], q = g.createLinearGradient(0, 0, 0, h); G.forEach((c, i) => q.addColorStop(i / (G.length - 1), c)); g.fillStyle = q; g.fillRect(0, 0, w, h);
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; if (art === 'herbst' || key === 'herbst') { g.fillStyle = 'rgba(255,240,190,.9)'; g.beginPath(); g.arc(w * 0.68, h * 0.66, 34, 0, 7); g.fill(); }
+  for (let l = 0; l < 3; l++) { let x = -20; while (x < w) { const b = 34 + r() * 70, t = h * (0.42 + l * 0.14) + r() * h * 0.24; g.fillStyle = [`rgba(40,26,60,${0.55 + l * 0.2})`, 'rgba(26,18,42,.92)', '#120c1e'][l]; g.fillRect(x, t, b, h); for (let y = t + 8; y < h; y += 13) for (let X = x + 6; X < x + b - 8; X += 11) if (r() < 0.34) { g.fillStyle = r() < 0.8 ? '#ffd48a' : '#a8d8ff'; g.globalAlpha = 0.35 + r() * 0.6; g.fillRect(X, y, 5, 7); g.globalAlpha = 1; } x += b + r() * 8; } }
+}, { lit: 1.5 });
+// Bargeld auf Palette, vakuumverpackt
+export const geld = (k, x, z, yaw = 0, n = 4) => k.at(x, 0, z, yaw, () => { k.bx(1.1, 0.12, 0.9, WOD, WD, 0, 0.06, 0); for (let l = 0; l < n; l++) for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { if (l === n - 1 && (i + j) % 3 === 0) continue; k.bx(0.24, 0.13, 0.26, [0x8a9a6a, 0x9a8a5a, 0x6a8a8a][(i + j + l) % 3], FAB, -0.39 + i * 0.26, 0.19 + l * 0.14, -0.29 + j * 0.29, 0, 0, 0, 0.01); k.bx(0.06, 0.135, 0.265, WHT, SP, -0.39 + i * 0.26, 0.19 + l * 0.14, -0.29 + j * 0.29, 0, 0, 0, 0.004); } k.col(1.1, 0.14 + n * 0.14, 0.9, 0, 0, 0, 0, { low: true, kind: 'papier' }); });
+// Leuchttafel mit Laufbirnen
+export const birnen = (k, x, y, z, yaw, w, h, col = 0xffd060, st = 0.32) => k.at(x, y, z, yaw, () => { const nx = Math.round(w / st), ny = Math.round(h / st); for (let i = 0; i <= nx; i++) for (const s of [-1, 1]) k.p(gSph(0.045, 8, 6), col, [0.5, 0, i % 2 ? 4.5 : 1.4], -w / 2 + i * w / nx, s * h / 2, 0.03); for (let i = 1; i < ny; i++) for (const s of [-1, 1]) k.p(gSph(0.045, 8, 6), col, [0.5, 0, i % 2 ? 4.5 : 1.4], s * w / 2, -h / 2 + i * h / ny, 0.03); });
+export const traverse = (k, x0, z0, x1, z1, y) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.round(L / 0.5), at = (t, s, u) => [x0 + (x1 - x0) * t + (z1 - z0) / L * s, y + u, z0 + (z1 - z0) * t - (x1 - x0) / L * s]; for (const [s, u] of [[-0.15, 0], [0.15, 0], [0, 0.24]]) k.rod(...at(0, s, u), ...at(1, s, u), 0.025, STL, MT, 6); for (let i = 0; i < n; i++) { k.rod(...at(i / n, -0.15, 0), ...at((i + 1) / n, 0.15, 0), 0.012, STL, MT, 5); k.rod(...at(i / n, 0.15, 0), ...at((i + 0.5) / n, 0, 0.24), 0.012, STL, MT, 5); k.rod(...at((i + 0.5) / n, 0, 0.24), ...at((i + 1) / n, -0.15, 0), 0.012, STL, MT, 5); } };
+export const flaschenregal = (k, x, y, z, yaw, w, n = 3) => k.at(x, y, z, yaw, () => { for (let l = 0; l < n; l++) { k.bx(w, 0.03, 0.22, 0x1a1210, [0.2, 0.2], 0, l * 0.42, 0); k.bx(w, 0.012, 0.02, [0xff50b0, 0x50d0ff, 0xffc050][l % 3], [0.4, 0, 3.6], 0, l * 0.42 - 0.02, 0.11); for (let i = 0; i < w / 0.13; i++) { const c = [0x2a6a3a, 0x8a4a1a, 0xc8a050, 0x7a1a2a, 0xd0dce0, 0x20408a][(i * 7 + l * 3) % 6], X = -w / 2 + 0.08 + i * 0.13; k.cy(0.036, 0.036, 0.19, c, [0.08, 0.1], X, l * 0.42 + 0.11, 0.0); k.p(gCyl(0.012, 0.036, 0.06, 10), c, [0.08, 0.1], X, l * 0.42 + 0.235, 0); k.cy(0.013, 0.013, 0.05, GLD, MT, X, l * 0.42 + 0.285, 0); } } });
+export const ballons = (k, x, y, z, n = 5, cols = [0xd02a3a, 0xf0c030, 0x3060d0]) => { for (let i = 0; i < n; i++) { const a = i * 2.4, r = 0.10 + i * 0.05, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r, Y = y + (i % 3) * 0.2; k.p(gSph(1, 14, 12), cols[i % cols.length], [0.12, 0], X, Y, Z, 0, 0, 0, 0.15, 0.19, 0.15); k.p(gCone(0.03, 0.05, 8), cols[i % cols.length], [0.12, 0], X, Y - 0.2, Z); k.rod(X, Y - 0.2, Z, x, y - 1.3, z, 0.003, WHT, SP, 4); } };
+void GRN; void RED; void BLK; void gTor; void TAU; void SP;

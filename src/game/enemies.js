@@ -15,6 +15,7 @@ export const MOVES = {
   stab: { clip: 'stab', wind: 0.30, k: 1.1, reach: 1.75, push: 1.2, part: 'chest', snd: 'stich', lunge: 6 }, shove: { clip: 'shove', wind: 0.34, k: 0.6, reach: 1.5, push: 7, part: 'chest', snd: 'dumpf' },
 };
 export const TYPES = {
+  tier: { hp: 100, dmg: 10, speed: 4, moves: ['jab'], cash: [0, 0], coward: 0 }, chef: { hp: 100, dmg: 10, speed: 3, moves: ['jab'], cash: [0, 0], coward: 0 },
   bewerber: { hp: 42, dmg: 7, speed: 3.1, moves: ['jab', 'cross', 'jab', 'shove'], cash: [15, 60], coward: 0.5 },
   broker: { hp: 56, dmg: 9, speed: 3.2, moves: ['jab', 'cross', 'kick'], armed: { telefon: 0.35, sekt: 0.12 }, cash: [80, 400], coward: 0.4 },
   gast: { hp: 50, dmg: 9, speed: 3.0, moves: ['jab', 'cross', 'kick', 'shove'], armed: { sekt: 0.4 }, cash: [200, 900], coward: 0.45 },
