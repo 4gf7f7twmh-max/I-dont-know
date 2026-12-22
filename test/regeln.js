@@ -79,4 +79,42 @@ assert.equal(total(c('SA HA D9')).s, 21); assert.equal(total(c('SA HK D9')).s, 2
   g.act('c', { type: 'give', cards: v.hand.slice(-2) }); g.act('a', { type: 'give', cards: g.view('a').hand.slice(0, 1) });
   assert.equal(g.phase, 'play'); assert.equal(ids[g.turn], 'd'); assert(g.p.every(p => p.hand.length === 8));
 }
+// Stiche raten: bedienen, Trumpf sticht, der Letzte darf nicht aufgehen lassen, genau getroffen zählt
+{
+  const ids = ['a', 'b', 'c'], g = new HZ.games.stiche.Engine(ids, {});
+  g.no = 1; g.geben(); assert.equal(g.size, 3);
+  g.dealer = 2; g.turn = 0; g.trump = 'H'; g.tc = 'H20';
+  g.p[0].hand = c('S9 D4 C3'); g.p[1].hand = c('SK D5 C4'); g.p[2].hand = c('H2 S3 C5');
+  g.act('a', { type: 'bid', n: 0 }); g.act('b', { type: 'bid', n: 1 });
+  assert.equal(g.view('c').nein, 2); assert.throws(() => g.act('c', { type: 'bid', n: 2 }), /genau auf/); assert(!HZ.games.stiche.legal(g.view('c')).btn.includes('b2'));
+  g.act('c', { type: 'bid', n: 1 });
+  g.act('a', { type: 'play', card: c('D4')[0] }); g.act('b', { type: 'play', card: c('D5')[0] });
+  g.act('c', { type: 'play', card: c('H2')[0] }); assert.equal(g.win, 2); g.advance(); assert.equal(g.turn, 2);
+  g.act('c', { type: 'play', card: c('S3')[0] }); assert.throws(() => g.act('a', { type: 'play', card: c('C3')[0] }), /bedienen/);
+  g.act('a', { type: 'play', card: c('S9')[0] }); g.act('b', { type: 'play', card: c('SK')[0] }); assert.equal(g.win, 1); g.advance();
+  g.act('b', { type: 'play', card: c('C4')[0] }); g.act('c', { type: 'play', card: c('C5')[0] }); g.act('a', { type: 'play', card: c('C3')[0] }); g.advance();
+  assert.equal(g.phase, 'ende'); assert.deepEqual(g.p.map(p => p.got), [0, 1, 2]); assert.deepEqual(g.p.map(p => p.pts), [10, 11, 0]);
+}
+// Käsekästchen: Kanten, zwei Kästchen mit einem Strich, noch mal dran
+{
+  const K = HZ.kasten, g = new HZ.games.kaestchen.Engine(['a', 'b'], { size: 0 });
+  assert.equal(K.kanten(4, 4), 40); assert.deepEqual(K.seiten(4, 4, 0), [0, 4, 20, 21]); assert.deepEqual(K.nachbarn(4, 4, 21), [0, 1]); assert.deepEqual(K.nachbarn(4, 4, 0), [0]);
+  g.cur = 0; g.dran();
+  for (const k of [0, 4, 20, 1, 5, 22]) g.e[k] = 1;
+  g.act('a', { type: 'strich', x: 21 }); assert.equal(g.p[0].pts, 2); assert.equal(g.cur, 0); assert.throws(() => g.act('a', { type: 'strich', x: 21 }), /schon ein Strich/);
+  g.act('a', { type: 'strich', x: 39 }); assert.equal(g.cur, 1);
+}
+// Bingo: acht Reihen auf der kleinen Karte, zwölf auf der großen, falsches Rufen sperrt
+{
+  assert.equal(HZ.bingoLinien(3).length, 8); assert.equal(HZ.bingoLinien(5).length, 12);
+  const g = new HZ.games.bingo.Engine(['a', 'b'], {});
+  g.advance(); g.raus = []; g.act('a', { type: 'bingo' }); assert.equal(g.p[0].lock, 2); assert.throws(() => g.act('a', { type: 'bingo' }), /setzt/);
+  g.p[1].c = [1, 11, 21, 2, 12, 22, 3, 13, 23]; g.raus = [1, 12, 23]; g.act('b', { type: 'bingo' }); assert.equal(g.phase, 'bingo'); assert.equal(g.p[1].pts, 3);
+}
+// Busfahrer: gleicher Wert zählt bei höher oder tiefer als daneben
+{
+  const g = new HZ.games.busfahrer.Engine(['a', 'b'], {});
+  g.p.forEach(p => { p.h = c('S8'); }); g.q = 0; g.next1(); g.deck.push(...c('H8 D8')); g.act('a', { type: 'tipp', x: 'hoch' }); g.act('b', { type: 'tipp', x: 'tief' });
+  assert.deepEqual(g.p.map(p => p.km), [2, 2]);
+}
 console.log('Regeln ok');

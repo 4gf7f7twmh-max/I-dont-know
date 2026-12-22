@@ -222,6 +222,7 @@ function sync(items, exit, first) {
 const SORT = { S: 0, H: 1, C: 2, D: 3 };
 const sortBy = {
   durak: (v) => (c) => (c[0] === v.trump ? 1000 : 0) + SORT[c[0]] * 100 + HZ.rank(c),
+  stiche: (v) => (c) => (c[0] === v.trump ? 1000 : 0) + SORT[c[0]] * 100 + HZ.rank(c),
   maumau: () => (c) => (HZ.rank(c) === 11 ? 1000 : 0) + SORT[c[0]] * 100 + HZ.rank(c),
   praesident: () => (c) => HZ.rank(c) * 10 + SORT[c[0]], luegen: () => (c) => HZ.rank(c) * 10 + SORT[c[0]],
   schwimmen: () => (c) => SORT[c[0]] * 100 + HZ.rank(c), poker: () => (c) => -HZ.rank(c) * 10 + SORT[c[0]],
@@ -321,6 +322,26 @@ S.praesident = (v, L, ctx) => {
   fans(it, v, L, deck, ctx);
   handItems(it, v, L, deck, ctx);
   if (v.trick && v.trick.n > 1) ctx.label('need', L.cx, Math.min(L.y1 - 6 * U, y + 18 * U + cs * U * 0.80), `${['', '', 'Paare', 'Drillinge', 'Vierlinge'][v.trick.n] || v.trick.n + ' gleiche'}`, 'soft');
+  return it;
+};
+
+S.stiche = (v, L, ctx) => {
+  const it = [], U = L.U, n = v.seats.length, y = L.cy + (L.port ? 16 : 10) * U, cs = Math.min(n > 7 ? 80 : n > 5 ? 90 : 104, (L.y1 - L.y0) / U * 0.36), w = L.px(cs, y), wide = !L.port;
+  const tx = wide ? L.x0 + 66 * U : L.x0 + 44 * U, ty = L.y0 + (wide ? 74 : 62) * U, tw = L.px(64, ty), deck = flat(tx, ty, tw, 0, 14, PI);
+  const holt = last(ctx.evs, 'clear'), who = holt ? T.seatOf(holt.p) : -1;
+  ctx.trash = who < 0 ? deck : who === v.me ? up(L.me.x, L.barY, 24, w * 0.4, 0, PI) : seatPose(who, L);
+  if (v.phase !== 'ende') it.push({ k: v.tc, c: v.tc, pose: flat(tx, ty, tw, -0.12, 3), ord: 60, from: deck, wait: ctx.first ? 500 : 0, land: 'slap' });
+  const quer = L.span(y, 70 * U) * 2, g = Math.min(cs * U * 0.86, (quer - cs * U) / Math.max(1, Math.max(3, v.tab.length) - 1)), m = v.tab.length;
+  v.tab.forEach((t, k) => {
+    const i = T.seatOf(t.by), o = jit(t.c), x = L.cx + (k - (m - 1) / 2) * g, hoch = v.win >= 0 && i === v.win;
+    it.push({ k: t.c, c: t.c, pose: flat(x + o * 5 * U, y + o * 9 * U - (hoch ? 16 * U : 0), hoch ? w * 1.1 : w, o * 0.11, hoch ? 16 : 1 + k * 0.7), ord: 100 + k + (hoch ? 60 : 0), from: i >= 0 && i !== v.me ? seatPose(i, L) : null, land: t.c[0] === v.trump ? 'trump' : 'slap', mark: hoch });
+    if (n < 9 || hoch) ctx.label('w' + t.by, x, Math.min(L.y1 - 4 * U, y + cs * U * 0.80), i === v.me ? 'Du' : ctx.name(t.by), hoch ? 'neon' : 'soft');
+  });
+  if (v.phase !== 'ende') ctx.label('trumpf', tx, ty + 56 * U, `Trumpf ${HZ.SUIT_NAME[v.trump]}`, 'soft');
+  if (!m && v.phase !== 'ende') { const s = v.seats.reduce((q, x) => q + Math.max(0, x.bid), 0), alle = v.seats.every(x => x.bid >= 0); ctx.label('soll', L.cx, y, `${v.size} ${v.size === 1 ? 'Stich' : 'Stiche'}<small>${alle ? `${s} angesagt, ${s > v.size ? 'es wird eng' : 'es bleibt was übrig'}` : `${s} angesagt`}</small>`, 'neon big mitte'); }
+  if (v.phase === 'ende') { const me = v.me >= 0 ? v.seats[v.me] : null; ctx.label('soll', L.cx, y, me ? (me.plus ? `Genau getroffen!<small>+${me.plus} Punkte</small>` : `Daneben<small>${me.bid} angesagt, ${me.got} gemacht</small>`) : `Runde ${v.no + 1} ist vorbei`, 'neon big mitte'); }
+  fans(it, v, L, deck, ctx);
+  handItems(it, v, L, deck, ctx);
   return it;
 };
 

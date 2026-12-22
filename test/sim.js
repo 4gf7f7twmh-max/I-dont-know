@@ -13,6 +13,7 @@ const cardsIn = {
   schwimmen: g => [...g.deck, ...g.mid, ...g.p.flatMap(p => p.hand)],
   luegen: g => [...g.pile.flatMap(x => x.cards), ...g.p.flatMap(p => p.hand)],
   poker: g => [...g.deck, ...g.board, ...g.p.flatMap(p => p.hole)],
+  stiche: g => [...g.p.flatMap(p => p.hand), ...g.tab.map(t => t.c), g.tc],
   blackjack: g => [],
 };
 const hidden = {
@@ -22,6 +23,7 @@ const hidden = {
   schwimmen: (g, i) => [...g.deck, ...(g.show ? [] : g.p.flatMap((p, k) => (k === i ? [] : p.hand)))],
   luegen: (g, i) => [...(g.reveal ? g.pile.slice(0, -1) : g.pile).flatMap(x => x.cards), ...g.p.flatMap((p, k) => (k === i ? [] : p.hand))],
   poker: (g, i) => [...g.deck, ...g.p.flatMap((p, k) => (k === i || ((g.show && !g.show.fold) || g.runout) && !p.fold ? [] : p.hole))],
+  stiche: (g, i) => g.p.flatMap((p, k) => (k === i ? [] : p.hand)),
   blackjack: (g) => (g.hidden ? [g.bank[1]] : []),
 };
 
@@ -41,6 +43,7 @@ function randomAction(G, v) {
   }
   for (const b of L.btn) {
     if (b === 'raise') opts.push({ type: 'raise', to: L.min + HZ.rnd(L.max - L.min + 1) });
+    else if (/^b\d$/.test(b)) opts.push({ type: 'bid', n: +b[1] });
     else if (b === 'bet') opts.push({ type: 'bet', n: L.min + HZ.rnd(L.max) });
     else opts.push({ type: b });
   }
@@ -65,9 +68,11 @@ for (const id of HZ.order.filter(g => !HZ.games[g].party)) {
     const total = cardsIn[id](g).length + goneOf();
     const chips0 = id === 'poker' ? n * 1500 : 0;
     const fail = (why, extra) => { throw new Error(`${id} n=${n} game=${g0} step=${steps}: ${why} ${extra ? JSON.stringify(extra) : ''}`); };
+    const punkte = ids.map(() => 0);
     while (!g.over) {
       if (++steps > 60000) fail('kein Ende', { round: g.round || g.bout || g.handNo });
       if (HZ.random() < 0.05) g = HZ.restoreGame(id, JSON.parse(JSON.stringify(g)));
+      if (id === 'stiche' && g.phase === 'ende' && g.wait) g.p.forEach((p, i) => { punkte[i] += p.got === p.bid ? 10 + p.bid : 0; if (p.pts !== punkte[i] || g.p.reduce((s, q) => s + q.got, 0) !== g.size || g.p.reduce((s, q) => s + q.bid, 0) === g.size) fail('Wertung falsch'); });
       if (g.wait) { if (g.actors().some(a => a.must)) fail('actors trotz wait'); g.advance(); }
       else {
         const acts = g.actors();
@@ -84,6 +89,7 @@ for (const id of HZ.order.filter(g => !HZ.games[g].party)) {
           const nv = g.view(ids[a.i]);
           if (id === 'durak' && (!same(pv.hand, nv.hand) || !same(pv.table, nv.table))) fail('Vorhersage falsch', { act });
           if (id === 'maumau' && act.type === 'play' && (!same(pv.hand, nv.hand) || !same(pv.top, nv.top) || (!nv.over && pv.color !== nv.color))) fail('Vorhersage falsch', { act });
+          if (id === 'stiche' && act.type === 'play' && (!same(pv.hand, nv.hand) || !same(pv.tab, nv.tab))) fail('Vorhersage falsch', { act });
           if (id === 'praesident' && !same(pv.hand, nv.hand)) fail('Vorhersage falsch', { act });
           if (id === 'schwimmen' && !nv.hold && act.type !== 'push' && (!same(pv.hand, nv.hand) || !same(pv.mid, nv.mid))) fail('Vorhersage falsch', { act });
           if (id === 'poker' && !nv.show && g.street === v.street && (pv.pot !== nv.pot || pv.seats[a.i].chips !== nv.seats[a.i].chips)) fail('Vorhersage falsch', { act, pv: pv.pot, nv: nv.pot });
@@ -100,7 +106,7 @@ for (const id of HZ.order.filter(g => !HZ.games[g].party)) {
         const c = cardsIn[id](g);
         const gone = goneOf();
         if (new Set(c).size !== c.length) fail('doppelte Karte');
-        if (id !== 'praesident' && id !== 'schwimmen' && c.length + gone !== total) fail('Kartenzahl', { have: c.length, gone, total });
+        if (id !== 'praesident' && id !== 'schwimmen' && id !== 'stiche' && c.length + gone !== total) fail('Kartenzahl', { have: c.length, gone, total });
       }
       if (id === 'poker') {
         const sum = g.p.reduce((s, p) => s + p.chips + (g.show ? 0 : p.total), 0);

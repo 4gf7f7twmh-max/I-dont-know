@@ -114,6 +114,7 @@ svg{display:block}
 .lab.neon{color:#fff;font:600 calc(19px*var(--u))/1.1 var(--goth);text-shadow:0 0 5px var(--neon),0 0 14px var(--neon),0 0 30px var(--neon),0 1px 3px #000}
 .lab.neon.big{font-size:calc(34px*var(--u))}
 .lab.neon.big small{font:500 calc(16px*var(--u)) var(--ui);opacity:1}
+.lab.mitte{text-align:center}.lab.mitte small{display:block;margin-top:.15em}
 .lab.count{font-size:calc(13px*var(--u));opacity:.95}
 .lab.pot{font-size:calc(20px*var(--u));font-weight:700}
 .lab.bet{font-size:calc(13px*var(--u));font-weight:700}

@@ -377,5 +377,15 @@ F.koffer = [
   ['Vergessen?', 'Ein Fehler kostet ein Leben. Danach seht ihr noch einmal alles der Reihe nach.', () => [
     av('me', 60, 100, 60), note('Toaster', 170, 100, 100), tap(170, 106, 0.6), no(206, 72).in(1.1), S.svg('<svg viewBox="0 0 40 36"><path d="M20 34C2 22 1 10 6 5C12 0 18 4 20 9C22 4 28 0 34 5C39 10 38 22 20 34Z" fill="#e0342b" stroke="#191d2e" stroke-width="3"/></svg>', 256, 100, 42, 38), S.svg('<svg viewBox="0 0 40 36"><path d="M20 34C2 22 1 10 6 5C12 0 18 4 20 9C22 4 28 0 34 5C39 10 38 22 20 34Z" fill="#e0342b" stroke="#191d2e" stroke-width="3"/></svg>', 302, 100, 42, 38).out(1.4)]],
 ];
+F.stiche = [
+  ['Ansagen', 'Jeder schaut in seine Karten und sagt an, wie viele Stiche er macht. Die offene Karte zeigt den Trumpf.', () => [
+    card('H7', 50, 62, -7), tag('Trumpf Herz', 56, 122), card('HA', 142, 150, -8), card('S9', 180, 146), card('D4', 218, 150, 8), av('me', 300, 52, 48), say('Ein Stich', 236, 104).in(0.9), av(6, 170, 36, 42), say('Null', 212, 62).in(1.7)]],
+  ['Farbe bedienen', 'Wer dran ist, legt dieselbe Farbe wie der Erste. Nur wer keine hat, darf etwas anderes legen.', () => [
+    av(6, 84, 34, 40), card('S6', 84, 104), card('SK', 170, 30).in(0.7).to(0.8, 170, 104), av(9, 170, 34, 40), card('S9', 256, 200).in(1.4).to(1.5, 256, 104), av('me', 256, 34, 40), ok(282, 66).in(2)]],
+  ['Trumpf sticht', 'Die höchste Karte holt den Stich. Liegt ein Trumpf, holt ihn der höchste Trumpf.', () => [
+    card('S6', 84, 96), card('SK', 170, 96), card('H2', 256, 96).in(0.8).big(1.4), tag('Trumpf', 256, 156).in(1.1), tag('Stich!', 256, 36).in(1.6)]],
+  ['Genau treffen', 'Genau so viele Stiche wie angesagt: zehn Punkte und einen je Stich. Sonst gibt es nichts.', () => [
+    av('me', 80, 74, 54), tag('2 angesagt, 2 gemacht', 194, 66), text('+12', 306, 68, 30).in(0.9), av(9, 80, 158, 48), tag('1 angesagt, 3 gemacht', 194, 156), text('0', 306, 158, 30).in(1.5)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

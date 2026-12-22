@@ -705,4 +705,4 @@ button.satz:active{transform:scale(.97)}
 .kfk .weg{opacity:.16;box-shadow:none}.kfk.zu button:not(.weg){opacity:.62;box-shadow:none}
 .kfw{display:flex;flex-direction:column;gap:calc(9px*var(--u));width:100%;max-width:calc(300px*var(--u))}.kfw button{background:linear-gradient(180deg,#ffe08a,var(--gold));font-size:calc(19px*var(--u))}
 .wide #stage:has(.kof){flex-flow:column wrap;align-content:center;column-gap:calc(28px*var(--u))}
-
+.seat .tg.gut{padding:.02em .6em .1em;border-radius:99px;background:#2f8f4e;color:#fff;text-shadow:none}

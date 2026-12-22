@@ -34,7 +34,7 @@ P.show = function (evs, neu) {
   L = v.me >= 0 ? def.legal(v) : { play: {}, btn: [] };
   P.v = v; P.L = L;
   const ui = GAME[v.g], any = Object.keys(L.play).length, must = v.me >= 0 && ui.must();
-  T.playable = def.party || v.g === 'poker' || v.g === 'blackjack' || (v.g === 'durak' && any && me().passed) ? null : any ? L.play : must ? {} : null;
+  T.playable = def.party || v.g === 'poker' || (v.g === 'stiche' && v.phase !== 'play') || v.g === 'blackjack' || (v.g === 'durak' && any && me().passed) ? null : any ? L.play : must ? {} : null;
   T.quiet = !!T.playable && v.hand.every(c => L.play[c]);
   T.canDrag = !!any;
   T.set(v, evs, nm);
@@ -176,6 +176,22 @@ const GAME = {
     },
     wish: (s) => { const c = [...T.sel][0]; if (c) act({ type: 'play', card: c, wish: s }); },
     spot(s) { if (P.picker) { closePick(); T.sel.clear(); return; } if (s === 'deck' && L.btn.includes('draw')) act({ type: 'draw' }); },
+  },
+
+  stiche: {
+    must: () => !v.hold && v.at === v.me,
+    turn: (i) => v.at === i,
+    seat: (s, i) => ({ ct: s.n || '', tg: v.phase === 'bid' ? (s.bid < 0 ? `${s.pts} P.` : `sagt ${s.bid}`) : v.phase === 'ende' ? `${s.pts} P.` : `${s.got} von ${s.bid}`, cls: v.phase === 'bid' ? (s.bid >= 0 ? 'hot' : '') : v.phase === 'ende' ? (s.plus ? 'gut' : '') : s.got === s.bid ? 'gut' : s.got > s.bid ? 'hot' : '', mark: v.phase === 'ende' && s.plus ? 'star' : '' }),
+    hint() {
+      const m = me();
+      if (v.phase === 'ende') return m ? (m.plus ? `Du hast jetzt ${m.pts} Punkte.` : 'Null Punkte in dieser Runde.') : '';
+      if (v.phase === 'bid') return v.at === v.me ? (v.nein >= 0 && v.nein <= v.size ? `Wie viele Stiche machst du? ${v.nein} geht nicht.` : 'Wie viele Stiche machst du?') : v.at >= 0 ? `${at(v.at)} sagt an.` : '';
+      const st = m ? `Du hast ${m.got} von ${m.bid}.` : '';
+      if (v.at !== v.me) return v.at >= 0 ? `${at(v.at)} ist dran. ${st}` : st;
+      return v.tab.length ? `${Object.keys(L.play).length < v.hand.length ? `${HZ.SUIT_NAME[suit(v.tab[0].c)]} bedienen` : 'Leg, was du willst'}. ${st}` : `Du spielst aus. ${st}`;
+    },
+    btns: () => (v.phase === 'bid' && v.at === v.me && !v.hold ? Array.from({ length: v.size + 1 }, (_, n) => ['b' + n, String(n), 'glow', n === v.nein]) : []),
+    tap(c) { const m = L.play[c]; if (!m) return no(c, v.phase === 'bid' ? 'Erst ansagen.' : v.at !== v.me ? '' : `Du musst ${HZ.SUIT_NAME[suit(v.tab[0].c)]} bedienen.`); return act(m[0]); },
   },
 
   praesident: {
@@ -376,6 +392,7 @@ P.GAME = GAME;
 does.move = (t, b) => { if (!v) return; const g = GAME[v.g], y = b && b.dataset.y; if (g[t]) g[t](y); else act(y === undefined ? { type: t } : { type: t, x: /^-?\d+$/.test(y) ? +y : y }); };
 does.wish = (s) => GAME.maumau.wish(s);
 does.claim = (r) => GAME.luegen.claim(r);
+for (let n = 0; n < 10; n++) GAME.stiche['b' + n] = () => act({ type: 'bid', n });
 does.bet = (n) => GAME.blackjack.bet(n);
 
 T.on.tap = (c, drop) => { if (!v || v.me < 0 || v.over) return false; const g = GAME[v.g]; return g.tap ? g.tap(c, drop) : false; };
@@ -493,7 +510,7 @@ P.tick = function () { // zweimal je Sekunde: letzte Sekunden anmahnen
 };
 
 function head() {
-  const g = HZ.games[v.g], l = Net.link, sub = { durak: () => `Trumpf ${HZ.SUIT_NAME[v.trump]}`, maumau: () => (v.dir < 0 ? 'andersrum' : ''), poker: () => `Hand ${v.handNo}, Blinds ${v.sb} und ${v.bb}`, blackjack: () => `Runde ${v.round} von ${v.rounds}`, schwimmen: () => `Runde ${v.round}` }[v.g] || GAME[v.g].sub || (g.party && v.rounds ? () => `Runde ${Math.max(1, v.round)} von ${v.rounds}` : null);
+  const g = HZ.games[v.g], l = Net.link, sub = { stiche: () => `Runde ${v.no + 1} von ${v.rounds}`, durak: () => `Trumpf ${HZ.SUIT_NAME[v.trump]}`, maumau: () => (v.dir < 0 ? 'andersrum' : ''), poker: () => `Hand ${v.handNo}, Blinds ${v.sb} und ${v.bb}`, blackjack: () => `Runde ${v.round} von ${v.rounds}`, schwimmen: () => `Runde ${v.round}` }[v.g] || GAME[v.g].sub || (g.party && v.rounds ? () => `Runde ${Math.max(1, v.round)} von ${v.rounds}` : null);
   const code = HZ.App.room && HZ.App.room.code;
   const html = `<b data-do="rules">${esc(g.name)}<i>?</i></b>${l.ok ? esc([sub ? sub() : '', HZ.Abend.now() ? `Spiel ${Math.min(HZ.Abend.now().n + (v.over ? 0 : 1), HZ.Abend.now().list.length)}/${HZ.Abend.now().list.length}` : code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
   const e = $('info');
@@ -632,6 +649,13 @@ const EV = {
     caught: (e, x) => { stamp('Erwischt!', { color: 'var(--red)', cls: 'ink', ms: 1300, sound: 'burn' }); x.pop(e.p, 'Mau vergessen', 'bad'); },
     maumau: (e) => { stamp('Mau-Mau!', { ms: 1500 }); cheer(e.p, 90); },
     shuffle: () => A.go('shuffle'),
+  },
+  stiche: {
+    bid: (e, x) => { if (!mine(e.p)) x.pop(e.p, `${e.n} ${e.n === 1 ? 'Stich' : 'Stiche'}`, 'say'); A.go('tap'); },
+    los: (e) => { A.go('knock'); void e; },
+    stich: (e, x) => { setTimeout(() => { x.pop(e.p, 'Stich!', 'say good'); A.go('turn'); if (mine(e.p)) A.haptic([25, 25, 50]); }, 420); },
+    clear: () => A.go('whoosh'),
+    wertung: (e, x) => { let k = 0; for (const [id, n] of e.l) { if (!n) continue; const d = 260 + k++ * 160; x.pop(id, `+${n}`, 'good', d); if (mine(id)) setTimeout(() => { A.go('sting'); A.haptic([30, 30, 80]); cheer(id, 60); }, d); } if (!k) stamp('Alle daneben!', { ms: 1300, cls: 'soft', sound: 'crowd' }); },
   },
   praesident: {
     deal: () => {},
