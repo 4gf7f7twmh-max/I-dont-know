@@ -31,6 +31,7 @@ Object.assign(Art.THEME, {
   huetchen:    { felt: '#7a2430', felt2: '#33090f', neon: '#ffcf5a', back: '#8e2b38', dark: '#2c0a10', pop: '#ffd34d', sky: '#d0503f' },
   topf:        { felt: '#2c4a5e', felt2: '#0f1e2a', neon: '#ff8a4a', back: '#35607a', dark: '#0c1a24', pop: '#ffc94d', sky: '#4f8fb3' },
   schiffe:     { felt: '#123f63', felt2: '#061a2c', neon: '#6fd3ff', back: '#175a8c', dark: '#051524', pop: '#ff8a4a', sky: '#3b9bd6' },
+  tau:         { felt: '#41691f', felt2: '#172a08', neon: '#d9ff6a', back: '#56872b', dark: '#142708', pop: '#ff6a3a', sky: '#82b840' },
   kessel:      { felt: '#7a3416', felt2: '#331206', neon: '#ffb86a', back: '#9c4a1e', dark: '#2f1206', pop: '#7fd6ff', sky: '#d9803a' },
   stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
   galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
@@ -282,6 +283,13 @@ Object.assign(E, {
   stiche(p, t) {
     for (const [a, s, c] of [[-0.42, 'D', C.red], [0, 'S', L], [0.42, 'H', C.red]]) p.at(0, 70, 1, a, () => { p.form('M-34 -148 Q-34 -156 -26 -156 L26 -156 Q34 -156 34 -148 L34 -52 Q34 -44 26 -44 L-26 -44 Q-34 -44 -34 -52 Z', C.cream, 4.6, L); p.at(0, -104, 0.5, 0, () => p.fill(Art.SUIT[s], c)); });
     p.form('M-54 40 C-20 24 20 24 54 40 L46 84 C16 96 -16 96 -46 84 Z', C.gold, 5, L); p.text('3!', 0, 76, '800 46px Grenze', L);
+  },
+  tau(p, t) {
+    p.line('M-104 26 C-60 10 60 10 104 26', L, 24); p.line('M-104 26 C-60 10 60 10 104 26', '#d9b071', 15);
+    p.line('M-88 28 L-80 16 M-70 25 L-62 12 M-50 21 L-43 9 M46 9 L53 21 M65 12 L73 25 M83 16 L91 28', '#8a5f2c', 4.4);
+    const faust = (x, r, c) => p.at(x, 16, 1, r, () => { p.form('M-28 -20 Q-28 -30 -18 -30 L16 -30 Q28 -30 28 -18 L28 18 Q28 30 16 30 L-16 30 Q-28 30 -28 18 Z', '#f3c79b', 5, L); p.line('M-28 -9 L10 -9 M-28 8 L10 8', L, 3.6); p.form('M26 -26 L52 -30 L52 32 L26 26 Z', c, 5, L); });
+    p.at(0, 0, 1, 0, () => { faust(48, 0.06, '#2b6fd6'); }); p.at(0, 0, 1, 0, () => { p.at(-48, 16, 1, Math.PI - 0.06, () => { p.form('M-28 -20 Q-28 -30 -18 -30 L16 -30 Q28 -30 28 -18 L28 18 Q28 30 16 30 L-16 30 Q-28 30 -28 18 Z', '#f3c79b', 5, L); p.line('M-28 -9 L10 -9 M-28 8 L10 8', L, 3.6); p.form('M26 -26 L52 -30 L52 32 L26 26 Z', C.red, 5, L); }); });
+    p.form('M-4 14 L-4 -66 L44 -50 L-4 -34', t.pop, 4.8, L); p.line('M-4 14 L-4 -68', L, 6);
   },
   kessel(p, t) {
     p.line('M-34 -34 C-40 -96 40 -96 34 -34', L, 15); p.line('M-34 -34 C-40 -96 40 -96 34 -34', C.gold, 7);

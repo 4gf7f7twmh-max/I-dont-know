@@ -1,6 +1,6 @@
 # Hinterzimmer
 
-42 Spiele im Browser, jeder am eigenen Handy. Acht Kartenspiele auf einem 3D-Tisch, dazu Partyspiele, Ratespiele und Würfelspiele. Es braucht kein Konto und keine Installation. Die Seite ist eine einzige Datei von rund 1,4 MB.
+43 Spiele im Browser, jeder am eigenen Handy. Acht Kartenspiele auf einem 3D-Tisch, dazu Partyspiele, Ratespiele und Würfelspiele. Es braucht kein Konto und keine Installation. Die Seite ist eine einzige Datei von rund 1,4 MB.
 
 ## Online spielen
 
@@ -18,7 +18,7 @@ Wer die Seite neu lädt oder kurz kein Netz hat, landet wieder am selben Platz. 
 
 Karten: Durak, Mau-Mau, Präsident, Stiche raten, Schwimmen, Lügen, Poker, Blackjack.
 
-Party: Wahrheit oder Pflicht, Ich hab noch nie, Wer würde eher, Heiße Kartoffel, Reise nach Jerusalem, Hütchenspiel, Topfschlagen, Zwei wahr eins gelogen, Wer war’s, Busfahrer, Bingo, Falscher Fuffziger, Werwolf, Scharade.
+Party: Wahrheit oder Pflicht, Ich hab noch nie, Wer würde eher, Heiße Kartoffel, Reise nach Jerusalem, Hütchenspiel, Topfschlagen, Tauziehen, Zwei wahr eins gelogen, Wer war’s, Busfahrer, Bingo, Falscher Fuffziger, Werwolf, Scharade.
 
 Grips: Entweder oder, Wer bin ich, Wackelstuhl, Teekesselchen, Käsekästchen, Schiffe versenken, Pärchen, Koffer packen, Kneipenquiz, Pi mal Daumen, Flunkerlexikon, Zwei Dumme ein Gedanke, Stadt Land Fluss, Kritzelei, Stille Post.
 
