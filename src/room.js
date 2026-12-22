@@ -12,12 +12,13 @@ const TEMPI = [0, 60, 30, 15];
 const BOT = [[2500, 1500, 2000, 1.35], [1600, 1100, 1450, 1], [750, 600, 650, 0.65]];
 // Partyspiele: Tempo streckt oder kürzt die Zeit jeder Phase
 const STRETCH = { 0: 0, 60: 1.7, 30: 1, 15: 0.65 };
-const AVATARS = 12;
+const AVATARS = 24;
 const NAMES = ['Kalle', 'Uschi', 'Atze', 'Moni', 'Horst', 'Renate', 'Manni', 'Trude', 'Ede', 'Gisela', 'Günni', 'Doris',
   'Keule', 'Biggi', 'Paule', 'Hilde', 'Rudi', 'Elli', 'Fiete', 'Mandy'];
 
 HZ.SAYS = ['Prost!', 'Mach hinne!', 'Na warte.', 'Stark.', 'Autsch.', 'Reiner Zufall.', 'Tschüssikowski!', 'Wer mischt hier?', 'Du bluffst.', 'Noch eine Runde!'];
-HZ.THROWS = ['tomate', 'rose', 'pantoffel', 'bier'];
+HZ.THROWS = ['tomate', 'rose', 'pantoffel', 'bier', 'torte', 'schneeball', 'huhn', 'eimer', 'konfetti', 'kuss', 'fisch', 'rolle'];
+HZ.THROW_NAME = { tomate: 'Tomate', rose: 'Rose', pantoffel: 'Pantoffel', bier: 'Bier', torte: 'Torte', schneeball: 'Schneeball', huhn: 'Gummihuhn', eimer: 'Wassereimer', konfetti: 'Konfetti', kuss: 'Kussmund', fisch: 'Fisch', rolle: 'Klopapier' };
 
 HZ.cleanName = function (n) {
   return String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2066-\u2069<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();

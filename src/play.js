@@ -693,19 +693,46 @@ P.throwAt = function (from, to, n) {
   d.innerHTML = Art.THROW[kind];
   document.body.appendChild(d);
   const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 90 * (G.unit || 1), pts = [];
-  for (let k = 0; k <= 12; k++) { const t = k / 12, u = 1 - t; pts.push({ transform: `translate(${u * u * a.x + 2 * u * t * mx + t * t * b.x}px,${u * u * a.y + 2 * u * t * my + t * t * b.y}px) rotate(${t * (kind === 'bier' ? 360 : 640)}deg) scale(${0.55 + Math.sin(t * PI) * 0.75})` }); }
+  for (let k = 0; k <= 12; k++) { const t = k / 12, u = 1 - t; pts.push({ transform: `translate(${u * u * a.x + 2 * u * t * mx + t * t * b.x}px,${u * u * a.y + 2 * u * t * my + t * t * b.y}px) rotate(${t * ({ bier: 360, eimer: 180, kuss: 0, konfetti: -40, torte: 360, fisch: 720 }[kind] ?? 640)}deg) scale(${0.55 + Math.sin(t * PI) * 0.75})` }); }
   A.go('whoosh');
   const an = d.animate(pts, { duration: 560, easing: 'cubic-bezier(.3,.1,.7,1)' });
   an.onfinish = () => {
     d.remove();
     const q = P.spotOf(to) || b, U = G.unit || 1;
-    A.go({ tomate: 'splat', pantoffel: 'knock', bier: 'clink', rose: 'sting' }[kind]);
+    A.go(HIT[kind][0]);
     if (HZ.App.isMe(to)) { A.haptic([30, 30, 50]); G.shake = Math.max(G.shake, 5); }
-    if (kind !== 'rose' && q.e && els.get(to)) { q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }
-    if (kind === 'tomate') splat(q, U); else if (kind === 'bier') FX.stars(q.x, q.y, 18, [1, 0.82, 0.35]); else if (kind === 'rose') FX.stars(q.x, q.y, 26, [1, 0.45, 0.55]); else FX.dust({ x: q.x, y: q.y, z: 20 }, 9);
+    if (!HIT[kind][2] && q.e && els.get(to)) { q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }
+    HIT[kind][1](q, U, kind);
   };
 };
-function splat(q, U) {
+// Was nach dem Treffer am Spieler hängen bleibt: ein Bild, das sich danach verabschiedet
+function sticker(q, html, cls, ms, scale) {
+  const s = document.createElement('div');
+  s.className = 'hit ' + cls;
+  s.style.cssText = `left:${q.x}px;top:${q.y}px;--w:${q.s * (scale || 1)}px`;
+  s.innerHTML = html;
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), ms);
+}
+const puffs = (q, U, n, col, a, r) => { for (let k = 0; k < n; k++) { const w = Math.random() * 2 * PI, v0 = (40 + Math.random() * 130) * U; G.emit({ x: q.x, y: q.y, z: 40, vx: Math.cos(w) * v0, vy: Math.sin(w) * v0 - 30 * U, g: 70 * U, d: 2.6, r: (r || 7) * (0.6 + Math.random()) * U, gr: 16 * U, c: col, a, life: 0.6 + Math.random() * 0.5, kind: 10, m1: 0.5 }); } };
+// Klang, Wirkung, ob die Figur ruhig bleibt
+const HIT = {
+  tomate: ['splat', (q, U) => splat(q, U)],
+  rose: ['sting', (q) => FX.stars(q.x, q.y, 26, [1, 0.45, 0.55]), true],
+  pantoffel: ['knock', (q) => FX.dust({ x: q.x, y: q.y, z: 20 }, 9)],
+  bier: ['clink', (q) => FX.stars(q.x, q.y, 18, [1, 0.82, 0.35])],
+  torte: ['splat', (q, U) => { splat(q, U, ['#fff3df', '#c99a62', '#ffffff', [1, 0.93, 0.82]]); setTimeout(() => sticker(q, `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="17" fill="#d3372a" stroke="#191d2e" stroke-width="5"/><path d="M54 34C58 20 68 16 76 18" fill="none" stroke="#191d2e" stroke-width="5" stroke-linecap="round"/><ellipse cx="44" cy="44" rx="5" ry="3.500" fill="#fff" opacity=".8"/></svg>`, 'kirsche', 1500, 0.55), 160); }],
+  schneeball: ['schnee', (q, U) => { splat(q, U, ['#f4faff', '#a9c9e4', '#ffffff', [0.92, 0.97, 1]]); puffs(q, U, 16, [0.95, 0.98, 1], 0.55, 8); }],
+  huhn: ['quiek', (q, U) => { sticker(q, Art.THROW.huhn, 'huhn', 1500, 1.1); for (let k = 0; k < 14; k++) { const w = Math.random() * 2 * PI, v0 = (60 + Math.random() * 190) * U; G.emit({ x: q.x, y: q.y, z: 40, vx: Math.cos(w) * v0, vy: Math.sin(w) * v0 - 150 * U, g: 190 * U, d: 2.2, r: (4 + Math.random() * 4) * U, asp: 0.45, c: k % 3 ? [1, 0.86, 0.3] : [1, 0.98, 0.9], a: 1, life: 1.2 + Math.random() * 0.7, hold: 4, kind: 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 9, m1: Math.random() }); } }],
+  eimer: ['splash', (q, U) => { sticker(q, Art.THROW.eimer, 'eimer', 1700, 1.25); for (let k = 0; k < 3; k++) setTimeout(() => FX.splash(q.x, q.y - q.s * (0.6 - k * 0.3)), k * 120); setTimeout(() => sticker(q, [18, 40, 62, 82].map((x, k) => `<i style="left:${x}%;--d:${(k * 0.23) % 0.7}s"></i>`).join(''), 'tropf', 2100), 320); }],
+  konfetti: ['knall', (q, U) => { FX.confetti(70, q.x, q.y); FX.sparks(q.x, q.y, 30, 16, [1, 0.85, 0.4], 0.9); }, true],
+  kuss: ['schmatz', (q, U) => { sticker(q, Art.THROW.kuss, 'kuss', 2200, 0.72); for (let k = 0; k < 7; k++) sticker({ x: q.x + (Math.random() - 0.5) * q.s * 1.5, y: q.y - Math.random() * q.s * 0.3, s: q.s }, HERZ, 'herz', 1900, 0.18 + Math.random() * 0.2); }, true],
+  fisch: ['patsch', (q, U) => { sticker(q, Art.THROW.fisch, 'fisch', 1500, 1.15); FX.splash(q.x, q.y); setTimeout(() => { if (!q.e || !els.get) return; q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }, 210); }],
+  rolle: ['flatter', (q) => sticker(q, `<svg viewBox="0 0 100 190" preserveAspectRatio="xMidYMin meet"><g fill="#fdfaf2" stroke="#191d2e" stroke-width="3.500" stroke-linejoin="round"><path d="M4 30C20 14 62 4 96 24L92 44C62 28 28 34 10 50Z"/><path d="M8 66C34 48 74 52 98 74L90 92C70 76 36 74 14 86Z"/><path d="M58 78C66 100 52 122 64 146C70 160 62 172 66 184L44 184C40 170 48 158 42 144C32 120 44 100 36 80Z"/></g><path d="M42 104h18M44 128h18M46 152h16" stroke="#b9ae9a" stroke-width="2.500" stroke-dasharray="4 4" fill="none"/></svg>`, 'rolle', 2400, 1.2), true],
+};
+const HERZ = '<svg viewBox="0 0 100 100"><path d="M50 88C20 64 8 48 8 32C8 16 20 8 32 8C41 8 48 14 50 22C52 14 59 8 68 8C80 8 92 16 92 32C92 48 80 64 50 88Z" fill="#e8415a" stroke="#191d2e" stroke-width="6" stroke-linejoin="round"/></svg>';
+function splat(q, U, C) {
+  C = C || ['#d8301f', '#7c150f', '#ff9c8a', [0.95, 0.25, 0.15]];
   const s = document.createElement('div');
   s.className = 'splat';
   s.style.cssText = `left:${q.x}px;top:${q.y}px;--w:${q.s * 1.5}px`;
@@ -715,17 +742,17 @@ function splat(q, U) {
   let path = 'M' + f(mid(pts[n - 1], pts[0]));
   pts.forEach((q2, k) => { path += `Q${f(q2)} ${f(mid(q2, pts[(k + 1) % n]))}`; });
   const drops = Array.from({ length: 7 }, () => { const w = R() * 2 * PI, r = 34 + R() * 14; return `<circle cx="${(Math.cos(w) * r).toFixed(1)}" cy="${(Math.sin(w) * r).toFixed(1)}" r="${(1.6 + R() * 3).toFixed(1)}"/>`; }).join('');
-  s.innerHTML = `<svg viewBox="-55 -55 110 110"><g fill="#d8301f" stroke="#7c150f" stroke-width="2"><path d="${path}Z"/>${drops}<path d="M-9 16c-1 12-2 22 1 27 4 3 6-1 5-9l1-18zM10 14c0 9-1 15 1 20 3 3 5 0 4-6l1-14z" stroke="none"/></g><path d="M-14-9c4-7 13-8 18-5" fill="none" stroke="#ff9c8a" stroke-width="4" stroke-linecap="round"/><g fill="#ffd98c"><ellipse cx="7" cy="3" rx="2.6" ry="1.7"/><ellipse cx="-6" cy="6" rx="2" ry="1.4"/><ellipse cx="2" cy="-4" rx="1.8" ry="1.3"/><ellipse cx="13" cy="-8" rx="1.8" ry="1.2"/></g></svg>`;
+  s.innerHTML = `<svg viewBox="-55 -55 110 110"><g fill="${C[0]}" stroke="${C[1]}" stroke-width="2"><path d="${path}Z"/>${drops}<path d="M-9 16c-1 12-2 22 1 27 4 3 6-1 5-9l1-18zM10 14c0 9-1 15 1 20 3 3 5 0 4-6l1-14z" stroke="none"/></g><path d="M-14-9c4-7 13-8 18-5" fill="none" stroke="${C[2]}" stroke-width="4" stroke-linecap="round"/><g fill="#ffd98c"><ellipse cx="7" cy="3" rx="2.6" ry="1.7"/><ellipse cx="-6" cy="6" rx="2" ry="1.4"/><ellipse cx="2" cy="-4" rx="1.8" ry="1.3"/><ellipse cx="13" cy="-8" rx="1.8" ry="1.2"/></g></svg>`;
   document.body.appendChild(s);
   setTimeout(() => s.remove(), 1900);
-  FX.sparks(q.x, q.y, 20, 16, [0.95, 0.25, 0.15], 0.7 * U);
+  FX.sparks(q.x, q.y, 20, 16, C[3], 0.7 * U);
 }
 let arm = 0;
 P.talk = function (to) {
   const r = HZ.App.room, here = v ? v.seats.map(s => s.id) : r ? r.members.map(m => m.id) : [], others = here.filter(id => id !== Net.id);
   const m = to && HZ.App.member(to), host = HZ.App.amHost();
   const says = `<div class="says">${HZ.SAYS.map((s, k) => `<button data-do="say" data-x="${k}">${esc(s)}</button>`).join('')}</div>`;
-  const arms = `<div class="arms">${HZ.THROWS.map((t, k) => `<button data-do="arm" data-x="${k}" class="${k === arm ? 'on' : ''}" aria-label="${{ tomate: 'Tomate', rose: 'Rose', pantoffel: 'Pantoffel', bier: 'Bier' }[t]}">${Art.THROW[t]}</button>`).join('')}</div>`;
+  const arms = `<div class="arms">${HZ.THROWS.map((t, k) => `<button data-do="arm" data-x="${k}" class="${k === arm ? 'on' : ''}" aria-label="${HZ.THROW_NAME[t]}">${Art.THROW[t]}</button>`).join('')}</div>`;
   if (m) {
     HZ.UI.sheet(m.name, `${arms}${btn('hurl', 'Werfen', 'big', to)}${host && to !== Net.id ? `<div class="stack" style="margin-top:14px">${btn('kick', m.bot ? 'Wegschicken' : 'Aus dem Raum werfen', 'mid paper', to)}</div>` : ''}`, { id: 'wurf' });
     return;

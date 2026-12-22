@@ -10,7 +10,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
 const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true }, load('hz-prefs', {}));
 if (!Prefs.name) Prefs.name = HZ.cleanName(load('durak-name', '') || '');
-if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * 12);
+if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * Art.AV_NAME.length);
 if (!HZ.games[Prefs.game]) Prefs.game = 'durak';
 HZ.savePrefs = () => { try { localStorage.setItem('hz-prefs', JSON.stringify(Prefs)); } catch (e) { /* privater Modus */ } };
 

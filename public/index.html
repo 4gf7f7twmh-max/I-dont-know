@@ -143,6 +143,24 @@ svg{display:block}
 @keyframes pop{0%{opacity:0;scale:.3;rotate:-9deg}10%{opacity:1;scale:1.12;rotate:2deg}16%{scale:1;rotate:0deg}86%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -14px}}
 .fly{position:absolute;left:0;top:0;width:calc(62px*var(--u));height:calc(62px*var(--u));margin:calc(-31px*var(--u)) 0 0 calc(-31px*var(--u));z-index:8;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 .splat{position:absolute;width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);z-index:7;pointer-events:none;animation:splat 1.9s both}
+.hit{position:absolute;width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);z-index:8;pointer-events:none}
+.hit svg{width:100%;height:100%;display:block;overflow:visible}
+.hit.kirsche{z-index:9;animation:kirsche 1.5s both}
+@keyframes kirsche{0%{transform:translateY(-170%) scale(.6);opacity:0}16%{transform:translateY(-62%);opacity:1}24%{transform:translateY(-74%)}32%,70%{transform:translateY(-62%);opacity:1}100%{transform:translate(70%,60%) rotate(160deg);opacity:0}}
+.hit.huhn{animation:huhn 1.5s cubic-bezier(.3,.1,.6,1) both}
+@keyframes huhn{0%{transform:scale(1.3,.6)}10%{transform:translateY(-14%) scale(.8,1.25)}22%{transform:translate(18%,-70%) rotate(70deg)}40%{transform:translate(44%,10%) rotate(170deg) scale(1.15,.8)}55%{transform:translate(66%,-30%) rotate(250deg);opacity:1}100%{transform:translate(120%,210%) rotate(420deg);opacity:0}}
+.hit.eimer{animation:eimer 1.7s both}
+@keyframes eimer{0%{transform:translateY(-70%) rotate(150deg)}14%{transform:translateY(-46%) rotate(180deg) scale(1.08)}22%{transform:translateY(-34%) rotate(174deg)}30%{transform:translateY(-36%) rotate(186deg)}38%,74%{transform:translateY(-35%) rotate(180deg);opacity:1}100%{transform:translate(80%,-150%) rotate(330deg);opacity:0}}
+.hit.tropf i{position:absolute;top:38%;width:9%;height:16%;border-radius:50% 50% 50% 50%/70% 70% 40% 40%;background:#6cc6f2;box-shadow:inset 2px 2px 0 rgba(255,255,255,.7);animation:tropf .68s var(--d) 3 both ease-in}
+@keyframes tropf{0%{transform:scale(.2);opacity:0}25%{transform:none;opacity:1}100%{transform:translateY(520%) scale(.8,1.2);opacity:0}}
+.hit.kuss{animation:kuss 2.2s both}
+@keyframes kuss{0%{transform:scale(2) rotate(-14deg);opacity:0}8%{transform:scale(.8) rotate(-14deg);opacity:1}14%,80%{transform:rotate(-14deg);opacity:.95}100%{transform:rotate(-14deg);opacity:0}}
+.hit.herz{animation:herz 1.9s both ease-out}
+@keyframes herz{0%{transform:scale(0)}20%{transform:translateY(-60%) scale(1.15) rotate(-10deg);opacity:1}60%{transform:translateY(-240%) rotate(9deg)}100%{transform:translateY(-440%) rotate(-7deg);opacity:0}}
+.hit.fisch{animation:fisch 1.5s both}
+@keyframes fisch{0%{transform:translateX(-50%) rotate(-60deg)}6%{transform:rotate(12deg) scale(1.12,.9)}13%{transform:translateX(46%) rotate(70deg)}20%{transform:rotate(-10deg) scale(1.12,.9)}30%{transform:translate(-6%,-24%) rotate(-40deg)}100%{transform:translate(-50%,260%) rotate(-300deg);opacity:0}}
+.hit.rolle{height:calc(var(--w)*1.9);margin-top:calc(var(--w)*-.62);transform-origin:50% 0;animation:rolle 2.4s both}
+@keyframes rolle{0%{clip-path:inset(0 0 100% 0)}26%{clip-path:inset(0 0 0 0);transform:none}34%{transform:rotate(4deg)}46%{transform:rotate(-3deg)}58%{transform:rotate(2deg)}76%{transform:none;opacity:1}100%{transform:translateY(60%) rotate(-9deg);opacity:0;clip-path:inset(0 0 0 0)}}
 @keyframes splat{0%{transform:scale(.2);opacity:0}7%{transform:scale(1.18);opacity:1}13%{transform:scale(1)}72%{transform:translateY(6px) scale(1,1.05);opacity:1}100%{transform:translateY(26px) scale(.96,1.2);opacity:0}}
 .hud{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 7px*var(--u)) calc(var(--sr) + 9px*var(--u)) 0 calc(var(--sl) + 9px*var(--u));display:flex;align-items:flex-start;gap:8px;pointer-events:none}
 .hud>button{pointer-events:auto;flex:none}
@@ -234,9 +252,10 @@ svg{display:block}
 .says{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
 .says button{padding:.42em .4em .5em;border-radius:12px;border:2.5px solid var(--ink);background:#fff;font:600 20px/1.05 var(--goth)}
 .says button:active,.arms button:active{background:var(--gold)}
-.arms{display:flex;gap:9px;justify-content:center;margin:4px 0 12px}
-.arms button{width:62px;height:62px;padding:8px;border-radius:14px;border:2.5px solid var(--ink);background:#fff}
+.arms{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:4px 0 12px}
+.arms button{width:100%;height:62px;padding:6px;display:grid;place-items:center;border-radius:14px;border:2.5px solid var(--ink);background:#fff}
 .arms .on{background:var(--gold)}
+.arms svg{width:48px;height:48px;display:block}
 .aims{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .aims button{width:68px;font-weight:600;font-size:13px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
 .aims svg{width:50px;height:50px;margin:0 auto 2px}
@@ -6341,11 +6360,12 @@ const GRACE = 6000;          // so lange warten wir auf jemanden ohne Verbindung
 const TEMPI = [0, 60, 30, 15];
 const BOT = [[2500, 1500, 2000, 1.35], [1600, 1100, 1450, 1], [750, 600, 650, 0.65]];
 const STRETCH = { 0: 0, 60: 1.7, 30: 1, 15: 0.65 };
-const AVATARS = 12;
+const AVATARS = 24;
 const NAMES = ['Kalle', 'Uschi', 'Atze', 'Moni', 'Horst', 'Renate', 'Manni', 'Trude', 'Ede', 'Gisela', 'Günni', 'Doris',
 'Keule', 'Biggi', 'Paule', 'Hilde', 'Rudi', 'Elli', 'Fiete', 'Mandy'];
 HZ.SAYS = ['Prost!', 'Mach hinne!', 'Na warte.', 'Stark.', 'Autsch.', 'Reiner Zufall.', 'Tschüssikowski!', 'Wer mischt hier?', 'Du bluffst.', 'Noch eine Runde!'];
-HZ.THROWS = ['tomate', 'rose', 'pantoffel', 'bier'];
+HZ.THROWS = ['tomate', 'rose', 'pantoffel', 'bier', 'torte', 'schneeball', 'huhn', 'eimer', 'konfetti', 'kuss', 'fisch', 'rolle'];
+HZ.THROW_NAME = { tomate: 'Tomate', rose: 'Rose', pantoffel: 'Pantoffel', bier: 'Bier', torte: 'Torte', schneeball: 'Schneeball', huhn: 'Gummihuhn', eimer: 'Wassereimer', konfetti: 'Konfetti', kuss: 'Kussmund', fisch: 'Fisch', rolle: 'Klopapier' };
 HZ.cleanName = function (n) {
 return String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2066-\u2069<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
 };
@@ -8285,7 +8305,7 @@ const L = (d, w, c) => `<path d="${d}" fill="none" stroke="${c || K}" stroke-wid
 const O = (x, y, rx, ry, f, w) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${w ? ` stroke="${K}" stroke-width="${w}"` : ' stroke="none"'}/>`;
 const M = (s) => `${s}<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
 const eye = (x, y, r) => O(x, y, r, r, K) + O(x + r * 0.34, y - r * 0.36, r * 0.36, r * 0.36, '#fff');
-const BG = ['#c8392e', '#1f7a6d', '#d99a2b', '#6b4fa8', '#2f74b8', '#b84d86', '#4f8a3a', '#7d5a3c', '#e07b39', '#35507d', '#9c2f4a', '#2b8fa3'];
+const BG = ['#c8392e', '#1f7a6d', '#d99a2b', '#6b4fa8', '#2f74b8', '#b84d86', '#4f8a3a', '#7d5a3c', '#e07b39', '#35507d', '#9c2f4a', '#2b8fa3', '#3d4f8f', '#2f8f6b', '#a8452f', '#4aa3c8', '#7a2f3a', '#c7a13a', '#5a8a3a', '#3f3a6e', '#6fa04a', '#2a5a78', '#b5762a', '#6a4fb0'];
 Art.AV_COLOR = BG;
 const FIG = [
 M(O(24, 30, 11, 11, '#7b4a2c', 3) + O(24, 31, 5, 5, '#d99b6a')) + P('M20 100 C18 82 30 74 50 74 C70 74 82 82 80 100 Z', '#7b4a2c') + P('M50 20 C74 20 84 38 82 56 C80 74 66 82 50 82 C34 82 20 74 18 56 C16 38 26 20 50 20 Z', '#8d5836')
@@ -8315,8 +8335,33 @@ P('M20 100 C20 82 34 76 50 76 C66 76 80 82 80 100 Z', '#55586a') + M(O(22, 30, 8
 + O(50, 76, 7.6, 5.6, K) + O(48, 74, 2.4, 1.4, '#8d8a94') + P('M26 24 C24 8 40 4 54 6 C70 8 78 16 76 26 C66 18 40 16 26 24 Z', '#2f74b8') + P('M24 25 C38 15 66 17 80 28 C86 32 90 32 92 30 C86 22 74 16 58 14 C42 12 28 16 24 25 Z', '#26609a', 2.8),
 P('M18 100 C18 82 32 76 50 76 C68 76 82 82 82 100 Z', '#f6f0e0') + P('M50 24 C70 24 80 38 78 54 C76 72 64 82 50 82 C36 82 24 72 22 54 C20 38 30 24 50 24 Z', '#fffaf0') + M(eye(37, 46, 4.8)) + P('M50 54 C64 52 78 56 84 64 C76 72 62 74 50 74 C38 74 24 72 16 64 C22 56 36 52 50 54 Z', '#f0982c') + L('M18 64 C34 68 66 68 82 64', 2.6) + M(O(45, 59, 1.5, 1.1, K))
 + P('M28 26 C26 16 36 8 52 8 C68 8 76 16 74 26 Z', '#fffaf0') + P('M26 30 C38 22 64 22 76 30 L76 24 C64 17 38 17 26 24 Z', '#26406e', 2.8) + O(52, 8, 5, 4, '#c8392e', 2.6) + P('M50 84 L36 80 L40 96 L50 90 L60 96 L64 80 Z', '#26406e', 2.8),
+P('M22 100 C22 84 34 78 50 78 C66 78 78 84 78 100 Z', '#6d7486') + M(P('M18 12 L44 28 L20 46 C14 36 14 22 18 12 Z', '#8b93a6') + F('M23 22 L35 30 L24 38 Z', '#f0a9a0')) + P('M50 24 C72 24 84 38 82 56 C80 74 66 84 50 84 C34 84 20 74 18 56 C16 38 28 24 50 24 Z', '#8b93a6') + L('M43 26 L45 34 M50 25 L50 36 M57 26 L55 34', 3, '#5d6475')
++ M(O(41, 68, 11, 8.5, '#e6e9f0', 2.4)) + P('M45 60 L55 60 L50 66 Z', '#e9707a', 2.4) + L('M50 66 L50 70 M42 75 C46 78 49 76 50 71 C51 76 54 78 58 75', 2.6) + M(P('M18 43 L47 43 C48 54 41 59 33 59 C24 59 18 53 18 43 Z', '#1b1a26') + F('M24 46 L34 46 L28 55 C25 53 24 50 24 46 Z', 'rgba(255,255,255,.35)')) + L('M44 45 L56 45', 4) + M(L('M30 68 L13 64 M30 72 L14 74', 1.8))
++ P('M50 91 L36 84 L36 98 Z M50 91 L64 84 L64 98 Z', '#e3aa3e', 2.8) + O(50, 91, 4.2, 4.2, '#fff', 2.4),
+M(O(22, 25, 12, 12, '#26252f', 3)) + P('M18 100 C18 82 32 76 50 76 C68 76 82 82 82 100 Z', '#26252f') + P('M50 20 C76 20 86 38 84 56 C82 74 68 84 50 84 C32 84 18 74 16 56 C14 38 24 20 50 20 Z', '#fbf8f1') + M(P('M38 40 C46 44 45 56 36 60 C28 62 23 55 26 48 C28 43 33 38 38 40 Z', '#26252f', 0) + O(36, 50, 5.6, 5.6, '#fff') + eye(36.500, 50.500, 4.200))
++ P('M43 61 C45 58 55 58 57 61 C57 65 53 67 50 67 C47 67 43 65 43 61 Z', K, 0) + L('M50 67 L50 70 M41 72 C45 77 50 75 50 70 C50 75 55 77 59 72', 2.8) + P('M24 80 C40 90 60 90 76 80 L80 89 C62 100 38 100 20 89 Z', '#3cab54') + P('M34 86 L30 100 L45 100 L44 90 Z', '#3cab54') + L('M80 100 C80 82 84 62 92 48', 4.6, '#6a9a3a') + P('M86 66 C88 56 96 53 100 56 C98 64 92 68 86 66 Z', '#8cc85a', 2.400),
+M(P('M37 32 C28 27 20 28 12 21 C4 14 2 6 6 4 C10 3 11 10 15 13 C13 6 15 0 19 1 C23 3 20 11 25 15 C24 8 28 4 32 6 C36 9 31 17 38 24 Z', '#e0ba84')) + P('M26 100 C26 86 36 80 50 80 C64 80 74 86 74 100 Z', '#5e4030') + M(P('M28 38 C16 32 8 36 8 42 C14 50 24 50 30 46 Z', '#7a5540')) + P('M50 24 C66 24 72 34 71 48 C76 62 74 84 50 86 C26 84 24 62 29 48 C28 34 34 24 50 24 Z', '#7a5540')
++ P('M50 57 C66 57 74 65 72 74 C70 83 60 87 50 87 C40 87 30 83 28 74 C26 65 34 57 50 57 Z', '#b48a68') + M(O(41, 67, 3.6, 4.6, K) + eye(38, 45, 4.4) + L('M31 37 C35 34 40 35 43 38', 2.8)) + L('M39 78 C45 82 55 82 61 78', 2.8) + P('M28 87 C40 96 60 96 72 87 L77 95 C62 105 38 105 23 95 Z', '#c8392e') + P('M60 92 L72 100 L56 100 Z', '#c8392e'),
+P('M18 100 C16 80 28 70 50 70 C72 70 84 80 82 100 Z', '#20263c') + L('M46 17 C43 8 50 5 52 12 M52 16 C54 8 61 9 59 16', 3) + P('M50 16 C74 16 84 36 82 56 C80 76 66 86 50 86 C34 86 20 76 18 56 C16 36 26 16 50 16 Z', '#2f3a5e') + P('M50 41 C54 30 72 30 76 46 C78 66 66 82 50 82 C34 82 22 66 24 46 C28 30 46 30 50 41 Z', '#fbf8f1', 2.6) + M(eye(37, 50, 4.8) + O(29, 61, 4.6, 3, '#f3b3aa'))
++ P('M37 59 C44 54 56 54 63 59 C59 69 41 69 37 59 Z', '#f0982c') + L('M37 59 C46 63 54 63 63 59', 2.4) + P('M50 91 L33 83 L33 99 Z M50 91 L67 83 L67 99 Z', '#c8392e', 2.8) + O(50, 91, 4.6, 4.6, '#f2c14e', 2.4),
+Array.from({ length: 15 }, (_, k) => O(50 + Math.cos(k / 15 * 6.283) * 34, 54 + Math.sin(k / 15 * 6.283) * 34, 12, 12, '#b5561c', 3)).join('') + O(50, 54, 35, 35, '#b5561c') + M(O(28, 34, 8, 8, '#e8a642', 3)) + P('M50 26 C70 26 78 40 76 57 C74 75 62 83 50 83 C38 83 26 75 24 57 C22 40 30 26 50 26 Z', '#f0b452') + M(O(41, 68, 11, 9, '#fbe7bd', 2.4) + eye(36, 50, 4.4) + L('M29 41 C33 38 38 39 41 42', 3))
++ P('M42 58 L58 58 C58 63 54 66 50 66 C46 66 42 63 42 58 Z', '#8a3a24', 2.4) + L('M50 66 L50 71 M41 76 C45 80 49 78 50 72 C51 78 55 80 59 76', 2.6) + M(O(37, 69, 1.3, 1.3, K) + O(41, 72, 1.3, 1.3, K)) + P('M35 26 L31 6 L42 14 L50 2 L58 14 L69 6 L65 26 C56 22 44 22 35 26 Z', '#f2c14e') + O(50, 17, 3, 3.4, '#d3372a', 2),
+P('M20 100 C20 84 32 78 50 78 C68 78 80 84 80 100 Z', '#3d7a45') + M(P('M22 28 C22 13 45 13 45 29 L45 42 L22 42 Z', '#5aa35a') + O(34, 28, 8, 8.600, '#fff6d6', 2.4) + `<ellipse cx="35.500" cy="29" rx="2.400" ry="5.800" fill="${K}"/>`) + P('M50 36 C70 36 78 44 80 55 C86 64 88 73 81 79 C70 87 30 87 19 79 C12 73 14 64 20 55 C22 44 30 36 50 36 Z', '#5aa35a')
++ M(O(42, 56, 3.2, 2.6, K)) + [[34, 47], [50, 44], [66, 47], [28, 58], [72, 58]].map(([x, y]) => O(x, y, 2.6, 2, '#3d7a45')).join('') + L('M15 69 C30 75 70 75 85 69', 3.2) + P('M24 71.500 L29 80 L34 73 Z M46 74 L51 83 L56 74 Z M66 73 L71 80 L76 71.500 Z', '#fffdf2', 2.2) + P('M35 73.200 L40.500 82 L45.500 74 Z', '#f2c14e', 2.2) + P('M50 92 L36 86 L36 100 Z M50 92 L64 86 L64 100 Z', '#e3aa3e', 2.8),
+P('M16 100 C16 82 32 76 50 76 C68 76 84 82 84 100 Z', '#7a6a8c') + M(O(27, 24, 7.5, 8.5, '#9a88ad', 3) + O(27, 25, 3.2, 4.2, '#e3a4b4')) + P('M50 18 C68 18 76 30 74 44 L80 62 C84 78 70 86 50 86 C30 86 16 78 20 62 L26 44 C24 30 32 18 50 18 Z', '#9a88ad') + P('M50 52 C70 52 82 60 81 70 C80 82 66 87 50 87 C34 87 20 82 19 70 C18 60 30 52 50 52 Z', '#bba9cd') + M(O(36, 61, 4.6, 3.4, K) + eye(38, 40, 4.6) + L('M30 31 C34 28 39 29 42 32', 2.8))
++ L('M27 74 C38 82 62 82 73 74', 3) + M(P('M36 78.500 L37 86 L43 86 L43 80.500 Z', '#fffdf2', 2.2)) + [0, 1, 2, 3, 4].map(k => O(76 + Math.cos(k * 1.257) * 7, 22 + Math.sin(k * 1.257) * 7, 5.4, 5.4, '#ff8fb0', 2.4)).join('') + O(76, 22, 4.4, 4.4, '#ffd34d', 2),
+P('M20 100 C20 84 32 78 50 78 C68 78 80 84 80 100 Z', '#6a4630') + P('M50 18 C72 18 84 32 82 52 C80 72 66 84 50 84 C34 84 20 72 18 52 C16 32 28 18 50 18 Z', '#7a5238') + P('M50 38 C56 28 74 30 75 44 C76 54 72 58 72 64 C70 76 60 81 50 81 C40 81 30 76 28 64 C28 58 24 54 25 44 C26 30 44 28 50 38 Z', '#e8bf98', 2.6) + M(eye(38, 47, 4.8) + O(46.500, 59, 1.9, 1.5, K)) + P('M35 67 C42 71 58 71 65 67 C62 78 38 78 35 67 Z', '#8a2f2a', 2.6) + F('M39 69 C45 71 55 71 61 69 L60 72 C54 73.500 46 73.500 40 72 Z', '#fff')
++ L('M15 46 C11 6 89 6 85 46', 8) + L('M15 46 C11 6 89 6 85 46', 3.6, '#e3aa3e') + M(P('M6 41 C6 36 20 36 20 41 L20 65 C20 70 6 70 6 65 Z', '#d3372a', 3) + L('M13 45 L13 61', 2.4, '#7c150f')),
+P('M18 100 C18 82 32 76 50 76 C68 76 82 82 82 100 Z', '#efe6d4') + M(P('M28 50 C13 45 6 53 8 60 C16 66 27 63 33 57 Z', '#4a4048')) + P('M50 34 C65 34 71 46 69 59 C67 75 59 85 50 85 C41 85 33 75 31 59 C29 46 35 34 50 34 Z', '#4a4048') + [[29, 38, 12], [37, 25, 13], [50, 20, 14], [63, 25, 13], [71, 38, 12]].map(([x, y, r]) => O(x, y, r, r, '#fbf6ea', 3)).join('') + O(50, 32, 22, 13, '#fbf6ea') + [[29, 38, 10], [37, 26, 11], [63, 26, 11], [71, 38, 10]].map(([x, y, r]) => O(x, y, r, r, '#fbf6ea')).join('')
++ L('M40 30 C43 26 47 28 46 32 M55 28 C59 25 62 29 59 32 M48 38 C51 36 54 38 53 41', 2.4, '#cfc3ab') + M(O(41, 55, 6.4, 7, '#fff', 2.2) + eye(42, 56, 4)) + P('M45 70 L55 70 L50 75.500 Z', '#e9a0a8', 2) + L('M50 76 L50 78 M44 79 C47 82 53 82 56 79', 2.4, '#efe6d4') + P('M30 86 C42 94 58 94 70 86 L72 93 C58 101 42 101 28 93 Z', '#2f74b8', 2.8) + O(50, 95, 5.5, 5.5, '#f2c14e', 2.600),
+['M27 72 C14 76 8 88 13 100', 'M40 78 C33 86 29 94 32 104', 'M60 78 C67 86 71 94 68 104', 'M73 72 C86 76 92 88 87 100', 'M50 80 C49 90 51 96 50 104'].map(d => L(d, 14) + L(d, 8.5, '#c25b8e')).join('') + P('M50 20 C77 20 88 42 83 60 C80 73 72 82 50 82 C28 82 20 73 17 60 C12 42 23 20 50 20 Z', '#d86fa0') + M(O(36, 54, 9.4, 10.4, '#fff', 2.6) + eye(37.500, 55, 5.6) + O(24, 67, 4.6, 3, '#f7a9c4')) + L('M40 71 C46 77 54 77 60 71', 3)
++ [[66, 40, 3.4], [73, 47, 2.4], [28, 42, 2.8]].map(([x, y, r]) => O(x, y, r, r * 0.8, '#c25b8e')).join('') + P('M24 28 C20 8 80 8 76 28 Z', '#fffaf0') + P('M19 33 C34 24 66 24 81 33 C84 26 79 22 76 22 C60 17 40 17 24 22 C21 22 16 26 19 33 Z', '#1f2a4a', 2.8) + O(50, 19, 4.6, 4.6, '#f2c14e', 2.2),
+P('M20 100 C20 84 34 78 50 78 C66 78 80 84 80 100 Z', '#6b6f7a') + M(P('M18 18 C30 16 40 24 42 30 L22 46 C13 38 12 24 18 18 Z', '#7f848f') + F('M21 24 C28 23 34 27 36 31 L24 39 C19 34 18 28 21 24 Z', '#2b2c38')) + P('M50 24 C70 24 86 40 84 54 C78 62 66 84 50 84 C34 84 22 62 16 54 C14 40 30 24 50 24 Z', '#a3a9b4') + M(P('M46 46 C36 38 20 45 16 54 C22 65 38 65 45 57 Z', '#2b2c38', 0) + F('M45 40 C37 34 24 37 19 46 C27 40 38 41 45 46 Z', '#f1ece2') + O(35, 52, 5.6, 5.6, '#fff') + eye(35.500, 52.500, 4.2))
++ P('M50 58 C60 58 66 65 62 73 C59 80 54 82 50 82 C46 82 41 80 38 73 C34 65 40 58 50 58 Z', '#f1ece2', 2.4) + O(50, 65, 6.4, 5, K) + O(48, 63, 2, 1.2, '#8d8a94') + L('M50 70 L50 74 M43 76 C46 79 54 79 57 76', 2.5) + P('M27 30 C26 10 38 4 50 4 C62 4 74 10 73 30 C58 23 42 23 27 30 Z', '#d3372a') + P('M24 34 C40 25 60 25 76 34 L75 25 C60 17 40 17 25 25 Z', '#a8241c', 2.8) + O(50, 4, 6, 5.5, '#fff', 2.6),
+P('M26 100 C24 84 34 76 50 76 C66 76 76 84 74 100 Z', '#efe2f5') + P('M43 28 L51 -5 L59 28 Z', '#f2c14e') + L('M45.500 19 L57 15 M48 9 L54 7', 2.4) + M(P('M28 20 C21 23 18 33 24 41 L39 33 C37 26 34 20 28 20 Z', '#f8f1fb')) + P('M50 24 C68 24 76 36 74 50 L70 70 C68 82 58 88 50 88 C42 88 32 82 30 70 L26 50 C24 36 32 24 50 24 Z', '#f8f1fb') + P('M44 25 C56 17 72 21 79 32 C92 40 90 56 84 63 C87 74 80 83 73 85 C77 72 72 63 74 52 C74 40 64 33 52 33 C46 33 42 29 44 25 Z', '#e86fb0')
++ F('M56 24 C70 26 80 36 81 50 C75 38 68 31 54 29 Z', '#8fd3ff') + F('M82 48 C86 54 82 60 80 64 C83 70 80 76 77 79 C79 70 76 62 78 54 Z', '#ffd98c') + P('M50 64 C62 64 68 70 66 77 C64 85 56 88 50 88 C44 88 36 85 34 77 C32 70 38 64 50 64 Z', '#f3c9dc', 2.4) + M(O(44, 74, 2, 2.6, K) + eye(38, 51, 4.8)) + L('M43 81 C47 84 53 84 57 81 M31 47 L27 44 M33 43 L30 39', 2.4),
 ];
-Art.AV_NAME = ['Bär', 'Fuchs', 'Eule', 'Frosch', 'Mops', 'Hase', 'Wildschwein', 'Rabe', 'Igel', 'Ziegenbock', 'Dachs', 'Ente'];
+Art.AV_NAME = ['Bär', 'Fuchs', 'Eule', 'Frosch', 'Mops', 'Hase', 'Wildschwein', 'Rabe', 'Igel', 'Ziegenbock', 'Dachs', 'Ente', 'Katze', 'Panda', 'Elch', 'Pinguin', 'Löwe', 'Krokodil', 'Nilpferd', 'Affe', 'Schaf', 'Krake', 'Waschbär', 'Einhorn'];
 const JOIN = 'stroke-linejoin="round" stroke-linecap="round"';
 Art.avatar = function (k) {
 k = ((k % FIG.length) + FIG.length) % FIG.length;
@@ -8342,6 +8387,14 @@ tomate: svg(P('M50 26 C78 18 92 40 88 60 C84 82 66 90 50 88 C34 90 16 82 12 60 C
 rose: svg(L('M50 54 C52 70 48 84 46 98', 5, '#2f7a3a') + P('M50 78 C62 66 76 68 80 74 C72 84 60 86 50 78 Z', '#3f8f3b', 3) + [0, 1, 2, 3, 4].map(k => { const a = k / 5 * 6.283 - 1.57; return O(50 + Math.cos(a) * 15, 34 + Math.sin(a) * 15, 14, 14, '#cf2e45', 3.4); }).join('') + O(50, 34, 13, 13, '#e2485c', 3.2) + L('M44 36 C42 26 58 24 58 34 C58 42 48 42 48 36', 3)),
 pantoffel: svg(P('M8 62 C6 44 22 30 44 34 C54 36 62 46 74 50 C88 54 96 60 94 70 C92 80 80 80 66 80 L22 80 C12 80 8 74 8 62 Z', '#3f6fb5', 4) + P('M44 34 C54 36 62 46 74 50 C88 54 96 60 94 70 C80 74 58 70 48 58 C42 50 42 40 44 34 Z', '#d7483a', 4) + L('M54 46 C52 52 53 58 56 62 M66 52 C64 58 66 64 70 67', 3, '#f7d774') + P('M8 72 L94 72 C94 80 84 84 70 84 L22 84 C12 84 8 80 8 72 Z', '#8a5a34', 3.6) + O(80, 54, 7, 7, '#f7d774', 3)),
 bier: svg(`<path d="M68 42 C90 36 92 74 68 72" fill="none" stroke="${K}" stroke-width="13"/><path d="M68 42 C90 36 92 74 68 72" fill="none" stroke="#dfe9ec" stroke-width="6"/>` + P('M20 32 L70 32 L67 90 L23 90 Z', '#f0b02f', 4) + L('M34 44 L35 80 M46 44 L46 80 M58 44 L57 80', 4, '#ffdc7a') + P('M16 34 C10 24 20 14 30 18 C34 8 50 8 54 16 C64 10 78 18 74 30 C72 40 62 38 58 36 C54 44 42 42 40 36 C32 44 20 44 16 34 Z', '#fffaf0', 4)),
+torte: svg(P('M10 60 C10 48 90 48 90 60 L85 84 C70 94 30 94 15 84 Z', '#d99a4e', 4) + L('M28 72 L31 88 M44 76 L45 91 M60 76 L59 91 M74 72 L71 88', 3, '#a86a2a') + P('M8 56 C4 44 20 38 26 44 C28 32 42 30 48 39 C54 28 70 30 74 42 C84 38 96 44 92 56 C94 67 84 69 78 64 C74 73 62 73 58 66 C54 75 42 75 38 66 C32 73 22 71 20 64 C14 69 6 65 8 56 Z', '#fff6ea', 4) + O(50, 32, 10, 10, '#d3372a', 3.6) + L('M52 23 C54 14 60 12 66 13', 3) + O(46.500, 29, 3, 2, 'rgba(255,255,255,.7)')),
+schneeball: svg(O(50, 50, 37, 37, '#eef7ff', 4) + F('M20 42 C24 26 40 18 54 19 C38 24 28 34 26 50 Z', '#fff') + F('M20 62 C34 82 64 86 81 62 C76 90 30 96 20 62 Z', '#bcd8ee') + [[42, 38], [62, 34], [58, 56], [38, 60], [71, 50]].map(([x, y]) => O(x, y, 3, 2.4, '#a9c9e4')).join('')),
+huhn: svg(L('M42 84 L36 98 M57 84 L62 98', 5, '#ef8a24') + P('M44 42 C40 28 43 17 52 15 C63 13 69 22 66 33 C64 42 71 50 73 61 C75 77 64 88 50 88 C35 88 25 78 28 62 C30 50 46 52 44 42 Z', '#f5c832', 4) + P('M49 17 C44 8 51 5 54 11 C56 3 63 4 62 12 C68 8 72 13 65 20 Z', '#d3372a', 3) + P('M65 24 L82 27 L65 34 Z', '#ef8a24', 3) + P('M63 35 C70 37 70 45 65 46 C60 44 60 39 63 35 Z', '#d3372a', 2.6) + eye(57, 25, 4) + P('M34 60 C18 54 11 61 11 70 C22 76 32 75 40 70 Z', '#e5b21f', 3.4) + F('M36 78 C42 84 56 84 63 76 C58 88 42 88 36 78 Z', '#d9a51a')),
+eimer: svg(L('M22 34 C22 2 78 2 78 34', 4) + P('M22 34 L78 34 L70 88 C58 94 42 94 30 88 Z', '#8fa3b5', 4) + F('M30 42 L38 43 L41 88 L35 87 Z', 'rgba(255,255,255,.35)') + O(50, 34, 28, 9, '#4fb3e8', 4) + F('M30 33 C36 28 60 28 68 33 C60 37 40 37 30 33 Z', '#a8e0ff') + L('M26 62 C40 68 60 68 74 62', 3, '#6d8296') + P('M88 12 C95 21 95 28 88 29 C81 28 81 21 88 12 Z', '#4fb3e8', 3)),
+konfetti: svg(P('M12 90 L34 42 L60 67 Z', '#e3aa3e', 4) + L('M21 70 L33 80 M28 55 L47 73', 3.6, '#d3372a') + L('M44 47 C51 40 45 32 54 27 M57 60 C67 60 68 50 80 50', 3.6, '#c8392e') + [[52, 14, '#d3372a'], [70, 32, '#2566b8'], [86, 18, '#3cab54'], [62, 45, '#ff8fb0'], [90, 40, '#e3aa3e'], [36, 24, '#4fb3e8'], [78, 66, '#d3372a'], [92, 66, '#2566b8']].map(([x, y, c], k) => (k % 2 ? O(x, y, 5, 5, c, 2.6) : `<rect x="${x - 5}" y="${y - 3.500}" width="10" height="7" fill="${c}" stroke="${K}" stroke-width="2.600" transform="rotate(${k * 29} ${x} ${y})"/>`)).join('')),
+kuss: svg(P('M50 34 C42 20 24 22 8 45 C24 48 36 50 50 48 C64 50 76 48 92 45 C76 22 58 20 50 34 Z', '#c81f38', 4) + P('M8 45 C20 78 40 83 50 83 C60 83 80 78 92 45 C76 56 64 54 50 52 C36 54 24 56 8 45 Z', '#e8415a', 4) + F('M29 64 C38 73 48 75 58 73 C47 79 34 75 29 64 Z', 'rgba(255,255,255,.5)') + F('M26 34 C32 28 40 28 44 33 C38 32 32 33 26 34 Z', 'rgba(255,255,255,.4)')),
+fisch: svg(P('M6 50 C18 24 52 20 72 44 L94 26 C91 44 91 56 94 74 L72 56 C52 80 18 76 6 50 Z', '#5fb0d8', 4) + F('M11 55 C24 73 50 73 68 56 C52 63 28 64 11 55 Z', '#d8f0fa') + P('M40 27 C46 14 58 16 62 34 Z', '#3f8db5', 3.4) + L('M34 33 C41 44 41 56 34 67', 3) + eye(22, 46, 4.6) + L('M10 55 C15 57 19 56 22 53', 2.6) + [[48, 42], [57, 48], [48, 55], [60, 57]].map(([x, y]) => L(`M${x} ${y - 4} q 5 4 0 8`, 2.4, '#2a6e94')).join('')),
+rolle: svg(P('M34 18 H64 C78 18 84 32 84 46 L86 88 C80 94 74 86 68 92 L66 72 H34 Z', '#fbf8f1', 4) + F('M70 40 C76 46 78 60 78 84 C75 83 72 84 71 86 L69 70 C72 64 73 52 70 40 Z', '#dcd4c4') + O(34, 45, 17, 27, '#fff', 4) + O(34, 45, 10, 17, 'none', 1.6) + O(34, 45, 6, 10, '#b98a52', 3.4) + L('M72 66 h2 M78 66 h2 M71 78 h2', 2, '#b3a994')),
 };
 const I = (s) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${JOIN} aria-hidden="true">${s}</svg>`;
 Art.ICON = {
@@ -10381,6 +10434,12 @@ drum: (t) => { for (let k = 0; k < 16; k++) hiss(t + k * 0.052, 'bandpass', 420 
 thud: (t) => { tone(t, 'sine', 95, 32, 0.8, 0.002, 0.5); hiss(t, 'lowpass', 500, 80, 0.8, 0.4, 0.002, 0.25); },
 fist: (t) => { tone(t, 'sine', 190, 88, 0.42, 0.001, 0.09); hiss(t, 'lowpass', 900, 300, 0.8, 0.22, 0.001, 0.05); },
 crowd: (t) => { for (let k = 0; k < 5; k++) { hiss(t + Math.random() * 0.12, 'bandpass', 700 + Math.random() * 900, 900 + Math.random() * 700, 2.2, 0.10, 0.09, 0.5); } for (let k = 0; k < 9; k++) hiss(t + 0.08 + Math.random() * 0.6, 'bandpass', 1900 + Math.random() * 900, 1500, 1.4, 0.10, 0.001, 0.03); },
+quiek: (t) => { for (const [d, a, b, l] of [[0, 700, 1500, 0.09], [0.10, 1500, 520, 0.26], [0.42, 620, 1100, 0.06], [0.49, 1100, 430, 0.2]]) { tone(t + d, 'sawtooth', a, b, 0.10, 0.008, l, 1, 2600); tone(t + d, 'square', a * 1.01, b * 1.01, 0.035, 0.008, l, 0, 1900); } },
+schmatz: (t) => { hiss(t, 'bandpass', 900, 3200, 3.4, 0.26, 0.05, 0.045); tone(t + 0.085, 'sine', 420, 1500, 0.22, 0.002, 0.05); hiss(t + 0.09, 'highpass', 3000, 5000, 0.6, 0.16, 0.001, 0.03); },
+patsch: (t) => { for (const d of [0, 0.20]) { hiss(t + d, 'bandpass', 1500, 520, 0.8, 0.62, 0.001, 0.07); hiss(t + d, 'highpass', 4000, 2200, 0.5, 0.2, 0.001, 0.025); tone(t + d, 'sine', 230, 90, 0.3, 0.001, 0.07); } },
+schnee: (t) => { hiss(t, 'lowpass', 1500, 380, 0.7, 0.5, 0.002, 0.10); for (let k = 0; k < 9; k++) hiss(t + 0.03 + k * 0.024, 'highpass', 5200 - k * 260, 3800, 0.8, 0.10 - k * 0.008, 0.001, 0.026, 0); },
+knall: (t) => { hiss(t, 'highpass', 1200, 700, 0.5, 0.62, 0.001, 0.05); tone(t, 'sine', 420, 80, 0.5, 0.001, 0.09); for (let k = 0; k < 12; k++) hiss(t + 0.08 + Math.random() * 0.8, 'bandpass', 3600 + Math.random() * 2600, 3000, 2, 0.045, 0.001, 0.03, 0); },
+flatter: (t) => { for (let k = 0; k < 16; k++) hiss(t + k * 0.042, 'bandpass', 1300 + (k % 2) * 700 + k * 40, 1100, 1.1, 0.15 - k * 0.006, 0.006, 0.026, 0); },
 burn: (t) => { hiss(t, 'lowpass', 300, 2600, 0.8, 0.34, 0.12, 0.5); for (let k = 0; k < 8; k++) hiss(t + 0.1 + Math.random() * 0.5, 'highpass', 4000, 3000, 0.8, 0.08, 0.001, 0.02, 0); },
 };
 A.note = function (f, len) { if (!A.on || !ac) return; const t = ac.currentTime + 0.005; tone(t, 'triangle', f, f, 0.22, 0.008, Math.max(0.08, len)); tone(t, 'sine', f * 2, f * 2, 0.05, 0.008, Math.max(0.06, len * 0.7)); };
@@ -10609,7 +10668,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
 const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true }, load('hz-prefs', {}));
 if (!Prefs.name) Prefs.name = HZ.cleanName(load('durak-name', '') || '');
-if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * 12);
+if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * Art.AV_NAME.length);
 if (!HZ.games[Prefs.game]) Prefs.game = 'durak';
 HZ.savePrefs = () => { try { localStorage.setItem('hz-prefs', JSON.stringify(Prefs)); } catch (e) { /* privater Modus */ } };
 const U = HZ.UI = { $, esc, does: {} };
@@ -11378,19 +11437,44 @@ d.className = 'fly';
 d.innerHTML = Art.THROW[kind];
 document.body.appendChild(d);
 const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 90 * (G.unit || 1), pts = [];
-for (let k = 0; k <= 12; k++) { const t = k / 12, u = 1 - t; pts.push({ transform: `translate(${u * u * a.x + 2 * u * t * mx + t * t * b.x}px,${u * u * a.y + 2 * u * t * my + t * t * b.y}px) rotate(${t * (kind === 'bier' ? 360 : 640)}deg) scale(${0.55 + Math.sin(t * PI) * 0.75})` }); }
+for (let k = 0; k <= 12; k++) { const t = k / 12, u = 1 - t; pts.push({ transform: `translate(${u * u * a.x + 2 * u * t * mx + t * t * b.x}px,${u * u * a.y + 2 * u * t * my + t * t * b.y}px) rotate(${t * ({ bier: 360, eimer: 180, kuss: 0, konfetti: -40, torte: 360, fisch: 720 }[kind] ?? 640)}deg) scale(${0.55 + Math.sin(t * PI) * 0.75})` }); }
 A.go('whoosh');
 const an = d.animate(pts, { duration: 560, easing: 'cubic-bezier(.3,.1,.7,1)' });
 an.onfinish = () => {
 d.remove();
 const q = P.spotOf(to) || b, U = G.unit || 1;
-A.go({ tomate: 'splat', pantoffel: 'knock', bier: 'clink', rose: 'sting' }[kind]);
+A.go(HIT[kind][0]);
 if (HZ.App.isMe(to)) { A.haptic([30, 30, 50]); G.shake = Math.max(G.shake, 5); }
-if (kind !== 'rose' && q.e && els.get(to)) { q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }
-if (kind === 'tomate') splat(q, U); else if (kind === 'bier') FX.stars(q.x, q.y, 18, [1, 0.82, 0.35]); else if (kind === 'rose') FX.stars(q.x, q.y, 26, [1, 0.45, 0.55]); else FX.dust({ x: q.x, y: q.y, z: 20 }, 9);
+if (!HIT[kind][2] && q.e && els.get(to)) { q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }
+HIT[kind][1](q, U, kind);
 };
 };
-function splat(q, U) {
+function sticker(q, html, cls, ms, scale) {
+const s = document.createElement('div');
+s.className = 'hit ' + cls;
+s.style.cssText = `left:${q.x}px;top:${q.y}px;--w:${q.s * (scale || 1)}px`;
+s.innerHTML = html;
+document.body.appendChild(s);
+setTimeout(() => s.remove(), ms);
+}
+const puffs = (q, U, n, col, a, r) => { for (let k = 0; k < n; k++) { const w = Math.random() * 2 * PI, v0 = (40 + Math.random() * 130) * U; G.emit({ x: q.x, y: q.y, z: 40, vx: Math.cos(w) * v0, vy: Math.sin(w) * v0 - 30 * U, g: 70 * U, d: 2.6, r: (r || 7) * (0.6 + Math.random()) * U, gr: 16 * U, c: col, a, life: 0.6 + Math.random() * 0.5, kind: 10, m1: 0.5 }); } };
+const HIT = {
+tomate: ['splat', (q, U) => splat(q, U)],
+rose: ['sting', (q) => FX.stars(q.x, q.y, 26, [1, 0.45, 0.55]), true],
+pantoffel: ['knock', (q) => FX.dust({ x: q.x, y: q.y, z: 20 }, 9)],
+bier: ['clink', (q) => FX.stars(q.x, q.y, 18, [1, 0.82, 0.35])],
+torte: ['splat', (q, U) => { splat(q, U, ['#fff3df', '#c99a62', '#ffffff', [1, 0.93, 0.82]]); setTimeout(() => sticker(q, `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="17" fill="#d3372a" stroke="#191d2e" stroke-width="5"/><path d="M54 34C58 20 68 16 76 18" fill="none" stroke="#191d2e" stroke-width="5" stroke-linecap="round"/><ellipse cx="44" cy="44" rx="5" ry="3.500" fill="#fff" opacity=".8"/></svg>`, 'kirsche', 1500, 0.55), 160); }],
+schneeball: ['schnee', (q, U) => { splat(q, U, ['#f4faff', '#a9c9e4', '#ffffff', [0.92, 0.97, 1]]); puffs(q, U, 16, [0.95, 0.98, 1], 0.55, 8); }],
+huhn: ['quiek', (q, U) => { sticker(q, Art.THROW.huhn, 'huhn', 1500, 1.1); for (let k = 0; k < 14; k++) { const w = Math.random() * 2 * PI, v0 = (60 + Math.random() * 190) * U; G.emit({ x: q.x, y: q.y, z: 40, vx: Math.cos(w) * v0, vy: Math.sin(w) * v0 - 150 * U, g: 190 * U, d: 2.2, r: (4 + Math.random() * 4) * U, asp: 0.45, c: k % 3 ? [1, 0.86, 0.3] : [1, 0.98, 0.9], a: 1, life: 1.2 + Math.random() * 0.7, hold: 4, kind: 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 9, m1: Math.random() }); } }],
+eimer: ['splash', (q, U) => { sticker(q, Art.THROW.eimer, 'eimer', 1700, 1.25); for (let k = 0; k < 3; k++) setTimeout(() => FX.splash(q.x, q.y - q.s * (0.6 - k * 0.3)), k * 120); setTimeout(() => sticker(q, [18, 40, 62, 82].map((x, k) => `<i style="left:${x}%;--d:${(k * 0.23) % 0.7}s"></i>`).join(''), 'tropf', 2100), 320); }],
+konfetti: ['knall', (q, U) => { FX.confetti(70, q.x, q.y); FX.sparks(q.x, q.y, 30, 16, [1, 0.85, 0.4], 0.9); }, true],
+kuss: ['schmatz', (q, U) => { sticker(q, Art.THROW.kuss, 'kuss', 2200, 0.72); for (let k = 0; k < 7; k++) sticker({ x: q.x + (Math.random() - 0.5) * q.s * 1.5, y: q.y - Math.random() * q.s * 0.3, s: q.s }, HERZ, 'herz', 1900, 0.18 + Math.random() * 0.2); }, true],
+fisch: ['patsch', (q, U) => { sticker(q, Art.THROW.fisch, 'fisch', 1500, 1.15); FX.splash(q.x, q.y); setTimeout(() => { if (!q.e || !els.get) return; q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }, 210); }],
+rolle: ['flatter', (q) => sticker(q, `<svg viewBox="0 0 100 190" preserveAspectRatio="xMidYMin meet"><g fill="#fdfaf2" stroke="#191d2e" stroke-width="3.500" stroke-linejoin="round"><path d="M4 30C20 14 62 4 96 24L92 44C62 28 28 34 10 50Z"/><path d="M8 66C34 48 74 52 98 74L90 92C70 76 36 74 14 86Z"/><path d="M58 78C66 100 52 122 64 146C70 160 62 172 66 184L44 184C40 170 48 158 42 144C32 120 44 100 36 80Z"/></g><path d="M42 104h18M44 128h18M46 152h16" stroke="#b9ae9a" stroke-width="2.500" stroke-dasharray="4 4" fill="none"/></svg>`, 'rolle', 2400, 1.2), true],
+};
+const HERZ = '<svg viewBox="0 0 100 100"><path d="M50 88C20 64 8 48 8 32C8 16 20 8 32 8C41 8 48 14 50 22C52 14 59 8 68 8C80 8 92 16 92 32C92 48 80 64 50 88Z" fill="#e8415a" stroke="#191d2e" stroke-width="6" stroke-linejoin="round"/></svg>';
+function splat(q, U, C) {
+C = C || ['#d8301f', '#7c150f', '#ff9c8a', [0.95, 0.25, 0.15]];
 const s = document.createElement('div');
 s.className = 'splat';
 s.style.cssText = `left:${q.x}px;top:${q.y}px;--w:${q.s * 1.5}px`;
@@ -11400,17 +11484,17 @@ const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], f = (q2) => q2.map
 let path = 'M' + f(mid(pts[n - 1], pts[0]));
 pts.forEach((q2, k) => { path += `Q${f(q2)} ${f(mid(q2, pts[(k + 1) % n]))}`; });
 const drops = Array.from({ length: 7 }, () => { const w = R() * 2 * PI, r = 34 + R() * 14; return `<circle cx="${(Math.cos(w) * r).toFixed(1)}" cy="${(Math.sin(w) * r).toFixed(1)}" r="${(1.6 + R() * 3).toFixed(1)}"/>`; }).join('');
-s.innerHTML = `<svg viewBox="-55 -55 110 110"><g fill="#d8301f" stroke="#7c150f" stroke-width="2"><path d="${path}Z"/>${drops}<path d="M-9 16c-1 12-2 22 1 27 4 3 6-1 5-9l1-18zM10 14c0 9-1 15 1 20 3 3 5 0 4-6l1-14z" stroke="none"/></g><path d="M-14-9c4-7 13-8 18-5" fill="none" stroke="#ff9c8a" stroke-width="4" stroke-linecap="round"/><g fill="#ffd98c"><ellipse cx="7" cy="3" rx="2.6" ry="1.7"/><ellipse cx="-6" cy="6" rx="2" ry="1.4"/><ellipse cx="2" cy="-4" rx="1.8" ry="1.3"/><ellipse cx="13" cy="-8" rx="1.8" ry="1.2"/></g></svg>`;
+s.innerHTML = `<svg viewBox="-55 -55 110 110"><g fill="${C[0]}" stroke="${C[1]}" stroke-width="2"><path d="${path}Z"/>${drops}<path d="M-9 16c-1 12-2 22 1 27 4 3 6-1 5-9l1-18zM10 14c0 9-1 15 1 20 3 3 5 0 4-6l1-14z" stroke="none"/></g><path d="M-14-9c4-7 13-8 18-5" fill="none" stroke="${C[2]}" stroke-width="4" stroke-linecap="round"/><g fill="#ffd98c"><ellipse cx="7" cy="3" rx="2.6" ry="1.7"/><ellipse cx="-6" cy="6" rx="2" ry="1.4"/><ellipse cx="2" cy="-4" rx="1.8" ry="1.3"/><ellipse cx="13" cy="-8" rx="1.8" ry="1.2"/></g></svg>`;
 document.body.appendChild(s);
 setTimeout(() => s.remove(), 1900);
-FX.sparks(q.x, q.y, 20, 16, [0.95, 0.25, 0.15], 0.7 * U);
+FX.sparks(q.x, q.y, 20, 16, C[3], 0.7 * U);
 }
 let arm = 0;
 P.talk = function (to) {
 const r = HZ.App.room, here = v ? v.seats.map(s => s.id) : r ? r.members.map(m => m.id) : [], others = here.filter(id => id !== Net.id);
 const m = to && HZ.App.member(to), host = HZ.App.amHost();
 const says = `<div class="says">${HZ.SAYS.map((s, k) => `<button data-do="say" data-x="${k}">${esc(s)}</button>`).join('')}</div>`;
-const arms = `<div class="arms">${HZ.THROWS.map((t, k) => `<button data-do="arm" data-x="${k}" class="${k === arm ? 'on' : ''}" aria-label="${{ tomate: 'Tomate', rose: 'Rose', pantoffel: 'Pantoffel', bier: 'Bier' }[t]}">${Art.THROW[t]}</button>`).join('')}</div>`;
+const arms = `<div class="arms">${HZ.THROWS.map((t, k) => `<button data-do="arm" data-x="${k}" class="${k === arm ? 'on' : ''}" aria-label="${HZ.THROW_NAME[t]}">${Art.THROW[t]}</button>`).join('')}</div>`;
 if (m) {
 HZ.UI.sheet(m.name, `${arms}${btn('hurl', 'Werfen', 'big', to)}${host && to !== Net.id ? `<div class="stack" style="margin-top:14px">${btn('kick', m.bot ? 'Wegschicken' : 'Aus dem Raum werfen', 'mid paper', to)}</div>` : ''}`, { id: 'wurf' });
 return;
