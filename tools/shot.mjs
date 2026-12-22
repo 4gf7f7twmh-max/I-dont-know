@@ -8,6 +8,7 @@ const { default: http } = await import('node:http'); const fs = await import('no
 const ROOT = path.resolve(import.meta.dirname, '..');
 const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); fs.readFile(p, (e, d) => { if (e) return r.writeHead(404).end(); r.writeHead(200, { 'Content-Type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }[path.extname(p)] || 'text/plain' }); r.end(d); }); }).listen(0);
 const port = srv.address().port;
+setTimeout(() => { console.log('ABBRUCH: 80 s sind um'); process.exit(1); }, 80000).unref();
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage({ viewport: { width: +w, height: +h } });
 pg.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log('[' + m.type() + ']', m.text().slice(0, 900)); }); pg.on('pageerror', (e) => console.log('[pageerror]', e.stack));
