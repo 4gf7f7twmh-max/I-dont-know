@@ -20,14 +20,14 @@ P.add('wahr', {
     const v = V();
     if (v.phase === 'schreib') {
       const n = v.mine.length, l = HZ.content.wahr.ideen, k0 = (idea + n * 7 + (v.me + 1) * 3) % l.length;
-      const list = n ? `<div class="drei klein">${v.mine.map((t, k) => `<div class="satz ${k === 2 ? 'nein' : 'ja'}" data-k="m${k}"><i>${k === 2 ? 'Lüge' : 'Wahr'}</i><span>${esc(t)}</span></div>`).join('')}</div>` : '';
+      const list = n ? `<div class="dreier klein">${v.mine.map((t, k) => `<div class="satz ${k === 2 ? 'nein' : 'ja'}" data-k="m${k}"><i>${k === 2 ? 'Lüge' : 'Wahr'}</i><span>${esc(t)}</span></div>`).join('')}</div>` : '';
       if (!free(v) || n > 2) return `<div class="stagehead">Deine Sätze stehen<small>Üb schon mal dein Pokerface.</small></div>${list}`;
       return `<div class="stagehead">${['Etwas Wahres über dich', 'Noch etwas Wahres', 'Jetzt eine Lüge'][n]}<small>${n === 2 ? 'Sie soll klingen wie die anderen beiden.' : 'Am besten etwas, das keiner glaubt.'}</small></div>${list}${St.input({ k: 'satz' + v.round + '_' + n, send: 'satz', max: 90, ph: n === 2 ? 'Ich habe noch nie …' : 'Ich habe einmal …', label: 'Weiter' })}<button class="idee" data-do="idee" data-k="idee"><b>Idee:</b> ${esc(l[k0])}</button>`;
     }
     if (v.cur < 0) return '';
     const z = v.phase === 'zeig', me = v.cur === v.me, f = free(v), id = v.seats[v.cur].id;
     const head = `<div class="ansage" data-k="an${v.round}_${v.at}">${St.face(id)}<div><small>Was ist gelogen bei</small><b>${me ? 'dir' : esc(HZ.App.name(id))}?</b></div></div>`;
-    return head + `<div class="drei ${z ? 'zeig' : ''}" data-k="d${v.round}_${v.at}">${v.s.map((t, k) => {
+    return head + `<div class="dreier ${z ? 'zeig' : ''}" data-k="d${v.round}_${v.at}">${v.s.map((t, k) => {
       const lie = z && v.res.lie === k, by = z ? v.res.by[k] : [];
       return `<${f ? 'button' : 'div'} data-k="s${k}" class="satz ${z ? (lie ? 'nein' : 'ja') : ''} ${v.my === k ? 'mein' : ''}" style="--i:${lie ? 2.6 : k === (v.res && v.res.lie < k ? k - 1 : k) ? k : k - 1}"${f ? ` data-do="move" data-x="tipp" data-y="${k}"` : ''}><span>${esc(t)}</span>${z ? `<i>${lie ? 'Gelogen' : 'Wahr'}</i>` : me && v.own === k ? '<i class="still">deine Lüge</i>' : ''}${by.length ? `<em>${by.slice(0, 10).map(q => St.face(v.seats[q].id)).join('')}</em>` : ''}</${f ? 'button' : 'div'}>`;
     }).join('')}</div>`;

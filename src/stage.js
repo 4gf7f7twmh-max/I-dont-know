@@ -87,6 +87,23 @@ St.arrows = function (list, k, col) {
   }).join('');
   return `<svg class="arrows" data-k="${esc(k)}" style="--ar:${col || '#ff5638'};stroke-width:${(4.5 * L.U).toFixed(1)}">${d}</svg>`;
 };
+// Spielkarten als Bild auf der Bühne. c: Karte oder '' für die Rückseite, w: Breite, cls: flip deckt sie auf
+St.pk = (c, k, w, cls) => `<div class="pk ${cls || ''}" data-k="${esc(k)}${c ? '' : 'r'}" style="--w:${w}"><canvas data-own="1" data-k="c" data-karte="${c ? esc(c) : 'x'}"></canvas></div>`;
+const faceCache = new Map();
+St.cards = function (el) {
+  for (const n of el.querySelectorAll('canvas[data-karte]')) {
+    const id = P.v ? P.v.g : 'durak', c = n.dataset.karte, key = c === 'x' ? 'x' + id : c.slice(0, 2);
+    if (n._c === key) continue;
+    n._c = key;
+    let s = faceCache.get(key);
+    if (!s) { s = document.createElement('canvas'); s.width = 256; s.height = 364; if (c === 'x') Art.back(s.getContext('2d'), null, id); else Art.face(s.getContext('2d'), null, c, HZ.Prefs.four); if (faceCache.size > 70) faceCache.clear(); faceCache.set(key, s); }
+    const px = Math.min(256, Math.round((n.clientWidth || 70) * Math.min(3, devicePixelRatio || 1) * 1.15));
+    n.width = px; n.height = Math.round(px * 364 / 256);
+    const g = n.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(s, 0, 0, n.width, n.height);
+  }
+};
 // Eigene Sätze vor dem Start. o: { title: [..], sub: [..], ph: [..] }
 St.own = function (v, o) {
   if (v.me < 0 || v.wrote >= o.title.length || v.seats[v.me].done) return St.wait(v.seats.filter(s => s.ask && !s.done).length, 'schreiben noch.');

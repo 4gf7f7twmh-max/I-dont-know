@@ -309,5 +309,15 @@ F.stuhl = [
   ['Raus', 'Wer keinen Hocker bekommt, ist raus. Dann kommt ein Hocker weg und die Musik spielt weiter.', () => [
     hocker(90, 128, 56), av(4, 90, 86, 44), hocker(170, 136, 56, '#2a6fc0'), av('me', 170, 94, 46), hocker(250, 128, 56, '#e3aa3e').in(0).to(3, 250, 280), av(9, 250, 86, 44).to(3, 250, 40), av(15, 312, 96, 44).in(0.5).to(1.8, 400, 240), tag('Raus', 296, 40, 'red').in(1)]],
 ];
+F.busfahrer = [
+  ['Vier Fragen', 'Rot oder Schwarz? Höher oder tiefer? Dazwischen oder außerhalb? Welche Farbe? Daneben kostet Kilometer.', () => [
+    hid('H9', 70, 92, 0, 1.3).flip(1), tag('Rot', 70, 160).in(0.4), ok(96, 50).in(1.4), hid('SK', 146, 92, 0, 1.3).flip(2.2), tag('Höher', 146, 160).in(1.7), ok(172, 50).in(2.6), hid('D3', 222, 92, 0, 1.3).flip(3.4), tag('Dazwischen', 222, 160).in(2.9), no(248, 50).in(3.8), tag('+3 km', 296, 92, 'red').in(4.1), back(296, 160)]],
+  ['Die Pyramide', 'Karte für Karte wird umgedreht. Hast du denselben Wert, legst du ihn ab und verschenkst Kilometer.', () => [
+    ...[80, 126, 172, 218].map(x => back(x, 158, 0, 0.8)), ...[103, 149, 195].map(x => back(x, 98, 0, 0.8)), hid('C7', 126, 38, 0, 0.8).flip(0.8), back(172, 38, 0, 0.8), card('D7', 290, 170, 6).in(0).to(2, 290, 96), av('me', 296, 190, 40), tag('3 km für Uschi', 278, 34).in(2.8)]],
+  ['Der Busfahrer', 'Wer am Ende die meisten Karten hat, muss fahren: viermal am Stück richtig höher oder tiefer ansagen.', () => [
+    av(3, 170, 34, 46), krone(170, 8, 34, 'narr').in(0.4), card('S5', 60, 120), card('HJ', 115, 120).in(1), card('C4', 170, 120).in(2), card('D9', 225, 120).in(3), back(280, 120), tag('Höher', 115, 176).in(0.7), tag('Tiefer', 170, 176).in(1.7), tag('Höher', 225, 176).in(2.7)]],
+  ['Von vorn', 'Ein Fehler kostet einen Kilometer und die Fahrt beginnt neu. Es gewinnt, wer die wenigsten Kilometer hat.', () => [
+    card('S5', 60, 120).to(2.6, -60, 120), card('HJ', 115, 120).to(2.7, -60, 120), card('HA', 170, 120).in(1).to(3.4, 60, 120), no(196, 80).in(1.5).out(3), tag('+1 km', 250, 120, 'red').in(1.8), text('Zurück auf Anfang', 170, 30, 26).in(2.2)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

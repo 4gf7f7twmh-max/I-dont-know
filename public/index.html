@@ -889,24 +889,24 @@ button.eo:active{transform:scale(.96)}
 .fragen{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(6px*var(--u));width:100%;max-height:calc(270px*var(--u));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(4px*var(--u)) 0;mask:linear-gradient(#0000,#000 6px calc(100% - 12px),#0000);-webkit-mask:linear-gradient(#0000,#000 6px,#000 calc(100% - 12px),#0000)}
 .fragen button{padding:.42em .72em .5em;border-radius:calc(11px*var(--u));background:var(--cream);color:var(--ink);border:calc(2.5px*var(--u)) solid var(--ink);font-weight:700;font-size:calc(15px*var(--u));line-height:1.1;box-shadow:0 calc(3px*var(--u)) 0 rgba(0,0,0,.5)}
 .fragen button:active{background:var(--gold);transform:translateY(2px)}
-.antw{padding:calc(9px*var(--u)) calc(22px*var(--u)) calc(12px*var(--u));border-radius:calc(16px*var(--u));background:var(--cream);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.55);animation:pop2 .3s both;max-width:calc(340px*var(--u))}
-.antw p{font-weight:600;font-size:calc(17px*var(--u));line-height:1.2}
-.antw b{display:block;font:800 calc(42px*var(--u))/1.05 var(--goth);animation:slam .4s .42s cubic-bezier(.2,1.5,.4,1) both}
-.antw.a1 b{color:#1f7a3c}.antw.a0 b{color:#c42f22}.antw.a2 b{color:#a86a12}
+.bescheid{padding:calc(9px*var(--u)) calc(22px*var(--u)) calc(12px*var(--u));border-radius:calc(16px*var(--u));background:var(--cream);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.55);animation:pop2 .3s both;max-width:calc(340px*var(--u))}
+.bescheid p{font-weight:600;font-size:calc(17px*var(--u));line-height:1.2}
+.bescheid b{display:block;font:800 calc(42px*var(--u))/1.05 var(--goth);animation:slam .4s .42s cubic-bezier(.2,1.5,.4,1) both}
+.bescheid.a1 b{color:#1f7a3c}.bescheid.a0 b{color:#c42f22}.bescheid.a2 b{color:#a86a12}
 /* Zwei wahr, eins gelogen */
-.drei{display:flex;flex-direction:column;gap:calc(11px*var(--u));width:100%;max-width:calc(360px*var(--u))}
+.dreier{display:flex;flex-direction:column;gap:calc(11px*var(--u));width:100%;max-width:calc(360px*var(--u))}
 .satz{position:relative;display:flex;align-items:center;gap:calc(10px*var(--u));width:100%;min-height:calc(66px*var(--u));padding:calc(11px*var(--u)) calc(15px*var(--u)) calc(12px*var(--u));background:radial-gradient(120% 120% at 20% 0,#fffaf0,var(--cream) 60%,#eedcb4);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);border-radius:calc(15px*var(--u));box-shadow:0 calc(5px*var(--u)) 0 rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.4);text-align:left;font-weight:600;font-size:calc(18.5px*var(--u));line-height:1.2;animation:slidein .4s calc(var(--i,0)*90ms) cubic-bezier(.2,1.2,.4,1) both}
 .satz span{flex:1}
 button.satz:active{transform:scale(.97)}
 .satz.mein{outline:calc(4px*var(--u)) solid var(--gold);outline-offset:calc(1px*var(--u))}
 .satz i{font:700 calc(19px*var(--u))/1 var(--goth);padding:.2em .5em .28em;border-radius:.4em;color:#fff;background:#2f8f4e;border:calc(2.5px*var(--u)) solid var(--ink);rotate:-5deg}
 .satz.nein i{background:#c42f22}.satz i.still{background:#6b5a48;font-size:calc(14px*var(--u))}
-.drei.zeig .satz i{animation:slam .4s calc(.35s + var(--i)*.34s) cubic-bezier(.2,1.5,.4,1) both}
-.drei.zeig .satz.nein{animation:none;background:radial-gradient(120% 120% at 20% 0,#ffd9cf,#ffb8a6 70%)}
+.dreier.zeig .satz i{animation:slam .4s calc(.35s + var(--i)*.34s) cubic-bezier(.2,1.5,.4,1) both}
+.dreier.zeig .satz.nein{animation:none;background:radial-gradient(120% 120% at 20% 0,#ffd9cf,#ffb8a6 70%)}
 .satz em{position:absolute;right:calc(10px*var(--u));bottom:calc(-13px*var(--u));display:flex}
 .satz em .face{width:calc(29px*var(--u));height:calc(29px*var(--u));margin-left:calc(-7px*var(--u));border-radius:50%;border:calc(2px*var(--u)) solid var(--cream);animation:pop2 .3s 1s both}
 .satz em .face svg{width:100%;height:100%;display:block}
-.drei.klein .satz{min-height:0;font-size:calc(15.5px*var(--u));padding:calc(7px*var(--u)) calc(12px*var(--u));animation:none}.drei.klein .satz i{font-size:calc(14px*var(--u))}.drei.klein{gap:calc(6px*var(--u))}
+.dreier.klein .satz{min-height:0;font-size:calc(15.5px*var(--u));padding:calc(7px*var(--u)) calc(12px*var(--u));animation:none}.dreier.klein .satz i{font-size:calc(14px*var(--u))}.dreier.klein{gap:calc(6px*var(--u))}
 .idee{padding:.5em .95em .56em;border-radius:99px;background:rgba(12,6,5,.74);border:1.5px solid rgba(253,243,220,.35);font-weight:600;font-size:calc(15px*var(--u));color:var(--cream)}
 .idee b{color:#ffd98c}
 /* Reise nach Jerusalem */
@@ -923,7 +923,48 @@ button.satz:active{transform:scale(.97)}
 .tok.raus .face{animation:abflug 1.8s .35s cubic-bezier(.5,0,.8,.4) both}
 @keyframes abflug{20%{transform:translateY(-18px) rotate(-12deg)}100%{transform:translateY(240px) rotate(520deg) scale(.4);opacity:0}}
 .fang{width:min(96vw,560px*var(--u));height:calc(470px*var(--u));max-height:62vh;touch-action:none}
-@media (max-height:460px){.fang{height:66vh;max-height:none}}</style>
+@media (max-height:460px){.fang{height:66vh;max-height:none}}
+/* Spielkarten auf der Bühne */
+.pk{position:relative;width:calc(var(--w)*1px*var(--u));height:calc(var(--w)*1.422px*var(--u));flex:none;border-radius:calc(var(--w)*.085px*var(--u));box-shadow:0 calc(3px*var(--u)) calc(9px*var(--u)) rgba(0,0,0,.5);transition:width .25s,height .25s}
+.pk canvas{width:100%;height:100%;display:block;border-radius:inherit}
+.pk.leer{border:calc(2px*var(--u)) dashed rgba(253,243,220,.35);box-shadow:none;background:rgba(0,0,0,.16)}
+.pk.flip{animation:pkflip .5s cubic-bezier(.3,.1,.3,1) both}
+@keyframes pkflip{0%{transform:perspective(600px) rotateY(180deg) scale(1.08)}50%{transform:perspective(600px) rotateY(90deg) scale(1.16)}100%{transform:none}}
+.pk.lockt{animation:lockt 1.3s infinite ease-in-out}
+@keyframes lockt{50%{transform:translateY(calc(-5px*var(--u)));box-shadow:0 calc(10px*var(--u)) calc(20px*var(--u)) rgba(0,0,0,.5),0 0 calc(20px*var(--u)) #ffc648}}
+.pk.jetzt{box-shadow:0 0 0 calc(3px*var(--u)) var(--gold),0 0 calc(24px*var(--u)) #ffb52e}
+.pk.passt{transform:translateY(calc(-9px*var(--u)));box-shadow:0 0 0 calc(3px*var(--u)) var(--gold),0 calc(8px*var(--u)) calc(22px*var(--u)) #ffb52e}
+.pkr{position:relative;display:flex;justify-content:center;gap:calc(8px*var(--u))}
+.pkl{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(7px*var(--u)) calc(9px*var(--u));max-width:calc(366px*var(--u))}
+.pko{position:relative;display:flex;align-items:center;gap:calc(5px*var(--u));padding:calc(4px*var(--u)) calc(9px*var(--u)) calc(4px*var(--u)) calc(4px*var(--u));border-radius:99px;background:rgba(12,6,5,.62);min-height:calc(44px*var(--u))}
+.pko .face{width:calc(34px*var(--u));height:calc(34px*var(--u))}.pko .face svg{width:100%;height:100%;display:block}
+.pko .pkr{gap:calc(3px*var(--u));min-width:calc(25px*var(--u))}
+.pko>i{position:absolute;right:calc(-4px*var(--u));top:calc(-4px*var(--u));width:calc(18px*var(--u));height:calc(18px*var(--u));border-radius:50%;border:2px solid var(--ink);background:#2f8f4e;animation:pop2 .3s .5s both}.pko>i.nein{background:#d3372a}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:calc(7px*var(--u))}
+.pyr em{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:calc(9px*var(--u));font:700 calc(16px*var(--u))/1 var(--goth);color:#ffd98c;white-space:nowrap;text-shadow:0 1px 4px #000}
+.pyr.eng{gap:calc(4px*var(--u))}
+.gibt{display:flex;flex-direction:column;gap:calc(6px*var(--u))}
+.gibt>div{display:flex;align-items:center;gap:calc(10px*var(--u));padding:calc(3px*var(--u)) calc(5px*var(--u));border-radius:99px;background:rgba(12,6,5,.8);border:1.5px solid rgba(255,217,140,.5);animation:slidein .4s calc(var(--i)*.4s) cubic-bezier(.2,1.2,.4,1) both}
+.gibt .face{width:calc(40px*var(--u));height:calc(40px*var(--u))}.gibt .face svg{width:100%;height:100%;display:block}
+.gibt b{font:700 calc(22px*var(--u))/1 var(--goth);color:#ffd98c}
+.gibt b::after{content:" \2192"}
+.bus{position:relative;width:calc(230px*var(--u));animation:rumpel .5s infinite}
+.bus svg{width:100%;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));overflow:visible}
+.bus .face{position:absolute;left:68%;top:14%;width:18%;height:auto}.bus .face svg{filter:none}
+.bus .rad{animation:rad 1s linear infinite}
+.bus.klein{width:calc(150px*var(--u))}
+.bus.an{animation:busan 1.3s cubic-bezier(.2,.9,.3,1) both,rumpel .5s 1.3s infinite}
+.bus.ab{width:calc(170px*var(--u))}
+@keyframes rad{to{transform:rotate(360deg)}}
+@keyframes rumpel{50%{transform:translateY(calc(-2.5px*var(--u))) rotate(-.4deg)}}
+@keyframes busan{from{transform:translateX(-110vw)}}
+.btn.dark{background:#2a2c3c;color:#fff}
+.bescheid{text-align:center}
+.wide #stage:has(.pkl),.wide #stage:has(.pyr),.wide #stage:has(.strecke){flex-direction:row;flex-wrap:wrap;align-content:center;column-gap:calc(26px*var(--u))}
+.wide #stage:has(.pkl) .stagehead,.wide #stage:has(.strecke) .waiting{width:100%}
+.wide #stage:has(.pyr){flex-wrap:nowrap;column-gap:calc(52px*var(--u))}
+.wide #stage:has(.pyr)>.stagehead{max-width:calc(260px*var(--u))}
+.wide #stage:has(.pyr)>.faces{max-width:calc(262px*var(--u))}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -5091,6 +5132,145 @@ if (!n) { const u = g.used.wahrbot = g.used.wahrbot || [], all = HZ.content.wahr
 return { type: 'satz', x: HZ.content.wahr.bots[g.p[v.me].b || 0][n] };
 }
 return v.phase === 'rate' ? { type: 'tipp', x: HZ.rnd(3) } : null;
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const row = (k) => (k < 4 ? 1 : k < 7 ? 2 : k < 9 ? 3 : 4);
+const red = (c) => c[0] === 'H' || c[0] === 'D';
+const WAHL = [['rot', 'schwarz'], ['hoch', 'tief'], ['innen', 'aussen'], ['S', 'H', 'D', 'C']];
+const HIT = [
+(h, c, a) => (a === 'rot') === red(c),
+(h, c, a) => (a === 'hoch' ? HZ.rank(c) > HZ.rank(h[0]) : HZ.rank(c) < HZ.rank(h[0])),
+(h, c, a) => { const [x, y] = [HZ.rank(h[0]), HZ.rank(h[1])].sort((p, q) => p - q), r = HZ.rank(c); return a === 'innen' ? r > x && r < y : r < x || r > y; },
+(h, c, a) => c[0] === a,
+];
+class Bus extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.p.forEach(p => { p.h = []; p.km = 0; });
+this.deck = HZ.deck(2, ids.length > 8 ? 2 : 1);
+this.q = -1; this.res = {}; this.pyr = []; this.at = -1; this.gab = []; this.drv = -1; this.bus = []; this.tries = 0; this.best = 0;
+this.next1();
+}
+pull() { if (!this.deck.length) this.deck = HZ.deck(2, 1); return this.deck.pop(); }
+fine(i, n) { this.p[i].km += n; this.p[i].pts = -this.p[i].km; }
+next1() {
+this.q++;
+if (this.q > 3) { this.pyr = Array.from({ length: 10 }, () => this.pull()); this.to('pyramide'); this.wait = 3400; this.ev('pyramide', {}); return; }
+this.to('tipp', { ask: this.all(), limit: 24000 });
+this.ev('frage', { q: this.q });
+}
+flip() {
+this.at++;
+if (this.at >= 10) { this.chef(); return; }
+this.to('dreh');
+this.wait = 1500;
+this.ev('dreh', { k: this.at });
+}
+fits(i) { const r = HZ.rank(this.pyr[this.at]); return this.p[i].h.filter(c => HZ.rank(c) === r); }
+chef() {
+const l = this.all(), m = Math.max(...l.map(i => this.p[i].h.length)), a = l.filter(i => this.p[i].h.length === m), k = Math.max(...a.map(i => this.p[i].km));
+this.drv = HZ.pick(a.filter(i => this.p[i].km === k));
+this.to('fahrer');
+this.wait = 4600;
+this.ev('fahrer', { p: this.ids[this.drv], n: m });
+}
+drive() { this.to('bus', { ask: [this.drv], limit: 26000 }); }
+canMore() { return this.phase === 'ziel'; }
+play(i, a) {
+if (a.type === 'hupe') { if (this.drv >= 0 && i !== this.drv) this.ev('hupe', { p: this.ids[i] }); return; }
+if (this.phase === 'tipp') { if (a.type === 'tipp' && WAHL[this.q].includes(a.x)) this.put(i, a.x); return; }
+if (this.phase === 'geben' && a.type === 'gib') {
+const to = this.idx(a.x);
+if (to < 0 || to === i || !this.here(to)) throw new Error('Such dir jemand anderen aus.');
+this.put(i, to);
+return;
+}
+if (this.phase === 'bus' && (a.type === 'hoch' || a.type === 'tief')) { this.put(i, a.type); return; }
+throw new Error('Moment noch.');
+}
+full() {
+if (this.phase === 'tipp') {
+this.res = {};
+for (const i of this.all()) {
+const c = this.pull(), a = this.in[i], ok = !!a && HIT[this.q](this.p[i].h, c, a);
+this.p[i].h.push(c);
+this.res[i] = { a: a || '', ok };
+if (!ok) this.fine(i, this.q + 1);
+}
+this.to('auf');
+this.wait = 3600;
+this.ev('auf', { ok: Object.keys(this.res).filter(i => this.res[i].ok).map(i => this.ids[i]) });
+} else if (this.phase === 'geben') {
+this.gab = [];
+for (const i of this.ask) {
+const l = this.fits(i);
+if (!l.length || !this.here(i)) continue;
+const o = this.all().filter(k => k !== i), to = Number.isInteger(this.in[i]) && this.here(this.in[i]) ? this.in[i] : HZ.pick(o), n = l.length * row(this.at);
+this.p[i].h = this.p[i].h.filter(c => !l.includes(c));
+this.fine(to, n);
+this.gab.push({ i, to, n });
+}
+this.to('gab');
+this.wait = 1900 + 500 * Math.min(4, this.gab.length);
+this.ev('gab', { l: this.gab.map(g => [this.ids[g.i], this.ids[g.to], g.n]) });
+} else if (this.phase === 'bus') {
+const last = HZ.rank(this.bus[this.bus.length - 1]), a = this.in[this.drv] || (last < 8 ? 'hoch' : 'tief'), c = this.pull(), r = HZ.rank(c);
+this.ok = a === 'hoch' ? r > last : r < last;
+this.bus.push(c);
+this.best = Math.max(this.best, this.ok ? this.bus.length : 0);
+if (!this.ok) { this.tries++; this.fine(this.drv, 1); }
+this.to('fahrt');
+this.wait = this.ok ? 1500 : 2500;
+this.ev('fahrt', { p: this.ids[this.drv], ok: this.ok, n: this.bus.length });
+} else if (this.phase === 'ziel') this.end();
+}
+step() {
+if (this.phase === 'auf') this.next1();
+else if (this.phase === 'pyramide' || this.phase === 'gab') this.flip();
+else if (this.phase === 'dreh') { const l = this.all().filter(i => this.fits(i).length); if (l.length) { this.to('geben', { ask: l, limit: 18000 }); this.ev('geben', { p: l.map(i => this.ids[i]) }); } else this.flip(); } else if (this.phase === 'fahrer') { this.bus = [this.pull()]; this.drive(); this.ev('los', {}); } else if (this.phase === 'fahrt') {
+if (this.ok && this.bus.length >= 5) this.ziel(true); else if (!this.ok && this.tries >= 12) this.ziel(false); else { if (!this.ok) this.bus = [this.bus[this.bus.length - 1]]; this.drive(); }
+}
+}
+ziel(ok) { this.da = ok; this.to('ziel', { limit: 14000 }); this.ev('ziel', { p: this.ids[this.drv], ok, n: this.tries }); }
+left(i) { if (i === this.drv && this.drv >= 0 && this.phase !== 'ziel') this.ziel(false); }
+end() {
+const info = {};
+for (const x of this.ranking()) info[this.ids[x.i]] = `${this.p[x.i].km} km${x.i === this.drv ? ', saß am Steuer' : ''}`;
+super.end({ info });
+}
+see() {
+return { q: this.q, res: this.phase === 'auf' ? this.res : null, h: this.p.map(p => p.h), km: this.p.map(p => p.km), pyr: this.pyr.map((c, k) => (k <= this.at ? c : '')), at: this.at, gab: this.phase === 'gab' ? this.gab : [], drv: this.drv, bus: this.bus, ok: !!this.ok, tries: this.tries, da: !!this.da };
+}
+}
+HZ.party({
+id: 'busfahrer', name: 'Busfahrer', cat: 'party', min: 2, max: 12, Engine: Bus, think: [1500, 2600],
+short: 'Rot oder Schwarz, höher oder tiefer. Wer am Ende die meisten Karten hat, fährt den Bus.',
+options: [],
+rules: [
+'Zuerst raten alle gleichzeitig ihre nächste Karte: rot oder schwarz, höher oder tiefer, dazwischen oder außerhalb, dann die genaue Farbe.',
+'Wer danebenliegt, bekommt Kilometer: bei der ersten Frage einen, bei der vierten vier. Gleicher Wert zählt als daneben.',
+'Dann kommt die Pyramide. Karte für Karte wird umgedreht. Hast du denselben Wert auf der Hand, legst du ihn ab und verschenkst Kilometer. Je höher die Reihe, desto mehr.',
+'Wer danach noch die meisten Karten hat, muss den Bus fahren.',
+'Der Busfahrer muss viermal hintereinander richtig ansagen, ob die nächste Karte höher oder tiefer ist. Bei jedem Fehler gibt es einen Kilometer und die Fahrt beginnt von vorn.',
+'Nach zwölf Fehlern ist Feierabend. Es gewinnt, wer die wenigsten Kilometer gesammelt hat.',
+'Was ein Kilometer bei euch bedeutet, macht ihr selbst aus.',
+],
+soft: (v, a) => a.type === 'hupe',
+guess: (v, a) => { if (a.type === 'tipp') v.my = a.x; if (a.type === 'gib') v.my = a.x; },
+bot: (v) => {
+const r = HZ.rank, h = v.h[v.me] || [];
+if (v.phase === 'tipp') {
+if (v.q === 0) return { type: 'tipp', x: HZ.pick(WAHL[0]) };
+if (v.q === 1) return { type: 'tipp', x: r(h[0]) < 8 ? 'hoch' : r(h[0]) > 8 ? 'tief' : HZ.pick(WAHL[1]) };
+if (v.q === 2) return { type: 'tipp', x: Math.abs(r(h[0]) - r(h[1])) > 6 ? 'innen' : 'aussen' };
+return { type: 'tipp', x: HZ.pick(WAHL[3]) };
+}
+if (v.phase === 'geben') { const o = v.seats.map((s, i) => i).filter(i => i !== v.me && !v.seats[i].gone); return { type: 'gib', x: v.seats[HZ.pick(o)].id }; }
+if (v.phase === 'bus' && v.drv === v.me) return { type: r(v.bus[v.bus.length - 1]) < 8 ? 'hoch' : 'tief' };
+return null;
 },
 });
 })(globalThis.HZ);
@@ -11087,6 +11267,7 @@ schmatz: (t) => { hiss(t, 'bandpass', 900, 3200, 3.4, 0.26, 0.05, 0.045); tone(t
 patsch: (t) => { for (const d of [0, 0.20]) { hiss(t + d, 'bandpass', 1500, 520, 0.8, 0.62, 0.001, 0.07); hiss(t + d, 'highpass', 4000, 2200, 0.5, 0.2, 0.001, 0.025); tone(t + d, 'sine', 230, 90, 0.3, 0.001, 0.07); } },
 schnee: (t) => { hiss(t, 'lowpass', 1500, 380, 0.7, 0.5, 0.002, 0.10); for (let k = 0; k < 9; k++) hiss(t + 0.03 + k * 0.024, 'highpass', 5200 - k * 260, 3800, 0.8, 0.10 - k * 0.008, 0.001, 0.026, 0); },
 knall: (t) => { hiss(t, 'highpass', 1200, 700, 0.5, 0.62, 0.001, 0.05); tone(t, 'sine', 420, 80, 0.5, 0.001, 0.09); for (let k = 0; k < 12; k++) hiss(t + 0.08 + Math.random() * 0.8, 'bandpass', 3600 + Math.random() * 2600, 3000, 2, 0.045, 0.001, 0.03, 0); },
+hupe: (t, p) => { for (const f of [277, 349]) { tone(t, 'sawtooth', f, f, 0.12 * (p || 1), 0.012, 0.16, 1, 1500); tone(t + 0.24, 'sawtooth', f, f, 0.12 * (p || 1), 0.012, 0.34, 1, 1500); } },
 flatter: (t) => { for (let k = 0; k < 16; k++) hiss(t + k * 0.042, 'bandpass', 1300 + (k % 2) * 700 + k * 40, 1100, 1.1, 0.15 - k * 0.006, 0.006, 0.026, 0); },
 burn: (t) => { hiss(t, 'lowpass', 300, 2600, 0.8, 0.34, 0.12, 0.5); for (let k = 0; k < 8; k++) hiss(t + 0.1 + Math.random() * 0.5, 'highpass', 4000, 3000, 0.8, 0.08, 0.001, 0.02, 0); },
 };
@@ -12227,6 +12408,22 @@ return `<g data-k="p${a}_${b}"><path class="sh" d="M${f(x1)} ${f(y1)}Q${f(mx)} $
 }).join('');
 return `<svg class="arrows" data-k="${esc(k)}" style="--ar:${col || '#ff5638'};stroke-width:${(4.5 * L.U).toFixed(1)}">${d}</svg>`;
 };
+St.pk = (c, k, w, cls) => `<div class="pk ${cls || ''}" data-k="${esc(k)}${c ? '' : 'r'}" style="--w:${w}"><canvas data-own="1" data-k="c" data-karte="${c ? esc(c) : 'x'}"></canvas></div>`;
+const faceCache = new Map();
+St.cards = function (el) {
+for (const n of el.querySelectorAll('canvas[data-karte]')) {
+const id = P.v ? P.v.g : 'durak', c = n.dataset.karte, key = c === 'x' ? 'x' + id : c.slice(0, 2);
+if (n._c === key) continue;
+n._c = key;
+let s = faceCache.get(key);
+if (!s) { s = document.createElement('canvas'); s.width = 256; s.height = 364; if (c === 'x') Art.back(s.getContext('2d'), null, id); else Art.face(s.getContext('2d'), null, c, HZ.Prefs.four); if (faceCache.size > 70) faceCache.clear(); faceCache.set(key, s); }
+const px = Math.min(256, Math.round((n.clientWidth || 70) * Math.min(3, devicePixelRatio || 1) * 1.15));
+n.width = px; n.height = Math.round(px * 364 / 256);
+const g = n.getContext('2d');
+g.imageSmoothingQuality = 'high';
+g.drawImage(s, 0, 0, n.width, n.height);
+}
+};
 St.own = function (v, o) {
 if (v.me < 0 || v.wrote >= o.title.length || v.seats[v.me].done) return St.wait(v.seats.filter(s => s.ask && !s.done).length, 'schreiben noch.');
 const n = v.wrote;
@@ -12739,6 +12936,16 @@ hocker(128, 112, 44), hocker(170, 124, 44, '#2a6fc0'), hocker(212, 112, 44, '#e3
 hocker(80, 130, 56), hocker(170, 138, 56, '#2a6fc0'), hocker(260, 130, 56, '#e3aa3e'), text('Stopp!', 170, 34, 34).in(0.4).out(2.4), av(4, 80, 30, 44).to(1, 80, 88), av(9, 316, 60, 44).to(1.3, 260, 88), av('me', 170, 60, 46).in(1).to(2, 170, 96), tap(170, 128, 1.7)]],
 ['Raus', 'Wer keinen Hocker bekommt, ist raus. Dann kommt ein Hocker weg und die Musik spielt weiter.', () => [
 hocker(90, 128, 56), av(4, 90, 86, 44), hocker(170, 136, 56, '#2a6fc0'), av('me', 170, 94, 46), hocker(250, 128, 56, '#e3aa3e').in(0).to(3, 250, 280), av(9, 250, 86, 44).to(3, 250, 40), av(15, 312, 96, 44).in(0.5).to(1.8, 400, 240), tag('Raus', 296, 40, 'red').in(1)]],
+];
+F.busfahrer = [
+['Vier Fragen', 'Rot oder Schwarz? Höher oder tiefer? Dazwischen oder außerhalb? Welche Farbe? Daneben kostet Kilometer.', () => [
+hid('H9', 70, 92, 0, 1.3).flip(1), tag('Rot', 70, 160).in(0.4), ok(96, 50).in(1.4), hid('SK', 146, 92, 0, 1.3).flip(2.2), tag('Höher', 146, 160).in(1.7), ok(172, 50).in(2.6), hid('D3', 222, 92, 0, 1.3).flip(3.4), tag('Dazwischen', 222, 160).in(2.9), no(248, 50).in(3.8), tag('+3 km', 296, 92, 'red').in(4.1), back(296, 160)]],
+['Die Pyramide', 'Karte für Karte wird umgedreht. Hast du denselben Wert, legst du ihn ab und verschenkst Kilometer.', () => [
+...[80, 126, 172, 218].map(x => back(x, 158, 0, 0.8)), ...[103, 149, 195].map(x => back(x, 98, 0, 0.8)), hid('C7', 126, 38, 0, 0.8).flip(0.8), back(172, 38, 0, 0.8), card('D7', 290, 170, 6).in(0).to(2, 290, 96), av('me', 296, 190, 40), tag('3 km für Uschi', 278, 34).in(2.8)]],
+['Der Busfahrer', 'Wer am Ende die meisten Karten hat, muss fahren: viermal am Stück richtig höher oder tiefer ansagen.', () => [
+av(3, 170, 34, 46), krone(170, 8, 34, 'narr').in(0.4), card('S5', 60, 120), card('HJ', 115, 120).in(1), card('C4', 170, 120).in(2), card('D9', 225, 120).in(3), back(280, 120), tag('Höher', 115, 176).in(0.7), tag('Tiefer', 170, 176).in(1.7), tag('Höher', 225, 176).in(2.7)]],
+['Von vorn', 'Ein Fehler kostet einen Kilometer und die Fahrt beginnt neu. Es gewinnt, wer die wenigsten Kilometer hat.', () => [
+card('S5', 60, 120).to(2.6, -60, 120), card('HJ', 115, 120).to(2.7, -60, 120), card('HA', 170, 120).in(1).to(3.4, 60, 120), no(196, 80).in(1.5).out(3), tag('+1 km', 250, 120, 'red').in(1.8), text('Zurück auf Anfang', 170, 30, 26).in(2.2)]],
 ];
 void sign; void hid;
 })(globalThis.HZ);
@@ -13606,14 +13813,14 @@ stage() {
 const v = V();
 if (v.phase === 'schreib') {
 const n = v.mine.length, l = HZ.content.wahr.ideen, k0 = (idea + n * 7 + (v.me + 1) * 3) % l.length;
-const list = n ? `<div class="drei klein">${v.mine.map((t, k) => `<div class="satz ${k === 2 ? 'nein' : 'ja'}" data-k="m${k}"><i>${k === 2 ? 'Lüge' : 'Wahr'}</i><span>${esc(t)}</span></div>`).join('')}</div>` : '';
+const list = n ? `<div class="dreier klein">${v.mine.map((t, k) => `<div class="satz ${k === 2 ? 'nein' : 'ja'}" data-k="m${k}"><i>${k === 2 ? 'Lüge' : 'Wahr'}</i><span>${esc(t)}</span></div>`).join('')}</div>` : '';
 if (!free(v) || n > 2) return `<div class="stagehead">Deine Sätze stehen<small>Üb schon mal dein Pokerface.</small></div>${list}`;
 return `<div class="stagehead">${['Etwas Wahres über dich', 'Noch etwas Wahres', 'Jetzt eine Lüge'][n]}<small>${n === 2 ? 'Sie soll klingen wie die anderen beiden.' : 'Am besten etwas, das keiner glaubt.'}</small></div>${list}${St.input({ k: 'satz' + v.round + '_' + n, send: 'satz', max: 90, ph: n === 2 ? 'Ich habe noch nie …' : 'Ich habe einmal …', label: 'Weiter' })}<button class="idee" data-do="idee" data-k="idee"><b>Idee:</b> ${esc(l[k0])}</button>`;
 }
 if (v.cur < 0) return '';
 const z = v.phase === 'zeig', me = v.cur === v.me, f = free(v), id = v.seats[v.cur].id;
 const head = `<div class="ansage" data-k="an${v.round}_${v.at}">${St.face(id)}<div><small>Was ist gelogen bei</small><b>${me ? 'dir' : esc(HZ.App.name(id))}?</b></div></div>`;
-return head + `<div class="drei ${z ? 'zeig' : ''}" data-k="d${v.round}_${v.at}">${v.s.map((t, k) => {
+return head + `<div class="dreier ${z ? 'zeig' : ''}" data-k="d${v.round}_${v.at}">${v.s.map((t, k) => {
 const lie = z && v.res.lie === k, by = z ? v.res.by[k] : [];
 return `<${f ? 'button' : 'div'} data-k="s${k}" class="satz ${z ? (lie ? 'nein' : 'ja') : ''} ${v.my === k ? 'mein' : ''}" style="--i:${lie ? 2.6 : k === (v.res && v.res.lie < k ? k - 1 : k) ? k : k - 1}"${f ? ` data-do="move" data-x="tipp" data-y="${k}"` : ''}><span>${esc(t)}</span>${z ? `<i>${lie ? 'Gelogen' : 'Wahr'}</i>` : me && v.own === k ? '<i class="still">deine Lüge</i>' : ''}${by.length ? `<em>${by.slice(0, 10).map(q => St.face(v.seats[q].id)).join('')}</em>` : ''}</${f ? 'button' : 'div'}>`;
 }).join('')}</div>`;
@@ -13634,6 +13841,83 @@ if (e.f > 2) setTimeout(() => stamp(`${e.f} sind\nreingefallen`, { ms: 1300, cls
 }, 1150);
 },
 });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage, Art = HZ.Art;
+const V = () => P.v;
+const FRAGE = [['Rot oder Schwarz?', 'Daneben kostet 1 km'], ['Höher oder tiefer?', 'Daneben kostet 2 km'], ['Dazwischen oder außerhalb?', 'Daneben kostet 3 km'], ['Welche Farbe?', 'Daneben kostet 4 km']];
+const KNOPF = [[['rot', 'Rot', 'red'], ['schwarz', 'Schwarz', 'dark']], [['hoch', 'Höher', 'glow'], ['tief', 'Tiefer', 'blue']], [['innen', 'Dazwischen', 'glow'], ['aussen', 'Außerhalb', 'blue']], [['S', 'Pik', 'dark'], ['H', 'Herz', 'red'], ['D', 'Karo', 'red'], ['C', 'Kreuz', 'dark']]];
+const SAGT = { rot: 'Rot', schwarz: 'Schwarz', hoch: 'Höher', tief: 'Tiefer', innen: 'Dazwischen', aussen: 'Außerhalb', S: 'Pik', H: 'Herz', D: 'Karo', C: 'Kreuz' };
+const free = (v) => v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done && !v.hold;
+const row = (k) => (k < 4 ? 1 : k < 7 ? 2 : k < 9 ? 3 : 4);
+const km = (n) => `${n} km`;
+const BUS = '<svg viewBox="0 0 200 104"><path d="M10 22C10 12 18 8 28 8H160C178 8 186 24 190 46L194 62V82H10Z" fill="#ffd34d" stroke="#191d2e" stroke-width="5" stroke-linejoin="round"/><path d="M20 20H48V46H20ZM56 20H84V46H56ZM92 20H120V46H92Z" fill="#a8e0ff" stroke="#191d2e" stroke-width="4" stroke-linejoin="round"/><path d="M130 20H158C168 20 174 32 178 48H130Z" fill="#a8e0ff" stroke="#191d2e" stroke-width="4" stroke-linejoin="round"/><path d="M10 58H193" stroke="#d3372a" stroke-width="8"/><path d="M182 66h11" stroke="#fff6d6" stroke-width="8" stroke-linecap="round"/><g class="rad" style="transform-origin:46px 84px"><circle cx="46" cy="84" r="16" fill="#2b2c38" stroke="#191d2e" stroke-width="4"/><path d="M46 74V94M36 84H56" stroke="#dfe5ee" stroke-width="4"/></g><g class="rad" style="transform-origin:152px 84px"><circle cx="152" cy="84" r="16" fill="#2b2c38" stroke="#191d2e" stroke-width="4"/><path d="M152 74V94M142 84H162" stroke="#dfe5ee" stroke-width="4"/></g></svg>';
+P.add('busfahrer', {
+must: () => { const v = V(); return (v.phase === 'tipp' || v.phase === 'geben' || v.phase === 'bus') && free(v); },
+turn: (i) => { const v = V(); return i === v.drv && v.phase !== 'ziel'; },
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: km(v.km[i]), ct: v.phase === 'bus' || v.phase === 'fahrt' || v.phase === 'ziel' ? undefined : v.h[i].length || undefined, done: v.phase === 'tipp' || v.phase === 'geben' ? s.done : false, mark: i === v.drv ? 'star' : '' }; },
+sub: () => { const v = V(); return v.at >= 0 && v.at < 10 ? `Karte ${v.at + 1} von 10` : v.at < 0 ? `Frage ${Math.min(4, v.q + 1)} von 4` : ''; },
+hint() {
+const v = V(), n = v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+if (v.phase === 'geben') return free(v) ? 'Du hast den Wert! Wem schenkst du die Kilometer?' : `${St.list(v.seats.filter(s => s.ask && !s.done).slice(0, 3).map(s => P.nm(s.id)))} ${n === 1 ? 'verschenkt' : 'verschenken'} Kilometer.`;
+if (v.phase === 'tipp') return free(v) ? '' : `Noch ${n} überlegen.`;
+if (v.phase === 'bus') return free(v) ? 'Gleicher Wert zählt als daneben.' : '';
+return '';
+},
+btns() {
+const v = V();
+if (v.phase === 'tipp' && free(v)) return KNOPF[v.q].map(([k, n, c]) => ['t_' + k, n, c]);
+if (v.phase === 'bus' && free(v)) return [['hoch', 'Höher', 'glow'], ['tief', 'Tiefer', 'blue']];
+if (v.phase === 'ziel') return St.more(v);
+if ((v.phase === 'bus' || v.phase === 'fahrt') && v.me >= 0 && v.me !== v.drv) return [['hupe', 'Hupen', 'paper']];
+return [];
+},
+t_rot: () => P.act({ type: 'tipp', x: 'rot' }), t_schwarz: () => P.act({ type: 'tipp', x: 'schwarz' }), t_hoch: () => P.act({ type: 'tipp', x: 'hoch' }), t_tief: () => P.act({ type: 'tipp', x: 'tief' }), t_innen: () => P.act({ type: 'tipp', x: 'innen' }), t_aussen: () => P.act({ type: 'tipp', x: 'aussen' }),
+t_S: () => P.act({ type: 'tipp', x: 'S' }), t_H: () => P.act({ type: 'tipp', x: 'H' }), t_D: () => P.act({ type: 'tipp', x: 'D' }), t_C: () => P.act({ type: 'tipp', x: 'C' }),
+hupe() { P.act({ type: 'hupe' }); A.go('hupe'); },
+stage() {
+const v = V(), me = v.me;
+if (v.phase === 'tipp' || v.phase === 'auf') {
+const mine = me >= 0 ? v.h[me] : [], w = 78, n = v.phase === 'tipp' ? v.q : v.q + 1, r = v.res && me >= 0 ? v.res[me] : null;
+const cards = me < 0 ? '' : `<div class="pkr" data-k="mein">${Array.from({ length: 4 }, (_, k) => (k < n ? St.pk(mine[k], 'm' + k, w, k === n - 1 && v.phase === 'auf' ? 'flip' : '') : k === v.q && v.phase === 'tipp' ? St.pk('', 'm' + k, w, 'lockt') : `<div class="pk leer" data-k="l${k}" style="--w:${w}"></div>`)).join('')}</div>`;
+const rest = v.seats.map((s, i) => i).filter(i => i !== me && !v.seats[i].gone);
+return `<div class="stagehead" data-k="q${v.q}">${FRAGE[v.q][0]}<small>${FRAGE[v.q][1]}</small></div>${cards}${v.phase === 'tipp' ? (v.my ? `<div class="mysay" data-k="ms">Dein Tipp: ${SAGT[v.my]}</div>` : '') : r ? `<div class="bescheid ${r.ok ? 'a1' : 'a0'}" data-k="an${v.q}"><b>${r.ok ? 'Richtig!' : `Daneben, ${km(v.q + 1)}`}</b></div>` : ''}<div class="pkl" data-k="andere">${rest.map(i => `<div class="pko" data-k="o${i}">${St.face(v.seats[i].id)}<div class="pkr">${v.h[i].map((c, k) => St.pk(c, `o${i}_${k}`, 25, k === v.h[i].length - 1 && v.phase === 'auf' ? 'flip' : '')).join('')}</div>${v.res && v.res[i] ? `<i class="${v.res[i].ok ? 'ja' : 'nein'}"></i>` : ''}</div>`).join('')}</div>`;
+}
+if (v.at < 10 && ['pyramide', 'dreh', 'geben', 'gab'].includes(v.phase)) {
+const R = [[9], [7, 8], [4, 5, 6], [0, 1, 2, 3]], mine = me >= 0 ? v.h[me] : [], now = v.at >= 0 ? HZ.rank(v.pyr[v.at]) : 0, f = v.phase === 'geben' && free(v);
+const pyr = `<div class="pyr ${f ? 'eng' : ''}" data-k="pyr">${R.map((l, r) => `<div class="pkr" data-k="r${r}">${l.map(k => St.pk(v.pyr[k], 'p' + k, (f ? 44 : 58) * (HZ.Table.L.port ? 1 : 0.86), (k === v.at ? 'jetzt ' : '') + (v.pyr[k] ? 'flip' : ''))).join('')}<em>${4 - r} km</em></div>`).join('')}</div>`;
+const hand = mine.length ? `<div class="pkr hand" data-k="hand">${mine.map((c, k) => St.pk(c, 'h' + c + k, 46, now && HZ.rank(c) === now && v.phase !== 'gab' ? 'passt' : '')).join('')}</div>` : me >= 0 ? '<div class="waiting">Alle Karten los. Den Bus fährt jemand anders.</div>' : '';
+if (v.phase === 'pyramide') return `<div class="stagehead">Die Pyramide<small>Gleicher Wert auf der Hand? Ablegen und Kilometer verschenken.</small></div>${pyr}`;
+return pyr + (f ? St.faces(v.seats.filter((s, i) => i !== me && !s.gone).map(s => s.id), { do: 'busgib', note: (id) => `<small>${km(v.km[v.seats.findIndex(s => s.id === id)])}</small>` }) : v.phase === 'gab' ? `<div class="gibt" data-k="g${v.at}">${v.gab.slice(0, 4).map((g, k) => `<div data-k="g${k}" style="--i:${k}">${St.face(v.seats[g.i].id)}<b>${km(g.n)}</b>${St.face(v.seats[g.to].id)}</div>`).join('')}</div>` : '') + (v.phase === 'gab' ? '' : hand);
+}
+const id = v.drv >= 0 ? v.seats[v.drv].id : '';
+if (v.phase === 'fahrer') return `<div class="stagehead">${v.drv === me ? 'Du fährst den Bus' : `${esc(P.at(v.drv))} fährt den Bus`}<small>Die meisten Karten auf der Hand: ${v.h[v.drv].length}</small></div><div class="bus an" data-k="bus">${BUS}${St.face(id)}</div>`;
+if (v.phase === 'ziel') return `<div class="stagehead">${v.da ? 'Endstation!' : 'Feierabend!'}<small>${v.da ? (v.tries ? `${v.tries} ${v.tries === 1 ? 'Fehler' : 'Fehler'} unterwegs` : 'Fehlerfrei durchgekommen') : 'Zwölf Fehler, der Bus bleibt stehen'}</small></div><div class="bus ab" data-k="bus2">${BUS}${St.face(id)}</div>${St.scores(v.seats.filter(s => !s.gone).map((s) => ({ id: s.id, pts: v.km[v.seats.indexOf(s)] })), { k: 'km' })}`;
+const l = v.bus, w = 62;
+return `<div class="bus klein" data-k="bus">${BUS}${St.face(id)}</div><div class="pkr strecke" data-k="str${v.tries}">${Array.from({ length: 5 }, (_, k) => (k < l.length ? St.pk(l[k], `b${v.tries}_${k}`, w, k === l.length - 1 && k ? 'flip' : '') : k === l.length ? St.pk('', `b${v.tries}_${k}`, w, 'lockt') : `<div class="pk leer" data-k="bl${k}" style="--w:${w}"></div>`)).join('')}</div>${v.phase === 'fahrt' ? `<div class="bescheid ${v.ok ? 'a1' : 'a0'}" data-k="bf${v.ph}"><b>${v.ok ? 'Weiter!' : 'Daneben, 1 km'}</b></div>` : `<div class="waiting">${v.drv === me ? 'Ist die nächste Karte höher oder tiefer?' : `${esc(P.at(v.drv))} überlegt.`}</div>`}<div class="waiting">${v.tries ? `${v.tries} Fehler bisher` : 'Vier richtige Ansagen am Stück bis zur Endstation'}</div>`;
+},
+after(el) { St.cards(el); },
+}, {
+frage() { A.go('deal'); },
+auf(e) {
+A.go('slap'); A.go('slap', 0.7, 0.1);
+const v = V(), me = v.me >= 0 && v.seats[v.me].id;
+setTimeout(() => { if (!P.v || P.v.phase !== 'auf') return; if (me && e.ok.includes(me)) { A.go('turn'); const q = P.spotOf(me); if (q) P.FX.confetti(22, q.x, q.y); } else if (me) { A.go('no'); A.haptic(90); } if (v.seats.length > 2 && e.ok.length === 0) stamp('Alle daneben!', { ms: 1200, cls: 'soft', sound: 'crowd' }); }, 520);
+},
+pyramide() { for (let k = 0; k < 10; k++) A.go('deal', 1, k * 0.09); },
+dreh() { A.go('slap'); },
+geben(e) { if (e.p.some(P.mine)) { A.go('turn'); A.haptic([25, 25, 50]); } },
+gab(e, x) { e.l.forEach(([a, b, n], k) => setTimeout(() => { A.go('coins' in P.FX ? 'chip' : 'tap'); x.pop(b, `+${n} km`, 'bad'); if (P.mine(b)) { A.haptic(80); G.shake = 5; } void a; }, 300 + k * 420)); },
+fahrer(e) { A.go('hupe'); A.go('crowd', 1, 0.4); G.shake = 6; if (P.mine(e.p)) A.haptic([120, 60, 200]); },
+los() { A.go('hupe'); },
+fahrt(e, x) { A.go('slap'); setTimeout(() => { if (e.ok) { A.go('turn'); if (e.n >= 5) { A.go('win'); P.FX.confetti(120); } } else { A.go('lose', 0.6); G.shake = 7; x.pop(e.p, '+1 km', 'bad'); if (P.mine(e.p)) A.haptic([80, 40, 120]); } }, 420); },
+ziel(e) { stamp(e.ok ? 'Endstation!' : 'Feierabend!', { ms: 1300, sound: e.ok ? 'win' : 'lose' }); A.go('hupe', 1, 0.5); },
+hupe(e, x) { if (!P.mine(e.p)) A.go('hupe', 0.6); x.pop(e.p, 'Tuut!', 'say'); },
+});
+HZ.UI.does.busgib = (id) => { A.go('tap'); P.act({ type: 'gib', x: id }); };
+void Art;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -14527,7 +14811,7 @@ stage() {
 const v = V(), cur = v.seats[v.cur], me = v.cur === v.me;
 if (v.phase === 'zettel') return `<div class="stagehead">Zettel auf die Stirn<small>Lest, was bei den anderen steht. Und verratet nichts.</small></div>${v.me >= 0 ? stirn(v.seats[v.me].id, null, 'ich' + v.rr, 'gross') : ''}`;
 if (v.phase === 'zeig') return `<div class="stagehead">Das wart ihr</div><div class="stirnen" data-k="z${v.rr}">${v.seats.map((s, i) => ({ s, i })).filter(x => !x.s.gone).sort((a, b) => (v.ok[a.i] > 0 ? v.ok[a.i] : 99) - (v.ok[b.i] > 0 ? v.ok[b.i] : 99)).map(({ s, i }) => `<div class="wz" data-k="w${esc(s.id)}">${stirn(s.id, v.wer[i], 's' + s.id, v.ok[i] > 0 ? 'ok' : '')}<span>${esc(HZ.App.name(s.id))}${v.ok[i] > 0 ? `, ${v.ok[i]}.` : ''}</span></div>`).join('')}</div>`;
-const l = v.last, say = v.phase === 'antwort' && l ? `<div class="antw a${l.a}" data-k="a${v.ph}">${l.k ? `<p>${Q()[l.k][0]}</p>` : ''}<b>${SAY[l.a]}</b></div>` : v.phase === 'raten' && l ? `<div class="antw ${l.ok ? 'a1' : 'a0'}" data-k="r${v.ph}">${l.t ? `<p>„Bin ich ${esc(l.t)}?“</p><b>${l.ok ? 'Richtig!' : 'Leider nein'}</b>` : `<p>Aufgelöst</p><b>${esc(l.was)}</b>`}</div>` : '';
+const l = v.last, say = v.phase === 'antwort' && l ? `<div class="bescheid a${l.a}" data-k="a${v.ph}">${l.k ? `<p>${Q()[l.k][0]}</p>` : ''}<b>${SAY[l.a]}</b></div>` : v.phase === 'raten' && l ? `<div class="bescheid ${l.ok ? 'a1' : 'a0'}" data-k="r${v.ph}">${l.t ? `<p>„Bin ich ${esc(l.t)}?“</p><b>${l.ok ? 'Richtig!' : 'Leider nein'}</b>` : `<p>Aufgelöst</p><b>${esc(l.was)}</b>`}</div>` : '';
 const top = stirn(cur.id, me && !v.ok[v.cur] ? null : v.wer[v.cur], 'c' + v.rr + cur.id, mine(v) ? 'klein' : 'gross');
 if (mine(v)) return `<div class="werkopf">${top}<div>${chips(v.mine) || '<div class="waiting">Wer oder was bist du? Tipp eine Frage an.</div>'}</div></div><div class="fragen" data-k="fr${v.rr}">${Object.keys(Q()).filter(k => !v.mine.some(m => m[0] === k)).map(k => `<button data-k="q${k}" data-do="move" data-x="frage" data-y="${k}">${Q()[k][0]}</button>`).join('')}</div>${St.input({ k: 'raten' + v.rr, send: 'raten', max: 40, ph: 'Ich bin …', label: 'Raten' })}`;
 return top + chips(me ? v.mine : v.facts) + (say || (v.phase === 'laut' ? `<div class="stagehead small">${me ? 'Frag die anderen' : `${esc(HZ.App.name(cur.id))} fragt laut`}<small>${me ? 'Eine Frage, auf die Ja oder Nein passt.' : 'Stimmt das für die Figur auf dem Zettel?'}</small></div>` : ''));
