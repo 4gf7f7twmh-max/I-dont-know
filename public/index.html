@@ -594,7 +594,65 @@ button.eo:active{transform:scale(.96)}
 .wide .armd,.wide .holz{height:calc(190px*var(--u));width:auto}
 .wide .wahl4.zwei,.wide .wahl4,.wide .farben{max-width:calc(300px*var(--u))}
 .wide .arena .klein{width:100%}
-.watch b{position:relative;z-index:1}</style>
+.watch b{position:relative;z-index:1}
+/* Quiz, Schätzen, Flunkern, Gedanken */
+.antw{display:flex;flex-direction:column;gap:calc(9px*var(--u));width:100%;max-width:calc(352px*var(--u))}
+.antw button{position:relative;display:flex;align-items:center;gap:calc(11px*var(--u));min-height:calc(56px*var(--u));padding:calc(6px*var(--u)) calc(12px*var(--u)) calc(7px*var(--u)) calc(7px*var(--u));border-radius:calc(15px*var(--u));background:linear-gradient(180deg,#fffaf0,var(--cream));color:var(--ink);border:calc(2.5px*var(--u)) solid var(--ink);box-shadow:0 calc(4px*var(--u)) 0 #b99a63,0 10px 20px rgba(0,0,0,.4);text-align:left;font-weight:700;font-size:calc(19px*var(--u));line-height:1.1;transition:transform .12s,opacity .3s,filter .3s,background .3s}
+.antw i{flex:none;width:calc(38px*var(--u));height:calc(38px*var(--u));border-radius:calc(10px*var(--u));display:grid;place-items:center;font:800 calc(23px*var(--u))/1 var(--goth);color:#fff;background:#2a63b0;border:calc(2px*var(--u)) solid var(--ink)}
+.antw button:nth-child(2) i{background:var(--red)}.antw button:nth-child(3) i{background:#d08a1a}.antw button:nth-child(4) i{background:#2f8f4c}
+.antw span{flex:1}
+.antw button:active{transform:translateY(calc(4px*var(--u)))}
+.antw .mein{background:linear-gradient(180deg,#ffe49a,var(--gold));box-shadow:0 0 0 calc(3px*var(--u)) #fff2c4,0 0 calc(20px*var(--u)) #ffc648}
+.antw .raus{opacity:.22;filter:grayscale(1)}
+.antw:has(.mein):not(.zeig) button:not(.mein){opacity:.6}
+.antw .gut{background:linear-gradient(180deg,#a6f0b4,#46c767);box-shadow:0 0 calc(26px*var(--u)) #5bff87;animation:gutt .5s cubic-bezier(.2,1.6,.4,1)}
+.antw .schlecht{opacity:.62;filter:saturate(.5)}.antw .schlecht.mein{background:linear-gradient(180deg,#ff9c8a,var(--red));color:#fff;opacity:1;filter:none;box-shadow:none;animation:hurtx .35s}
+@keyframes gutt{40%{transform:scale(1.06)}}
+.antw em{flex:none;display:flex;max-width:46%;justify-content:flex-end}
+.antw em .face,.grp em .face,.def em .face{width:calc(28px*var(--u));height:calc(28px*var(--u));margin-left:calc(-9px*var(--u));animation:ok .3s .2s cubic-bezier(.2,1.8,.4,1) both}
+.wide .antw{display:grid;grid-template-columns:1fr 1fr;max-width:calc(640px*var(--u))}
+.wissen{max-width:calc(340px*var(--u));padding:.5em .9em .56em;border-radius:calc(14px*var(--u));background:rgba(12,6,5,.72);border:1.5px solid rgba(255,217,140,.4);font-weight:600;font-size:calc(16.5px*var(--u));line-height:1.25;animation:pop2 .4s .5s cubic-bezier(.2,1.4,.4,1) both;text-wrap:balance}
+.joker{width:calc(92px*var(--u));display:flex;flex-direction:column;align-items:center;gap:.1em;font-weight:600;font-size:calc(14px*var(--u));text-shadow:0 1px 4px #000}
+.joker b{width:calc(54px*var(--u));height:calc(54px*var(--u));display:grid;place-items:center;border-radius:50%;font:800 calc(24px*var(--u))/1 var(--goth);color:var(--ink);background:radial-gradient(circle at 36% 28%,#ffe08a,#e3aa3e 60%,#a8701a);border:calc(2.5px*var(--u)) solid var(--ink);box-shadow:0 calc(3px*var(--u)) 0 #6b4310;text-shadow:none}
+.joker:active b{transform:translateY(3px)}.joker.weg{opacity:.35;filter:grayscale(1)}.joker.an b{background:#6dff8e;box-shadow:0 0 calc(18px*var(--u)) #6dff8e}
+.setz{display:flex;gap:calc(9px*var(--u));width:100%;max-width:calc(350px*var(--u))}
+.setz button{flex:1;padding:calc(12px*var(--u)) 0;border-radius:calc(16px*var(--u));background:var(--cream);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);box-shadow:0 calc(5px*var(--u)) 0 #b99a63,0 12px 22px rgba(0,0,0,.45);font-weight:700;font-size:calc(16px*var(--u))}
+.setz b{display:block;font:800 calc(34px*var(--u))/1 var(--goth)}
+.setz button:active{transform:translateY(4px)}.setz .sel{background:var(--gold);box-shadow:0 0 calc(22px*var(--u)) #ffc648}.setz button[disabled]:not(.sel){opacity:.5}
+.zaehl{font:800 calc(64px*var(--u))/1 var(--goth);color:#ffd98c;text-shadow:0 0 calc(24px*var(--u)) rgba(255,190,70,.55),0 3px 12px #000;font-variant-numeric:tabular-nums}
+.zaehl small{font:700 calc(24px*var(--u))/1 var(--ui);color:var(--cream)}
+.zaehl.da{animation:gutt .5s cubic-bezier(.2,1.6,.4,1)}
+.strahl{position:relative;width:100%;max-width:calc(356px*var(--u));height:calc((30px + 27px*var(--lanes))*var(--u));margin-top:calc(-4px*var(--u))}
+.strahl u{position:absolute;left:0;right:0;bottom:calc(9px*var(--u));height:calc(5px*var(--u));border-radius:9px;background:linear-gradient(90deg,transparent,#e3aa3e 20%,#fff2c4 50%,#e3aa3e 80%,transparent)}
+.strahl b{position:absolute;left:50%;bottom:0;width:calc(6px*var(--u));height:100%;margin-left:calc(-3px*var(--u));border-radius:9px;background:linear-gradient(180deg,transparent,#8dff9c);opacity:.85}
+.strahl i{position:absolute;bottom:calc((14px + var(--l)*27px)*var(--u));width:calc(34px*var(--u));height:calc(34px*var(--u));margin-left:calc(-17px*var(--u));animation:falls .5s var(--d) cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6))}
+.strahl .erst{filter:drop-shadow(0 0 9px #ffd34d);z-index:2}.strahl .drueber{filter:grayscale(1) brightness(.6)}
+@keyframes falls{from{transform:translateY(calc(-60px*var(--u))) scale(.5);opacity:0}}
+[data-k^=liste] .hrow{animation:slidein .35s calc(1.7s + var(--i)*110ms) cubic-bezier(.2,1.2,.4,1) both}
+[data-k^=liste] .hrow span{display:block;line-height:1.15}
+[data-k^=liste] .hrow b{flex:0 1 auto;max-width:38%}
+.defs{display:flex;flex-direction:column;gap:calc(9px*var(--u));width:100%;max-width:calc(358px*var(--u))}
+.defs button,.def{position:relative;padding:calc(10px*var(--u)) calc(14px*var(--u)) calc(11px*var(--u));border-radius:calc(14px*var(--u));background:linear-gradient(180deg,#fffaf0,var(--cream));color:var(--ink);border:calc(2.5px*var(--u)) solid var(--ink);box-shadow:0 calc(3px*var(--u)) 0 #b99a63,0 8px 18px rgba(0,0,0,.4);text-align:left;font-weight:700;font-size:calc(17.5px*var(--u));line-height:1.18;animation:slidein .4s calc(var(--i)*80ms) cubic-bezier(.2,1.2,.4,1) both}
+.defs button:active{transform:translateY(3px)}
+.defs .mein{background:linear-gradient(180deg,#ffe49a,var(--gold));box-shadow:0 0 calc(18px*var(--u)) #ffc648}
+.defs .eigen{opacity:.55;border-style:dashed}.defs button small{display:block;font-weight:600;font-size:.76em;opacity:.7}
+.def{animation-delay:calc(.2s + var(--i)*.42s)}
+.dz{display:flex;align-items:center;justify-content:space-between;margin-top:.25em;min-height:calc(28px*var(--u));font-size:calc(14.5px*var(--u));color:#8a5a16}
+.def em{display:flex;padding-left:calc(10px*var(--u))}.def small{opacity:.6}
+.def.echt{background:linear-gradient(180deg,#b4f5c0,#54cf73);box-shadow:0 0 calc(22px*var(--u)) #5bff87}.def.echt .dz{color:#0c4a1d}
+.defs.many{gap:calc(6px*var(--u))}.defs.many button,.defs.many .def{padding:calc(6px*var(--u)) calc(11px*var(--u)) calc(7px*var(--u));font-size:calc(15.5px*var(--u))}.defs.many .dz{margin-top:0;font-size:calc(13px*var(--u))}
+.wide .defs{display:grid;grid-template-columns:1fr 1fr;max-width:calc(680px*var(--u))}
+.grps{display:flex;flex-direction:column;gap:calc(8px*var(--u));width:100%;max-width:calc(356px*var(--u))}
+.grp{display:flex;align-items:center;gap:calc(8px*var(--u));padding:calc(7px*var(--u)) calc(12px*var(--u));border-radius:calc(14px*var(--u));background:rgba(12,6,5,.6);border:1.5px solid rgba(253,243,220,.16);animation:slidein .4s calc(var(--i)*90ms) cubic-bezier(.2,1.2,.4,1) both;text-align:left}
+.grp b{flex:1;font-size:calc(18px*var(--u));line-height:1.1}
+.grp em{display:flex;align-items:center;padding-left:calc(10px*var(--u))}.grp em .face{width:calc(34px*var(--u));height:calc(34px*var(--u))}.grp u{text-decoration:none;font-style:normal;font-weight:700;margin-left:.3em}
+.grp strong{font:800 calc(25px*var(--u))/1 var(--goth);min-width:1.4em;text-align:right;opacity:.45}
+.grp.g2{background:linear-gradient(180deg,#ffe49a,#e3aa3e);color:var(--ink);border-color:var(--ink);box-shadow:0 0 calc(20px*var(--u)) rgba(255,198,72,.6)}.grp.g2 b{font-size:calc(22px*var(--u))}.grp.g2 strong,.grp.g3 strong{opacity:1}
+.grp.g3{background:linear-gradient(180deg,#f3e2bb,#cba566);color:var(--ink);border-color:var(--ink)}
+.grp.mein{outline:calc(2.5px*var(--u)) solid #fff2c4}
+.grps.many{gap:calc(4px*var(--u))}.grps.many .grp{padding:calc(3px*var(--u)) calc(10px*var(--u))}.grps.many b,.grps.many .g2 b{font-size:calc(15.5px*var(--u))}.grps.many .face{width:calc(26px*var(--u))!important;height:calc(26px*var(--u))!important}
+.wide .grps{display:grid;grid-template-columns:1fr 1fr;max-width:calc(640px*var(--u))}
+.rang .hrow .pl{background:none;padding:0}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -1829,6 +1887,404 @@ Croissant|Brezel
 Achtzig Jahre im selben Haus|Jedes Jahr umziehen
 Immer gewinnen, aber keiner klatscht|Immer verlieren, aber alle jubeln
 `).map(s => s.split('|'));
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.quiz = HZ.lines(`
+Wie viele Herzen hat ein Krake?|Drei|Eins|Zwei|Acht|Zwei Herzen pumpen durch die Kiemen, eins durch den Körper.
+Welcher Planet ist der größte im Sonnensystem?|Jupiter|Saturn|Erde|Neptun|In den Jupiter würden mehr als tausend Erden passen.
+Welches Tier schläft im Stehen und im Liegen?|Pferd|Fledermaus|Faultier|Igel|Für den Tiefschlaf legt sich ein Pferd kurz hin.
+Wie heißt die Hauptstadt von Australien?|Canberra|Sydney|Melbourne|Perth|Canberra wurde extra als Hauptstadt gebaut, weil Sydney und Melbourne sich nicht einig wurden.
+Wie viele Tasten hat ein normales Klavier?|88|76|80|92|52 weiße und 36 schwarze.
+Was ist botanisch gesehen eine Sammelnussfrucht?|Erdbeere|Kirsche|Pflaume|Traube|Die kleinen Körnchen außen sind die Nüsschen, das Rote ist nur der Blütenboden.
+Welches Metall ist bei Zimmertemperatur flüssig?|Quecksilber|Blei|Zinn|Aluminium|Es wird erst bei etwa minus 39 Grad fest.
+Wie viele Bundesländer hat Deutschland?|16|14|15|18|Drei davon sind Stadtstaaten: Berlin, Hamburg und Bremen.
+Welches Land hat die meisten Einwohner in Afrika?|Nigeria|Ägypten|Südafrika|Kenia|In Nigeria leben mehr als 200 Millionen Menschen.
+Wer malte die Mona Lisa?|Leonardo da Vinci|Michelangelo|Raffael|Rembrandt|Sie hängt im Louvre in Paris.
+In welcher Stadt steht der Louvre?|Paris|London|Rom|Madrid|Er war früher ein Königspalast.
+Wie lange braucht das Licht von der Sonne zur Erde ungefähr?|8 Minuten|8 Sekunden|80 Minuten|1 Tag|Es sind rund 150 Millionen Kilometer.
+Was fressen Pandas fast ausschließlich?|Bambus|Fisch|Eukalyptus|Gras|Sie brauchen davon mehrere Kilo am Tag.
+Welche Farbe hat das Blut von Kraken?|Blau|Rot|Grün|Schwarz|Es enthält Kupfer statt Eisen.
+Wie viele Zähne hat ein erwachsener Mensch mit allen Weisheitszähnen?|32|28|30|36|Je acht in jedem Viertel des Mundes.
+In welchem Jahr fiel die Berliner Mauer?|1989|1987|1990|1991|Am 9. November 1989.
+Welcher Fluss fließt durch Köln?|Rhein|Main|Elbe|Donau|Er entspringt in der Schweiz und mündet in den Niederlanden in die Nordsee.
+Welcher ist der längste Fluss Europas?|Wolga|Donau|Rhein|Dnepr|Sie ist über 3500 Kilometer lang und mündet ins Kaspische Meer.
+Was ist das Gegenteil von konkav?|Konvex|Konform|Komplex|Konstant|Konkav ist nach innen gewölbt, konvex nach außen.
+Aus welchem Land kommt der Gouda?|Niederlande|Schweiz|Dänemark|Belgien|Gouda ist eine Stadt in Südholland.
+Wie viele Spieler einer Fußballmannschaft stehen beim Anpfiff auf dem Feld?|11|10|12|9|Zehn Feldspieler und ein Torwart.
+Welches Tier ist das größte der Welt?|Blauwal|Elefant|Walhai|Pottwal|Er wird rund 30 Meter lang.
+Was misst man mit einem Barometer?|Luftdruck|Temperatur|Windstärke|Luftfeuchtigkeit|Fällt der Druck, wird das Wetter oft schlechter.
+Welche Stadt heißt auch „Ewige Stadt“?|Rom|Athen|Jerusalem|Istanbul|
+Wie viele Ecken hat ein Würfel?|8|6|12|10|Dazu 12 Kanten und 6 Flächen.
+Was ergibt sieben mal acht?|56|54|58|64|
+Welches Vitamin bildet die Haut mit Hilfe von Sonnenlicht?|Vitamin D|Vitamin C|Vitamin A|Vitamin K|
+Welches Land hat die Form eines Stiefels?|Italien|Griechenland|Portugal|Kroatien|
+Wie heißt das kleinste Land der Welt?|Vatikanstadt|Monaco|San Marino|Liechtenstein|Es ist kleiner als ein halber Quadratkilometer.
+Welcher Vogel legt die größten Eier?|Strauß|Emu|Pinguin|Albatros|Ein Straußenei wiegt etwa anderthalb Kilo.
+Was ist H₂O?|Wasser|Salz|Sauerstoff|Essig|
+Welche Insel gehört zu Dänemark und ist die größte der Welt?|Grönland|Island|Bornholm|Irland|Sie ist rund sechsmal so groß wie Deutschland.
+Wie heißt der höchste Berg Deutschlands?|Zugspitze|Watzmann|Feldberg|Brocken|2962 Meter.
+In welchem Meer liegt Mallorca?|Mittelmeer|Atlantik|Nordsee|Schwarzes Meer|
+Was wird in Karat gemessen, wenn es um Diamanten geht?|Gewicht|Härte|Farbe|Glanz|Ein Karat sind 0,2 Gramm.
+Wie viele Tage hat ein Schaltjahr?|366|365|364|367|
+Wer komponierte „Die Zauberflöte“?|Mozart|Beethoven|Bach|Wagner|Uraufführung war 1791 in Wien.
+Welcher Komponist war am Ende seines Lebens fast völlig taub?|Beethoven|Mozart|Bach|Brahms|Die Neunte Sinfonie hat er so gut wie nicht mehr gehört.
+Welche Zutat macht den Hefeteig luftig?|Hefe|Salz|Butter|Zucker|Hefe erzeugt Kohlendioxid.
+Welches Tier kann seinen Kopf fast ganz nach hinten drehen?|Eule|Adler|Katze|Papagei|Bis zu 270 Grad.
+Wie heißt ein weibliches Schwein?|Sau|Kuh|Ricke|Zibbe|Das Männchen heißt Eber.
+Wie heißt der Vater vom Fohlen?|Hengst|Wallach|Bock|Bulle|
+Was ist ein Oxymoron?|Ein Widerspruch in sich|Ein Dinosaurier|Ein Edelgas|Ein Reinigungsmittel|Zum Beispiel „Hassliebe“ oder „alter Knabe“.
+Welche Sprache spricht man in Brasilien?|Portugiesisch|Spanisch|Brasilianisch|Italienisch|
+Wie viele Saiten hat eine normale Geige?|4|5|6|7|G, D, A und E.
+In welchem Land steht Machu Picchu?|Peru|Mexiko|Bolivien|Chile|Die Inkastadt liegt auf über 2400 Metern.
+Wofür steht das „W“ in WC?|Water|Wasch|Warm|Wand|WC kommt von „water closet“.
+Wo ist das menschliche Skelett am beweglichsten?|Schultergelenk|Knie|Ellenbogen|Handgelenk|
+Wie heißt das größte Organ des Menschen?|Haut|Leber|Lunge|Darm|Bei Erwachsenen sind es knapp zwei Quadratmeter.
+Welches Gas atmen Pflanzen bei Licht aus?|Sauerstoff|Stickstoff|Kohlendioxid|Helium|
+Woraus besteht ein Diamant?|Kohlenstoff|Silizium|Quarz|Eis|Genau wie Bleistiftminen, nur anders angeordnet.
+Welche Farbe entsteht aus Blau und Gelb im Malkasten?|Grün|Lila|Orange|Braun|
+Wie nennt man Angst vor engen Räumen?|Klaustrophobie|Arachnophobie|Agoraphobie|Akrophobie|Arachnophobie ist die Angst vor Spinnen.
+Welche Karte ist beim Skat der höchste Trumpf?|Kreuz-Bube|Kreuz-Ass|Herz-Ass|Pik-Bube|Der „Alte“ sticht alles.
+Wie viele Karten hat ein Skatblatt?|32|36|52|24|
+Wie viele Felder hat ein Schachbrett?|64|49|81|100|Acht mal acht.
+Welche Schachfigur springt über andere?|Springer|Läufer|Turm|Dame|
+Woher kommt der Name „Montag“?|Vom Mond|Vom Monat|Von Mönchen|Von einem König|
+In welchem Monat wird das Oktoberfest eröffnet?|September|Oktober|August|November|Es endet am ersten Sonntag im Oktober oder kurz danach.
+Was ist im Bier nach dem bayerischen Reinheitsgebot von 1516 nicht erwähnt?|Hefe|Wasser|Hopfen|Gerste|Wie Hefe wirkt, wusste man damals noch nicht genau.
+Aus welcher Pflanze wird Tequila gemacht?|Agave|Kaktus|Zuckerrohr|Mais|Viele halten die Agave für einen Kaktus, sie ist keiner.
+Aus welcher Pflanze macht man Schokolade?|Kakaobaum|Kaffeestrauch|Vanille|Johannisbrotbaum|
+Welches Gewürz ist das teuerste der Welt?|Safran|Vanille|Kardamom|Zimt|Man braucht über 100.000 Blüten für ein Kilo.
+Was ist in echtem Marzipan drin?|Mandeln|Haselnüsse|Kokos|Walnüsse|Dazu kommt Zucker.
+Wo steht der Schiefe Turm?|Pisa|Venedig|Florenz|Neapel|Er steht auf weichem Boden und neigte sich schon beim Bau.
+Wie heißt die Währung in Japan?|Yen|Won|Yuan|Baht|Won gehört zu Korea, Yuan zu China.
+Wie heißt die Hauptstadt von Kanada?|Ottawa|Toronto|Vancouver|Montreal|
+Wie heißt die Hauptstadt der Türkei?|Ankara|Istanbul|Izmir|Antalya|
+Welches Land gewann die Fußball-WM 2014?|Deutschland|Argentinien|Brasilien|Spanien|1:0 gegen Argentinien nach Verlängerung.
+Wie hoch steht es, wenn es beim Tennis 40:40 heißt?|Einstand|Vorteil|Satzball|Break|
+Wie lang ist ein Marathon?|42,195 km|40 km|45,5 km|50 km|Die krumme Länge stammt von den Spielen 1908 in London.
+Wie viele Ringe hat das olympische Zeichen?|5|4|6|7|Sie stehen für die fünf Erdteile.
+Welche Sportart spielt man mit einem Shuttlecock?|Badminton|Curling|Golf|Lacrosse|So heißt der Federball auf Englisch.
+Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Mars|Erde|
+Welcher Planet ist der heißeste?|Venus|Merkur|Mars|Jupiter|Ihre dichte Lufthülle hält die Wärme, es sind über 450 Grad.
+Wer betrat als erster Mensch den Mond?|Neil Armstrong|Buzz Aldrin|Juri Gagarin|Michael Collins|Am 21. Juli 1969 nach deutscher Zeit.
+Wer war der erste Mensch im Weltall?|Juri Gagarin|Neil Armstrong|Alan Shepard|Sigmund Jähn|Am 12. April 1961.
+Wer schrieb „Faust“?|Goethe|Schiller|Lessing|Kleist|
+Wer schrieb „Romeo und Julia“?|Shakespeare|Molière|Goethe|Dante|
+Wie heißen die Brüder, die deutsche Märchen gesammelt haben?|Grimm|Mann|Humboldt|Wright|Jacob und Wilhelm.
+Wer flog 1903 mit dem ersten Motorflugzeug?|Die Brüder Wright|Otto Lilienthal|Graf Zeppelin|Charles Lindbergh|Lilienthal flog vorher schon mit Gleitern.
+Was hat Johannes Gutenberg entwickelt?|Buchdruck mit beweglichen Lettern|Dampfmaschine|Glühbirne|Fernrohr|Das war um 1450 in Mainz.
+Welches Tier ist auf der 1-Euro-Münze aus Deutschland?|Adler|Bär|Löwe|Pferd|
+Wie viele Cent-Münzen gibt es beim Euro?|6|5|7|8|1, 2, 5, 10, 20 und 50 Cent.
+Was bedeutet „in vino veritas“?|Im Wein liegt Wahrheit|Der Sieg ist nah|Wein macht müde|Ich kam, ich sah|
+Was heißt „carpe diem“?|Nutze den Tag|Vorsicht, Karpfen|Der Tag ist um|Frieden für alle|
+Welches Tier hängt fast sein ganzes Leben im Baum und klettert etwa einmal die Woche zum Klo hinunter?|Faultier|Koala|Orang-Utan|Lemur|Warum es dafür extra hinuntersteigt, ist bis heute nicht ganz geklärt.
+Wie viele Beine hat eine Spinne?|8|6|10|12|Insekten haben sechs.
+Wie viele Beine hat ein Hummer mit seinen Scheren?|10|8|6|12|Er gehört zu den Zehnfußkrebsen.
+Welches Tier wechselt für seine Tarnung die Farbe?|Chamäleon|Zebra|Dachs|Lama|Meist geht es dabei aber um Stimmung und Temperatur.
+Was machen Bienen aus Nektar?|Honig|Wachs|Gelee Royale|Pollen|
+Wovon ernähren sich Koalas?|Eukalyptus|Bambus|Bananen|Termiten|
+Welches Säugetier legt Eier?|Schnabeltier|Fledermaus|Biber|Gürteltier|Auch Ameisenigel legen Eier.
+Können Pinguine fliegen?|Nein, keiner|Ja, kurze Strecken|Nur die kleinen|Nur im Wind|Dafür schwimmen manche schneller als 20 km/h.
+Wo leben Eisbären in freier Natur?|Rund um den Nordpol|Rund um den Südpol|An beiden Polen|In Island|Pinguine und Eisbären begegnen sich also nie.
+Welche Himmelsrichtung zeigt eine Kompassnadel?|Norden|Osten|Süden|Westen|
+Wo geht die Sonne auf?|Im Osten|Im Westen|Im Norden|Im Süden|
+Wie heißt das Hormon, das Zucker aus dem Blut holt?|Insulin|Adrenalin|Melatonin|Cortisol|Es kommt aus der Bauchspeicheldrüse.
+Welche Blutgruppe gilt beim Spenden von roten Blutkörperchen als Universalspender?|0 negativ|A positiv|B negativ|AB positiv|
+Wo im Körper sitzt der Steigbügel?|Im Ohr|Im Fuß|In der Hand|Im Knie|Er ist der kleinste Knochen des Menschen.
+Wie viel Prozent ist ein Viertel?|25|20|40|15|
+Welche Zahl ist eine Primzahl?|17|15|21|27|
+Was ist ein Dutzend?|12|10|20|6|
+Wie nennt man ein Dreieck mit drei gleich langen Seiten?|Gleichseitig|Gleichschenklig|Rechtwinklig|Stumpfwinklig|
+Wie viele Minuten hat ein Tag?|1440|1240|1400|2400|24 mal 60.
+Welches Instrument hat Pedale und sehr viele Pfeifen?|Orgel|Klavier|Cembalo|Akkordeon|
+Zu welcher Instrumentenfamilie gehört das Saxofon?|Holzblasinstrumente|Blechblasinstrumente|Streichinstrumente|Schlagwerk|Es ist aus Blech, der Ton entsteht aber an einem Holzblatt.
+Welches Land liegt zwischen Frankreich und Spanien in den Pyrenäen?|Andorra|Monaco|San Marino|Luxemburg|
+Welche Stadt hat mehr Brücken als Venedig?|Hamburg|Heidelberg|Dresden|Bonn|Hamburg hat rund 2500 Brücken.
+Wie heißt der Kanal zwischen Atlantik und Pazifik?|Panamakanal|Suezkanal|Ärmelkanal|Nord-Ostsee-Kanal|
+Was verbindet der Suezkanal?|Mittelmeer und Rotes Meer|Schwarzes Meer und Mittelmeer|Atlantik und Pazifik|Nordsee und Ostsee|
+Zu welchem Land gehört die Insel Sizilien?|Italien|Griechenland|Spanien|Malta|
+Welches Land hat ein Ahornblatt auf der Flagge?|Kanada|Libanon|Schweiz|Neuseeland|Libanon hat eine Zeder.
+Welche Farben hat die Flagge von Österreich?|Rot-Weiß-Rot|Rot-Weiß|Weiß-Rot-Weiß|Rot-Gold-Rot|
+Welches Land hat eine quadratische Flagge?|Schweiz|Nepal|Japan|Dänemark|Auch die Flagge der Vatikanstadt ist quadratisch.
+Was ist Tofu?|Geronnene Sojamilch|Gepresster Reis|Ein Pilz|Fermentierter Fisch|
+Aus welchem Getreide wird Popcorn gemacht?|Mais|Hafer|Reis|Weizen|Das Wasser im Korn wird zu Dampf und sprengt die Hülle.
+Was ist im klassischen Pesto alla genovese?|Basilikum|Petersilie|Rucola|Minze|Dazu Pinienkerne, Käse, Knoblauch und Olivenöl.
+Welcher Käse gehört auf eine klassische Pizza Margherita?|Mozzarella|Gouda|Feta|Brie|
+Wie viel wiegt ein Liter Wasser ungefähr?|1 Kilo|1 Pfund|2 Kilo|800 Gramm|
+Bei welcher Temperatur kocht Wasser auf Meereshöhe?|100 °C|90 °C|110 °C|120 °C|Auf hohen Bergen kocht es früher.
+Was ist schneller, Schall oder Licht?|Licht|Schall|Beide gleich|Das wechselt|Darum sieht man den Blitz vor dem Donner.
+Wie weit ist ein Gewitter weg, wenn zwischen Blitz und Donner neun Sekunden liegen?|Etwa 3 km|Etwa 9 km|Etwa 1 km|Etwa 30 km|Der Schall braucht rund drei Sekunden für einen Kilometer.
+Wer entdeckte das Penicillin?|Alexander Fleming|Louis Pasteur|Robert Koch|Marie Curie|1928, weil eine Probe verschimmelt war.
+Welche Forscherin bekam zwei Nobelpreise in zwei verschiedenen Fächern?|Marie Curie|Lise Meitner|Ada Lovelace|Rosalind Franklin|Physik 1903 und Chemie 1911.
+Wer stellte die Formel E = mc² auf?|Albert Einstein|Isaac Newton|Max Planck|Niels Bohr|
+Welches Bauwerk steht in Agra in Indien?|Taj Mahal|Angkor Wat|Petra|Alhambra|Ein Mogulherrscher ließ es als Grabmal für seine Frau bauen.
+Wie heißt der größte Ozean?|Pazifik|Atlantik|Indischer Ozean|Arktischer Ozean|
+Welche Wüste heißt übersetzt „Leeres Viertel“?|Rub al-Chali|Gobi|Atacama|Namib|Sie liegt auf der Arabischen Halbinsel.
+Welches Tier ist mit dem Elefanten näher verwandt, als man denkt?|Seekuh|Nashorn|Nilpferd|Tapir|
+Was ist ein Kolibri?|Ein Vogel|Ein Fisch|Ein Schmetterling|Eine Orchidee|Er kann auf der Stelle und sogar rückwärts fliegen.
+Womit riechen Schlangen vor allem?|Mit der Zunge|Mit den Augen|Mit der Haut|Mit dem Schwanz|Sie bringt Duftstoffe zu einem Organ im Gaumen.
+Wie heißt eine Gruppe von Wölfen?|Rudel|Herde|Schwarm|Rotte|Eine Rotte gibt es bei Wildschweinen.
+Wie heißt die männliche Honigbiene?|Drohne|Arbeiter|König|Hummel|
+Was bedeutet das italienische Wort „Tiramisu“?|Zieh mich hoch|Süßer Kuss|Kaltes Glück|Kleiner Turm|
+Welches Tier verschenkt man an Silvester als Marzipanfigur, weil es Glück bringen soll?|Schwein|Katze|Storch|Esel|
+Welche Berufsgruppe trägt schwarz und soll Glück bringen?|Schornsteinfeger|Bestatter|Kellner|Richter|
+Was feiert man am 3. Oktober in Deutschland?|Tag der Deutschen Einheit|Mauerfall|Reformationstag|Tag der Arbeit|
+Welcher Tag ist der Reformationstag?|31. Oktober|1. November|11. November|6. Dezember|
+Wann beginnt der Karneval im Rheinland offiziell?|Am 11.11. um 11:11 Uhr|Am 1.1. um 0 Uhr|Am 6.1. um 11 Uhr|Am 31.10. um 24 Uhr|
+Was steht auf dem Kopf, wenn man „SOS“ umdreht?|SOS|505|OSO|Nichts Sinnvolles|Das Wort bleibt gleich.
+Welche Taste liegt auf einer deutschen Tastatur rechts neben dem L?|Ö|K|Ä|P|
+Wie viele Zentimeter hat ein Zoll ungefähr?|2,54|1,85|3,05|2,2|
+Was bedeutet die Abkürzung „z. B.“?|Zum Beispiel|Zu Besuch|Zur Bestätigung|Zum Bahnhof|
+`).map(l => { const [q, a, b, c, d, w] = l.split('|'); return { q, a, f: [b, c, d], w: w || '' }; });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.schaetzen = HZ.lines(`
+Wie viele Stufen hat der Eiffelturm bis zur Spitze?|1665|Stufen|Besucher dürfen nur bis zur zweiten Etage laufen.
+Wie hoch ist die Zugspitze?|2962|Meter|Der höchste Berg Deutschlands.
+Wie hoch ist der Mount Everest?|8849|Meter|Gemessen 2020 von China und Nepal.
+Wie viele Knochen hat ein erwachsener Mensch?|206|Knochen|Babys haben mehr, viele wachsen später zusammen.
+Wie hoch ist der Kölner Dom?|157|Meter|Er war um 1880 kurz das höchste Gebäude der Welt.
+Wie weit ist der Mond im Schnitt von der Erde weg?|384400|Kilometer|Das ist fast zehnmal um die Erde.
+Wie lang ist der Äquator?|40075|Kilometer|
+Wie viele Sekunden hat ein Tag?|86400|Sekunden|24 mal 60 mal 60.
+Wie viele Minuten hat eine Woche?|10080|Minuten|
+Wie viele Stunden hat ein normales Jahr?|8760|Stunden|365 mal 24.
+Wie schnell ist der Schall in der Luft ungefähr?|1235|km/h|Bei 20 Grad.
+Wie viele Meter läuft man bei einem Marathon?|42195|Meter|
+In welchem Jahr sank die Titanic?|1912||In der Nacht zum 15. April.
+In welchem Jahr wurde der Eiffelturm fertig?|1889||Für die Weltausstellung in Paris.
+In welchem Jahr entdeckte Kolumbus Amerika?|1492||
+In welchem Jahr betrat der erste Mensch den Mond?|1969||
+In welchem Jahr begann die Französische Revolution?|1789||
+In welchem Jahr wurde Mozart geboren?|1756||
+In welchem Jahr starb Johann Wolfgang von Goethe?|1832||
+In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?|1896||In Athen.
+In welchem Jahr wurde das bayerische Reinheitsgebot erlassen?|1516||
+In welchem Jahr kam der Euro als Bargeld?|2002||
+In welchem Jahr trat das Grundgesetz in Kraft?|1949||
+In welchem Jahr meldete Carl Benz sein Auto zum Patent an?|1886||
+Wie viele Karten sind in einem Rommé-Spiel mit allen Jokern?|110|Karten|Zweimal 52 und sechs Joker. Manche Blätter haben weniger Joker.
+Wie viele Felder hat ein Roulette-Kessel in Europa?|37|Felder|Die Zahlen 1 bis 36 und die Null.
+Wie viele Tasten hat ein normales Klavier?|88|Tasten|
+Wie viele Zähne hat ein ausgewachsener Hund?|42|Zähne|
+Wie viele Tage ist eine Elefantenkuh ungefähr trächtig?|660|Tage|Fast zwei Jahre.
+Wie viele Tage brütet ein Huhn ein Ei aus?|21|Tage|
+Wie viele Tage ist eine Katze ungefähr trächtig?|63|Tage|
+Wie viele Tage ist ein Pferd ungefähr trächtig?|340|Tage|
+Wie lang wird ein Blauwal höchstens ungefähr?|33|Meter|
+Wie schnell kann ein Gepard auf kurzer Strecke etwa rennen?|110|km/h|
+Wie schnell kann ein Strauß ungefähr laufen?|70|km/h|
+Wie viel Grad hat die Oberfläche der Sonne ungefähr?|5500|°C|
+Bei wie viel Grad schmilzt Gold?|1064|°C|
+Bei wie viel Grad schmilzt Eisen?|1538|°C|
+Wie kalt ist der absolute Nullpunkt, ohne das Minus?|273|°C unter null|Genau sind es minus 273,15 Grad.
+Wie viele Länder sind Mitglied der Vereinten Nationen?|193|Länder|
+Wie viele Länder sind Mitglied der Europäischen Union?|27|Länder|Seit dem Austritt Großbritanniens.
+Wie viele Bundesstaaten haben die USA?|50|Staaten|
+Wie viele Kantone hat die Schweiz?|26|Kantone|
+Wie viele Sterne sind auf der Flagge der EU?|12|Sterne|Die Zahl hat nichts mit den Mitgliedsländern zu tun.
+Wie viele Streifen hat die Flagge der USA?|13|Streifen|Für die ersten dreizehn Kolonien.
+Wie viele Buchstaben hat das griechische Alphabet?|24|Buchstaben|
+Wie viele Elemente stehen im Periodensystem?|118|Elemente|
+Wie viele Rippen hat ein Mensch normalerweise?|24|Rippen|Zwölf Paare.
+Wie viele Muskeln hat ein Mensch ungefähr?|650|Muskeln|
+Wie lang ist der Dünndarm eines Erwachsenen ungefähr, in Zentimetern?|500|cm|Zwischen drei und sechs Metern, je nach Messung.
+Wie viele Liter Blut hat ein Erwachsener ungefähr?|5|Liter|
+Wie oft schlägt ein Herz am Tag ungefähr?|100000|Mal|Bei rund 70 Schlägen pro Minute.
+Wie viele Kilometer Autobahn gibt es in Deutschland ungefähr?|13000|Kilometer|
+Wie viele Kilometer fließt der Rhein ungefähr?|1230|Kilometer|
+Wie viele Kilometer fließt die Donau ungefähr?|2850|Kilometer|
+Wie viele Quadratkilometer groß ist Deutschland ungefähr?|357600|km²|
+Wie viele Quadratkilometer groß ist das Saarland ungefähr?|2570|km²|
+Wie tief ist der Bodensee an der tiefsten Stelle?|251|Meter|
+Wie tief ist der Marianengraben ungefähr?|11000|Meter|
+Wie hoch ist der Berliner Fernsehturm?|368|Meter|
+Wie hoch ist die Freiheitsstatue mit Sockel?|93|Meter|
+Wie hoch ist der Burj Khalifa in Dubai?|828|Meter|
+Wie hoch ist die Cheops-Pyramide heute ungefähr?|139|Meter|Früher waren es etwa 146 Meter.
+Wie viele Stufen hat der Turm des Ulmer Münsters bis zur Aussicht oben?|768|Stufen|
+Wie schwer ist ein normaler Fußball in Gramm?|430|Gramm|Erlaubt sind 410 bis 450 Gramm.
+Wie schwer ist ein Straußenei ungefähr?|1500|Gramm|
+Wie schwer ist eine 1-Euro-Münze in Milligramm?|7500|mg|
+Wie breit ist ein Fußballtor von innen, in Zentimetern?|732|cm|
+Wie hoch hängt ein Basketballkorb, in Zentimetern?|305|cm|
+Wie lang ist ein Tennisplatz ungefähr, in Zentimetern?|2377|cm|
+Wie lang ist die Golden Gate Bridge ungefähr?|2737|Meter|
+Wie lang war der längste Zeppelin, die Hindenburg?|245|Meter|
+Wie viele Punkte sind auf einem Würfel insgesamt?|21|Punkte|1+2+3+4+5+6.
+Wie viele Figuren gehören zu einem Schachspiel?|32|Figuren|
+Wie viele Steine hat ein normales Domino?|28|Steine|
+Wie viele Kreuzungen hat ein großes Go-Brett?|361|Punkte|19 mal 19.
+Wie viel ist 17 mal 23?|391||
+Wie viel ist die Hälfte von 7318?|3659||
+Wie viel ergeben alle Zahlen von 1 bis 100 zusammen?|5050||Carl Friedrich Gauß soll das als Schulkind im Kopf gerechnet haben.
+Wie viele Kerzen brennen am Adventskranz über alle vier Adventssonntage zusammengezählt?|10|Kerzen|1+2+3+4.
+`).map(l => { const [q, n, u, w] = l.split('|'); return { q, n: +n, u: u || '', w: w || '' }; });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.lexikon = HZ.lines(`
+Hypokaustum|Fußbodenheizung der alten Römer|Unterirdischer Gang in einer Kirche|Halterung für Fackeln an Burgmauern|Seltener Knochen im Mittelohr
+Nunatak|Berggipfel, der aus einem Gletscher ragt|Schlittenhund, der das Rudel führt|Mantel aus Robbenfell|Suppe aus getrocknetem Fisch
+Karbatsche|Aus Leder geflochtene Peitsche|Kleiner Backofen für unterwegs|Schwere Kutsche für Postsäcke|Altes Wort für eine zänkische Tante
+Pomologie|Lehre vom Obstbau|Lehre vom Lächeln|Kunst, Haare zu färben|Lehre von den Erdbeben
+Fidibus|Gefalteter Papierstreifen zum Anzünden der Pfeife|Kleiner Omnibus auf dem Land|Spitzname für Dorflehrer|Glücksbringer aus Blech
+Kothurn|Schuh mit dicker Sohle für antike Schauspieler|Wachturm am Hafen|Turm, in dem Mist gelagert wurde|Hornsignal bei der Jagd
+Quisquilien|Belanglose Kleinigkeiten|Nüsse aus Südamerika|Zwillinge mit verschiedenen Vätern|Früher Name für Quizfragen
+kalfatern|Die Fugen eines Schiffs abdichten|Ein Kalb auf die Welt holen|Sich vor einer Aufgabe drücken|Teppiche nach dem Waschen glätten
+Palimpsest|Abgeschabtes und neu beschriebenes Pergament|Ansteckende Krankheit bei Palmen|Festessen nach der Fastenzeit|Fehler in einem Gedicht
+Petschaft|Stempel zum Siegeln von Briefen|Freundschaft unter Pferdehändlern|Pacht, die in Fisch bezahlt wurde|Schublade für Dokumente
+Haruspex|Römischer Priester, der aus Eingeweiden die Zukunft las|Mittel gegen Haarausfall|Raubvogel aus dem Kaukasus|Lanze der Gladiatoren
+Schabracke|Verzierte Decke unter dem Sattel|Undichte Hütte am Strand|Messer zum Fischeschuppen|Eintopf aus Resten
+Ziborium|Behälter für geweihte Hostien|Ruheraum in einem Schwimmbad|Salbe aus Ziegenmilch|Gehege für Steinböcke
+Bandolier|Schulterriemen mit Fächern für Patronen|Anführer einer Zirkuskapelle|Italienischer Straßenräuber|Tanz mit bunten Bändern
+Humidor|Kasten, in dem Zigarren feucht bleiben|Lachkrampf beim Zahnarzt|Gerät zum Messen von Regen|Spanischer Komiker
+Menetekel|Vorzeichen für kommendes Unheil|Kleiner Tisch mit drei Beinen|Dackel mit zu langen Ohren|Rechnung, die niemand bezahlt
+Panazee|Heilmittel gegen alles|See, der nur im Frühling Wasser hat|Panische Angst vor Wasser|Kopfschmuck aus Mittelamerika
+Sfumato|Maltechnik mit weichen, rauchigen Übergängen|Kaffee mit einem Schuss Rauchsalz|Italienischer Räucherschinken|Verbot, in der Oper zu rauchen
+Gnomon|Schattenstab einer Sonnenuhr|Gartenfigur aus Ton|Kleinster bekannter Planet|Übersetzer am Königshof
+Okarina|Kleine Gefäßflöte aus Ton|Essbare Wurzel aus Peru|Boot für zwei Ruderer|Tanz nach der Weinlese
+Serpent|Schlangenförmiges Blasinstrument|Strafe beim Militär|Luftschlange aus Seide|Weg mit vielen Kurven
+Zeidler|Honigsammler im Wald|Ausrufer der Uhrzeit|Verkäufer von alten Zeitungen|Mönch, der die Glocken läutet
+Küfer|Handwerker, der Fässer baut|Aufseher im Hühnerstall|Bauer mit nur einer Kuh|Junger Käfer vor der Häutung
+Barchent|Mischgewebe aus Baumwolle und Leinen|Lederne Geldtasche für Seeleute|Milde Form von Wacholderschnaps|Mann, der barfuß pilgert
+Krinoline|Unterrock mit Reifen|Kleine Mandoline für Kinder|Creme aus Trauben|Haarklemme aus Horn
+Vatermörder|Hoher, steifer Hemdkragen|Besonders steile Kellertreppe|Scharfer Senf aus Sachsen|Kletterpflanze, die ihren Wirt erstickt
+Schnepfendreck|Gericht aus den Innereien der Schnepfe auf Brot|Dünger für Rosen|Schminke der Renaissance|Moor, in dem Vögel brüten
+Halver Hahn|Roggenbrötchen mit Käse im Rheinland|Halb zugedrehter Zapfhahn|Hähnchen ohne Knochen|Wette, bei der beide verlieren
+Arschleder|Lederschurz, den Bergleute hinten trugen|Billigster Platz im Theater|Sattel ohne Steigbügel|Zähes Fleisch vom Rind
+Fahrkunst|Auf und ab gehende Leiter im alten Bergwerk|Prüfung für Postkutscher|Kunststück mit dem Einrad|Lehre vom Kutschenbau
+Mundloch|Eingang eines Bergwerkstollens|Lücke zwischen den Schneidezähnen|Pause beim Trompeten|Öffnung in einem Bierfass
+Kaue|Umkleide und Waschraum im Bergwerk|Futterplatz für Kühe|Stück Kautabak|Altes Wort für das Gebiss
+Pinge|Trichter im Boden über einem eingestürzten Stollen|Kleinster Schlag beim Tischtennis|Magere Henne|Finne, die nicht aufhört zu tropfen
+Klüse|Öffnung in der Bordwand für die Ankerkette|Enge Gasse zwischen zwei Häusern|Zugekniffenes Auge|Kelle für Klöße
+Persenning|Wasserdichtes Tuch zum Abdecken von Booten|Trinkgeld für Schauspieler|Schwedische Zimtschnecke|Übung für den ganzen Körper
+Fallreep|Treppe an der Bordwand eines Schiffs|Notbremse einer Seilbahn|Netz unter dem Trapez|Falle für Rebhühner
+Gösch|Kleine Flagge am Bug eines Schiffs|Laute Möwe|Schimpfwort für Köche|Matsch nach dem Regen
+Spökenkieker|Jemand, der Geister oder die Zukunft sieht|Speichenprüfer beim Fahrradbau|Neugieriger Nachbar|Fernglas mit nur einem Rohr
+Rabulistik|Spitzfindige Wortverdreherei|Zucht von Raben|Lehre vom Rübenanbau|Tanz der Rabbiner
+eskamotieren|Etwas verschwinden lassen wie ein Zauberer|Vor einem Gewitter flüchten|Eisschollen zersägen|Mehrere Kamele hintereinander binden
+Epigone|Nachahmer ohne eigene Ideen|Loch in der Haut|Zweite Frau eines Pharaos|Letzter Akt eines Dramas
+Philippika|Leidenschaftliche Strafrede|Süßspeise aus Griechenland|Reitschule für Damen|Sammlung von Briefmarken
+Antimakassar|Schondeckchen gegen Haaröl auf der Sessellehne|Gegengift bei Schlangenbissen|Partei gegen hohe Steuern|Tanz, bei dem man sich nicht berührt
+Paravent|Wandschirm zum Zusammenklappen|Schutz gegen Seitenwind beim Fallschirm|Regenschirm für zwei|Wind kurz vor einem Sturm
+Lambrequin|Zackiger Querbehang über einem Fenster|Lammgericht mit Pflaumen|Kleiner Harlekin|Leuchter mit Glastropfen
+Supraporte|Bild oder Verzierung über einer Tür|Zu hohes Briefporto|Zweiter Eingang für Lieferanten|Oberstes Fach im Schrank
+Risalit|Vorspringender Teil eines Gebäudes|Rosa Edelstein|Risiko ohne Gewinn|Gekochter Reis mit Anis
+Kolumbarium|Wand mit Nischen für Urnen|Schiff des Kolumbus|Sammlung von Zeitungskolumnen|Zimmer nur für Tauben
+Fiale|Spitzes Türmchen an gotischen Kirchen|Bankschalter auf dem Land|Fläschchen für Parfüm|Tochter eines Mönchs
+Wimperg|Verzierter Giebel über einem gotischen Fenster|Kleiner Berg aus Lehm|Bürste für die Augenbrauen|Fahne am Fahrradlenker
+Refektorium|Speisesaal im Kloster|Raum zum Nachdenken|Lager für Reflektoren|Beichtstuhl für zwei
+Aborterker|Toilette, die an der Burgmauer hängt|Balkon ohne Geländer|Platz für den Türmer|Ausguck für Falkner
+Pechnase|Erker, aus dem man Angreifer begoss|Nase mit einem Muttermal|Spieler, der immer verliert|Werkzeug zum Teeren
+Dachhase|Scherzhaftes Wort für eine Katze|Schornsteinfeger in der Lehre|Ziegel mit zwei Ohren|Tauber Hase
+Elwetritsch|Fabelvogel aus der Pfalz|Sauerkrautpresse|Rutschpartie auf Eis|Elfmeter, der danebengeht
+Quagga|Ausgestorbenes Zebra, hinten ohne Streifen|Frosch mit Reißzähnen|Matschiger Joghurt|Trommel aus Kürbis
+Hoatzin|Vogel aus Südamerika, der nach Kuhstall riecht|Zinnsoldat aus China|Tee gegen Heiserkeit|Berg im Norden Japans
+Borborygmus|Magenknurren|Vielkampf mit Bären|Stau vor einer Brücke|Bohrwurm im Schiffsholz
+Singultus|Schluckauf|Gesang ohne Begleitung|Allein lebender Mönch|Einzelner Schuh
+Onychophagie|Nägelkauen|Angst vor Onkeln|Fleischfressende Pflanze|Sprechen im Schlaf
+Epistaxis|Nasenbluten|Taxi für Briefe|Lange Predigt|Ausschlag an den Knien
+Glabella|Stelle zwischen den Augenbrauen|Kleine Glocke|Glänzende Olive|Junge Schildkröte
+Philtrum|Rinne zwischen Nase und Oberlippe|Kaffeefilter aus Stoff|Liebestrank|Dachboden einer Bibliothek
+Hallux|Große Zehe|Heller Stern|Freudenruf der Römer|Raum mit starkem Echo
+Petrichor|Geruch von Regen auf trockener Erde|Chor aus Steinmetzen|Versteinerter Fisch|Balkon in der Oper
+Aphel|Punkt einer Umlaufbahn, der am weitesten von der Sonne weg ist|Wilder Apfel|Aufruf an die Truppen|Griff einer Harfe
+Interrobang|Satzzeichen aus Fragezeichen und Ausrufezeichen|Knall beim Überschallflug|Verhör zwischen zwei Türen|Pause zwischen zwei Liedern
+Lemniskate|Liegende Acht|Naschkatze|Honigsorte aus Zypern|Kürzeste Strecke auf einer Kugel
+Googol|Zahl mit einer Eins und hundert Nullen|Kuchenform mit Loch|Wasserträger in Indien|Ruf des Truthahns
+Kakistokratie|Herrschaft der Schlechtesten|Regeln für den Kaffeeanbau|Kakteenschau|Verwaltung durch Mönche
+Triskaidekaphobie|Angst vor der Zahl 13|Angst vor Dreiecken|Angst vor Tischkanten|Angst vor drei Köchen
+Coulrophobie|Angst vor Clowns|Angst vor Kurven|Angst vor kalten Füßen|Angst vor Farben
+Vexillologie|Flaggenkunde|Lehre von den Rätseln|Lehre vom Ärgern|Hexenkunde
+Sphragistik|Siegelkunde|Lehre von den Sphinxen|Kunst des Schweigens|Lehre vom Spargel
+Speläologie|Höhlenforschung|Lehre vom Spielen|Lehre von den Speisen|Lehre vom Speichel
+Limnologie|Lehre von Seen und Flüssen|Lehre von den Grenzen|Lehre von der Limonade|Lehre von den Gliedmaßen
+Blide|Mittelalterliche Wurfmaschine|Blinder Passagier|Dünner Pfannkuchen|Blaue Lilie
+Tschako|Hohe, steife Kopfbedeckung bei Militär und Polizei|Schneller Tanz aus Prag|Kleine Trommel|Bitterschokolade
+Abdecker|Beseitigt tote Tiere|Verkäufer von Tischdecken|Dachdecker, der Häuser abreißt|Gehilfe beim Zaubern
+Pfister|Altes Wort für Bäcker|Wirt ohne Schankrecht|Pförtner einer Festung|Helfer des Pfarrers
+Bathysphäre|Kugel zum Tauchen in große Tiefen|Kugelförmige Badewanne|Oberste Schicht der Luft|Glocke unter Wasser
+Kemenate|Beheizbarer Wohnraum in einer Burg|Rohrpost im Kloster|Stute, die nicht mehr arbeitet|Kaminbesteck
+`).map(l => { const [w, a, ...f] = l.split('|'); return { w, a, f }; });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.gedanke = HZ.lines(`
+Etwas, das im Kühlschrank steht|Milch,Butter,Käse,Bier,Ketchup
+Ein Belag für die Pizza|Salami,Käse,Pilze,Schinken,Ananas
+Ein Tier im Zoo|Löwe,Affe,Elefant,Giraffe,Pinguin
+Etwas, das man am Strand macht|Schwimmen,Sonnen,Sandburg bauen,Schlafen
+Ein Grund, zu spät zu kommen|Verschlafen,Stau,Bahn,Wecker
+Etwas Gelbes|Banane,Sonne,Zitrone,Ente,Postauto
+Etwas, das man verliert|Schlüssel,Geduld,Socken,Handy,Geld
+Etwas im Badezimmer|Zahnbürste,Toilette,Dusche,Handtuch,Spiegel
+Eine Ausrede, um nicht zum Sport zu gehen|Müde,Krank,Keine Zeit,Regen
+Etwas, das laut ist|Musik,Baustelle,Baby,Flugzeug,Donner
+Ein Getränk ohne Alkohol|Wasser,Cola,Saft,Limo,Tee
+Etwas, das man zu Weihnachten isst|Plätzchen,Gans,Kartoffelsalat,Raclette,Lebkuchen
+Etwas in der Handtasche|Lippenstift,Schlüssel,Taschentücher,Geldbeutel,Handy
+Eine Superkraft|Fliegen,Unsichtbar sein,Gedanken lesen,Stärke
+Etwas Rundes|Ball,Kreis,Teller,Erde,Rad
+Ein Werkzeug|Hammer,Schraubenzieher,Säge,Zange,Bohrmaschine
+Etwas, das nachts Geräusche macht|Katze,Nachbarn,Kühlschrank,Eule,Heizung
+Eine Eissorte|Schokolade,Vanille,Erdbeere,Stracciatella,Zitrone
+Etwas, das man ins Schwimmbad mitnimmt|Handtuch,Badehose,Sonnencreme,Badelatschen
+Ein Beruf mit Uniform|Polizist,Pilot,Feuerwehrmann,Soldat,Koch
+Etwas, das stinkt|Müll,Socken,Käse,Fisch,Pups
+Ein Haustier|Hund,Katze,Hamster,Kaninchen,Goldfisch
+Etwas, das man aufbläst|Luftballon,Luftmatratze,Reifen,Schwimmflügel
+Eine Farbe, in der kaum jemand sein Auto kauft|Rosa,Lila,Gelb,Braun
+Etwas, das immer fehlt, wenn man es braucht|Kugelschreiber,Ladekabel,Klopapier,Batterien,Feuerzeug
+Ein Körperteil, das juckt|Nase,Rücken,Kopf,Fuß
+Etwas auf einem Kindergeburtstag|Kuchen,Luftballons,Topfschlagen,Geschenke
+Etwas, das man heimlich macht|Popeln,Naschen,Pupsen,Singen
+Etwas, das klebt|Kleber,Kaugummi,Honig,Tesafilm
+Ein Ort, an dem man leise sein muss|Bibliothek,Kirche,Kino,Krankenhaus
+Etwas mit Rädern|Auto,Fahrrad,Koffer,Zug,Skateboard
+Ein Wort, das man einem Papagei beibringt|Hallo,Guten Tag,Keks,Lora,Ruhe
+Etwas, das man auf eine einsame Insel mitnimmt|Messer,Handy,Wasser,Feuerzeug,Buch
+Ein Land für den Urlaub|Italien,Spanien,Griechenland,Türkei,Frankreich
+Etwas, worüber Nachbarn sich beschweren|Lärm,Musik,Müll,Hund,Parken
+Etwas Kaltes|Eis,Schnee,Winter,Kühlschrank
+Etwas, das man teilt|Pizza,Kuchen,Freude,Bett,Geheimnis
+Ein Gemüse, das Kinder nicht mögen|Brokkoli,Spinat,Rosenkohl,Blumenkohl
+Etwas, das man bei Regen braucht|Regenschirm,Gummistiefel,Jacke
+Ein Märchen|Rotkäppchen,Schneewittchen,Hänsel und Gretel,Dornröschen,Aschenputtel
+Ein Instrument, das Nachbarn nervt|Schlagzeug,Blockflöte,Trompete,Geige
+Etwas, das man im Bett macht, außer schlafen|Lesen,Fernsehen,Essen,Kuscheln,Handy
+Etwas Weiches|Kissen,Watte,Bett,Katze,Decke
+Ein Hobby von Opa|Angeln,Garten,Modelleisenbahn,Schlafen,Karten spielen
+Etwas, das Oma immer sagt|Iss was,Du bist aber groß geworden,Früher war alles besser,Zieh dir was an
+Etwas in jeder Küchenschublade|Besteck,Gabel,Messer,Löffel,Schere
+Ein Geschenk, über das sich niemand freut|Socken,Gutschein,Seife,Krawatte
+Etwas mit Streifen|Zebra,Tiger,Zebrastreifen,Biene
+Etwas, das man auf dem Dachboden findet|Staub,Spinnen,Kisten,Weihnachtsdeko
+Eine Sportart, die man nur im Fernsehen schaut|Skispringen,Biathlon,Formel 1,Tennis,Curling
+Etwas, das knusprig ist|Chips,Brötchen,Pommes,Toast,Kekse
+Etwas, wofür man Schlange steht|Klo,Kasse,Achterbahn,Eis,Konzert
+Ein berühmtes Bauwerk|Eiffelturm,Brandenburger Tor,Kölner Dom,Pyramiden,Freiheitsstatue
+Etwas, das im Auto herumliegt|Müll,Parkscheibe,Quittungen,Decke,Flasche
+Was macht man als Erstes nach dem Aufstehen?|Klo,Zähne putzen,Handy,Kaffee
+Ein Wort mit Z am Anfang|Zebra,Zoo,Zitrone,Zahn,Zug
+Ein Vorname für einen Hund|Bello,Rex,Balu,Luna,Emma
+Etwas, das man nicht googeln sollte|Krankheiten,Symptome,Den eigenen Namen
+Etwas Süßes|Schokolade,Zucker,Honig,Bonbon,Kuchen
+Etwas, das man nur einmal im Jahr benutzt|Weihnachtsbaum,Raclette,Fondue,Schlitten,Osterkorb
+Ein Tier, das du nicht im Bett haben willst|Spinne,Schlange,Mücke,Wanze
+Eine Zahl zwischen 1 und 10|7,3,5,8
+Etwas, das aus Holz ist|Tisch,Baum,Stuhl,Schrank,Bleistift
+Etwas, das man wäscht|Hände,Wäsche,Auto,Haare,Geschirr
+Ein Gegenstand zum Anstoßen|Glas,Zeh,Bierflasche,Krug
+Etwas, das man an der Tankstelle kauft|Benzin,Zigaretten,Eis,Bier,Brötchen
+Etwas, das piept|Mikrowelle,Wecker,Kasse,Vogel,Auto
+Etwas, das man kurz vor dem Urlaub vergisst|Ladekabel,Zahnbürste,Pass,Sonnencreme
+Ein Lieblingsort von Katzen|Karton,Fensterbank,Bett,Sofa,Heizung
+Etwas, das niemand gern putzt|Klo,Fenster,Backofen,Dusche
+Etwas Grünes|Gras,Baum,Frosch,Gurke,Ampel
+Etwas, das man auf einem Festival braucht|Zelt,Bier,Gummistiefel,Ohrstöpsel,Dosenravioli
+`).map(l => { const [q, a] = l.split('|'); return { q, a: a.split(',') }; });
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -4797,6 +5253,367 @@ bot: (v) => { if (v.phase === 'bereit') return { type: 'ok' }; if (v.phase === '
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+const SEK = 20;
+class Quiz extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [10, 15, 25][this.opts.len || 0];
+this.p.forEach((p, i) => { p.half = 1; p.dbl = 1; p.ok = 0; p.row = 0; p.best = 0; p.iq = this.bot[i] ? 0.4 + HZ.random() * 0.35 : 0; });
+this.next1();
+}
+next1() {
+if (this.round >= this.rounds) { this.end(); return; }
+if (this.round && this.round % 5 === 0 && !this.shown && this.round < this.rounds - 1) { this.shown = true; this.to('stand', { limit: 12000 }); this.ev('stand', {}); return; }
+this.shown = false;
+if (this.round === this.rounds - 1 && !this.stake) { this.stake = {}; this.to('einsatz', { ask: this.all(), limit: 25000 }); this.ev('einsatz', {}); return; }
+this.round++;
+const c = this.draw(HZ.content.quiz, 'quiz'), o = HZ.shuffle([c.a, ...c.f]);
+this.card = { q: c.q, o, r: o.indexOf(c.a), w: c.w };
+this.weg = {};
+this.dbl = {};
+this.last = null;
+this.to('frage', { ask: this.all(), limit: SEK * 1000, hard: true });
+this.ev('frage', { n: this.round });
+}
+play(i, a) {
+if (this.phase === 'einsatz') {
+if (a.type !== 'setz' || ![0, 1, 2].includes(a.x)) return;
+this.stake[i] = a.x; this.put(i, a.x); return;
+}
+if (this.phase !== 'frage') throw new Error('Moment noch.');
+if (this.in[i] !== undefined) throw new Error('Deine Antwort steht schon.');
+const p = this.p[i], final = this.round === this.rounds;
+if (a.type === 'halb') {
+if (!p.half || final) throw new Error(final ? 'In der letzten Frage gibt es keine Joker.' : 'Den Joker hast du schon benutzt.');
+p.half = 0;
+this.weg[i] = HZ.shuffle([0, 1, 2, 3].filter(k => k !== this.card.r)).slice(0, 2);
+this.ev('joker', { p: this.ids[i], w: 'halb' });
+} else if (a.type === 'doppelt') {
+if (!p.dbl || final) throw new Error(final ? 'In der letzten Frage gibt es keine Joker.' : 'Den Joker hast du schon benutzt.');
+p.dbl = 0; this.dbl[i] = 1;
+this.ev('joker', { p: this.ids[i], w: 'doppelt' });
+} else if (a.type === 'a') {
+const k = +a.x;
+if (!(k >= 0 && k < 4)) return;
+const ms = Number.isFinite(+a.ms) ? Math.max(300, Math.min(SEK * 1000, +a.ms)) : SEK * 1000;
+this.put(i, { k, ms });
+}
+}
+full() {
+if (this.phase === 'einsatz' || this.phase === 'stand' || this.phase === 'zeig') { this.next1(); return; }
+const c = this.card, final = this.round === this.rounds, g = {}, pick = {};
+let fast = -1;
+for (const i of this.all()) {
+const x = this.in[i], p = this.p[i], ok = !!x && x.k === c.r;
+pick[i] = x ? x.k : -1;
+if (ok && (fast < 0 || x.ms < this.in[fast].ms)) fast = i;
+if (final) { const s = this.stake[i] === 1 ? Math.floor(p.pts / 2) : this.stake[i] === 2 ? p.pts : 0; g[i] = ok ? s + 5 : -s; } else g[i] = ok ? Math.max(3, 10 - Math.floor(x.ms / 2000)) * (this.dbl[i] ? 2 : 1) : 0;
+if (ok) { p.ok++; p.row++; p.best = Math.max(p.best, p.row); } else p.row = 0;
+p.pts += g[i];
+}
+this.last = { g, pick, fast };
+const n = Object.values(pick).filter(k => k === c.r).length;
+this.to('zeig', { limit: 14000 });
+this.ev('zeig', { r: c.r, n });
+}
+unit(n) { return n === 1 ? 'Punkt' : 'Punkte'; }
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}, ${p.ok} von ${this.rounds} richtig`; }
+super.end({ info });
+}
+see(i) {
+const c = this.card, z = this.phase === 'zeig', my = i >= 0 ? this.in[i] : null;
+return {
+card: c && this.phase !== 'stand' && this.phase !== 'einsatz' ? { q: c.q, o: c.o, r: z ? c.r : -1, w: z ? c.w : '' } : null,
+my: z ? (i >= 0 ? this.last.pick[i] : -1) : my && my.k !== undefined ? my.k : -1,
+weg: (this.weg && this.weg[i]) || [], dbl: !!(this.dbl && this.dbl[i]), half: i >= 0 ? this.p[i].half : 0, can2: i >= 0 ? this.p[i].dbl : 0,
+res: z ? this.last : null, final: this.round === this.rounds, rows: this.p.map(p => p.row), my2: this.phase === 'einsatz' && i >= 0 && this.stake[i] !== undefined ? this.stake[i] : -1,
+};
+}
+}
+HZ.party({
+id: 'quiz', name: 'Kneipenquiz', cat: 'grips', min: 2, max: 20, Engine: Quiz, think: [2600, 7000],
+short: 'Vier Antworten, eine stimmt. Wer schnell ist, kriegt mehr Punkte.',
+options: [{ key: 'len', name: 'Länge', def: 0, choices: [['10 Fragen', 'Rund sechs Minuten'], ['15 Fragen', 'Rund neun Minuten'], ['25 Fragen', 'Rund eine Viertelstunde']] }],
+rules: [
+'Alle sehen dieselbe Frage und vier Antworten. Eine davon stimmt.',
+`Du hast ${SEK} Sekunden. Sofort richtig bringt 10 Punkte, mit jeder zweiten Sekunde wird es einer weniger, mindestens aber 3.`,
+'Dein Handy stoppt selbst. Wer schlechtes Netz hat, verliert dadurch keine Zeit.',
+'Jeder hat zwei Joker: „Halbieren“ streicht zwei falsche Antworten, „Doppelt“ verdoppelt die Punkte dieser Frage. Jeder Joker geht einmal.',
+'Vor der letzten Frage setzt du nichts, die Hälfte oder alles. Richtig heißt: Einsatz dazu und 5 Punkte extra. Falsch heißt: Einsatz weg.',
+'Danach gewinnt, wer die meisten Punkte hat.',
+],
+soft: (v, a) => a.type === 'halb' || a.type === 'doppelt',
+guess: (v, a) => { if (a.type === 'a') v.my = +a.x; else if (a.type === 'setz') v.my2 = a.x; else if (a.type === 'doppelt') { v.dbl = true; v.can2 = 0; } else if (a.type === 'halb') v.half = 0; },
+bot: (v, g) => {
+if (v.phase === 'einsatz') return { type: 'setz', x: HZ.pick([0, 1, 1, 2]) };
+if (v.phase !== 'frage') return null;
+const r = g && g.card ? g.card.r : 0, iq = g ? g.p[v.me].iq : 0.5, k = HZ.random() < iq ? r : HZ.pick([0, 1, 2, 3].filter(x => x !== r));
+return { type: 'a', x: k, ms: 2600 + HZ.random() * 9000 };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.zahl = function (s) {
+let t = String(s).toLowerCase().replace(/[^0-9.,a-zäöü-]/g, ' ').trim();
+const mal = /mio|million/.test(t) ? 1e6 : /mrd|milliard/.test(t) ? 1e9 : /tausend|tsd/.test(t) ? 1e3 : 1;
+t = t.replace(/[^0-9.,]/g, '');
+if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, ''); else t = t.replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+const n = parseFloat(t);
+return Number.isFinite(n) ? n * mal : NaN;
+};
+HZ.zahlText = (n) => { const r = Math.round(n * 10) / 10; return r >= 10000 ? r.toLocaleString('de-DE') : String(r).replace('.', ','); };
+const jahr = (c) => !c.u && c.n > 1000 && c.n < 2100;
+class Schaetzen extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [8, 12, 20][this.opts.len || 0];
+this.p.forEach((p, i) => { p.top = 0; p.hit = 0; p.gut = this.bot[i] ? 0.18 + HZ.random() * 0.4 : 0; });
+this.next1();
+}
+next1() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+this.card = this.draw(HZ.content.schaetzen, 'sch');
+this.res = null;
+this.to('frage', { ask: this.all(), limit: 45000 });
+this.ev('frage', { n: this.round });
+}
+play(i, a) {
+if (this.phase !== 'frage') throw new Error('Moment noch.');
+if (a.type !== 'zahl') return;
+const n = HZ.zahl(a.x);
+if (!Number.isFinite(n) || n < 0 || n > 1e15) throw new Error('Tipp eine Zahl ein.');
+this.put(i, n);
+}
+full() {
+if (this.phase === 'zeig') { this.next1(); return; }
+const c = this.card, hard = !!this.opts.drueber, l = this.all().filter(i => this.in[i] !== undefined && this.in[i] !== null).map(i => ({ i, n: this.in[i], d: Math.abs(this.in[i] - c.n), over: hard && this.in[i] > c.n }));
+l.sort((a, b) => (a.over ? 1 : 0) - (b.over ? 1 : 0) || a.d - b.d || a.i - b.i);
+const give = this.all().length > 3 ? [3, 2, 1] : [2, 1];
+let place = 0;
+l.forEach((x, k) => {
+place = k && l[k - 1].d === x.d && !l[k - 1].over === !x.over ? place : k;
+x.g = x.over ? 0 : (give[place] || 0) + (x.d === 0 ? 2 : 0);
+this.p[x.i].pts += x.g;
+if (!place && !x.over) this.p[x.i].top++;
+if (x.d === 0) this.p[x.i].hit++;
+});
+this.res = l;
+this.to('zeig', { limit: 20000 });
+this.ev('zeig', { p: l.length && !l[0].over ? this.ids[l[0].i] : null, hit: l.some(x => x.d === 0) });
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}, ${p.top} Mal am nächsten dran${p.hit ? `, ${p.hit} Volltreffer` : ''}`; }
+super.end({ info });
+}
+see(i) {
+const c = this.card, z = this.phase === 'zeig', m = i >= 0 ? this.in[i] : null;
+return { card: c ? { q: c.q, u: c.u, n: z ? c.n : 0, w: z ? c.w : '', j: jahr(c) } : null, my: m === undefined || m === null ? null : m, res: z ? this.res : null, drueber: !!this.opts.drueber };
+}
+}
+HZ.party({
+id: 'schaetzen', name: 'Pi mal Daumen', cat: 'grips', min: 2, max: 20, Engine: Schaetzen, think: [3500, 9000],
+short: 'Wie viele Stufen hat der Eiffelturm? Keine Ahnung reicht völlig, Hauptsache nah dran.',
+options: [
+{ key: 'len', name: 'Länge', def: 0, choices: [['8 Fragen', 'Rund acht Minuten'], ['12 Fragen', 'Rund zwölf Minuten'], ['20 Fragen', 'Rund zwanzig Minuten']] },
+{ key: 'drueber', name: 'Drüber ist raus', hint: 'Wer zu hoch schätzt, bekommt nichts. Tiefer schätzen ist sicherer.', def: false },
+],
+rules: [
+'Jede Antwort ist eine Zahl: eine Höhe, ein Jahr, eine Menge.',
+'Alle schätzen gleichzeitig und verdeckt. Tipp deine Zahl ein, „2 Millionen“ geht auch als „2 Mio“.',
+'Dann kommt die Auflösung. Am nächsten dran gibt 3 Punkte, danach 2 und 1. Zu dritt oder zu zweit gibt es 2 Punkte und 1 Punkt.',
+'Wer die Zahl genau trifft, bekommt 2 Punkte extra.',
+'Mit „Drüber ist raus“ zählt nur, wer nicht über der richtigen Zahl liegt.',
+'Nach der letzten Frage gewinnt, wer die meisten Punkte hat.',
+],
+guess: (v, a) => { if (a.type === 'zahl') v.my = HZ.zahl(a.x); },
+bot: (v, g) => {
+if (v.phase !== 'frage') return null;
+const c = g.card, s = g.p[v.me].gut, z = (HZ.random() + HZ.random() + HZ.random() - 1.5) * 1.6;
+if (jahr(c)) return { type: 'zahl', x: String(Math.min(2020, Math.round(c.n + z * s * 160))) };
+const n = c.n * Math.exp(z * s * 1.7), p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1));
+return { type: 'zahl', x: String(Math.max(1, Math.round(n / p) * p)) };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const WRITERS = 6;
+class Lexikon extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [4, 7, 12][this.opts.len || 0];
+this.p.forEach(p => { p.wrote = 0; p.fool = 0; p.right = 0; });
+this.next1();
+}
+next1() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+this.card = this.draw(HZ.content.lexikon, 'lex');
+this.res = null;
+const w = this.all().sort((a, b) => (this.bot[a] ? 1 : 0) - (this.bot[b] ? 1 : 0) || this.p[a].wrote - this.p[b].wrote || a - b).slice(0, WRITERS);
+for (const i of w) this.p[i].wrote++;
+this.who = w;
+this.to('schreib', { ask: w, limit: 110000 });
+this.ev('wort', {});
+}
+play(i, a) {
+if (this.phase === 'schreib') {
+if (a.type !== 'text') return;
+const t = HZ.cleanText(a.x, 80).replace(/[.\s]+$/, '');
+if (t.length < 3) throw new Error('Schreib ein paar Worte.');
+this.put(i, t[0].toUpperCase() + t.slice(1));
+return;
+}
+if (this.phase !== 'wahl') throw new Error('Moment noch.');
+if (a.type !== 'nimm') return;
+const k = +a.x, d = this.defs[k];
+if (!d) return;
+if (d.by.includes(i)) throw new Error('Das ist deine eigene.');
+this.put(i, k);
+}
+full() {
+if (this.phase === 'schreib') this.mix(); else if (this.phase === 'wahl') this.solve(); else this.next1();
+}
+mix() {
+const c = this.card, defs = [{ t: c.a, by: [], real: true }], wer = [];
+this.knew = [];
+for (const i of this.who) {
+const t = this.in[i];
+if (!t || !this.here(i)) continue;
+if (HZ.alike(t, c.a)) { this.knew.push(i); this.p[i].pts += 3; continue; }      // die echte Erklärung gewusst
+const same = defs.find(d => !d.real && HZ.alike(d.t, t));
+if (same) same.by.push(i); else defs.push({ t, by: [i] });
+wer.push(i);
+}
+const f = HZ.shuffle(c.f.slice()).filter(x => !defs.some(d => HZ.alike(d.t, x)));
+while (defs.length < 4 && f.length) defs.push({ t: f.pop(), by: [], wirt: true });
+this.defs = HZ.shuffle(defs);
+this.to('wahl', { ask: this.all().filter(i => !this.knew.includes(i)), limit: 70000 });
+this.ev('wahl', { knew: this.knew.map(i => this.ids[i]) });
+if (!this.ask.length) this.solve();
+}
+solve() {
+const by = this.defs.map(() => []), g = {};
+for (const i of this.ask) if (Number.isInteger(this.in[i])) by[this.in[i]].push(i);
+this.defs.forEach((d, k) => {
+if (d.real) { for (const i of by[k]) { g[i] = (g[i] || 0) + 2; this.p[i].right++; } } else for (const w of d.by) { const n = by[k].filter(i => i !== w).length; if (n) { g[w] = (g[w] || 0) + n; this.p[w].fool += n; } }
+});
+for (const i in g) this.p[i].pts += g[i];
+for (const i of this.knew) g[i] = 3;
+this.res = { by, g };
+this.to('zeig', { limit: 26000 });
+this.ev('zeig', { n: by[this.defs.findIndex(d => d.real)].length });
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}, ${p.fool} Mal jemanden reingelegt`; }
+super.end({ info });
+}
+see(i) {
+const z = this.phase === 'zeig', w = this.phase === 'wahl' || z;
+return {
+word: this.card ? this.card.w : '', who: this.who || [], my: i >= 0 && this.in[i] !== undefined && this.in[i] !== null ? this.in[i] : null,
+defs: w ? this.defs.map(d => (z ? { t: d.t, by: d.by, real: !!d.real, wirt: !!d.wirt } : { t: d.t, own: d.by.includes(i) })) : null,
+res: z ? this.res : null, knew: w ? this.knew : [],
+};
+}
+}
+HZ.party({
+id: 'lexikon', name: 'Flunkerlexikon', cat: 'grips', min: 2, max: 20, Engine: Lexikon, think: [5000, 12000],
+short: 'Was ist ein Fidibus? Erfinde eine Erklärung, auf die alle hereinfallen.',
+options: [{ key: 'len', name: 'Länge', def: 0, choices: [['4 Wörter', 'Rund zehn Minuten'], ['7 Wörter', 'Rund zwanzig Minuten'], ['12 Wörter', 'Für einen langen Abend']] }],
+rules: [
+'Auf der Karte steht ein seltenes Wort, das kaum jemand kennt. Das Wort gibt es wirklich.',
+'Denk dir eine Erklärung aus, die echt klingt, und schreib sie auf. Kurz und trocken wirkt am besten.',
+'Alle Erklärungen werden gemischt. Eine davon ist die richtige.',
+'Jeder tippt an, was er für richtig hält. Die eigene darf man nicht nehmen.',
+'Die richtige gefunden: 2 Punkte. Für jeden, der auf deine Erklärung hereinfällt, bekommst du 1 Punkt.',
+'Wer das Wort wirklich kennt und die echte Erklärung aufschreibt, bekommt sofort 3 Punkte und schaut diese Runde zu.',
+'Sind mehr als sechs Leute dabei, schreiben jede Runde sechs andere. Raten dürfen immer alle.',
+],
+guess: (v, a) => { if (a.type === 'nimm') v.my = +a.x; else if (a.type === 'text') v.my = a.x; },
+bot: (v, g) => {
+if (v.phase === 'schreib') { const k = g.who.filter(i => g.bot[i]).indexOf(v.me); return g.card.f[k] ? { type: 'text', x: g.card.f[k] } : null; }
+if (v.phase !== 'wahl') return null;
+const l = v.defs.map((d, k) => k).filter(k => !v.defs[k].own), r = g.defs.findIndex(d => d.real);
+return { type: 'nimm', x: HZ.random() < 0.3 ? r : HZ.pick(l) };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const PAY = [0, 0, 3, 2, 1];
+class Gedanke extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [8, 12, 20][this.opts.len || 0];
+this.p.forEach(p => { p.pair = 0; p.solo = 0; });
+this.next1();
+}
+next1() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+this.card = this.draw(HZ.content.gedanke, 'ged');
+this.res = null;
+this.to('frage', { ask: this.all(), limit: 40000 });
+this.ev('frage', {});
+}
+play(i, a) {
+if (this.phase !== 'frage') throw new Error('Moment noch.');
+if (a.type !== 'text') return;
+const t = HZ.cleanText(a.x, 40);
+if (!HZ.fold(t)) throw new Error('Schreib etwas hinein.');
+this.put(i, t);
+}
+full() {
+if (this.phase === 'zeig') { this.next1(); return; }
+const gr = [];
+for (const i of this.all()) {
+const t = this.in[i];
+if (!t) continue;
+const g = gr.find(x => x.all.some(y => HZ.alike(y, t)));
+if (g) { g.by.push(i); g.all.push(t); } else gr.push({ t, by: [i], all: [t] });
+}
+gr.sort((a, b) => (b.by.length > 1 ? 1 : 0) - (a.by.length > 1 ? 1 : 0) || a.by.length - b.by.length);
+for (const g of gr) { g.p = PAY[Math.min(4, g.by.length)]; for (const i of g.by) { this.p[i].pts += g.p; if (g.by.length === 2) this.p[i].pair++; if (g.by.length === 1) this.p[i].solo++; } }
+this.res = gr.map(g => ({ t: g.t, by: g.by, p: g.p }));
+this.to('zeig', { limit: 18000 });
+this.ev('zeig', { pair: gr.filter(g => g.by.length === 2).length });
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}, ${p.pair} Mal genau zu zweit`; }
+super.end({ info });
+}
+see(i) { const m = i >= 0 ? this.in[i] : null; return { q: this.card ? this.card.q : '', my: m === undefined || m === null ? null : m, res: this.phase === 'zeig' ? this.res : null }; }
+}
+HZ.party({
+id: 'gedanke', name: 'Zwei Dumme, ein Gedanke', cat: 'grips', min: 3, max: 20, Engine: Gedanke, think: [3500, 9500],
+short: 'Schreib auf, was genau ein anderer auch aufschreibt. Allein gibt es nichts.',
+options: [{ key: 'len', name: 'Länge', def: 0, choices: [['8 Fragen', 'Rund acht Minuten'], ['12 Fragen', 'Rund zwölf Minuten'], ['20 Fragen', 'Rund zwanzig Minuten']] }],
+rules: [
+'Alle bekommen dieselbe Aufgabe, zum Beispiel: „Etwas Gelbes“.',
+'Jeder schreibt eine Antwort auf, ohne sich mit den anderen abzusprechen.',
+'Steht deine Antwort auch bei jemand anderem, gibt es Punkte: zu zweit 3, zu dritt 2, ab vier Leuten 1.',
+'Ganz allein mit deiner Antwort? Null Punkte.',
+'Kleine Tippfehler, Mehrzahl und Artikel sind egal, die App erkennt das.',
+'Es hilft also nicht, besonders schlau zu sein. Du musst denken wie genau einer der anderen.',
+],
+guess: (v, a) => { if (a.type === 'text') v.my = a.x; },
+bot: (v, g) => {
+if (v.phase !== 'frage') return null;
+const l = g.card.a, r = HZ.random(), k = r < 0.36 ? 0 : r < 0.62 ? 1 : r < 0.8 ? 2 : HZ.rnd(l.length);
+return { type: 'text', x: l[Math.min(k, l.length - 1)] };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 const MAX = 20;
 const GRACE = 6000;          // so lange warten wir auf jemanden ohne Verbindung
 const TEMPI = [0, 60, 30, 15];
@@ -7715,7 +8532,7 @@ const r = R.z(tilt || 0), top = R.at(r, [0, 0.85 * s, 0]);
 G.solid({ mesh: 'cord', mat: 0, u: u + top[0], v: v + top[2], h: h + top[1], s: 2.2 * G.unit, sy: 420, r, col: [0.10, 0.08, 0.07], par: [0.1, 0, 1, 0] });
 G.solid({ mesh: 'shade', mat: 9, u, v, h, s, r, col: G.shadeCol || [0.05, 0.22, 0.14], par: [0.5, 0, 0.60, 0], both: true });
 };
-Thing.cap = function (u, v, h, s, r, col) { const c = col || [0.78, 0.09, 0.07]; r = r || R.id(); G.solid({ mesh: 'cap', mat: 0, u, v, h, s, r, col: c, col2: c, par: [0.85, 0, 1, 0], both: true }); G.solid({ mesh: 'cap', mat: 8, u, v, h: h + s * 0.09, s: s * 0.50, sy: s * 0.78, r, col: [1, 0.76, 0.32], par: [0.9, 1, 0, 0] }); };
+Thing.cap = function (u, v, h, s, r, col) { const c = col || [0.78, 0.09, 0.07]; r = r || R.id(); G.solid({ mesh: 'cap', mat: 0, u, v, h, s, r, col: c, col2: c, par: [0.85, 0, 1, 0], both: true }); G.solid({ mesh: 'cap', mat: 0, u, v, h: h + s * 0.14, s: s * 0.52, sy: 1.25, r, col: [0.86, 0.58, 0.20], col2: [0.86, 0.58, 0.20], par: [0.9, 0, 1, 0] }); };
 Thing.trophy = function (u, v, h, s, turn, col) {
 const r = R.y(turn || 0);
 G.solid({ mesh: 'plinth', mat: 0, u, v, h, s, r: R.y((turn || 0) + PI / 4), col: [0.11, 0.05, 0.03], col2: [0.2, 0.09, 0.05], par: [0.6, 0, 6, 1] });
@@ -9647,7 +10464,7 @@ St.face = (id, cls) => `<div class="face ${cls || ''}">${Art.avatar(mem(id).av)}
 St.who = (id, cls, sub) => `<div class="who ${cls || ''}">${St.face(id)}<span>${esc(HZ.App.name(id))}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
 St.card = (o) => `<article class="tcard ${o.cls || ''}" data-k="${esc(o.k || 'karte')}">${o.kick ? `<div class="kick">${o.kick}</div>` : ''}${o.title ? `<h3>${o.title}</h3>` : ''}${o.text ? `<p class="${o.text.length > 110 ? 'long' : o.text.length > 60 ? 'mid' : ''}">${o.text}</p>` : ''}${o.more || ''}</article>`;
 St.faces = (list, o) => `<div class="vote ${list.length > 8 ? 'many' : ''} ${o.cls || ''}">${list.map(id => `<button data-k="v${esc(id)}" data-do="${o.do || 'vote'}" data-x="${esc(id)}" class="${o.sel === id ? 'sel' : ''}"${o.off ? ' disabled' : ''}>${St.face(id)}<span>${esc(HZ.App.name(id))}</span>${o.note ? o.note(id) || '' : ''}</button>`).join('')}</div>`;
-St.input = (o) => `<form class="say" data-k="${esc(o.k)}" data-send="${esc(o.send)}"><input maxlength="${o.max || 40}" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" placeholder="${esc(o.ph || '')}" aria-label="${esc(o.ph || 'Antwort')}"><button class="btn small">${o.label || 'Ab damit'}</button></form>`;
+St.input = (o) => `<form class="say" data-k="${esc(o.k)}" data-send="${esc(o.send)}"><input maxlength="${o.max || 40}"${o.mode ? ` inputmode="${o.mode}"` : ''} autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" placeholder="${esc(o.ph || '')}" aria-label="${esc(o.ph || 'Antwort')}"><button class="btn small">${o.label || 'Ab damit'}</button></form>`;
 St.wait = (n, text) => `<div class="waiting">${n > 0 ? `<b>${n}</b> ` : ''}${text}</div>`;
 St.scores = function (rows, o) {
 o = o || {};
@@ -9682,6 +10499,16 @@ St.own = function (v, o) {
 if (v.me < 0 || v.wrote >= o.title.length || v.seats[v.me].done) return St.wait(v.seats.filter(s => s.ask && !s.done).length, 'schreiben noch.');
 const n = v.wrote;
 return `<div class="stagehead">${o.title[n]}<small>${o.sub[n] || o.sub[0]}</small></div>${St.input({ k: 'eig' + n, send: 'eigene', max: 120, ph: o.ph[n] || o.ph[0] })}`;
+};
+St.count = (n, k, o) => `<div class="zaehl ${(o && o.cls) || ''}" data-k="${esc(k)}" data-own="1" data-n="${n}" data-from="${(o && o.from) || 0}" data-plain="${o && o.plain ? 1 : ''}" data-unit="${esc((o && o.unit) || '')}">${(o && o.from) || 0}</div>`;
+St.run = function (el) {
+for (const e of el.querySelectorAll('.zaehl:not([data-run])')) {
+e.setAttribute('data-run', '1');
+const n = +e.dataset.n, a = +e.dataset.from, t0 = performance.now(), ms = 1500, f = (x) => (e.dataset.plain ? String(Math.round(x)) : (Math.abs(n) >= 1000 ? Math.round(x).toLocaleString('de-DE') : String(Math.round(x * (n % 1 ? 10 : 1)) / (n % 1 ? 10 : 1)).replace('.', ','))) + (e.dataset.unit ? ` <small>${esc(e.dataset.unit)}</small>` : '');
+let last = 0;
+const step = () => { if (!e.isConnected) return; const t = Math.min(1, (performance.now() - t0) / ms), k = 1 - Math.pow(1 - t, 4); e.innerHTML = f(a + (n - a) * k); if (performance.now() - last > 75 && t < 0.9) { last = performance.now(); A.go('tick', 0.4); } if (t < 1) requestAnimationFrame(step); else { e.classList.add('da'); A.go('sting', 0.8); } };
+step();
+}
 };
 St.list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1]);
 document.addEventListener('submit', (e) => {
@@ -10869,6 +11696,195 @@ fertig(e, x) { if (!P.mine(e.p)) x.pop(e.p, 'Fertig', ''); },
 wertung(e) { A.go('sting'); for (const id of e.w) { const s = P.spotOf(id); if (s) P.FX.confetti(40, s.x, s.y); } if (e.w.some(P.mine)) { stamp('Gewonnen!', { ms: 1300, color: '#ffd34d' }); A.haptic([30, 30, 80]); } },
 });
 HZ.capSvg = cap;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, T = HZ.Table, St = HZ.Stage;
+const V = () => P.v, AB = 'ABCD';
+let seen = '', t0 = 0;
+const open = (v) => v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+const free = (v) => v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done && !v.hold;
+const rows = (v) => v.seats.filter(s => !s.gone).map(s => ({ id: s.id, pts: s.pts }));
+P.add('quiz', {
+must: () => { const v = V(); return (v.phase === 'frage' || v.phase === 'einsatz') && free(v); },
+turn: () => false,
+seat: (s, i) => { const v = V(), z = v.res; return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: z && z.fast === i ? 'star' : '', done: v.phase === 'frage' || v.phase === 'einsatz' ? s.done : !!z && z.pick[i] === v.card.r }; },
+sub: () => { const v = V(); return `Frage ${Math.max(1, v.round)} von ${v.rounds}`; },
+btns: () => (V().phase === 'zeig' || V().phase === 'stand' ? St.more(V()) : []),
+hint: () => { const v = V(), n = open(v); return v.phase === 'frage' && !free(v) ? `Noch ${n} ${n === 1 ? 'überlegt' : 'überlegen'}.` : ''; },
+a(k) { const v = V(); if (!free(v)) return false; return P.act({ type: 'a', x: +k, ms: Math.round(performance.now() - t0) }); },
+stage() {
+const v = V();
+if (v.phase === 'stand') return `<div class="stagehead">Zwischenstand</div>${v.seats.length < 9 ? St.hole(120, 'pokal') : ''}${St.scores(rows(v))}`;
+if (v.phase === 'einsatz') {
+const me = v.me >= 0 ? v.seats[v.me].pts : 0, f = free(v);
+return St.card({ k: 'einsatz', cls: 'red', kick: 'Letzte Frage', title: 'Wie viel setzt du?', text: v.me >= 0 ? `Du hast ${me} ${me === 1 ? 'Punkt' : 'Punkte'}. Richtig: Einsatz dazu und 5 extra. Falsch: Einsatz weg.` : 'Jetzt wird gesetzt.' })
++ (v.me >= 0 ? `<div class="setz" data-k="setz">${[['Nichts', 0], ['Die Hälfte', Math.floor(me / 2)], ['Alles', me]].map(([t, n], k) => `<button data-do="move" data-x="setz" data-y="${k}" class="${v.my2 === k ? 'sel' : ''}"${f ? '' : ' disabled'}><b>${n}</b>${t}</button>`).join('')}</div>` : '') + (f ? '' : St.wait(open(v), 'überlegen noch.'));
+}
+const c = v.card, z = v.phase === 'zeig', f = free(v) && v.phase === 'frage';
+if (!c) return '';
+if (seen !== v.no + '/' + v.round) { seen = v.no + '/' + v.round; t0 = performance.now(); }
+const jo = (type, text, has, on) => (v.me < 0 || v.final ? '<span class="joker leer"></span>' : `<button class="joker ${on ? 'an' : has ? '' : 'weg'}" data-do="move" data-x="${type}"${has && f ? '' : ' disabled'}><b>${type === 'halb' ? '½' : '×2'}</b>${text}</button>`);
+const head = z ? '' : `<div class="cliprow" data-k="kopf">${jo('halb', 'Halbieren', v.half, v.weg.length)}${St.clock('uhr' + v.ph)}${jo('doppelt', 'Doppelt', v.can2, v.dbl)}</div>`;
+return `${head}${St.card({ k: 'q' + v.round, cls: 'slim blue', kick: v.final ? 'Letzte Frage' : `Frage ${v.round}`, text: esc(c.q) })}
+<div class="antw ${z ? 'zeig' : ''}" data-k="antw${v.round}">${c.o.map((o, k) => {
+const who = z ? v.seats.filter((s, i) => v.res.pick[i] === k) : [];
+return `<button data-k="a${k}" data-do="move" data-x="a" data-y="${k}" class="${v.my === k ? 'mein' : ''} ${v.weg.includes(k) ? 'raus' : ''} ${z ? (k === c.r ? 'gut' : 'schlecht') : ''}"${f && !v.weg.includes(k) ? '' : ' disabled'}><i>${AB[k]}</i><span>${esc(o)}</span>${who.length ? `<em>${who.slice(0, 8).map(s => St.face(s.id)).join('')}</em>` : ''}</button>`;
+}).join('')}</div>${z && c.w ? `<div class="wissen" data-k="w${v.round}">${esc(c.w)}</div>` : ''}`;
+},
+after(el) { St.run(el); },
+deco(v, L, t) {
+if (v.phase !== 'stand' || v.seats.length > 8) return;
+const q = St.spot(), p = G.toTable(q.x, q.y + q.h * 0.42), a = L.px(120 * (q.u / L.U), q.y);
+G.Thing.trophy(p[0], p[1], 0, a, t * 0.9);
+},
+leave() { seen = ''; },
+}, {
+frage() { A.go('deal'); seen = ''; const c = V().card; if (c) St.speak(c.q); },
+joker(e, x) { x.pop(e.p, e.w === 'halb' ? 'Halbiert!' : 'Doppelt!', 'say'); A.go('neon'); },
+einsatz() { stamp('Alles oder nichts', { ms: 1500, sound: 'boom' }); },
+stand() { A.go('drum'); },
+zeig(e) {
+const v = V(), z = v.res, g = v.me >= 0 && z ? z.g[v.me] : undefined;
+A.go(e.n ? 'sting' : 'lose');
+if (g === undefined) return;
+const id = v.seats[v.me].id, q = P.spotOf(id), ok = z.pick[v.me] === e.r;
+if (g) P.pop(id, g > 0 ? `+${g}` : `−${-g}`, g > 0 ? 'good' : 'bad');
+if (ok) { stamp(v.rows[v.me] >= 3 ? `${v.rows[v.me]} in Folge!` : z.fast === v.me && e.n > 1 ? 'Schnellste Antwort!' : 'Richtig!', { ms: 1100, cls: 'soft', y: 0.5 }); if (q) P.FX.confetti(v.final ? 90 : 30, q.x, q.y); A.haptic([20, 30, 40]); } else { A.haptic(80); if (v.final && g < 0) { stamp('Weg ist weg', { ms: 1300, cls: 'soft', sound: 'burn' }); G.shake = 6; } }
+},
+});
+void T;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, St = HZ.Stage;
+const V = () => P.v;
+const open = (v) => v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+const show = (n, c) => (c.j ? String(Math.round(n)) : HZ.zahlText(n)) + (c.u ? ` ${c.u}` : '');
+const off = (x, c) => { if (!x.d) return 'genau!'; const over = x.n > c.n; if (c.j) return `${Math.round(x.d)} ${Math.round(x.d) === 1 ? 'Jahr' : 'Jahre'} zu ${over ? 'spät' : 'früh'}`; const p = x.d / c.n * 100; return `${p < 1 ? 'knapp' : p > 999 ? 'viel' : Math.round(p) + ' %'} zu ${over ? 'hoch' : 'tief'}`; };
+const pos = (x, c) => 50 + 43 * Math.tanh(c.j ? (x.n - c.n) / 70 : 1.5 * Math.log(Math.max(1e-6, x.n) / c.n));
+P.add('schaetzen', {
+must: () => { const v = V(); return v.phase === 'frage' && v.me >= 0 && !v.seats[v.me].done && !v.hold; },
+turn: () => false,
+seat: (s, i) => { const v = V(), z = v.res; return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: z && z.length && z[0].i === i && !z[0].over ? 'star' : '', done: v.phase === 'frage' ? s.done : false }; },
+sub: () => { const v = V(); return `Frage ${v.round} von ${v.rounds}`; },
+btns: () => (V().phase === 'zeig' ? St.more(V()) : []),
+hint: () => { const v = V(), n = open(v); return v.phase === 'frage' && n && (v.me < 0 || v.seats[v.me].done) ? `Noch ${n} ${n === 1 ? 'schätzt' : 'schätzen'}.` : ''; },
+stage() {
+const v = V(), c = v.card, z = v.phase === 'zeig';
+if (!c) return '';
+const card = St.card({ k: 'q' + v.round, cls: z ? 'slim' : '', kick: z ? '' : v.drueber ? 'Drüber ist raus' : 'Schätz mal', text: esc(c.q) });
+if (!z) return card + (v.me < 0 ? '' : v.my !== null ? `<div class="topf" data-k="mein"><small>Deine Schätzung</small><b>${esc(show(v.my, c))}</b></div>` : St.input({ k: 'zahl', send: 'zahl', max: 18, mode: 'decimal', ph: c.j ? 'Jahreszahl' : c.u ? `Zahl in ${c.u}` : 'Zahl' }));
+const l = v.res, my = l.findIndex(x => x.i === v.me), top = l.slice(0, l.length > 7 ? 5 : 7);
+if (my >= top.length) top.push(l[my]);
+const lane = [];
+const faces = l.slice().sort((a, b) => pos(a, c) - pos(b, c)).map((x) => { const p = pos(x, c); let k = 0; while (lane[k] !== undefined && p - lane[k] < 11) k++; lane[k] = p; return `<i data-k="f${x.i}" class="${x === l[0] && !x.over ? 'erst' : ''} ${x.over ? 'drueber' : ''}" style="left:${p.toFixed(1)}%;--l:${Math.min(k, 3)};--d:${(1500 + (l.length - l.indexOf(x)) * 90)}ms">${St.face(v.seats[x.i].id)}</i>`; }).join('');
+return `${card}<div class="aufl" data-k="aufl${v.round}">${St.count(c.n, 'n' + v.round, { unit: c.u, plain: c.j, from: c.j ? c.n - 90 : 0 })}</div>
+<div class="strahl" data-k="strahl${v.round}" style="--lanes:${Math.min(4, lane.length)}"><b></b><u></u>${faces}</div>
+<div class="hints rang ${top.length > 5 ? 'many' : ''}" data-k="liste${v.round}">${top.map((x, k) => `<div class="hrow ${x.i === v.me ? 'at' : ''}" data-k="z${x.i}" style="--i:${k}"><i class="pl">${l.indexOf(x) + 1}</i>${St.face(v.seats[x.i].id)}<b>${esc(P.at(x.i))}</b><span>${esc(show(x.n, c))}<br>${esc(off(x, c))}</span><strong>${x.g ? '+' + x.g : ''}</strong></div>`).join('')}</div>
+${c.w ? `<div class="wissen" data-k="w${v.round}">${esc(c.w)}</div>` : ''}`;
+},
+after(el) { St.run(el); },
+}, {
+frage() { A.go('deal'); const c = V().card; if (c) St.speak(c.q); },
+zeig(e) {
+A.go('drum');
+setTimeout(() => {
+const v = P.v;
+if (!v || v.g !== 'schaetzen' || v.phase !== 'zeig' || !v.res) return;
+const x = v.res.find(q => q.i === v.me);
+if (e.hit) stamp('Volltreffer!', { ms: 1400, sound: 'crowd' });
+if (e.p) { const q = P.spotOf(e.p); if (q) P.FX.stars(q.x, q.y, 22, [1, 0.8, 0.35]); }
+if (x && x.g) { P.pop(v.seats[v.me].id, `+${x.g}`, 'good'); A.haptic([20, 30, 40]); const q = P.spotOf(v.seats[v.me].id); if (q && P.mine(e.p)) P.FX.confetti(46, q.x, q.y); }
+}, 1650);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v;
+const open = (v) => v.seats.filter(s => s.ask && !s.done && !s.gone);
+const free = (v) => v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done && !v.hold;
+P.add('lexikon', {
+must: () => { const v = V(); return (v.phase === 'schreib' || v.phase === 'wahl') && free(v); },
+turn: () => false,
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: v.knew.includes(i) ? 'star' : '', done: v.phase === 'zeig' ? false : s.done }; },
+sub: () => { const v = V(); return `Wort ${v.round} von ${v.rounds}`; },
+btns: () => (V().phase === 'zeig' ? St.more(V()) : []),
+hint: () => { const v = V(), o = open(v); return v.phase === 'zeig' || free(v) || !o.length ? '' : `${o.length === 1 ? P.at(v.seats.indexOf(o[0])) : `Noch ${o.length}`} ${v.phase === 'schreib' ? (o.length === 1 ? 'flunkert noch.' : 'flunkern noch.') : o.length === 1 ? 'überlegt noch.' : 'überlegen noch.'}`; },
+stage() {
+const v = V(), f = free(v);
+if (v.phase === 'schreib') {
+const in1 = v.me >= 0 && v.who.includes(v.me);
+return St.card({ k: 'w' + v.round, kick: 'Was ist das denn?', more: `<div class="wort ${v.word.length > 13 ? 'lang' : ''}">${esc(v.word)}</div><small>${in1 ? 'Erfinde eine Erklärung, die echt klingt. Kurz und trocken wirkt am besten.' : 'Diese Runde schreiben andere. Gleich darfst du raten.'}</small>` })
++ (f ? St.input({ k: 'lex', send: 'text', max: 80, ph: 'Das ist …', label: 'Fertig' }) : v.my ? `<div class="saidbox" data-k="mein">„${esc(v.my)}“</div>` : '');
+}
+if (!v.defs) return '';
+const z = v.phase === 'zeig', head = St.card({ k: 'w' + v.round, cls: 'slim', kick: z ? '' : 'Was ist richtig?', more: `<div class="wort lang">${esc(v.word)}</div>` });
+if (!z) return head + `<div class="defs ${v.defs.length > 5 ? 'many' : ''}" data-k="defs${v.round}">${v.defs.map((d, k) => `<button data-k="d${k}" data-do="move" data-x="nimm" data-y="${k}" class="${v.my === k ? 'mein' : ''} ${d.own ? 'eigen' : ''}"${f && !d.own ? '' : ' disabled'} style="--i:${k}"><span>${esc(d.t)}</span>${d.own ? '<small>deine</small>' : ''}</button>`).join('')}</div>${v.knew.includes(v.me) ? '<div class="waiting">Du kennst das Wort. 3 Punkte, jetzt nichts verraten.</div>' : ''}`;
+const l = v.defs.map((d, k) => ({ d, k, n: v.res.by[k].length })).sort((a, b) => (a.d.real ? 1 : 0) - (b.d.real ? 1 : 0) || a.n - b.n);
+return head + `<div class="defs zeig ${l.length > 5 ? 'many' : ''}" data-k="zeig${v.round}">${l.map((x, i) => `<div data-k="d${x.k}" class="def ${x.d.real ? 'echt' : ''}" style="--i:${i}"><span>${esc(x.d.t)}</span><div class="dz">${x.d.real ? '<b>Stimmt!</b>' : x.d.wirt ? '<b>Vom Wirt</b>' : `<b>${esc(P.list(x.d.by.map(P.at)))}</b>`}${x.n ? `<em>${v.res.by[x.k].slice(0, 9).map(k => St.face(v.seats[k].id)).join('')}</em>` : `<small>${x.d.real ? 'keiner' : 'niemand'}</small>`}</div></div>`).join('')}</div>`;
+},
+}, {
+wort() { A.go('deal'); St.speak(V().word); },
+wahl(e) { stamp('Was stimmt?', { ms: 1100, sound: 'sting' }); for (const id of e.knew) P.pop(id, 'Kennt es! +3', 'good'); },
+zeig() {
+const v = V(), n = v.defs ? v.defs.length : 0;
+A.go('drum');
+for (let k = 0; k < n; k++) A.go('slap', 0.7, 0.2 + k * 0.42);
+setTimeout(() => {
+if (!P.v || P.v.g !== 'lexikon' || P.v.phase !== 'zeig' || !P.v.res) return;
+const g = P.v.res.g, me = P.v.me;
+A.go('sting');
+for (const i in g) if (g[i]) { const id = P.v.seats[i].id, q = P.spotOf(id); P.pop(id, `+${g[i]}`, 'good'); if (q && +i === me) { P.FX.confetti(20 + 12 * g[i], q.x, q.y); A.haptic([20, 30, 40]); } }
+const best = P.v.defs.map((d, k) => ({ d, n: P.v.res.by[k].length })).filter(x => !x.d.real && x.d.by.length && x.n > 1).sort((a, b) => b.n - a.n)[0];
+if (best) { stamp(`${best.n} reingefallen!`, { ms: 1500, sound: 'crowd' }); G.shake = 4; }
+}, 300 + n * 420);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, St = HZ.Stage;
+const V = () => P.v;
+const open = (v) => v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+const group = (v) => (v.res && v.me >= 0 ? v.res.find(g => g.by.includes(v.me)) : null);
+P.add('gedanke', {
+must: () => { const v = V(); return v.phase === 'frage' && v.me >= 0 && !v.seats[v.me].done && !v.hold; },
+turn: () => false,
+seat: (s, i) => { const v = V(), g = v.res && v.res.find(x => x.by.includes(i)); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: g && g.by.length === 2 ? 'star' : '', done: v.phase === 'frage' ? s.done : false }; },
+sub: () => { const v = V(); return `Frage ${v.round} von ${v.rounds}`; },
+btns: () => (V().phase === 'zeig' ? St.more(V()) : []),
+hint: () => { const v = V(), n = open(v); return v.phase === 'frage' && n && (v.me < 0 || v.seats[v.me].done) ? `Noch ${n} ${n === 1 ? 'denkt' : 'denken'} nach.` : ''; },
+stage() {
+const v = V(), z = v.phase === 'zeig';
+const card = St.card({ k: 'q' + v.round, cls: z ? 'slim' : '', kick: z ? '' : 'Schreib, was ein anderer auch schreibt', text: esc(v.q) });
+if (!z) return card + (v.me < 0 ? '' : v.my !== null ? `<div class="saidbox" data-k="mein">${esc(v.my)}</div>` : St.input({ k: 'ged', send: 'text', max: 40, ph: 'Ein Wort reicht' }));
+const n = v.res.length;
+return card + `<div class="grps ${n > 6 ? 'many' : ''}" data-k="grp${v.round}">${v.res.map((g, k) => `<div class="grp g${Math.min(3, g.by.length)} ${g.by.includes(v.me) ? 'mein' : ''}" data-k="g${k}" style="--i:${k}"><b>${esc(g.t)}</b><em>${g.by.slice(0, 7).map(i => St.face(v.seats[i].id)).join('')}${g.by.length > 7 ? `<u>+${g.by.length - 7}</u>` : ''}</em><strong>${g.p ? '+' + g.p : '0'}</strong></div>`).join('')}</div>${n ? '' : '<div class="waiting">Keiner hat etwas geschrieben.</div>'}`;
+},
+}, {
+frage() { A.go('deal'); St.speak(V().q); },
+zeig(e) {
+const v = V(), g = group(v);
+A.go('whoosh');
+for (let k = 0; k < Math.min(8, v.res.length); k++) A.go('slap', 0.6, 0.15 + k * 0.1);
+if (!g) return;
+const two = g.by.length === 2, id = v.seats[v.me].id, q = P.spotOf(id);
+setTimeout(() => {
+stamp(two ? 'Zwei Dumme!' : g.by.length > 2 ? `${g.by.length} Dumme` : 'Ganz allein', { ms: 1300, cls: 'soft', sound: g.p ? 'sting' : 'cricket' });
+if (!g.p) return;
+P.pop(id, `+${g.p}`, 'good');
+if (two && q) { P.FX.confetti(50, q.x, q.y); const o = P.spotOf(v.seats[g.by.find(i => i !== v.me)].id); if (o) P.FX.confetti(30, o.x, o.y); A.haptic([20, 30, 60]); }
+}, 420);
+void e;
+},
+});
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';

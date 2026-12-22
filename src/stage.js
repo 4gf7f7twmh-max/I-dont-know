@@ -48,7 +48,7 @@ St.who = (id, cls, sub) => `<div class="who ${cls || ''}">${St.face(id)}<span>${
 St.card = (o) => `<article class="tcard ${o.cls || ''}" data-k="${esc(o.k || 'karte')}">${o.kick ? `<div class="kick">${o.kick}</div>` : ''}${o.title ? `<h3>${o.title}</h3>` : ''}${o.text ? `<p class="${o.text.length > 110 ? 'long' : o.text.length > 60 ? 'mid' : ''}">${o.text}</p>` : ''}${o.more || ''}</article>`;
 // Gesichter zum Antippen. o: { do, sel, off, note(id), cls }
 St.faces = (list, o) => `<div class="vote ${list.length > 8 ? 'many' : ''} ${o.cls || ''}">${list.map(id => `<button data-k="v${esc(id)}" data-do="${o.do || 'vote'}" data-x="${esc(id)}" class="${o.sel === id ? 'sel' : ''}"${o.off ? ' disabled' : ''}>${St.face(id)}<span>${esc(HZ.App.name(id))}</span>${o.note ? o.note(id) || '' : ''}</button>`).join('')}</div>`;
-St.input = (o) => `<form class="say" data-k="${esc(o.k)}" data-send="${esc(o.send)}"><input maxlength="${o.max || 40}" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" placeholder="${esc(o.ph || '')}" aria-label="${esc(o.ph || 'Antwort')}"><button class="btn small">${o.label || 'Ab damit'}</button></form>`;
+St.input = (o) => `<form class="say" data-k="${esc(o.k)}" data-send="${esc(o.send)}"><input maxlength="${o.max || 40}"${o.mode ? ` inputmode="${o.mode}"` : ''} autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" placeholder="${esc(o.ph || '')}" aria-label="${esc(o.ph || 'Antwort')}"><button class="btn small">${o.label || 'Ab damit'}</button></form>`;
 St.wait = (n, text) => `<div class="waiting">${n > 0 ? `<b>${n}</b> ` : ''}${text}</div>`;
 // Zwischenstand als Balken. rows: [{ id, pts, add }]
 St.scores = function (rows, o) {
@@ -92,6 +92,17 @@ St.own = function (v, o) {
   if (v.me < 0 || v.wrote >= o.title.length || v.seats[v.me].done) return St.wait(v.seats.filter(s => s.ask && !s.done).length, 'schreiben noch.');
   const n = v.wrote;
   return `<div class="stagehead">${o.title[n]}<small>${o.sub[n] || o.sub[0]}</small></div>${St.input({ k: 'eig' + n, send: 'eigene', max: 120, ph: o.ph[n] || o.ph[0] })}`;
+};
+// Zahl, die beim Erscheinen hochläuft. St.run(el) startet alle neuen Zähler
+St.count = (n, k, o) => `<div class="zaehl ${(o && o.cls) || ''}" data-k="${esc(k)}" data-own="1" data-n="${n}" data-from="${(o && o.from) || 0}" data-plain="${o && o.plain ? 1 : ''}" data-unit="${esc((o && o.unit) || '')}">${(o && o.from) || 0}</div>`;
+St.run = function (el) {
+  for (const e of el.querySelectorAll('.zaehl:not([data-run])')) {
+    e.setAttribute('data-run', '1');
+    const n = +e.dataset.n, a = +e.dataset.from, t0 = performance.now(), ms = 1500, f = (x) => (e.dataset.plain ? String(Math.round(x)) : (Math.abs(n) >= 1000 ? Math.round(x).toLocaleString('de-DE') : String(Math.round(x * (n % 1 ? 10 : 1)) / (n % 1 ? 10 : 1)).replace('.', ','))) + (e.dataset.unit ? ` <small>${esc(e.dataset.unit)}</small>` : '');
+    let last = 0;
+    const step = () => { if (!e.isConnected) return; const t = Math.min(1, (performance.now() - t0) / ms), k = 1 - Math.pow(1 - t, 4); e.innerHTML = f(a + (n - a) * k); if (performance.now() - last > 75 && t < 0.9) { last = performance.now(); A.go('tick', 0.4); } if (t < 1) requestAnimationFrame(step); else { e.classList.add('da'); A.go('sting', 0.8); } };
+    step();
+  }
 };
 St.list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1]);
 

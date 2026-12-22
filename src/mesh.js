@@ -341,7 +341,7 @@ Thing.lamp = function (u, v, h, s, tilt) {
   G.solid({ mesh: 'cord', mat: 0, u: u + top[0], v: v + top[2], h: h + top[1], s: 2.2 * G.unit, sy: 420, r, col: [0.10, 0.08, 0.07], par: [0.1, 0, 1, 0] });
   G.solid({ mesh: 'shade', mat: 9, u, v, h, s, r, col: G.shadeCol || [0.05, 0.22, 0.14], par: [0.5, 0, 0.60, 0], both: true });
 };
-Thing.cap = function (u, v, h, s, r, col) { const c = col || [0.78, 0.09, 0.07]; r = r || R.id(); G.solid({ mesh: 'cap', mat: 0, u, v, h, s, r, col: c, col2: c, par: [0.85, 0, 1, 0], both: true }); G.solid({ mesh: 'cap', mat: 8, u, v, h: h + s * 0.09, s: s * 0.50, sy: s * 0.78, r, col: [1, 0.76, 0.32], par: [0.9, 1, 0, 0] }); };
+Thing.cap = function (u, v, h, s, r, col) { const c = col || [0.78, 0.09, 0.07]; r = r || R.id(); G.solid({ mesh: 'cap', mat: 0, u, v, h, s, r, col: c, col2: c, par: [0.85, 0, 1, 0], both: true }); G.solid({ mesh: 'cap', mat: 0, u, v, h: h + s * 0.14, s: s * 0.52, sy: 1.25, r, col: [0.86, 0.58, 0.20], col2: [0.86, 0.58, 0.20], par: [0.9, 0, 1, 0] }); };
 Thing.trophy = function (u, v, h, s, turn, col) {
   const r = R.y(turn || 0);
   G.solid({ mesh: 'plinth', mat: 0, u, v, h, s, r: R.y((turn || 0) + PI / 4), col: [0.11, 0.05, 0.03], col2: [0.2, 0.09, 0.05], par: [0.6, 0, 6, 1] });
