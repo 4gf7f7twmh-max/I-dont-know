@@ -56,6 +56,37 @@ St.scores = function (rows, o) {
   const top = Math.max(1, ...rows.map(r => r.pts)), s = rows.slice().sort((a, b) => b.pts - a.pts);
   return `<div class="bars ${rows.length > 8 ? 'many' : ''}" data-k="${esc(o.k || 'stand')}">${s.map((r, k) => `<div class="rowb" data-k="b${esc(r.id)}" style="--i:${k}"><div class="face">${Art.avatar(mem(r.id).av)}</div><div class="track"><i style="width:${Math.max(4, r.pts / top * 100).toFixed(1)}%"></i><span>${esc(HZ.App.name(r.id))}</span></div><b>${r.pts}${r.add ? `<em>+${r.add}</em>` : ''}</b></div>`).join('')}</div>`;
 };
+// Wer hat für wen gestimmt? rows: [{ id, n, by: [ids], cls }]
+St.votes = function (rows, o) {
+  o = o || {};
+  const top = Math.max(1, ...rows.map(r => r.n));
+  return `<div class="votes ${rows.length > 6 ? 'many' : ''}" data-k="${esc(o.k || 'stimmen')}">${rows.map((r, k) => `<div class="vrow ${r.cls || ''}" data-k="r${esc(r.id)}" style="--i:${k}">${St.face(r.id)}<div class="vt"><span>${esc(HZ.App.name(r.id))}</span><div class="vby" style="width:${Math.max(16, r.n / top * 100).toFixed(1)}%">${r.by.map((b, j) => `<i style="--j:${k * 2 + j}" title="${esc(HZ.App.name(b))}">${Art.avatar(mem(b).av)}</i>`).join('')}</div></div><b>${r.n}</b></div>`).join('')}</div>`;
+};
+// Zahlen zum Antippen
+St.nums = (a, b, o) => `<div class="nums" data-k="${esc(o.k || 'zahlen')}">${Array.from({ length: b - a + 1 }, (_, k) => `<button data-do="move" data-x="${o.do}" data-y="${a + k}" class="${o.sel === a + k ? 'sel' : ''}">${a + k}</button>`).join('')}</div>`;
+// Knopf „Weiter“: Die Hälfte der Leute reicht
+St.more = (v) => (v.me < 0 ? [] : v.tapped ? [['more', `Weiter (${v.taps} von ${v.half})`, 'paper', true]] : [['more', 'Weiter', 'glow']]);
+// Restzeit der Phase als runde Uhr
+St.clock = (k) => St.watch(Math.max(1, Math.round(P.left() / 1000)), k);
+// Pfeile von Platz zu Platz quer über den Tisch. list: [[von, nach], …]
+St.arrows = function (list, k, col) {
+  const L = T.L;
+  if (!list.length) return '';
+  const d = list.map(([a, b]) => {
+    const p = L.seat[a], q = L.seat[b];
+    if (!p || !q) return '';
+    const dx = q.x - p.x, dy = q.y - p.y, l = Math.hypot(dx, dy) || 1, r = L.size * 0.62, x1 = p.x + dx / l * r - L.x0, y1 = p.y + dy / l * r - L.y0, x2 = q.x - dx / l * (r + 9 * L.U) - L.x0, y2 = q.y - dy / l * (r + 9 * L.U) - L.y0;
+    const mx = (x1 + x2) / 2 + (L.cx - L.x0 - (x1 + x2) / 2) * 0.22, my = (y1 + y2) / 2 + (L.cy - L.y0 - (y1 + y2) / 2) * 0.22, w = Math.atan2(y2 - my, x2 - mx), h = 13 * L.U, f = (n) => n.toFixed(1);
+    return `<g data-k="p${a}_${b}"><path class="sh" d="M${f(x1)} ${f(y1)}Q${f(mx)} ${f(my)} ${f(x2)} ${f(y2)}"/><path class="ln" d="M${f(x1)} ${f(y1)}Q${f(mx)} ${f(my)} ${f(x2)} ${f(y2)}"/><path class="hd" d="M${f(x2 + Math.cos(w) * h * 0.7)} ${f(y2 + Math.sin(w) * h * 0.7)}L${f(x2 + Math.cos(w + 2.5) * h)} ${f(y2 + Math.sin(w + 2.5) * h)}L${f(x2 + Math.cos(w - 2.5) * h)} ${f(y2 + Math.sin(w - 2.5) * h)}Z"/></g>`;
+  }).join('');
+  return `<svg class="arrows" data-k="${esc(k)}" style="--ar:${col || '#ff5638'};stroke-width:${(4.5 * L.U).toFixed(1)}">${d}</svg>`;
+};
+// Eigene Sätze vor dem Start. o: { title: [..], sub: [..], ph: [..] }
+St.own = function (v, o) {
+  if (v.me < 0 || v.wrote >= o.title.length || v.seats[v.me].done) return St.wait(v.seats.filter(s => s.ask && !s.done).length, 'schreiben noch.');
+  const n = v.wrote;
+  return `<div class="stagehead">${o.title[n]}<small>${o.sub[n] || o.sub[0]}</small></div>${St.input({ k: 'eig' + n, send: 'eigene', max: 120, ph: o.ph[n] || o.ph[0] })}`;
+};
 St.list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1]);
 
 // Eingabefelder schicken ihren Text als Zug
@@ -113,5 +144,6 @@ setInterval(() => {
     if (b.textContent !== String(r)) { b.textContent = r; if (r <= 3 && r > 0) A.go('slow'); if (r === 0) { w.classList.add('out'); A.go('sting'); A.haptic([60, 60, 120]); } }
   }
 }, 200);
-void Net; void stamp; void toast; void does; void $;
+does.vote = (id) => { P.party('vote', id); };
+void Net; void stamp; void toast; void $;
 })(globalThis.HZ);

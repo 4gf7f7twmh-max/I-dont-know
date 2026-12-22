@@ -183,11 +183,11 @@ class Room {
     g.booked = true;
     if (g.used) this.used[g.constructor.id] = g.used;
     const r = g.result || {};
-    const w = this.member(r.winner), l = this.member(r.loser);
-    if (w) w.w++;
+    const team = (r.winners || [r.winner]).map(x => this.member(x)).filter(Boolean), w = team[0], l = this.member(r.loser);
+    for (const x of team) x.w++;
     if (l) l.l++;
     this.last = this.gid === 'praesident' ? r.order.slice() : null;
-    this.log.push({ g: g.constructor.id, win: w ? w.name : '', lose: l ? l.name : '' });
+    this.log.push({ g: g.constructor.id, win: r.side || (w ? w.name : ''), lose: l ? l.name : '' });
     if (this.log.length > 30) this.log.shift();
     this.members = this.members.filter(m => {
       if (m.gone) this.sent.delete(m.id);
@@ -338,7 +338,7 @@ class Room {
       msg.g = view;
       const now = this.env.now(), left = {};
       for (const i in this.due.seat) { const d = this.due.seat[i]; if (d.limit) left[i] = [Math.max(0, Math.round(d.at - now)), d.limit]; }
-      if (this.due.phase && this.due.phase.limit) left.all = [Math.max(0, Math.round(this.due.phase.at - now)), this.due.phase.limit];
+      if (this.due.phase && this.due.phase.limit && !g.dark) left.all = [Math.max(0, Math.round(this.due.phase.at - now)), this.due.phase.limit];
       msg.left = left;
     }
     this.sent.set(id, { v: this.v, no: this.no, k: g ? g.k : 0 });

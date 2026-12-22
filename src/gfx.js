@@ -376,6 +376,7 @@ G.toTable = function (x, y) {
   return [t * (x - cx), (y0 - (cy + t * (y - cy))) / c];
 };
 G.world = (u, v, h) => { const { cx, y0, s, c } = G.cam; return [cx + u, y0 - v * c - h * s, -v * s + h * c]; };
+G.fromTable = (u, v, h) => { const p = G.world(u, v, h || 0); return G.screen(p[0], p[1], p[2]); };
 G.screen = (x, y, z) => { const { cx, cy, P } = G.cam, k = P / (P - z); return [cx + (x - cx) * k, cy + (y - cy) * k, k]; };
 
 G.resize = function (force) {

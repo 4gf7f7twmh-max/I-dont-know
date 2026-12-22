@@ -253,14 +253,14 @@ function results(again) {
   const v = P.v, r = v.result, id = Net.id, o = $('over'), isMe = (x) => x === id;
   const du = (x, a, b) => (isMe(x) ? `Du ${a}` : `${App.name(x)} ${b}`);
   const lead = { durak: r.loser, praesident: r.winner }[v.g] || r.winner;
-  const title = { durak: () => (r.loser ? du(r.loser, 'bist der Durak', 'ist der Durak') : 'Unentschieden'), praesident: () => du(r.winner, 'bist Präsident', 'ist Präsident'), schwimmen: () => du(r.winner, 'bleibst trocken', 'bleibt trocken'), poker: () => du(r.winner, 'gewinnst alles', 'gewinnt alles'), blackjack: () => du(r.winner, 'gewinnst', 'gewinnt') }[v.g] || (() => du(r.winner, 'gewinnst', 'gewinnt'));
+  const title = { durak: () => (r.loser ? du(r.loser, 'bist der Durak', 'ist der Durak') : 'Unentschieden'), praesident: () => du(r.winner, 'bist Präsident', 'ist Präsident'), schwimmen: () => du(r.winner, 'bleibst trocken', 'bleibt trocken'), poker: () => du(r.winner, 'gewinnst alles', 'gewinnt alles'), blackjack: () => du(r.winner, 'gewinnst', 'gewinnt') }[v.g] || (P.GAME[v.g].title ? () => P.GAME[v.g].title(r, du) : () => du(r.winner, 'gewinnst', 'gewinnt'));
   const lost = v.g === 'durak' && !!r.loser, host = App.amHost(), av = App.member(lead);
   const info = r.info || {}, boss = App.member(App.room.host);
   o.innerHTML = `<div class="menu res${lost ? ' lost' : ''}"><div class="face"><div class="hat">${Art.HAT[lost ? 'narr' : 'krone']}</div>${Art.avatar(av ? av.av : 0)}</div><h2>${esc(title())}</h2><div class="in">${r.order.map((x, k) => { const m = App.member(x) || { av: 0, l: 0, w: 0 }; return `<div class="rank${isMe(x) ? ' me' : ''}"><i>${v.g === 'durak' && x === r.loser ? '' : k + 1}</i><div class="av">${Art.avatar(m.av)}</div><div class="n">${esc(App.name(x))}${info[x] ? `<small>${esc(info[x])}</small>` : ''}</div>${m.l ? `<div class="strokes">${UI.tally(m.l)}</div>` : ''}</div>`; }).join('')}</div>
     <div class="ends">${host ? btn('start', 'Noch eine Runde', 'big') + btn('lobby', 'Anderes Spiel', 'mid paper') : `<p>${esc(boss ? boss.name : 'Der Gastgeber')} entscheidet, wie es weitergeht.</p>`}</div></div>`;
   o.hidden = false;
   if (again) return;
-  const won = isMe(r.winner), bad = isMe(r.loser);
+  const won = r.winners ? r.winners.includes(id) : isMe(r.winner), bad = isMe(r.loser) || (!!r.winners && !won && v.me >= 0);
   A.go(won ? 'win' : bad ? 'lose' : 'sting');
   if (won) { P.FX.confetti(170); A.haptic([40, 40, 40, 40, 90]); } else if (!bad) P.FX.confetti(60);
   if (bad) { A.haptic([200, 80, 260]); M.blink([[0, 1], [0.2, 0.15], [0.3, 0.8], [0.4, 0.05], [0.7, 0.5], [0.76, 0.1], [1.1, 1]]); }

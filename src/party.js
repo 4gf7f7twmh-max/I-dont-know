@@ -5,6 +5,10 @@
 // Leute gefragt (ask), ihre Antworten sammeln sich in this.in. Haben alle geantwortet oder ist die Zeit um,
 // läuft full() und das Spiel geht in die nächste Phase. Der Raum stellt nur die Uhr.
 
+// Vorräte an Fragen, Wörtern und Aufgaben, eine Zeile je Eintrag
+HZ.content = HZ.content || {};
+HZ.lines = (s) => s.split('\n').map(x => x.trim()).filter(Boolean);
+
 HZ.cleanText = function (s, max) {
   return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2066-\u2069<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 60).trim();
 };
@@ -61,6 +65,7 @@ class Party extends HZ.Game {
     this.ph++;
     this.limit = o.limit || 0;
     this.hard = !!o.hard;
+    this.dark = !!o.dark;                    // geheime Uhr: niemand sieht, wann sie abläuft
     this.ask = (o.ask || []).filter(i => this.here(i));
     this.in = {};
     this.tap = {};
@@ -108,6 +113,25 @@ class Party extends HZ.Game {
     u.push(k);
     return pool[k];
   }
+  // Fragen nach Schärfe: zahm, frech, wild
+  mild(c, l) { return !l ? c[0] : l === 1 ? c[0].slice(0, 20).concat(c[1]) : c[1].concat(c[2]); }
+  // Vor dem Start schreibt jeder n eigene Sätze, die mit im Stapel landen
+  collect(n) { this.own = []; this.need = n; this.to('eigene', { ask: this.all(), limit: 45000 + 45000 * n }); }
+  write(i, a) {
+    if (a.type !== 'eigene') return;
+    const t = HZ.cleanText(a.x, 120);
+    if (!t) throw new Error('Schreib etwas hinein.');
+    if (!this.ask.includes(i) || (this.p[i].wrote || 0) >= this.need) throw new Error('Danke, das reicht.');
+    this.own.push({ t, by: i });
+    this.p[i].wrote = (this.p[i].wrote || 0) + 1;
+    if (this.p[i].wrote >= this.need) this.put(i, 1); else this.ev('schrieb', { p: this.ids[i] });
+  }
+  // Nächster Satz: selbst geschriebene kommen bevorzugt dran
+  take(pool, key) {
+    const own = (this.own || []).filter(o => !o.used);
+    if (own.length && HZ.random() < 0.65) { const o = HZ.pick(own); o.used = true; return { t: o.t, by: o.by }; }
+    return { t: this.draw(pool, key), by: -1 };
+  }
   add(i, n) { this.p[i].pts += n; }
   ranking() { return this.p.map((p, i) => ({ i, p: p.pts, g: p.gone ? 1 : 0 })).sort((a, b) => a.g - b.g || b.p - a.p || a.i - b.i); }
   unit(n) { return n === 1 ? 'Punkt' : 'Punkte'; }
@@ -121,7 +145,7 @@ class Party extends HZ.Game {
     const i = this.idx(id), b = this.base(i);
     b.turn = this.over || this.wait ? [] : this.open();
     return Object.assign(b, {
-      hand: [], ph: this.ph, phase: this.phase, round: this.round, rounds: this.rounds, limit: this.limit,
+      hand: [], ph: this.ph, phase: this.phase, round: this.round, rounds: this.rounds, limit: this.dark ? 0 : this.limit,
       taps: Object.keys(this.tap).length, half: this.half(), tapped: !!this.tap[i],
       seats: this.p.map((p, k) => ({ id: this.ids[k], pts: p.pts, gone: !!p.gone, ask: this.ask.includes(k), done: this.ask.includes(k) && this.in[k] !== undefined && this.in[k] !== null })),
     }, this.see(i, full));

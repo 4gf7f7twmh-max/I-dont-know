@@ -373,7 +373,7 @@ const GAME = {
 };
 P.GAME = GAME;
 // Knöpfe ohne eigene Handlung schicken einfach ihren Namen als Zug
-does.move = (t) => { const g = GAME[v.g]; if (g[t]) g[t](); else act({ type: t }); };
+does.move = (t, b) => { if (!v) return; const g = GAME[v.g], y = b && b.dataset.y; if (g[t]) g[t](y); else act(y === undefined ? { type: t } : { type: t, x: /^-?\d+$/.test(y) ? +y : y }); };
 does.wish = (s) => GAME.maumau.wish(s);
 does.claim = (r) => GAME.luegen.claim(r);
 does.bet = (n) => GAME.blackjack.bet(n);
@@ -508,9 +508,25 @@ function paint() {
   seats(); labels(); bar(); head();
   if (party) {
     const s = $('stage'), L2 = T.L;
-    s.style.cssText = `left:${L2.x0}px;top:${L2.y0}px;width:${L2.x1 - L2.x0}px;height:${Math.max(60, L2.y1 - L2.y0)}px`;
+    const u0 = s.style.getPropertyValue('--u');
+    s.style.cssText = `--u:${u0 || T.L.U};left:${L2.x0}px;top:${L2.y0}px;width:${L2.x1 - L2.x0}px;height:${Math.max(60, L2.y1 - L2.y0)}px`;
     const neu = HZ.Stage.morph(s, v.over && !ui.keep ? s._html || '' : ui.stage() || '');
+    const size = `${s.clientWidth}x${s.clientHeight}`;
+    if (neu || s._size !== size) { s._size = size; fit(s); }
     if (ui.after) ui.after(s, neu);
+  }
+}
+// Passt der Inhalt nicht auf die Bühne (quer gehaltenes Handy, viele Leute), wird alles darauf etwas kleiner
+function fit(s) {
+  const U = T.L.U, H = s.clientHeight + 6 * U;
+  let k = 1;
+  for (let n = 0; n < 7; n++) {
+    s.style.setProperty('--u', (U * k).toFixed(4));
+    let h = 0, c = 0;
+    for (const e of s.children) if (!e.classList.contains('arrows')) { h += e.offsetHeight; c++; }
+    h += Math.max(0, c - 1) * 12 * U * k;
+    if (h <= H || k <= 0.5) break;
+    k = Math.max(0.5, k * Math.max(0.8, Math.min(0.97, H / h)));
   }
 }
 
@@ -699,6 +715,6 @@ does.arm = (k, b) => { arm = +k; for (const c of b.parentNode.children) c.classL
 does.say = (k) => { HZ.UI.close(); Net.send({ t: 'say', k: +k }); };
 does.hurl = (id) => { HZ.UI.close(); Net.send({ t: 'throw', k: arm, to: id }); };
 does.kick = (id) => { HZ.UI.close(); Net.send({ t: 'kick', id }); };
-does.seat = (id) => { if (id !== Net.id) P.talk(id); };
+does.seat = (id) => { const ui = v && GAME[v.g]; if (ui && ui.who && ui.who(id)) return; if (id !== Net.id) P.talk(id); };
 void I;
 })(globalThis.HZ);

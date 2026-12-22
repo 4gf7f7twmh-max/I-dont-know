@@ -8,8 +8,8 @@ const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 const font = (f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64')}) format("woff2")`;
 const face = (name, weight, file) => `@font-face{font-family:"${name}";font-weight:${weight};font-display:block;src:${font(file)}}`;
 
-const { KARTEN, PARTY } = require('./src/list.js');
-const JS = ['core.js', 'party.js',
+const { KARTEN, PARTY, VORRAT } = require('./src/list.js');
+const JS = ['core.js', 'party.js', ...VORRAT.map(g => `content/${g}.js`),
   ...PARTY.filter(g => fs.existsSync(path.join(dir, 'content', g + '.js'))).map(g => `content/${g}.js`),
   ...KARTEN.concat(PARTY).map(g => `games/${g}.js`),
   'room.js', 'net.js', 'art/deck.js', 'art/backs.js', 'art/signs.js', 'art/figures.js', 'gfx.js', 'mesh.js', 'dice.js', 'props.js', 'table.js', 'audio.js', 'home.js', 'qr.js', 'ui.js', 'play.js', 'stage.js', ...PARTY.map(g => `look/${g}.js`), 'app.js'];

@@ -337,9 +337,9 @@ svg{display:block}
 .who.big{width:calc(150px*var(--u));font:700 calc(26px*var(--u))/1.05 var(--goth)}
 .whos{display:flex;flex-wrap:wrap;gap:calc(8px*var(--u));justify-content:center}
 .whos .who{animation:arrive .35s cubic-bezier(.2,1.5,.4,1) both}
-.say{display:flex;gap:calc(8px*var(--u));width:100%;max-width:calc(350px*var(--u))}
-.say input,.tfield{flex:1;min-width:0;font-weight:700;font-size:calc(19px*var(--u));color:var(--ink);background:#fff;border:calc(2.5px*var(--u)) solid var(--ink);border-radius:calc(12px*var(--u));padding:.5em .7em;box-shadow:inset 0 2px 5px rgba(0,0,0,.16),0 5px 16px rgba(0,0,0,.4);user-select:text;-webkit-user-select:text}
-.say.nope{animation:hurtx .35s}
+form.say{display:flex;gap:calc(8px*var(--u));width:100%;max-width:calc(350px*var(--u))}
+form.say input,.tfield{flex:1;min-width:0;font-weight:700;font-size:calc(19px*var(--u));color:var(--ink);background:#fff;border:calc(2.5px*var(--u)) solid var(--ink);border-radius:calc(12px*var(--u));padding:.5em .7em;box-shadow:inset 0 2px 5px rgba(0,0,0,.16),0 5px 16px rgba(0,0,0,.4);user-select:text;-webkit-user-select:text}
+form.say.nope{animation:hurtx .35s}
 @keyframes hurtx{25%{transform:translateX(-9px)}60%{transform:translateX(8px)}}
 .bars{width:100%;max-width:calc(360px*var(--u));display:flex;flex-direction:column;gap:calc(6px*var(--u))}
 .rowb{display:flex;align-items:center;gap:calc(8px*var(--u));animation:slidein .4s calc(var(--i)*55ms) cubic-bezier(.2,1.2,.4,1) both}
@@ -377,7 +377,138 @@ button.pickc:active{transform:scale(.95)}
 .cats button.on{background:var(--cream);color:var(--ink);border-color:var(--ink);text-shadow:none;box-shadow:0 0 calc(18px*var(--u)) var(--neon)}
 .lobby .cats{display:none}
 .pill.lvl{border-color:var(--gold);color:#ffd98c}
-@media (orientation:landscape) and (max-height:620px){.cats{right:auto;width:62vw}}</style>
+@media (orientation:landscape) and (max-height:620px){.cats{right:auto;width:62vw}}
+/* ---------- Bausteine der einzelnen Spiele ---------- */
+#bar .btn.blue{background:linear-gradient(180deg,#5b96dd,#2a63b0);color:#fff}
+.stagehead.small{font-size:calc(21px*var(--u))}
+.nums{display:flex;flex-wrap:wrap;gap:calc(8px*var(--u));justify-content:center;max-width:calc(352px*var(--u))}
+.nums button{width:calc(48px*var(--u));height:calc(48px*var(--u));border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffaf0,var(--cream) 60%,#dcc698);color:var(--ink);font-weight:700;font-size:calc(22px*var(--u));border:calc(2.5px*var(--u)) solid var(--ink);box-shadow:0 calc(3px*var(--u)) 0 var(--gold),0 calc(4px*var(--u)) 0 var(--ink),0 8px 16px rgba(0,0,0,.45);transition:transform .1s;animation:ok .3s cubic-bezier(.2,1.8,.4,1) both}
+.nums button:active,.nums .sel{transform:translateY(calc(3px*var(--u)));background:var(--gold)}
+.mysay{font:700 calc(25px*var(--u))/1.1 var(--goth);padding:.3em .8em .36em;border-radius:calc(12px*var(--u));border:calc(3px*var(--u)) solid var(--ink);background:#2a63b0;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.5);animation:slam .35s cubic-bezier(.2,1.6,.4,1) both;rotate:-2deg}
+.mysay.ja{background:var(--red)}
+.mysay small{display:block;font:600 calc(15px*var(--u))/1.2 var(--ui)}
+.mysay:empty{display:none}
+.big-n{font:600 calc(25px*var(--u))/1.05 var(--goth);text-shadow:0 0 14px var(--neon),0 2px 5px #000;animation:pop2 .45s cubic-bezier(.2,1.5,.4,1) both}
+.big-n b{font:800 calc(56px*var(--u))/.9 var(--goth);color:#ffd98c;vertical-align:-.06em;margin-right:.08em}
+.who.hot .face{border-color:var(--gold);box-shadow:0 0 0 calc(2px*var(--u)) var(--ink),0 0 calc(20px*var(--u)) #ff8a3c}
+.who.cold{opacity:.5;filter:saturate(.35)}
+.whos{max-width:calc(366px*var(--u))}
+.whos.many .who{width:calc(52px*var(--u));font-size:calc(12px*var(--u))}.whos.many .face{width:calc(42px*var(--u));height:calc(42px*var(--u))}
+.who.mid2{width:auto;font-size:calc(17px*var(--u))}.who.mid2 .face{width:calc(72px*var(--u));height:calc(72px*var(--u));border-color:var(--gold)}
+.votes{width:100%;max-width:calc(364px*var(--u));display:flex;flex-direction:column;gap:calc(8px*var(--u))}
+.vrow{display:flex;align-items:center;gap:calc(9px*var(--u));animation:slidein .4s calc(var(--i)*90ms) cubic-bezier(.2,1.2,.4,1) both;text-align:left}
+.vrow>.face{flex:none;width:calc(46px*var(--u));height:calc(46px*var(--u))}
+.vrow.first>.face{width:calc(62px*var(--u));height:calc(62px*var(--u));filter:drop-shadow(0 0 calc(10px*var(--u)) #ffc648)}
+.vt{flex:1;min-width:0}
+.vt span{display:block;font-weight:700;font-size:calc(15.5px*var(--u));line-height:1.15;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vby{display:flex;flex-wrap:nowrap;align-items:center;height:calc(28px*var(--u));border-radius:calc(9px*var(--u));border:calc(2px*var(--u)) solid var(--ink);background:linear-gradient(180deg,#e8c98f,#b98a45);padding:0 calc(3px*var(--u));overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.vrow.first .vby{background:linear-gradient(180deg,#ff8a6b,#c42f22)}
+.vby i{flex:0 1 calc(24px*var(--u));min-width:0;height:calc(24px*var(--u));animation:ok .3s calc(200ms + var(--j)*70ms) cubic-bezier(.2,1.8,.4,1) both}
+.vby i svg{width:calc(23px*var(--u));height:calc(23px*var(--u))}
+.vrow>b{font:800 calc(30px*var(--u))/1 var(--goth);min-width:1.1em;text-align:center;text-shadow:0 2px 6px #000}
+.vrow.first>b{color:#ffd98c}
+.votes.many{gap:calc(4px*var(--u))}.votes.many .vrow>.face{width:calc(34px*var(--u));height:calc(34px*var(--u))}.votes.many .vby{height:calc(22px*var(--u))}.votes.many .vby i,.votes.many .vby i svg{height:calc(18px*var(--u));width:calc(18px*var(--u))}
+.eos{display:flex;flex-direction:column;align-items:center;gap:calc(4px*var(--u));width:100%}
+.wide .eos{flex-direction:row;justify-content:center;gap:calc(14px*var(--u))}
+.eo{padding:calc(22px*var(--u)) calc(18px*var(--u));min-height:calc(88px*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .16s,opacity .3s,filter .3s}
+.eo p{font-size:calc(27px*var(--u))}
+.eo:nth-of-type(1){rotate:-1.2deg}.eo:last-child{rotate:1.2deg;animation-delay:.09s}
+button.eo:active{transform:scale(.96)}
+.eo.mine{box-shadow:0 0 0 calc(4px*var(--u)) var(--gold),0 calc(18px*var(--u)) calc(40px*var(--u)) rgba(0,0,0,.6)}
+.eo.lostc{opacity:.5;filter:saturate(.5)}
+.eo.won{transform:scale(1.04)}
+.oder{font:600 calc(21px*var(--u))/1 var(--goth);text-shadow:0 0 12px var(--neon),0 2px 4px #000}
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(3px*var(--u))}
+.crew:not(:empty){margin-top:calc(10px*var(--u))}
+.crew i{width:calc(32px*var(--u));height:calc(32px*var(--u));animation:ok .3s calc(var(--j)*70ms) cubic-bezier(.2,1.8,.4,1) both}
+.crew svg{width:100%;height:100%}
+.kat{max-width:min(100%,calc(236px*var(--u)));margin-top:calc(-70px*var(--u))}
+.wordrow{display:flex;flex-wrap:wrap;gap:calc(6px*var(--u));justify-content:center;max-width:calc(250px*var(--u))}
+.wordrow span{padding:.24em .7em .3em;border-radius:99px;background:rgba(12,6,5,.72);border:1.5px solid rgba(253,243,220,.35);font-weight:600;font-size:calc(15px*var(--u));animation:pop2 .3s both}
+.wordrow .bad{text-decoration:line-through;opacity:.6}
+.ring #stage .say{max-width:calc(270px*var(--u))}
+.seat.burnt .av{filter:brightness(.55) sepia(.6)}
+.seat.fan{opacity:.62}
+.versus{display:flex;align-items:flex-start;justify-content:center;gap:calc(6px*var(--u));width:100%}
+.duel{position:relative;flex:1;max-width:calc(160px*var(--u));display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:calc(18px*var(--u));line-height:1.1;text-shadow:0 1px 4px #000;transition:opacity .3s,transform .3s}
+.duel>.face{width:calc(74px*var(--u));height:calc(74px*var(--u))}
+.duel small{font-weight:600;font-size:calc(13.5px*var(--u));color:#ffd98c}
+.duel.win{transform:scale(1.06)}.duel.win>.face{filter:drop-shadow(0 0 calc(12px*var(--u)) #ffc648)}
+.duel.lose{opacity:.45;filter:saturate(.3)}
+.gegen{align-self:center;font:600 calc(20px*var(--u))/1 var(--goth);text-shadow:0 0 12px var(--neon),0 2px 4px #000}
+.fist{width:calc(118px*var(--u));height:calc(118px*var(--u));margin-top:calc(8px*var(--u));filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:pop2 .28s cubic-bezier(.2,1.6,.4,1) both}
+.fist svg{width:100%;height:100%}
+.duel.l .fist{rotate:8deg}.duel.r .fist{rotate:-8deg;scale:-1 1}
+.fist.shake{animation:fist .52s 3 cubic-bezier(.4,0,.5,1)}
+@keyframes fist{0%,100%{transform:translateY(0)}45%{transform:translateY(calc(-34px*var(--u))) rotate(-14deg)}}
+.fist.ready{filter:drop-shadow(0 0 14px #ffc648)}
+.sg{font:600 calc(20px*var(--u))/1.1 var(--goth);min-height:1.1em}
+.wins{display:flex;gap:calc(4px*var(--u));margin-top:calc(3px*var(--u))}
+.wins i{width:calc(12px*var(--u));height:calc(12px*var(--u));border-radius:50%;border:calc(2px*var(--u)) solid var(--cream)}.wins .on{background:var(--gold)}
+.why{font:600 calc(22px*var(--u))/1.05 var(--goth);padding:.3em .8em .36em;background:var(--cream);color:var(--ink);border:calc(2.5px*var(--u)) solid var(--ink);border-radius:calc(10px*var(--u));animation:slam .35s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.signs{display:flex;gap:calc(9px*var(--u));justify-content:center}
+.signs button{width:calc(96px*var(--u));border-radius:calc(20px*var(--u));background:radial-gradient(circle at 40% 25%,#fffaf0,var(--cream) 60%,#dcc698);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);box-shadow:0 calc(4px*var(--u)) 0 var(--gold),0 calc(6px*var(--u)) 0 var(--ink),0 14px 24px rgba(0,0,0,.5);font:700 calc(20px*var(--u))/1 var(--goth);padding:calc(5px*var(--u)) 0 calc(9px*var(--u));transition:transform .1s}
+.signs button:nth-child(4):last-child,.signs:has(button:nth-child(4)) button{width:calc(82px*var(--u));font-size:calc(17px*var(--u))}
+.signs button:active{transform:translateY(calc(5px*var(--u)))}
+.signs svg{width:82%;height:auto;display:block;margin:0 auto}
+.signs span{display:block}
+.mini{display:flex;flex-wrap:wrap;gap:calc(7px*var(--u));justify-content:center;max-width:calc(366px*var(--u))}
+.mini>div{display:flex;align-items:center;gap:calc(4px*var(--u));padding:calc(4px*var(--u)) calc(7px*var(--u));background:rgba(12,6,5,.6);border-radius:99px;border:1.5px solid rgba(253,243,220,.22)}
+.mini span{width:calc(32px*var(--u));height:calc(32px*var(--u));transition:opacity .3s}.mini .x{opacity:.3}
+.mini em{font-style:normal;font-weight:600;font-size:calc(12.5px*var(--u));display:flex}.mini em svg{width:calc(28px*var(--u));height:calc(28px*var(--u))}
+.wort{font:800 calc(44px*var(--u))/1.02 var(--goth);color:var(--ink);margin:.06em 0 .1em;overflow-wrap:break-word}
+.wort.lang{font-size:calc(30px*var(--u))}
+.tcard.green{background:radial-gradient(120% 90% at 30% 0,#7fbf62,#3f7a30 58%,#22491a);color:#fff}.tcard.green .kick{color:#ffe9a8}
+.noteimg{width:calc(170px*var(--u));margin:.1em auto .5em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.secret{padding:.34em .9em .42em;border-radius:99px;background:rgba(12,6,5,.72);border:1.5px dashed rgba(253,243,220,.5);font-weight:600;font-size:calc(16px*var(--u))}
+.secret b{font:700 calc(21px*var(--u))/1 var(--goth);color:#ffd98c}
+.hints{display:flex;flex-direction:column;gap:calc(5px*var(--u));width:100%;max-width:calc(356px*var(--u));max-height:100%;overflow:hidden}
+.hrow{display:flex;align-items:center;gap:calc(8px*var(--u));padding:calc(5px*var(--u)) calc(9px*var(--u));border-radius:calc(12px*var(--u));background:rgba(12,6,5,.55);border:1.5px solid rgba(253,243,220,.14);text-align:left;font-size:calc(16px*var(--u));transition:border-color .2s,background .2s}
+.hrow.at{border-color:var(--gold);background:rgba(60,34,10,.8)}
+.hrow .face{flex:none;width:calc(34px*var(--u));height:calc(34px*var(--u))}
+.hrow .leer{border-radius:50%;border:1.5px dashed rgba(253,243,220,.35)}
+.hrow b{flex:none;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow b.weg{text-decoration:line-through;opacity:.6}
+.hints[data-k^=bil] .hrow b{flex:1;max-width:none}.hints[data-k^=bil] .hrow span{flex:none}
+.hrow span{flex:1;display:flex;flex-wrap:wrap;gap:calc(5px*var(--u));justify-content:flex-end}
+.hrow i{font-style:normal;font-weight:700;background:var(--cream);color:var(--ink);border-radius:calc(8px*var(--u));padding:.08em .55em .14em;animation:pop2 .3s cubic-bezier(.2,1.5,.4,1) both}
+.hrow i.laut{background:none;color:var(--cream);opacity:.6;font-weight:600;padding:0}
+.hrow em{font-style:normal;animation:blinkk 1s infinite}
+@keyframes blinkk{50%{opacity:.2}}
+.hints.many{gap:calc(3px*var(--u))}.hints.many .hrow{padding:calc(2px*var(--u)) calc(8px*var(--u));font-size:calc(14px*var(--u))}.hints.many .face{width:calc(25px*var(--u));height:calc(25px*var(--u))}
+.wide .hints{display:grid;grid-template-columns:1fr 1fr;max-width:calc(640px*var(--u))}
+.vote.noted button{width:calc(102px*var(--u))}
+.vote small{font-weight:600;font-size:calc(13px*var(--u));color:#ffd98c;line-height:1.1;max-height:2.3em;overflow:hidden}
+.modeimg{width:calc(118px*var(--u));margin:0 auto .4em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}.modeimg.soft{opacity:.9}
+.cliprow{display:flex;align-items:center;justify-content:center;gap:calc(20px*var(--u))}
+.cliprow .watch{width:calc(76px*var(--u));height:calc(76px*var(--u));font-size:calc(30px*var(--u))}
+.score{font:800 calc(44px*var(--u))/.9 var(--goth);color:#ffd98c;text-shadow:0 2px 6px #000}.score small{display:block;font:600 calc(14px*var(--u))/1.2 var(--ui);color:var(--cream)}
+.tabu{display:flex;flex-wrap:wrap;gap:calc(5px*var(--u));justify-content:center;align-items:center;margin-top:.3em}
+.tcard .tabu small{display:inline;margin:0;color:#a51f18;opacity:1;font-weight:700}
+.tabu s{font-weight:700;font-size:calc(16px*var(--u));background:#f6d3cc;color:#8c1a12;border-radius:calc(7px*var(--u));padding:.05em .5em .12em;text-decoration-thickness:2px}
+.wordrow.tips span{background:var(--cream);color:var(--ink);font-weight:700;font-size:calc(18px*var(--u))}
+.wordrow{max-width:calc(350px*var(--u))}.ring .wordrow{max-width:calc(240px*var(--u))}
+.arrows{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0;fill:none;stroke-linecap:round}
+.arrows .sh{stroke:rgba(0,0,0,.5);transform:translateY(5px);stroke-width:1.5em;stroke-width:inherit}
+.arrows .ln{stroke:var(--ar);filter:drop-shadow(0 0 5px var(--ar));stroke-dasharray:900;animation:draw .5s ease-out both}
+.arrows .hd{fill:var(--ar);animation:ok .3s .25s both;transform-box:fill-box;transform-origin:center}
+@keyframes draw{from{stroke-dashoffset:900}}
+.mid0{position:relative;z-index:1;max-width:calc(232px*var(--u));padding:calc(12px*var(--u)) calc(14px*var(--u)) calc(14px*var(--u));border-radius:calc(18px*var(--u));background:radial-gradient(120% 100% at 50% 0,rgba(58,36,20,.94),rgba(20,10,8,.92));border:calc(2px*var(--u)) solid rgba(255,217,140,.45);box-shadow:0 14px 34px rgba(0,0,0,.6);animation:pop2 .4s cubic-bezier(.2,1.4,.4,1) both}
+.mid0.night{background:radial-gradient(120% 100% at 50% 0,rgba(52,66,128,.95),rgba(12,16,44,.94));border-color:rgba(160,180,255,.5)}
+.mid0.gut{background:radial-gradient(120% 100% at 50% 0,rgba(150,96,22,.95),rgba(52,26,8,.94))}
+.mid0 h3{font:600 calc(24px*var(--u))/1.05 var(--goth);text-wrap:balance}
+.mid0 p{font-weight:600;font-size:calc(15px*var(--u));line-height:1.22;margin-top:.3em;opacity:.92}
+.wide .mid0{max-width:calc(330px*var(--u));padding:calc(8px*var(--u)) calc(14px*var(--u))}
+.roleimg{width:calc(150px*var(--u));height:calc(150px*var(--u));margin:0 auto .4em;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.roleimg svg{width:100%;height:100%}
+.roleimg.klein{width:calc(76px*var(--u));height:calc(76px*var(--u));margin-bottom:.2em}
+.wide .roleimg{width:calc(96px*var(--u));height:calc(96px*var(--u))}.wide .roleimg.klein{width:calc(52px*var(--u));height:calc(52px*var(--u))}
+.sight{display:flex;flex-wrap:wrap;gap:calc(4px*var(--u));justify-content:center;margin-top:calc(7px*var(--u))}
+.sight span{font-weight:700;font-size:calc(13.5px*var(--u));padding:.1em .6em .16em;border-radius:99px;background:rgba(80,180,110,.35);border:1px solid rgba(150,255,180,.5)}
+.sight .w{background:rgba(211,55,42,.6);border-color:#ff9c8a}
+.seat.pack .av{border-color:#ff7a59;box-shadow:0 0 calc(16px*var(--u)) #ff4a2a}
+.seat.prey .av{border-color:var(--red);box-shadow:0 0 calc(24px*var(--u)) #ff2a1a}
+.party .seat .bd:not(:empty){background:var(--red);color:#fff;border-color:var(--ink)}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -517,6 +648,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = HZ;
 })(typeof globalThis !== 'undefined' ? globalThis : self);
 (function (HZ) {
 'use strict';
+HZ.content = HZ.content || {};
+HZ.lines = (s) => s.split('\n').map(x => x.trim()).filter(Boolean);
 HZ.cleanText = function (s, max) {
 return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2066-\u2069<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 60).trim();
 };
@@ -568,6 +701,7 @@ this.phase = phase;
 this.ph++;
 this.limit = o.limit || 0;
 this.hard = !!o.hard;
+this.dark = !!o.dark;                    // geheime Uhr: niemand sieht, wann sie abläuft
 this.ask = (o.ask || []).filter(i => this.here(i));
 this.in = {};
 this.tap = {};
@@ -612,6 +746,22 @@ const k = HZ.pick(free);
 u.push(k);
 return pool[k];
 }
+mild(c, l) { return !l ? c[0] : l === 1 ? c[0].slice(0, 20).concat(c[1]) : c[1].concat(c[2]); }
+collect(n) { this.own = []; this.need = n; this.to('eigene', { ask: this.all(), limit: 45000 + 45000 * n }); }
+write(i, a) {
+if (a.type !== 'eigene') return;
+const t = HZ.cleanText(a.x, 120);
+if (!t) throw new Error('Schreib etwas hinein.');
+if (!this.ask.includes(i) || (this.p[i].wrote || 0) >= this.need) throw new Error('Danke, das reicht.');
+this.own.push({ t, by: i });
+this.p[i].wrote = (this.p[i].wrote || 0) + 1;
+if (this.p[i].wrote >= this.need) this.put(i, 1); else this.ev('schrieb', { p: this.ids[i] });
+}
+take(pool, key) {
+const own = (this.own || []).filter(o => !o.used);
+if (own.length && HZ.random() < 0.65) { const o = HZ.pick(own); o.used = true; return { t: o.t, by: o.by }; }
+return { t: this.draw(pool, key), by: -1 };
+}
 add(i, n) { this.p[i].pts += n; }
 ranking() { return this.p.map((p, i) => ({ i, p: p.pts, g: p.gone ? 1 : 0 })).sort((a, b) => a.g - b.g || b.p - a.p || a.i - b.i); }
 unit(n) { return n === 1 ? 'Punkt' : 'Punkte'; }
@@ -625,7 +775,7 @@ view(id, full) {
 const i = this.idx(id), b = this.base(i);
 b.turn = this.over || this.wait ? [] : this.open();
 return Object.assign(b, {
-hand: [], ph: this.ph, phase: this.phase, round: this.round, rounds: this.rounds, limit: this.limit,
+hand: [], ph: this.ph, phase: this.phase, round: this.round, rounds: this.rounds, limit: this.dark ? 0 : this.limit,
 taps: Object.keys(this.tap).length, half: this.half(), tapped: !!this.tap[i],
 seats: this.p.map((p, k) => ({ id: this.ids[k], pts: p.pts, gone: !!p.gone, ask: this.ask.includes(k), done: this.ask.includes(k) && this.in[k] !== undefined && this.in[k] !== null })),
 }, this.see(i, full));
@@ -643,7 +793,138 @@ bot: () => null,
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
-const L = HZ.lines = (s) => s.split('\n').map(x => x.trim()).filter(Boolean);
+HZ.content.woerter = HZ.lines(`
+*Apfel|Obst|Birne|rund, Baum, knackig, Kern, Kuchen
+*Banane|Obst|Gurke|gelb, krumm, Schale, Affe, süß
+*Ananas|Obst|Melone|stachelig, Tropen, Pizza, Krone, saftig
+*Kirsche|Obst|Erdbeere|rot, Stiel, Kern, Sommer, Ohrring
+*Karotte|Gemüse|Paprika|orange, Hase, knackig, Schneemann, Wurzel
+*Tomate|Gemüse|Radieschen|rot, Ketchup, rund, Salat, Strauch
+*Pizza|Essen|Pfannkuchen|rund, Käse, Ofen, Karton, Italien
+*Spaghetti|Essen|Reis|lang, Soße, Gabel, Topf, Schlürfen
+*Döner|Essen|Hamburger|Spieß, Fladenbrot, Soße, Nacht, Imbiss
+*Brezel|Essen|Croissant|Salz, Knoten, Bayern, Lauge, Bäcker
+*Eis|Essen|Pudding|kalt, Waffel, Kugel, Sommer, schmilzt
+*Kuchen|Essen|Torte|Geburtstag, Backen, Stück, süß, Kaffee
+Sauerkraut|Essen|Rotkohl|sauer, Fass, Wurst, Kohl, Oma
+*Spiegelei|Essen|Omelett|Pfanne, gelb, Huhn, Frühstück, rund
+Lakritz|Essen|Marmelade|schwarz, Norden, Geschmackssache, Schnecke, salzig
+*Hund|Tiere|Wolf|Leine, bellt, treu, Knochen, Pfote
+*Katze|Tiere|Tiger|schnurrt, Kratzbaum, Maus, Schnurrhaare, eigenwillig
+*Elefant|Tiere|Nashorn|Rüssel, groß, grau, Ohren, Gedächtnis
+*Giraffe|Tiere|Kamel|Hals, Flecken, hoch, Afrika, Blätter
+*Pinguin|Tiere|Möwe|Frack, Eis, watschelt, taucht, Kolonie
+*Schnecke|Tiere|Schildkröte|langsam, Haus, Schleim, Salat, Fühler
+*Igel|Tiere|Kaktus|Stacheln, Garten, Laub, Winterschlaf, Kugel
+*Krokodil|Tiere|Hai|Zähne, Fluss, Maul, grün, Panzer
+*Biene|Tiere|Wespe|Honig, Stachel, summt, Blume, Königin
+*Spinne|Tiere|Käfer|Netz, acht, Ecke, gruselig, Faden
+*Tintenfisch|Tiere|Qualle|Arme, Meer, Tinte, Saugnapf, Kraken
+*Kuh|Tiere|Ziege|Milch, Wiese, Euter, Glocke, kaut
+*Eule|Tiere|Fledermaus|Nacht, weise, Wald, Augen, lautlos
+Dackel|Tiere|Pudel|lang, kurz, Jäger, Bau, stur
+*Einhorn|Fantasie|Drache|Regenbogen, Pferd, Glitzer, Märchen, Kinder
+*Gespenst|Fantasie|Vampir|weiß, Schloss, Buh, Mitternacht, Laken
+*Meerjungfrau|Fantasie|Nixe|Flosse, Felsen, singt, Muschel, halb
+*Roboter|Technik|Computer|Blech, Zukunft, Strom, gehorcht, Schrauben
+*Rakete|Technik|Flugzeug|Weltall, Countdown, Feuer, Mond, laut
+*Fahrrad|Verkehr|Roller|Klingel, Kette, Helm, Sattel, treten
+*Traktor|Verkehr|Bagger|Acker, langsam, Bauer, große Räder, Diesel
+*Heißluftballon|Verkehr|Zeppelin|Korb, Himmel, Brenner, leise, Wind
+*U-Boot|Verkehr|Fähre|tief, Periskop, eng, Meer, Druck
+Straßenbahn|Verkehr|Bus|Schienen, Fahrschein, Haltestelle, quietscht, Stadt
+*Ampel|Verkehr|Stoppschild|rot, warten, Kreuzung, drei, grün
+*Schneemann|Winter|Iglu|Karotte, Hut, schmilzt, Kugeln, Kinder
+*Regenschirm|Alltag|Sonnenschirm|nass, aufspannen, Wind, vergessen, Griff
+*Brille|Alltag|Lupe|Nase, sehen, Gläser, Bügel, Optiker
+*Zahnbürste|Alltag|Kamm|morgens, Borsten, Bad, zwei Minuten, Schaum
+*Schlüssel|Alltag|Schloss|Tür, Bund, verloren, Metall, drehen
+*Wecker|Alltag|Uhr|morgens, laut, Schlummern, nervt, Nachttisch
+*Kühlschrank|Haushalt|Gefriertruhe|kalt, Licht, Magnet, nachts, Käse
+*Toaster|Haushalt|Mikrowelle|Brot, springt, heiß, Schlitz, Krümel
+Staubsauger|Haushalt|Besen|laut, Teppich, Beutel, Schlauch, Samstag
+*Badewanne|Haushalt|Dusche|Schaum, Ente, heiß, liegen, Stöpsel
+*Sofa|Haushalt|Bett|weich, Fernseher, Kissen, liegen, Krümel
+Fernbedienung|Haushalt|Handy|Knöpfe, Streit, Ritze, Batterien, umschalten
+*Kerze|Haushalt|Lampe|Wachs, Docht, romantisch, Flamme, Torte
+*Gitarre|Musik|Geige|Saiten, Lagerfeuer, zupfen, Holz, Band
+*Trommel|Musik|Klavier|laut, Takt, Stöcke, Fell, Nachbarn
+Karaoke|Musik|Disco|peinlich, Mikrofon, Text, schief, Bar
+Oper|Musik|Musical|laut, Kostüm, Drama, lang, Sopran
+*Fußball|Sport|Handball|Tor, elf, Rasen, Abseits, Trainer
+Elfmeter|Sport|Freistoß|Punkt, Torwart, Nerven, Pfiff, links
+*Angeln|Sport|Tauchen|Wurm, warten, See, Haken, still
+Yoga|Sport|Ballett|Matte, dehnen, atmen, Hund, ruhig
+Schach|Spiele|Dame|König, denken, Brett, matt, Uhr
+*Lagerfeuer|Draußen|Grill|Stockbrot, warm, Funken, Holz, Geschichten
+*Zelt|Draußen|Wohnwagen|Hering, feucht, Schlafsack, eng, Natur
+*Strand|Orte|Wüste|Sand, Handtuch, Wellen, Burg, Sonnenbrand
+*Vulkan|Orte|Berg|Lava, Ausbruch, heiß, Krater, Asche
+*Leuchtturm|Orte|Windmühle|Küste, Licht, rot-weiß, Schiffe, hoch
+*Pyramide|Orte|Tempel|Dreieck, Ägypten, Mumie, Sand, alt
+*Burg|Orte|Schloss|Ritter, Graben, Turm, Zugbrücke, Mauer
+Friedhof|Orte|Park|still, Blumen, Steine, Kapelle, Abschied
+Zoo|Orte|Zirkus|Käfig, Fütterung, Familie, Eis, Affen
+Flughafen|Orte|Bahnhof|Koffer, Schlange, Sicherheit, Verspätung, Tor
+Schwimmbad|Orte|See|Chlor, Rutsche, Pommes, Sprungbrett, Bademeister
+Baumarkt|Orte|Möbelhaus|Schrauben, Holz, Samstag, Farbe, Bohrer
+Supermarkt|Orte|Kiosk|Wagen, Kasse, Pfand, Regal, Durchsage
+Fitnessstudio|Orte|Sauna|Schweiß, Hanteln, Januar, Spiegel, Laufband
+Zahnarzt|Berufe|Friseur|Bohrer, Angst, Stuhl, Karies, spülen
+Pirat|Berufe|Ritter|Augenklappe, Schatz, Papagei, Säbel, Schiff
+*Feuerwehr|Berufe|Polizei|Schlauch, rot, Sirene, Leiter, mutig
+*Koch|Berufe|Bäcker|Mütze, Küche, Messer, würzen, Topf
+Detektiv|Berufe|Spion|Lupe, Fall, Mantel, Spuren, geheim
+Clown|Berufe|Zauberer|Nase, Zirkus, lustig, gruselig, Schminke
+Schornsteinfeger|Berufe|Dachdecker|schwarz, Glück, Leiter, Ruß, Dach
+*Geburtstag|Feste|Hochzeit|Kerzen, Geschenke, älter, Lied, Torte
+Karneval|Feste|Halloween|Kostüm, Umzug, Kamelle, Februar, Schunkeln
+*Weihnachtsbaum|Feste|Osterei|Nadeln, Kugeln, Dezember, Lichter, Geschenke
+Silvester|Feste|Oktoberfest|Rakete, zählen, Mitternacht, Vorsätze, Böller
+*Bierkrug|Kneipe|Weinglas|Schaum, Henkel, Prost, voll, Tresen
+Stammtisch|Kneipe|Tresen|Politik, immer, reserviert, Männer, laut
+*Würfel|Spiele|Domino|sechs, Glück, Becher, Ecken, rollen
+*Herz|Körper|Lunge|Liebe, klopft, rot, Blut, links
+*Nase|Körper|Ohr|riechen, Schnupfen, Gesicht, bohren, spitz
+*Skelett|Körper|Zombie|Knochen, klappert, dünn, Schrank, Schule
+Bart|Körper|Glatze|rasieren, Kinn, Hipster, kratzt, Nikolaus
+Muskelkater|Körper|Schluckauf|Treppe, Sport, morgen, autsch, Beine
+*Sonne|Himmel|Mond|heiß, gelb, Sommer, Brille, Tag
+*Regenbogen|Himmel|Blitz|bunt, sieben, Regen, Goldtopf, Bogen
+Nebel|Wetter|Regen|grau, Herbst, langsam, Sicht, Morgen
+*Gewitter|Wetter|Sturm|laut, Blitz, zählen, dunkel, Sommer
+*Kaktus|Pflanzen|Rose|Stacheln, Wüste, grün, wenig Wasser, Fensterbank
+*Sonnenblume|Pflanzen|Tulpe|gelb, groß, Kerne, dreht sich, Feld
+*Pilz|Pflanzen|Moos|Wald, Hut, giftig, sammeln, Pfanne
+*Hut|Kleidung|Mütze|Kopf, Zylinder, Kaninchen, Krempe, grüßen
+*Krawatte|Kleidung|Schal|Büro, Knoten, eng, Vater, Anzug
+Unterhose|Kleidung|Badehose|Gummizug, privat, Leine, Schublade, weiß
+*Gummistiefel|Kleidung|Sandalen|Pfütze, Matsch, gelb, Regen, quietscht
+*Brücke|Bauwerke|Tunnel|Fluss, drüber, Pfeiler, lang, Zoll
+*Eiffelturm|Bauwerke|Fernsehturm|Paris, Eisen, hoch, Romantik, Postkarte
+*Schaukel|Spielplatz|Rutsche|hin, her, Seile, anschubsen, Himmel
+*Achterbahn|Jahrmarkt|Karussell|schreien, Looping, Schlange, Bauch, schnell
+Geisterbahn|Jahrmarkt|Riesenrad|dunkel, Wagen, erschrecken, Skelett, Schreie
+*Schatzkarte|Abenteuer|Kompass|Kreuz, Insel, Pirat, Schritte, alt
+Lottoschein|Glück|Los|sechs, Träume, Mittwoch, Kiosk, Kreuze
+Selfie|Handy|Passfoto|Arm, Grinsen, Spiegel, Filter, ich
+Stau|Verkehr|Umleitung|Autobahn, warten, Ferien, Hupe, Radio
+Kater|Alltag|Grippe|Kopfweh, Sonntag, Wasser, nie wieder, Bett
+Steuererklärung|Alltag|Mietvertrag|Papier, Mai, Belege, Frust, Amt
+Hausschuhe|Kleidung|Socken|bequem, Oma, kariert, warm, daheim
+*Luftballon|Feste|Seifenblase|platzt, bunt, Schnur, aufblasen, Gas
+*Pfannkuchen|Essen|Waffel|wenden, Teig, dünn, Zucker, Pfanne
+*Schmetterling|Tiere|Libelle|Raupe, bunt, flattert, Bauch, leicht
+*Frosch|Tiere|Kröte|grün, quakt, Teich, hüpft, Kuss
+*Schwein|Tiere|Schaf|rosa, Matsch, grunzt, Glück, Ringelschwanz
+*Mausefalle|Haushalt|Fliegenklatsche|Käse, zack, Keller, Feder, Finger
+*Schere|Werkzeug|Messer|schneiden, zwei, Papier, spitz, Friseur
+*Hammer|Werkzeug|Säge|Nagel, Daumen, schlagen, schwer, laut
+`).map(l => { const m = l[0] === '*', [w, k, a, h] = (m ? l.slice(1) : l).split('|'); return { w, k, a, h: h.split(', '), m }; });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const L = HZ.lines;
 HZ.content = HZ.content || {};
 HZ.content.wop = {
 w: [L(`
@@ -896,6 +1177,572 @@ macht es so leise, dass es kaum einer merkt. Zählt aber.
 macht es. Irgendwo bellt ein Hund.
 macht es mit einem Gesichtsausdruck, den man nicht vergisst.`),
 };
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const L = HZ.lines;
+HZ.content.nie = [L(`
+heimlich vom Teller eines anderen genascht.
+eine Nachricht gelesen und absichtlich nicht geantwortet.
+im Kino geweint.
+ein Geschenk weiterverschenkt.
+einen Film ausgemacht, weil er mir zu gruselig war.
+mit einem Tier geredet, als würde es mich verstehen.
+eine Pflanze sterben lassen.
+so getan, als wäre ich am Telefon.
+im Bus oder in der Bahn verschlafen, wo ich aussteigen muss.
+in der Öffentlichkeit laut mitgesungen.
+ein Buch zurückgegeben, ohne es gelesen zu haben, und behauptet, es war toll.
+meinen eigenen Namen im Internet gesucht.
+Essen vom Boden aufgehoben und trotzdem gegessen.
+jemandem gewunken, der gar nicht mich gemeint hat.
+den ganzen Tag im Schlafanzug verbracht.
+eine Serie an einem Wochenende durchgeschaut.
+über einen Witz gelacht, den ich nicht verstanden habe.
+vergessen, wo ich geparkt oder mein Rad abgestellt habe.
+ein Selfie gelöscht und zwanzig neue gemacht.
+beim Kochen den Rauchmelder ausgelöst.
+nachts Licht angelassen, weil ich Angst hatte.
+eine Tür gezogen, auf der „Drücken“ stand.
+ein ganzes Glas Schokocreme allein leer gemacht.
+beim Versteckspielen aufgegeben, weil mich keiner gefunden hat.
+mit offenem Reißverschluss vor Leuten gestanden.
+im Zoo mehr über Menschen als über Tiere gelacht.
+einen Geburtstag vergessen, den ich nie hätte vergessen dürfen.
+eine Rolltreppe in die falsche Richtung genommen.
+Socken in zwei verschiedenen Farben getragen, ohne es zu merken.
+ein Spiel umgeworfen, weil ich verloren habe.
+beim Einkaufen etwas Schweres hinter die Nudeln gestellt, statt es zurückzubringen.
+einen Wecker so oft weitergedrückt, dass ich zu spät kam.
+im Schwimmbad gerutscht und unten die Badehose gesucht.
+so getan, als würde ich jemanden kennen, dessen Namen ich nicht mehr wusste.
+eine Wette verloren und mich gedrückt.
+vor dem Spiegel eine Rede gehalten.
+etwas repariert und danach waren Schrauben übrig.
+Karaoke gesungen.
+im Unterricht oder bei der Arbeit geschlafen.
+beim Umziehen geholfen und nur die Pizza gegessen.`), L(`
+aus einem fremden Handy etwas gelesen, das mich nichts anging.
+mich krankgemeldet, obwohl ich gesund war.
+jemandem aus dieser Runde etwas verschwiegen.
+über jemanden gelästert, der hinter mir stand.
+eine Verabredung mit einer erfundenen Ausrede abgesagt.
+jemandem eine falsche Telefonnummer gegeben.
+beim Spielen geschummelt und es nie zugegeben.
+ein Foto von mir gesehen und die Freundschaft überdacht.
+ohne Fahrschein in Bus oder Bahn gesessen.
+etwas kaputt gemacht und so getan, als wäre es schon so gewesen.
+jemandem nachspioniert, den ich toll fand.
+eine Party verlassen, ohne mich zu verabschieden.
+beim ersten Date an einen anderen Ort gewollt.
+mehr als einen Tag dieselbe Unterwäsche getragen.
+in fremde Schränke geschaut, als ich zu Besuch war.
+meinen Eltern erzählt, ich sei woanders, als ich war.
+jemandem gesagt, das Essen schmecke, und es heimlich verschwinden lassen.
+etwas online bestellt, das ich nie jemandem zeigen würde.
+Schluss gemacht, ohne es der anderen Person ins Gesicht zu sagen.
+mich in jemanden verguckt, der vergeben war.
+für jemanden die Haustür offen gelassen, den ich gar nicht kannte.
+nachts eine Nachricht geschickt und sie morgens bereut.
+ein Kompliment gemacht, das ich nicht so gemeint habe.
+in den Pool, einen See oder ins Meer gepinkelt.
+ein Geheimnis verraten und gesagt: „Aber sag es keinem weiter.“
+mich vor jemandem im Supermarkt versteckt.
+jemandem Geld geliehen und es nie wiedergesehen.
+auf einem Klassenfoto mit Absicht geschielt.
+so getan, als hätte ich eine Nachricht nicht bekommen.
+aus einem Lokal eine Kleinigkeit mitgehen lassen.
+beim Friseur gesagt, es sei toll, und draußen fast geweint.
+eine fremde Person mit jemandem verwechselt und umarmt.
+eine Mail an den falschen Empfänger geschickt.
+mein Alter gelogen.
+im Taxi so getan, als müsste ich telefonieren.
+den letzten Rest gegessen und die leere Packung zurückgestellt.`), L(`
+jemandem aus dieser Runde etwas übel genommen und nichts gesagt.
+eine Nacht durchgemacht und danach direkt gearbeitet oder Schule gehabt.
+nackt im See oder im Meer gebadet.
+mich aus einer Wohnung oder einem Haus geschlichen.
+eine Beziehung angefangen, von der alle abgeraten haben.
+von der Polizei angehalten worden.
+wegen einer Mutprobe etwas richtig Dummes gemacht.
+zwei Verabredungen an einem Tag gehabt, die nichts voneinander wissen durften.
+jemandem eine Liebeserklärung gemacht und nur ein „Danke“ bekommen.
+einen Korb bekommen, vor Publikum.
+über einen Zaun geklettert, über den ich nicht hätte klettern dürfen.
+die Kontrolle verloren und jemanden angeschrien, der nichts dafür konnte.
+für jemanden gelogen und richtig Ärger dafür bekommen.
+jemandem die Freundschaft gekündigt.
+mich auf einer Hochzeit danebenbenommen.
+in jemanden aus dieser Runde verknallt gewesen.
+mein ganzes Geld für etwas völlig Sinnloses ausgegeben.
+in einer fremden Stadt ohne Geld und Akku dagestanden.
+den Job oder die Schule geschwänzt, um etwas Verrücktes zu machen.
+eine wichtige Prüfung verhauen und erzählt, sie sei gut gelaufen.
+ein Haustier länger lieber gehabt als meinen Partner.
+eine Narbe, deren wahre Geschichte ich nicht erzähle.
+den Namen einer Person beim Flirten verwechselt.
+wegen Liebeskummer ein Lied hundertmal gehört.
+jemandem etwas versprochen und gewusst, dass ich es nicht halte.
+an einem Ort übernachtet, an dem man nicht übernachten darf.
+mir etwas stechen oder schneiden lassen, das ich am nächsten Tag bereut habe.
+heimlich ein Gespräch mitgehört, das von mir handelte.`)];
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const L = HZ.lines;
+HZ.content.eher = [L(`
+eine Woche ohne Handy aushalten?
+im Urlaub den Ausweis verlieren?
+bei einem Horrorfilm als Erster schreien?
+in einer Kochsendung gewinnen?
+nachts um drei Nudeln kochen?
+im Lotto gewinnen und den Schein verlieren?
+eine Schlange als Haustier halten?
+bei einer Quizsendung eine Million holen?
+ein Buch über sein Leben schreiben?
+auf einer einsamen Insel überleben?
+beim Umzug nur Anweisungen geben?
+aus Versehen ein Feuer in der Küche machen?
+einen Marathon laufen, ohne geübt zu haben?
+vor der Kamera kein Wort herausbringen?
+sich im eigenen Stadtteil verlaufen?
+den Geburtstag der eigenen Mutter vergessen?
+an Geister glauben?
+Präsident von irgendetwas werden?
+eine Rede halten, ohne eingeladen zu sein?
+mit fünfzig noch bei Mama die Wäsche waschen lassen?
+beim Zelten nach zwei Stunden nach Hause fahren?
+ein Tier vor dem Regen retten und behalten?
+in einem Restaurant das Essen zurückgehen lassen?
+beim Lachen etwas aus der Nase prusten?
+als Straßenmusiker reich werden?
+einen Weltrekord in etwas Sinnlosem aufstellen?
+alle Regeln lesen, bevor das Spiel losgeht?
+einem Staubsauger einen Namen geben?
+den Bus verpassen, obwohl er direkt vor ihm steht?
+nach zwei Wochen Urlaub einfach dableiben?
+beim Friseur einschlafen?
+einen ganzen Kuchen allein essen?
+mit einem Taubenschwarm befreundet sein?
+eine Verschwörungstheorie erfinden, die alle glauben?
+im Museum etwas umwerfen?
+auf der eigenen Hochzeit zu spät kommen?
+eine Kuh melken können?
+mit dem falschen Koffer nach Hause kommen?
+für einen Hund die Straße sperren?
+den Notausgang für die Toilette halten?`), L(`
+eine Lüge am schlechtesten verkaufen?
+den Partner der besten Freunde nicht leiden können und es sagen?
+nach einem Streit als Erster anrufen?
+in den ersten fünf Minuten eines Dates von der Ex-Beziehung erzählen?
+die ganze Runde für zehntausend Euro verraten?
+beim Lästern erwischt werden?
+sich in einer Woche dreimal verlieben?
+heimlich das Tagebuch von jemandem lesen?
+beim Gesellschaftsspiel schummeln?
+eine Rechnung drei Monate liegen lassen?
+im Knast die beste Geschichte erzählen?
+mit einem Promi durchbrennen?
+einen Streit wegen einer Kleinigkeit anfangen?
+auf einen Betrug im Internet hereinfallen?
+unter falschem Namen in ein Hotel einchecken?
+bei der Arbeit unter dem Tisch schlafen?
+jemandem beim ersten Treffen alles erzählen?
+nach dem Feiern in der falschen Wohnung aufwachen?
+eine Nachricht an den Chef schicken, die nicht für den Chef war?
+sich ein Tattoo mit Rechtschreibfehler stechen lassen?
+auf einer Beerdigung lachen müssen?
+sich selbst googeln?
+eine Affäre auffliegen lassen, weil er sich verplappert?
+dem Türsteher erklären, wer er ist?
+beim Poker alles auf eine Karte setzen?
+für Geld nackt über einen Fußballplatz laufen?
+am meisten Geld für Quatsch ausgeben?
+am längsten beleidigt sein?
+sich mit einem Automaten prügeln?
+bei „Nur ein Getränk“ bis fünf Uhr bleiben?
+auf der Tanzfläche als Letzter aufhören?
+einen Kater haben, ohne etwas getrunken zu haben?
+eine Ausrede benutzen, in der eine tote Oma vorkommt?
+seinen Ex oder seine Ex wieder anrufen?
+sich im Karaoke komplett überschätzen?`), L(`
+seine Freunde für die große Liebe sitzen lassen?
+nachts heimlich weinen und es nie zugeben?
+eine Sekte gründen?
+nach einem Banküberfall als Erster gefasst werden?
+im Dschungel als Erster gegessen werden?
+aus Rache einen Fisch hinter die Heizung legen?
+ein Doppelleben führen, ohne dass es jemand merkt?
+beim Weltuntergang die besten Plätze sichern?
+nach drei Tagen heiraten?
+sein ganzes Geld in eine Schnapsidee stecken?
+in zehn Jahren reich sein?
+in zehn Jahren hier noch genauso sitzen?
+jemandem die Wahrheit sagen, die keiner hören will?
+sich an jemandem rächen, der es gar nicht merkt?
+am Flughafen aus der Schlange gezogen werden?
+eine Reality-Show gewinnen?
+einem Fremden sein letztes Geld geben?
+für die Runde ins Gefängnis gehen?
+eine Leiche im Keller haben?
+eine Zombieseuche überleben?
+der Bösewicht im Film sein?
+jemandem hier das Herz brechen?
+auswandern und keinem Bescheid sagen?
+am schnellsten jemanden aus der Runde ersetzen?
+einen Mord aufklären?
+der Runde etwas Großes verschweigen?`)];
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.kartoffel = HZ.lines(`
+Dinge im Kühlschrank: Milch, Butter, Käse, Senf, Joghurt, Eier, Wurst, Ketchup, Marmelade, Gurkenglas
+Tiere mit vier Beinen: Hund, Katze, Pferd, Kuh, Löwe, Elefant, Reh, Igel, Giraffe, Zebra, Fuchs
+Sachen, die man am Strand findet: Muschel, Sand, Handtuch, Eimer, Alge, Sonnenschirm, Flaschenpost, Möwe
+Berufe: Bäcker, Lehrerin, Pilotin, Koch, Tischler, Ärztin, Polizist, Gärtnerin, Friseur, Klempner
+Automarken: Volkswagen, Opel, Ford, Audi, Fiat, Toyota, Skoda, Volvo, Seat, Honda
+Dinge, die rund sind: Ball, Teller, Rad, Münze, Knopf, Pizza, Mond, Murmel, Keks
+Ausreden fürs Zuspätkommen: Stau, Bus verpasst, Wecker kaputt, Schlüssel weg, Katze krank, Verlaufen, Falscher Tag
+Städte in Deutschland: Berlin, Hamburg, München, Köln, Leipzig, Bremen, Kassel, Rostock, Mainz, Ulm, Kiel
+Hauptstädte: Paris, London, Rom, Madrid, Wien, Oslo, Lissabon, Warschau, Athen, Tokio
+Gemüse: Karotte, Brokkoli, Gurke, Paprika, Spinat, Zwiebel, Kohl, Lauch, Radieschen, Sellerie
+Obstsorten: Apfel, Birne, Kirsche, Banane, Pflaume, Traube, Kiwi, Mango, Erdbeere, Zitrone
+Pizzabeläge: Salami, Pilze, Ananas, Oliven, Schinken, Zwiebeln, Mais, Thunfisch, Rucola, Peperoni
+Dinge, die man im Bad braucht: Seife, Zahnbürste, Handtuch, Kamm, Shampoo, Spiegel, Föhn, Klopapier
+Schimpfwörter, die Oma sagen darf: Schlingel, Lausbub, Schussel, Trampeltier, Hornochse, Schlawiner, Rotznase
+Märchenfiguren: Rotkäppchen, Froschkönig, Rapunzel, Hänsel, Gretel, Rumpelstilzchen, Frau Holle, Dornröschen
+Sportarten: Fußball, Tennis, Judo, Schwimmen, Handball, Rudern, Boxen, Turnen, Hockey, Curling
+Sachen, die rot sind: Tomate, Feuerwehr, Kirsche, Blut, Rose, Stoppschild, Erdbeere, Ketchup
+Wörter, die auf „-ung“ enden: Zeitung, Wohnung, Rechnung, Kleidung, Übung, Heizung, Meinung, Werbung
+Dinge in einer Handtasche: Schlüssel, Handy, Taschentuch, Lippenstift, Geldbeutel, Kaugummi, Kassenzettel
+Musikinstrumente: Klavier, Geige, Trompete, Flöte, Gitarre, Trommel, Harfe, Tuba, Triangel, Orgel
+Länder in Europa: Frankreich, Spanien, Italien, Polen, Dänemark, Irland, Griechenland, Finnland, Kroatien
+Länder außerhalb von Europa: Japan, Brasilien, Kanada, Ägypten, Indien, Mexiko, Kenia, Australien, Peru
+Tiere im Wasser: Hai, Wal, Delfin, Karpfen, Qualle, Seestern, Krabbe, Aal, Tintenfisch, Seepferdchen
+Dinge, die stinken: Mülleimer, Käse, Sportsocken, Fischmarkt, Stinktier, Auspuff, Faules Ei, Gülle
+Eissorten: Vanille, Schokolade, Erdbeere, Zitrone, Pistazie, Stracciatella, Haselnuss, Mango, Walnuss
+Dinge, die man verleiht und nie wiederbekommt: Kugelschreiber, Feuerzeug, Regenschirm, Buch, Tupperdose, Ladekabel
+Schulfächer: Mathe, Deutsch, Englisch, Sport, Kunst, Biologie, Musik, Chemie, Erdkunde, Physik
+Körperteile: Arm, Bein, Nase, Ohr, Knie, Finger, Bauch, Ellenbogen, Schulter, Zeh, Hals
+Kosenamen für Verliebte: Schatz, Hase, Mausi, Bärchen, Liebling, Spatz, Schnucki, Engel
+Flüsse: Rhein, Elbe, Donau, Spree, Main, Mosel, Nil, Themse, Oder, Weser, Isar
+Brettspiele und Kartenspiele: Schach, Mühle, Dame, Halma, Skat, Rommé, Mau-Mau, Durak, Backgammon
+Getränke: Wasser, Cola, Kaffee, Tee, Milch, Apfelsaft, Limonade, Kakao, Bier, Wein
+Brotsorten und Brötchen: Schwarzbrot, Toast, Brezel, Baguette, Laugenstange, Schrippe, Knäckebrot, Zwiebelbrot
+Käsesorten: Gouda, Emmentaler, Camembert, Feta, Mozzarella, Parmesan, Harzer, Brie, Edamer
+Sachen mit Rädern: Fahrrad, Auto, Rollschuhe, Koffer, Kinderwagen, Zug, Skateboard, Bürostuhl, Traktor
+Dinge, die man nachts hört: Eule, Kühlschrank, Schnarchen, Sirene, Regen, Wind, Nachbarn, Grillen
+Blumen: Rose, Tulpe, Nelke, Sonnenblume, Veilchen, Lilie, Orchidee, Krokus, Dahlie, Margerite
+Bäume: Eiche, Buche, Tanne, Birke, Kiefer, Linde, Ahorn, Kastanie, Weide, Fichte
+Vögel: Amsel, Adler, Spatz, Taube, Meise, Pinguin, Storch, Papagei, Eule, Rabe, Schwan
+Insekten: Biene, Ameise, Mücke, Käfer, Fliege, Wespe, Libelle, Heuschrecke, Marienkäfer, Hummel
+Haustiere: Hund, Katze, Hamster, Wellensittich, Goldfisch, Meerschweinchen, Kaninchen, Schildkröte
+Hunderassen: Dackel, Pudel, Boxer, Labrador, Mops, Beagle, Schäferhund, Dogge, Collie, Terrier
+Werkzeuge: Hammer, Säge, Zange, Schraubenzieher, Bohrer, Feile, Wasserwaage, Axt, Meißel
+Küchengeräte: Toaster, Mixer, Herd, Waffeleisen, Wasserkocher, Pfanne, Reibe, Backofen, Sieb
+Dinge, die man falten kann: Papier, Handtuch, Hemd, Serviette, Landkarte, Zeitung, Klappstuhl, Regenschirm
+Sachen, die man auf den Grill legt: Bratwurst, Steak, Maiskolben, Käse, Spieße, Zucchini, Paprika, Fisch
+Süßigkeiten: Schokolade, Gummibärchen, Lakritz, Lutscher, Bonbon, Marzipan, Kaugummi, Nougat, Zuckerwatte
+Wörter mit doppeltem S: Wasser, Tasse, Kissen, Messer, Schlüssel, Klasse, Sessel, Fass, Nuss
+Wörter mit Ü: Tür, Schlüssel, Mütze, Übung, Küche, Würfel, Gemüse, Brücke, Müll, Hügel
+Wörter, die mit „Z“ anfangen: Zebra, Zahn, Zitrone, Zug, Zaun, Zelt, Zeitung, Zucker, Zwerg, Zunge
+Namen, die mit „M“ anfangen: Max, Maria, Martin, Mia, Moritz, Marlene, Michael, Monika, Mehmet, Mats
+Namen mit vier Buchstaben: Anna, Otto, Emma, Finn, Lena, Paul, Kurt, Jana, Lisa, Tina
+Dinge, die kleben: Honig, Kaugummi, Tapete, Pflaster, Klebeband, Harz, Briefmarke, Sirup
+Dinge, die man im Keller findet: Spinnen, Marmelade, Fahrrad, Werkzeug, Kartoffeln, Alte Farbe, Umzugskarton, Schlitten
+Gründe zu feiern: Geburtstag, Hochzeit, Silvester, Beförderung, Freitag, Neues Auto, Abitur, Taufe
+Tänze: Walzer, Tango, Salsa, Polka, Foxtrott, Rumba, Ballett, Samba, Quickstepp
+Kleidungsstücke: Hose, Hemd, Socke, Jacke, Rock, Mütze, Schal, Pullover, Unterhose, Krawatte
+Sachen an einem Weihnachtsbaum: Kugeln, Lichter, Lametta, Stern, Strohstern, Zuckerstange, Kerzen, Engel
+Dinge, die Kinder sammeln: Steine, Sticker, Kastanien, Muscheln, Murmeln, Autogramme, Stöcke, Karten
+Dinge im Büro: Tacker, Locher, Drucker, Schreibtisch, Bildschirm, Kaffeemaschine, Kugelschreiber, Ordner
+Dinge, die fliegen: Flugzeug, Vogel, Drachen, Ballon, Biene, Rakete, Frisbee, Hubschrauber, Schneeball
+Dinge, die gelb sind: Banane, Sonne, Zitrone, Küken, Post, Butter, Gummiente, Sonnenblume, Mais
+Dinge, die immer weg sind, wenn man sie braucht: Schlüssel, Fernbedienung, Brille, Stift, Schere, Ladekabel, Regenschirm
+Gewürze: Salz, Pfeffer, Paprika, Curry, Zimt, Muskat, Oregano, Kümmel, Chili, Basilikum
+Suppen und Eintöpfe: Linsensuppe, Gulaschsuppe, Kartoffelsuppe, Hühnersuppe, Erbsensuppe, Kürbissuppe, Tomatensuppe
+Dinge mit Knöpfen: Hemd, Fahrstuhl, Fernbedienung, Radio, Waschmaschine, Jacke, Akkordeon, Telefon
+Wörter, die sich auf „Haus“ reimen: Maus, Laus, Strauß, Klaus, Schmaus, Raus, Nikolaus, Applaus
+Wörter, die sich auf „Tasche“ reimen: Flasche, Asche, Masche, Lasche, Wasche, Nasche
+Dinge, die man im Urlaub vergisst: Zahnbürste, Ladekabel, Ausweis, Badehose, Sonnencreme, Socken, Schlafanzug
+Sachen, die lauter sind als ein Staubsauger: Presslufthammer, Flugzeug, Sirene, Konzert, Kreissäge, Donner, Feuerwerk
+Sachen, die im Wasser schwimmen: Boot, Ente, Holz, Eisberg, Korken, Luftmatratze, Seerose, Schwimmring
+Krankheiten und Wehwehchen: Schnupfen, Husten, Masern, Hexenschuss, Bauchweh, Grippe, Muskelkater, Schluckauf
+Tiere im Zoo: Löwe, Affe, Giraffe, Pinguin, Elefant, Tiger, Flamingo, Nashorn, Krokodil, Erdmännchen
+Dinge, die man auf dem Spielplatz findet: Schaukel, Rutsche, Sandkasten, Wippe, Klettergerüst, Eimer, Schaufel, Karussell
+Orte für ein erstes Date: Kino, Café, Park, Zoo, Restaurant, Eisdiele, Bowlingbahn, Museum, Weihnachtsmarkt
+Dinge, die man auf dem Jahrmarkt findet: Karussell, Zuckerwatte, Riesenrad, Losbude, Geisterbahn, Autoscooter, Schießbude
+Inseln: Sylt, Rügen, Mallorca, Kreta, Sizilien, Usedom, Teneriffa, Fehmarn, Island, Madagaskar
+Tiere auf dem Bauernhof: Kuh, Schwein, Huhn, Ziege, Schaf, Pferd, Gans, Esel, Hahn, Ente
+Möbel: Stuhl, Tisch, Sofa, Schrank, Bett, Regal, Kommode, Sessel, Hocker, Vitrine
+Fortbewegungsmittel: Auto, Fahrrad, Zug, Bus, Schiff, Flugzeug, Roller, Straßenbahn, Kutsche, Schlitten
+Sachen, die ein Pirat hat: Augenklappe, Holzbein, Schatzkarte, Säbel, Papagei, Schiff, Hakenhand, Rum
+Sachen, die eine Hexe braucht: Besen, Kessel, Katze, Hut, Zauberbuch, Kröte, Kräuter, Warze
+Dinge, die weich sind: Kissen, Watte, Teddy, Butter, Wolle, Marshmallow, Decke, Moos
+Dinge, die kälter sind als dieses Zimmer: Eiswürfel, Schneemann, Nordpol, Gefriertruhe, Gletscher, Eis am Stiel, Winterwind
+Gerichte mit Kartoffeln: Pommes, Püree, Kartoffelsalat, Bratkartoffeln, Rösti, Klöße, Gratin, Reibekuchen
+Dinge aus Holz: Tisch, Zaun, Stuhl, Geige, Zahnstocher, Bleistift, Tür, Schachbrett, Fass
+Dinge aus Glas: Fenster, Flasche, Vase, Brille, Spiegel, Glühbirne, Marmeladenglas, Aquarium
+Verben für „gehen“: laufen, schlendern, rennen, schleichen, spazieren, marschieren, stapfen, trödeln, wandern
+Sätze, die Eltern ständig sagen: Räum dein Zimmer auf, Hast du Hausaufgaben, Zieh eine Jacke an, Nicht in dem Ton, Es gibt gleich Essen
+Sätze, die Lehrer ständig sagen: Ruhe bitte, Handy weg, Schlagt Seite zehn auf, Der Gong gilt nicht für euch, Wer hat die Hausaufgabe
+Kuchen und Torten: Käsekuchen, Apfelkuchen, Marmorkuchen, Schwarzwälder Kirschtorte, Bienenstich, Streuselkuchen, Muffin, Sachertorte
+Bundesländer: Bayern, Hessen, Sachsen, Thüringen, Saarland, Hamburg, Bremen, Brandenburg, Niedersachsen, Berlin
+Dinge, die man anzünden kann: Kerze, Kamin, Streichholz, Lagerfeuer, Grill, Fackel, Wunderkerze, Räucherstäbchen
+Dinge mit Stacheln: Igel, Kaktus, Rose, Kastanie, Seeigel, Stacheldraht, Brombeere, Distel
+Was man bei einem Umzug braucht: Kartons, Helfer, Transporter, Klebeband, Pizza, Geduld, Decken, Sackkarre
+Dinge, die Lärm machen: Trommel, Baustelle, Baby, Rasenmäher, Hupe, Wecker, Hund, Laubbläser
+`).map(l => { const k = l.lastIndexOf(': '); return { k: l.slice(0, k), w: l.slice(k + 2).split(', ') }; });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const L = HZ.lines;
+HZ.content.scharade = {
+mime: L(`
+Zähne putzen
+Fahrrad fahren
+Angeln
+Einen Elefanten nachmachen
+Haare waschen
+Spaghetti essen
+Eine Glühbirne einschrauben
+Seilspringen
+Einen Koffer zubekommen
+Auf einer Bananenschale ausrutschen
+Einen Drachen steigen lassen
+Klavier spielen
+Eine Mücke jagen
+Tauziehen
+Boxen
+Ein Baby wickeln
+Fenster putzen
+Im Stehen einschlafen
+Schlittschuh laufen
+Eine Bombe entschärfen
+Auto anschieben
+Gewichte heben
+Eine Torte ins Gesicht bekommen
+Schwanensee tanzen
+Ein Pferd reiten
+Im Fahrstuhl feststecken
+Ein Selfie machen
+Durch tiefen Schnee stapfen
+Einen Ballon aufblasen, bis er platzt
+Kaugummi am Schuh haben
+Bügeln
+Tennis spielen
+Einen Reißverschluss nicht aufbekommen
+Eine Kerze auspusten
+Mit Kontaktlinsen kämpfen
+Zwiebeln schneiden
+Durch eine Laserschranke schleichen
+Ein Zelt aufbauen
+Den Bus verpassen
+Rasen mähen
+Einen Hund ausführen, der zieht
+Skifahren
+Ein Loch graben und einen Schatz finden
+Wasser aus einem Brunnen holen
+Ein Ei legen
+Als Roboter tanzen
+Einen Kaktus umarmen
+Die Freiheitsstatue
+Ein Dirigent
+Ein Torwart beim Elfmeter
+Ein Cowboy beim Duell
+Ein Zauberer mit Kaninchen
+Ein Friseur bei der Arbeit
+Ein Astronaut auf dem Mond
+Ein Vampir
+Ein Pinguin
+Eine Schildkröte
+Ein Känguru
+Ein Gorilla
+Eine Meerjungfrau
+Ein Storch
+Ein Kellner mit zu vielen Tellern
+Ein Zahnarzt
+Ein Pilot beim Start
+Eine Hexe auf dem Besen
+Ein Pirat
+Ein Detektiv auf Spurensuche
+Ein Fotograf
+Ein Bademeister
+Jemand, der sein Handy sucht und es in der Hand hat
+Jemand im Kino bei einem Horrorfilm
+Jemand, der Schluckauf hat
+Jemand, der etwas Saures isst
+Jemand auf einer Luftmatratze
+Eine Waschmaschine im Schleudergang
+Ein Toaster
+Ein Korkenzieher und eine Weinflasche
+Popcorn in der Pfanne
+Ein Scheibenwischer
+Eine Achterbahnfahrt
+Gegen den Wind laufen
+Ein Paket öffnen, das zu gut verklebt ist
+Eine Leiter hochsteigen und Höhenangst bekommen
+Mit Stäbchen essen
+Eine Kuh melken
+Teig kneten
+Sich einen Splitter ziehen
+Schnee schippen
+Ein Lagerfeuer machen
+Kegeln
+`),
+lied: L(`
+Alle meine Entchen
+Bruder Jakob
+Hänschen klein
+Fuchs, du hast die Gans gestohlen
+Stille Nacht
+O Tannenbaum
+Jingle Bells
+Happy Birthday
+Der Mond ist aufgegangen
+Backe, backe Kuchen
+Alle Vögel sind schon da
+Hoch auf dem gelben Wagen
+Freude, schöner Götterfunken
+Summ, summ, summ
+Ein Männlein steht im Walde
+Die Affen rasen durch den Wald
+Kuckuck, Kuckuck, ruft’s aus dem Wald
+Grün, grün, grün sind alle meine Kleider
+Schneeflöckchen, Weißröckchen
+Kling, Glöckchen, klingelingeling
+Lasst uns froh und munter sein
+Morgen, Kinder, wird’s was geben
+Ihr Kinderlein, kommet
+Leise rieselt der Schnee
+Schlaf, Kindlein, schlaf
+Guten Abend, gut’ Nacht
+Auf der Mauer, auf der Lauer
+Drei Chinesen mit dem Kontrabass
+Die Vogelhochzeit
+Das Wandern ist des Müllers Lust
+Zum Geburtstag viel Glück
+Der Kuckuck und der Esel
+Wer will fleißige Handwerker sehn
+Ringel, Ringel, Reihe
+Old MacDonald
+Wir sagen euch an den lieben Advent
+Eine kleine Nachtmusik
+Für Elise
+Der Hochzeitsmarsch
+La Cucaracha
+Bella ciao
+Muss i denn zum Städtele hinaus
+Laterne, Laterne
+Ich geh mit meiner Laterne
+Funkel, funkel, kleiner Stern
+Schwanensee
+An der schönen blauen Donau
+`),
+};
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.entweder = HZ.lines(`
+Berge|Meer
+Hund|Katze
+Nie wieder Käse|Nie wieder Schokolade
+Immer zu früh|Immer zu spät
+Fliegen können|Unsichtbar sein
+Pommes mit Ketchup|Pommes mit Mayo
+Eine Woche ohne Handy|Eine Woche ohne warmes Wasser
+In die Vergangenheit reisen|In die Zukunft reisen
+Zelten|Hotel
+Süß|Salzig
+Nur noch flüstern|Nur noch schreien
+Frühaufsteher|Nachteule
+Im Sommer frieren|Im Winter schwitzen
+Pizza|Döner
+Nie wieder Musik|Nie wieder Filme
+Tausend Freunde|Ein einziger bester Freund
+Immer die Wahrheit sagen müssen|Immer lügen müssen
+Kaffee|Tee
+Mit Tieren reden|Alle Sprachen sprechen
+Reich und unbekannt|Berühmt und pleite
+Ohne Ellenbogen leben|Ohne Knie leben
+Kartoffelsalat mit Mayo|Kartoffelsalat mit Brühe
+Dusche|Badewanne
+Ein Pferd so groß wie eine Ente|Eine Ente so groß wie ein Pferd
+Anrufen|Schreiben
+Zwei Stunden Stau|Zwei Stunden Zugverspätung
+Für immer Montag|Für immer Februar
+Stadt|Dorf
+Nie wieder Brot|Nie wieder Nudeln
+Jeden Tag dasselbe Essen|Jeden Tag etwas, das du nicht kennst
+Achterbahn|Geisterbahn
+Mit den Fingern essen, immer|Mit Stäbchen essen, immer
+Dein Handy zeigt allen deine Suchanfragen|Dein Handy zeigt allen deine Fotos
+Vorne im Bus|Hinten im Bus
+Rückwärts laufen, einen Tag lang|Auf einem Bein hüpfen, eine Stunde lang
+Glühwein|Eis
+Spinne im Bett|Schlange im Bad
+Sofa|Tanzfläche
+Ein Jahr allein auf einer Insel|Ein Jahr mit zwanzig Leuten in einer Wohnung
+Buch|Film
+Popcorn süß|Popcorn salzig
+Klugscheißer am Tisch|Schnarcher im Zimmer
+Drei Wünsche heute|Zehn Wünsche in zehn Jahren
+Immer nass|Immer hungrig
+Tattoo im Gesicht|Glatze für immer
+Fenster|Gang
+Sport machen|Sport schauen
+Nie wieder putzen|Nie wieder kochen
+Das eigene Todesdatum kennen|Die eigene Todesursache kennen
+Ananas auf der Pizza|Rosinen im Kuchen
+Mit dem Rad zur Arbeit|Mit dem Boot zur Arbeit
+Ein Tag als Vogel|Ein Tag als Fisch
+Socken in Sandalen|Mütze im Hochsommer
+Einen Song für immer|Nie wieder denselben Song
+Alles vergessen|Alles merken
+Immer Rückenwind|Immer grüne Ampeln
+Eine Million sofort|Zehntausend jeden Monat, ein Leben lang
+Weihnachten|Geburtstag
+Unter Wasser atmen|Durch Wände gehen
+Zahnarzt|Steuererklärung
+Leberkäse|Currywurst
+Alles doppelt so schnell machen|Nur halb so viel schlafen müssen
+Ohne Internet|Ohne Auto, Bus und Bahn
+Fünf Kinder|Keine Kinder
+Knoblauch in jedem Essen|Zimt in jedem Essen
+Mit dem Chef in die Sauna|Mit der Familie zum Speeddating
+Nach Hause gehen, wenn es am schönsten ist|Bleiben, bis das Licht angeht
+Vampir|Werwolf
+Wasser aus dem Hahn|Wasser aus der Flasche
+Ein fliegendes Fahrrad|Ein sprechendes Auto
+Zehn Minuten früher da|Gar nicht gekommen
+Nur noch weiße Kleidung|Nur noch neonfarbene Kleidung
+Klavier spielen können|Gitarre spielen können
+Rolltreppe|Fahrstuhl
+Den ersten Pfannkuchen essen|Den letzten Pfannkuchen essen
+Peinliches Foto als Profilbild|Peinliches Lied als Klingelton
+Mit einem Clown wohnen|Mit einem Pantomimen wohnen
+Zehn Jahre jünger|Zehn Zentimeter größer
+Alle Filme mit Happy End|Alle Filme mit Überraschung am Ende
+Immer ein Lied im Kopf|Immer ein Stein im Schuh
+Karneval|Silvester
+Im Regen tanzen|Im Schnee schlafen
+Astronaut|Tiefseetaucher
+Alles auf der Welt probieren|Nie wieder Bauchschmerzen
+Zwiebel roh essen|Zitrone samt Schale essen
+Schlafen im Sitzen|Essen im Liegen
+Fernbedienung für Menschen|Rückspultaste fürs Leben
+Ketchup selbst gemacht|Ketchup aus der Flasche
+Mit Oma in den Club|Mit dem Chef ins Karaoke
+Nur noch Barfuß|Nur noch Gummistiefel
+Nudelsalat|Nudelauflauf
+Den Traumjob ohne Geld|Den Langweilerjob mit viel Geld
+Gedanken lesen|Gedanken verstecken
+Drache als Haustier|Einhorn als Haustier
+Fünf Stunden wandern|Fünf Stunden Möbel aufbauen
+Croissant|Brezel
+Achtzig Jahre im selben Haus|Jedes Jahr umziehen
+Immer gewinnen, aber keiner klatscht|Immer verlieren, aber alle jubeln
+`).map(s => s.split('|'));
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -2560,6 +3407,875 @@ return null;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+class Nie extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [10, 20, 40][this.opts.len || 0];
+this.p.forEach(p => { p.did = 0; });
+this.say = {};
+if (this.opts.own) this.collect(2); else this.ask1();
+}
+ask1() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+const l = this.opts.level || 0;
+this.card = this.take(this.mild(HZ.content.nie, l), 'nie' + l);
+this.say = {};
+this.to('frage', { ask: this.all(), limit: 45000 });
+this.ev('karte', {});
+}
+play(i, a) {
+if (this.phase === 'eigene') { this.write(i, a); return; }
+if (this.phase !== 'frage') throw new Error('Moment noch.');
+if (this.in[i] !== undefined) throw new Error('Deine Antwort steht schon.');
+if (a.type === 'ja' || a.type === 'nein') { this.say[i] = a.type; return; }
+if (a.type !== 'tipp') return;
+const n = Math.floor(+a.x);
+if (!this.say[i]) throw new Error('Erst antworten, dann tippen.');
+if (!(n >= 0 && n <= this.ids.length)) return;
+this.put(i, n);
+}
+full() {
+if (this.phase === 'eigene' || this.phase === 'zeig') { this.ask1(); return; }
+const did = this.all().filter(i => this.say[i] === 'ja'), n = did.length, hit = [];
+for (const i of did) this.p[i].did++;
+for (const i of this.all()) {
+const t = this.in[i];
+if (t === undefined || t === null) continue;
+const g = t === n ? 2 : Math.abs(t - n) === 1 && this.all().length > 3 ? 1 : 0;
+if (g) { this.add(i, g); hit.push([i, g]); }
+}
+this.did = did; this.hit = hit; this.n = n; this.from = Object.keys(this.say).length;
+this.to('zeig', { limit: 16000 });
+this.ev('zeig', { n });
+}
+end() {
+const info = {}, r = this.ranking();
+for (const x of r) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}${this.opts.geheim ? '' : `, ${p.did} Mal „Hab ich schon“`}`; }
+super.end({ info });
+}
+see(i) {
+const zeig = this.phase === 'zeig', open = zeig && !this.opts.geheim;
+return { card: this.card || null, say: this.say[i] || '', tip: this.in[i] === undefined ? -1 : this.in[i], n: zeig ? this.n : -1, from: zeig ? this.from : 0, did: open ? this.did : [], hit: zeig ? this.hit : [], geheim: !!this.opts.geheim, wrote: i >= 0 ? this.p[i].wrote || 0 : 0, dids: this.opts.geheim ? null : this.p.map(p => p.did) };
+}
+}
+HZ.party({
+id: 'nie', name: 'Ich hab noch nie', cat: 'party', min: 2, max: 20, Engine: Nie, think: [1800, 4200],
+short: 'Alle geben zu, was sie schon getan haben. Und raten, wie viele es noch waren.',
+options: [
+{ key: 'level', name: 'Zahm', def: 0, choices: [['Zahm', 'Geht auch mit Familie'], ['Frech', 'Für Leute, die sich kennen'], ['Wild', 'Für Leute, die sich gut kennen']] },
+{ key: 'len', name: 'Runden', def: 0, choices: [['10 Runden', 'Rund zehn Minuten'], ['20 Runden', 'Rund zwanzig Minuten'], ['40 Runden', 'Für einen langen Abend']] },
+{ key: 'geheim', name: 'Geheim', hint: 'Es wird nur gezeigt, wie viele es waren, aber nicht wer.', def: false },
+{ key: 'own', name: 'Eigene Sätze', hint: 'Vor dem Start schreibt jeder zwei Sätze, die mit „Ich hab noch nie“ anfangen.', def: false },
+],
+rules: [
+'Auf der Karte steht ein Satz, der mit „Ich hab noch nie“ anfängt.',
+'Jeder tippt verdeckt an: Noch nie oder Hab ich schon. Ehrlich sein.',
+'Danach rätst du, wie viele aus der Runde es schon getan haben.',
+'Dann wird aufgedeckt. Genau getroffen bringt 2 Punkte, um einen daneben 1 Punkt.',
+'Wer mag, erzählt die Geschichte dazu. Mit „Geheim“ bleibt offen, wer es war.',
+'Nach der letzten Karte gewinnt, wer die anderen am besten eingeschätzt hat.',
+],
+soft: (v, a) => a.type !== 'tipp' && a.type !== 'eigene',
+guess: (v, a) => { if (a.type === 'ja' || a.type === 'nein') v.say = a.type; if (a.type === 'tipp') v.tip = a.x; },
+bot: (v) => {
+if (v.phase === 'eigene') return { type: 'eigene', x: HZ.pick(['einen Toaster angeschrien.', 'mit einer Kasse gestritten.', 'eine Fliege aus Mitleid freigelassen.', 'das Kleingedruckte gelesen.']) };
+if (v.phase !== 'frage') return null;
+if (!v.say) return { type: HZ.random() < 0.5 ? 'ja' : 'nein' };
+const n = v.seats.filter(s => !s.gone).length;
+return { type: 'tipp', x: Math.max(0, Math.min(n, Math.round(n * (0.25 + HZ.random() * 0.5)))) };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+class Eher extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [10, 20, 40][this.opts.len || 0];
+this.p.forEach(p => { p.top = 0; });
+if (this.opts.own) this.collect(2); else this.ask1();
+}
+ask1() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+const l = this.opts.level || 0;
+this.card = this.take(this.mild(HZ.content.eher, l), 'eher' + l);
+this.to('frage', { ask: this.all(), limit: 40000 });
+this.ev('karte', {});
+}
+play(i, a) {
+if (this.phase === 'eigene') { this.write(i, a); return; }
+if (this.phase !== 'frage') throw new Error('Moment noch.');
+if (a.type !== 'vote') return;
+const k = this.idx(a.x);
+if (k < 0 || !this.here(k)) throw new Error('Tipp jemanden aus der Runde an.');
+this.put(i, k);
+}
+full() {
+if (this.phase === 'eigene' || this.phase === 'zeig') { this.ask1(); return; }
+const by = this.p.map(() => []);
+for (const i of this.all()) { const t = this.in[i]; if (Number.isInteger(t)) by[t].push(i); }
+const most = Math.max(0, ...by.map(b => b.length));
+this.by = by;
+this.top = most ? by.map((b, k) => (b.length === most ? k : -1)).filter(k => k >= 0) : [];
+for (const k of this.top) { this.p[k].top++; for (const i of by[k]) if (most > 1) this.add(i, 1); }
+this.to('zeig', { limit: 17000 });
+this.ev('zeig', { top: this.top.map(k => this.ids[k]), n: most });
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}, ${p.top} Mal gewählt`; }
+super.end({ info });
+}
+see(i) { return { card: this.card || null, my: this.in[i] === undefined || this.in[i] === null ? -1 : this.in[i], by: this.phase === 'zeig' ? this.by : null, top: this.phase === 'zeig' ? this.top : [], wrote: i >= 0 ? this.p[i].wrote || 0 : 0 }; }
+}
+HZ.party({
+id: 'eher', name: 'Wer würde eher?', cat: 'party', min: 3, max: 20, Engine: Eher, think: [1800, 4600],
+short: 'Wer verläuft sich im eigenen Stadtteil? Alle zeigen gleichzeitig auf einen.',
+options: [
+{ key: 'level', name: 'Zahm', def: 0, choices: [['Zahm', 'Geht auch mit Familie'], ['Frech', 'Für Leute, die sich kennen'], ['Wild', 'Für Leute, die sich gut kennen']] },
+{ key: 'len', name: 'Runden', def: 0, choices: [['10 Runden', 'Rund zehn Minuten'], ['20 Runden', 'Rund zwanzig Minuten'], ['40 Runden', 'Für einen langen Abend']] },
+{ key: 'own', name: 'Eigene Fragen', hint: 'Vor dem Start schreibt jeder zwei Fragen, die mit „Wer würde eher“ anfangen.', def: false },
+],
+rules: [
+'Auf der Karte steht eine Frage, die mit „Wer würde eher“ anfängt.',
+'Alle tippen verdeckt die Person an, auf die das am besten passt. Du darfst auch dich selbst nehmen.',
+'Haben alle gewählt, fallen die Finger. Du siehst, wer auf wen gezeigt hat.',
+'Wer mit der Mehrheit gestimmt hat, bekommt 1 Punkt. Ganz allein bringt keinen Punkt.',
+'Wer gewählt wurde, darf sich verteidigen. Das hilft meistens nicht.',
+'Nach der letzten Frage gewinnt, wer die meisten Punkte hat.',
+],
+guess: (v, a) => { if (a.type === 'vote') v.my = v.seats.findIndex(s => s.id === a.x); },
+bot: (v) => {
+if (v.phase === 'eigene') return { type: 'eigene', x: HZ.pick(['beim Verstecken einschlafen?', 'einem Kaktus Wasser hinterhertragen?', 'mit dem Navi diskutieren?', 'im Baumarkt campen?']) };
+if (v.phase !== 'frage') return null;
+const l = v.seats.filter(s => !s.gone);
+return { type: 'vote', x: l[Math.floor(Math.pow(HZ.random(), 1.5) * l.length)].id };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+class Kartoffel extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [5, 10, 20][this.opts.len || 0];
+this.p.forEach(p => { p.bum = 0; });
+this.holder = HZ.rnd(ids.length);
+this.neu();
+}
+neu() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+if (!this.here(this.holder)) this.holder = HZ.pick(this.all());
+const c = this.draw(HZ.content.kartoffel, 'kart');
+this.cat = c.k;
+this.words = [];
+this.no = {};
+this.from = -1;
+this.to('los');
+this.wait = 3600;
+this.ev('karte', { p: this.ids[this.holder] });
+}
+step() {
+if (this.phase === 'los') {
+const n = this.all().length, base = [16000, 24000, 38000][this.opts.zunder === undefined ? 1 : this.opts.zunder];
+this.to('heiss', { ask: [this.holder], limit: Math.round(base * (0.55 + HZ.random() * 0.95) + n * 900), hard: true, dark: true });
+this.ev('heiss', { p: this.ids[this.holder] });
+} else if (this.phase === 'bumm') this.neu();
+}
+give(i, w) {
+const to = this.opts.quer ? HZ.pick(this.all().filter(k => k !== i && (this.all().length < 3 || k !== this.from))) : this.next(i, k => this.here(k));
+if (w !== null) this.words.push({ i, w });
+if (this.words.length > 60) this.words.shift();
+this.from = i;
+this.holder = to;
+this.no = {};
+this.ask = [to];
+this.in = {};
+this.ev('pass', { p: this.ids[i], to: this.ids[to], w: w || '' });
+}
+play(i, a) {
+if (this.phase !== 'heiss') throw new Error('Moment noch.');
+if (a.type === 'nein') {
+const l = this.words[this.words.length - 1];
+if (!l || l.i === i || l.bad || this.from < 0) throw new Error('Da gibt es gerade nichts zu meckern.');
+this.no[i] = 1;
+const need = Math.max(1, Math.ceil((this.people().filter(k => k !== l.i).length) / 2));
+if (Object.keys(this.no).length < need) { this.ev('nein', { p: this.ids[i], n: Object.keys(this.no).length, need }); return; }
+if (!this.here(l.i)) return;
+l.bad = true;
+this.from = -1; this.no = {};
+const was = this.holder;
+this.holder = l.i; this.ask = [l.i]; this.in = {};
+this.ev('back', { p: this.ids[was], to: this.ids[l.i], w: l.w });
+return;
+}
+if (i !== this.holder) throw new Error('Du hast die Kartoffel gerade nicht.');
+if (a.type !== 'wort') return;
+if (!this.opts.tippen) { this.give(i, ''); return; }
+const w = HZ.cleanText(a.x, 40);
+if (w.length < 2) throw new Error('Erst ein Wort eintippen.');
+if (this.words.some(x => !x.bad && HZ.fold(x.w) === HZ.fold(w))) throw new Error(`„${w}“ gab es schon.`);
+this.give(i, w);
+}
+skip(i) { if (this.phase === 'heiss' && i === this.holder && this.all().length > 1) this.give(i, null); }
+left(i) { if (this.phase === 'heiss' && i === this.holder && this.all().length > 1) { this.holder = this.next(i, k => this.here(k)); this.ask = [this.holder]; this.in = {}; this.ev('pass', { p: this.ids[i], to: this.ids[this.holder], w: '' }); } }
+full() {
+if (this.phase !== 'heiss') return;
+const i = this.holder;
+this.p[i].bum++;
+this.p[i].pts--;
+this.to('bumm');
+this.boom = i;
+this.wait = 3800;
+this.ev('bumm', { p: this.ids[i] });
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const n = this.p[x.i].bum; info[this.ids[x.i]] = n ? `${n} Mal erwischt` : 'Kein einziges Mal erwischt'; }
+super.end({ info });
+}
+see() { return { cat: this.cat, holder: this.holder, words: this.words.slice(-4), nw: this.words.length, from: this.from, tippen: !!this.opts.tippen, no: Object.keys(this.no).length, boom: this.phase === 'bumm' ? this.boom : -1, bums: this.p.map(p => p.bum) }; }
+}
+HZ.party({
+id: 'kartoffel', name: 'Heiße Kartoffel', cat: 'party', min: 2, max: 20, Engine: Kartoffel, think: [1500, 3400],
+short: 'Ein Wort nennen, Kartoffel weiterwerfen. Bei wem sie platzt, der hat Pech.',
+options: [
+{ key: 'len', name: 'Runden', def: 0, choices: [['5 Runden', 'Rund fünf Minuten'], ['10 Runden', 'Rund zehn Minuten'], ['20 Runden', 'Rund zwanzig Minuten']] },
+{ key: 'zunder', name: 'Zündschnur', def: 1, choices: [['Kurze Schnur', 'Platzt oft schon nach zehn Sekunden'], ['Normale Schnur', 'Platzt meist nach einer halben Minute'], ['Lange Schnur', 'Gut für große Runden']] },
+{ key: 'tippen', name: 'Wörter tippen', hint: 'Für Runden, die nicht im selben Raum sitzen. Doppelte Wörter erkennt das Spiel.', def: false },
+{ key: 'quer', name: 'Kreuz und quer', hint: 'Die Kartoffel fliegt zu irgendwem, nicht der Reihe nach.', def: false },
+],
+rules: [
+'Auf der Karte steht eine Kategorie, zum Beispiel Käsesorten.',
+'Wer die Kartoffel hat, nennt laut etwas Passendes und tippt auf Weiter. Sie fliegt zum Nächsten.',
+'Nichts doppelt sagen. Mit „Wörter tippen“ schreibt ihr die Wörter und das Spiel merkt sich alles.',
+'Niemand weiß, wann die Kartoffel platzt. Je heißer sie glüht, desto länger ist sie schon unterwegs.',
+'Bei wem sie platzt, der bekommt einen Strich. Danach kommt eine neue Kategorie.',
+'Findet die Hälfte ein Wort unpassend, tippt sie auf „Gilt nicht“. Dann fliegt die Kartoffel zurück.',
+'Am Ende gewinnt, wer die wenigsten Striche hat.',
+],
+bot: (v, g) => {
+if (v.phase !== 'heiss' || v.holder !== v.me) return null;
+if (!v.tippen) return { type: 'wort' };
+const c = HZ.content.kartoffel.find(x => x.k === v.cat), used = g ? g.words.map(x => HZ.fold(x.w)) : v.words.map(x => HZ.fold(x.w)), free = c ? c.w.filter(w => !used.includes(HZ.fold(w))) : [];
+return free.length && HZ.random() < 0.93 ? { type: 'wort', x: HZ.pick(free) } : { later: 2600 };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+class Fuffziger extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [3, 6, 10][this.opts.len || 0];
+this.p.forEach(p => { p.fuf = 0; p.weg = 0; });
+this.start = HZ.rnd(ids.length);
+this.neu();
+}
+neu() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+const w = this.draw(HZ.content.woerter, 'wort'), all = this.all(), low = Math.min(...all.map(i => this.p[i].fuf)), bag = all.filter(i => this.p[i].fuf <= low + 1);
+this.word = w.w; this.kat = w.k; this.near = w.a;
+this.fake = HZ.pick(bag);
+this.p[this.fake].fuf++;
+this.said = [];
+this.lap = 1;
+this.laps = all.length <= 6 ? 2 : 1;
+this.res = null;
+this.to('wort', { ask: all, limit: 24000 });
+this.ev('wort', {});
+}
+talk(first) {
+if (first) { do this.start = this.next(this.start, i => this.here(i)); while (this.start === this.fake && this.all().length > 1); this.at = this.start; } else {
+const n = this.next(this.at, i => this.here(i));
+const wrap = this.said.filter(s => s.lap === this.lap).length >= this.all().length;
+if (wrap) { this.lap++; if (this.lap > this.laps) { this.to('wahl', { ask: this.all(), limit: 75000 }); this.ev('wahl', {}); return; } }
+this.at = n;
+}
+this.to('hinweis', { ask: [this.at], limit: 45000 });
+this.ev('dran', { p: this.ids[this.at] });
+}
+play(i, a) {
+if (this.phase === 'wort') { if (a.type === 'ok') this.put(i, 1); return; }
+if (this.phase === 'hinweis') {
+if (i !== this.at) throw new Error(`Gerade ist jemand anderes dran.`);
+if (a.type === 'laut') { this.hint(i, ''); return; }
+if (a.type !== 'tipp') return;
+const t = HZ.cleanText(a.x, 30);
+if (!t) throw new Error('Tipp ein Wort ein oder sag es laut.');
+if (i !== this.fake && HZ.alike(t, this.word)) throw new Error('Das Wort selbst darfst du nicht verraten.');
+this.hint(i, t);
+return;
+}
+if (this.phase === 'wahl') {
+if (a.type !== 'vote') return;
+const k = this.idx(a.x);
+if (k < 0 || !this.here(k)) return;
+if (k === i) throw new Error('Dich selbst kannst du nicht wählen.');
+this.put(i, k);
+return;
+}
+if (this.phase === 'raten') {
+if (i !== this.fake) throw new Error('Jetzt rät der Falsche Fuffziger.');
+if (a.type !== 'raten') return;
+const t = HZ.cleanText(a.x, 30);
+if (!t) throw new Error('Rate ein Wort.');
+this.guess = t;
+this.put(i, HZ.alike(t, this.word) ? 1 : 0);
+}
+}
+hint(i, t) { this.said.push({ i, t, lap: this.lap }); this.ev('sagt', { p: this.ids[i], t }); this.talk(); }
+full() {
+if (this.phase === 'wort') this.talk(true);
+else if (this.phase === 'hinweis') { this.said.push({ i: this.at, t: '', lap: this.lap, no: true }); this.talk(); } else if (this.phase === 'wahl') this.count();
+else if (this.phase === 'raten') this.close(true, this.in[this.fake] === 1);
+else if (this.phase === 'fazit') this.neu();
+}
+count() {
+const by = this.p.map(() => []);
+for (const i of this.all()) if (Number.isInteger(this.in[i])) by[this.in[i]].push(i);
+const most = Math.max(...by.map(b => b.length)), top = by.map((b, k) => (b.length === most && most ? k : -1)).filter(k => k >= 0);
+this.by = by;
+this.guess = '';
+const caught = top.length === 1 && top[0] === this.fake;
+this.susp = top.length === 1 ? top[0] : -1;
+if (caught && !this.opts.nah) { this.to('raten', { ask: [this.fake], limit: 30000 }); this.ev('ertappt', { p: this.ids[this.fake] }); } else this.close(caught, false);
+}
+close(caught, knew) {
+const gain = {}, f = this.fake;
+if (!caught) { gain[f] = 3; this.p[f].weg++; } else if (knew) gain[f] = 2;
+for (const i of this.all()) if (i !== f) { const n = (caught && !knew ? 1 : 0) + (this.by[f].includes(i) ? 1 : 0); if (n) gain[i] = n; }
+for (const i in gain) this.add(+i, gain[i]);
+this.res = { caught, knew, gain, guess: this.guess };
+this.to('fazit', { limit: 20000 });
+this.ev('fazit', { p: this.ids[f], caught, knew });
+}
+left(i) {
+if (this.phase === 'fazit') return;
+if (i === this.fake) { this.ev('weg', { p: this.ids[i] }); this.round--; this.neu(); } else if (this.phase === 'hinweis' && i === this.at) this.talk();
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}${p.weg ? `, ${p.weg} Mal davongekommen` : ''}`; }
+super.end({ info });
+}
+see(i) {
+const z = this.phase === 'fazit', f = i === this.fake, near = !!this.opts.nah;
+return {
+kat: this.kat, word: z ? this.word : i < 0 ? '' : f ? (near ? this.near : '') : this.word, fake: z || (f && !near) || (this.phase === 'raten') ? this.fake : -1, near: z && near ? this.near : '', nah: near,
+said: this.said, at: this.phase === 'hinweis' ? this.at : -1, lap: this.lap, laps: this.laps, my: this.phase === 'wahl' && Number.isInteger(this.in[i]) ? this.in[i] : -1, by: z ? this.by : null, res: z ? this.res : null,
+};
+}
+}
+HZ.party({
+id: 'fuffziger', name: 'Falscher Fuffziger', cat: 'party', min: 3, max: 16, Engine: Fuffziger, think: [2200, 4200],
+short: 'Alle kennen das geheime Wort. Nur einer tut so. Findet ihn.',
+options: [
+{ key: 'len', name: 'Wörter', def: 0, choices: [['3 Wörter', 'Rund zehn Minuten'], ['6 Wörter', 'Rund zwanzig Minuten'], ['10 Wörter', 'Für einen langen Abend']] },
+{ key: 'nah', name: 'Ähnliches Wort', hint: 'Der Falsche Fuffziger bekommt ein ähnliches Wort und weiß selbst nicht, dass er es ist.', def: false },
+],
+rules: [
+'Alle bekommen dasselbe geheime Wort. Nur einer nicht, das ist der Falsche Fuffziger. Er kennt nur das Thema.',
+'Reihum gibt jeder einen Hinweis, am besten ein einziges Wort. Laut sagen oder eintippen, beides geht.',
+'Sei nicht zu deutlich, sonst errät der Fuffziger das Wort. Sei nicht zu vage, sonst verdächtigt man dich.',
+'Dann diskutiert ihr und jeder wählt heimlich, wen er für falsch hält.',
+'Bekommt der Fuffziger allein die meisten Stimmen, ist er ertappt. Er darf aber noch das Wort raten.',
+'Ertappt und falsch geraten: alle anderen bekommen 1 Punkt. Wer richtig gewählt hat, bekommt immer 1 Punkt dazu.',
+'Rät er das Wort, bekommt er 2 Punkte. Kommt er davon, sind es 3.',
+],
+guess: (v, a) => { if (a.type === 'vote') v.my = v.seats.findIndex(s => s.id === a.x); },
+bot: (v, g) => {
+const W = HZ.content.woerter;
+if (v.phase === 'wort') return { type: 'ok' };
+if (v.phase === 'hinweis' && v.at === v.me) {
+const known = v.word ? W.filter(w => w.w === v.word || w.a === v.word) : W.filter(w => w.k === v.kat), said = v.said.map(s => HZ.fold(s.t));
+const bag = [].concat(...known.map(w => w.h)).filter(h => !said.includes(HZ.fold(h)) && !(v.word && HZ.alike(h, v.word)));
+return bag.length ? { type: 'tipp', x: HZ.pick(bag) } : { type: 'laut' };
+}
+if (v.phase === 'wahl') { const l = v.seats.map((s, i) => i).filter(i => i !== v.me && !v.seats[i].gone), k = g && g.fake !== v.me && HZ.random() < 0.3 ? g.fake : HZ.pick(l); return { type: 'vote', x: v.seats[k].id }; }
+if (v.phase === 'raten') { const said = v.said.map(s => HZ.fold(s.t)), best = W.filter(w => w.k === v.kat).map(w => [w.h.filter(h => said.includes(HZ.fold(h))).length + HZ.random() * 0.8, w.w]).sort((a, b) => b[0] - a[0]); return { type: 'raten', x: best.length ? best[0][1] : 'Keine Ahnung' }; }
+return null;
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const ROLE = { w: 'Werwolf', s: 'Seherin', n: 'Nachtwächter', f: 'Förster', d: 'Dorfbewohner' };
+class Werwolf extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+const n = ids.length, wolves = n <= 6 ? 1 : n <= 9 ? 2 : n <= 13 ? 3 : n <= 17 ? 4 : 5, r = Array(wolves).fill('w').concat(['s']);
+if (n >= 6) r.push('n');
+if (n >= 8) r.push('f');
+while (r.length < n) r.push('d');
+HZ.shuffle(r);
+this.p.forEach((p, i) => { p.r = r[i]; p.out = false; p.end = ''; p.seen = []; p.last = -1; p.hit = 0; });
+this.night = 0;
+this.say = null;
+this.vote = {};
+this.least = 1;
+this.to('rolle', { ask: this.all(), limit: 30000 });
+}
+alive() { return this.all().filter(i => !this.p[i].out); }
+wolves() { return this.alive().filter(i => this.p[i].r === 'w'); }
+done() {
+const w = this.wolves().length, a = this.alive().length;
+if (!w) { this.win('d'); return true; }
+if (w * 2 >= a) { this.win('w'); return true; }
+return false;
+}
+win(side) {
+this.side = side;
+const team = this.p.map((p, i) => i).filter(i => (this.p[i].r === 'w') === (side === 'w')), rest = this.p.map((_, i) => i).filter(i => !team.includes(i)), key = (i) => (this.p[i].out || this.p[i].gone ? 1 : 0);
+const order = team.sort((a, b) => key(a) - key(b)).concat(rest.sort((a, b) => key(a) - key(b))), info = {};
+for (const i of order) info[this.ids[i]] = `${ROLE[this.p[i].r]}, ${this.p[i].end || (this.p[i].gone ? 'ist gegangen' : 'hat überlebt')}`;
+const w = team.filter(i => !this.p[i].gone).map(i => this.ids[i]);
+this.finish({ order: order.map(i => this.ids[i]), info, winner: w[0] || this.ids[team[0]], winners: w, loser: null, side: side === 'w' ? 'die Werwölfe' : 'das Dorf', team: side });
+}
+dusk() {
+if (this.done()) return;
+this.night++;
+this.vote = {};
+this.to('nacht', { ask: this.alive(), limit: 50000 });
+this.ev('nacht', { n: this.night });
+}
+play(i, a) {
+if (this.phase === 'rolle') { if (a.type === 'ok') this.put(i, 1); return; }
+if (this.p[i].out && this.phase !== 'schuss') throw new Error('Du bist raus. Die Toten schweigen.');
+if (this.phase === 'nacht') {
+if (a.type !== 'wer') return;
+const k = this.idx(a.x), r = this.p[i].r;
+if (k < 0 || !this.here(k) || this.p[k].out) throw new Error('Tipp jemanden an, der noch lebt.');
+if (r === 'w' && this.p[k].r === 'w') throw new Error('Das ist einer von euch.');
+if (r !== 'n' && k === i) throw new Error('Nicht dich selbst.');
+if (r === 'n' && k === this.p[i].last) throw new Error('Nicht zweimal hintereinander dieselbe Person.');
+if (r === 's' && this.p[i].seen.some(x => x.i === k)) throw new Error('Das weißt du schon.');
+this.put(i, k);
+return;
+}
+if (this.phase === 'tag') {
+if (this.in[i] !== undefined) throw new Error('Deine Stimme steht fest.');
+if (a.type === 'zeig') { const k = this.idx(a.x); if (k < 0 || !this.here(k) || this.p[k].out || k === i) throw new Error('Tipp jemanden an, der noch lebt.'); if (this.vote[i] === k) return; this.vote[i] = k; this.ev('zeig', { p: this.ids[i], to: this.ids[k] }); } else if (a.type === 'fest') { this.put(i, 1); } else if (a.type === 'nix') { delete this.vote[i]; this.put(i, 0); }
+return;
+}
+if (this.phase === 'schuss') { if (i !== this.shot || a.type !== 'wer') throw new Error('Der Förster entscheidet.'); const k = this.idx(a.x); if (k < 0 || !this.here(k) || this.p[k].out || k === i) throw new Error('Tipp jemanden an, der noch lebt.'); this.put(i, k); }
+}
+kill(i, how) { this.p[i].out = true; this.p[i].end = how; }
+full() {
+if (this.phase === 'rolle') { this.dusk(); return; }
+if (this.phase === 'nacht') { this.dawn(); return; }
+if (this.phase === 'tag') { this.judge(); return; }
+if (this.phase === 'schuss') {
+const k = this.in[this.shot], from = this.shot;
+if (Number.isInteger(k)) { this.kill(k, 'vom Förster mitgenommen'); this.say = { t: 'schuss', by: from, i: k, r: this.p[k].r }; this.to('danach'); this.ev('tot', { p: this.ids[k], r: this.p[k].r, how: 'schuss' }); this.wait = 5200; } else this.after();
+return;
+}
+}
+dawn() {
+const pick = this.in, count = {};
+for (const i of this.wolves()) if (Number.isInteger(pick[i])) count[pick[i]] = (count[pick[i]] || 0) + 1;
+const most = Math.max(0, ...Object.values(count)), top = Object.keys(count).filter(k => count[k] === most).map(Number), prey = top.length ? HZ.pick(top) : -1;
+let safe = -1;
+for (const i of this.alive()) {
+const p = this.p[i], k = pick[i];
+if (!Number.isInteger(k)) continue;
+if (p.r === 's') p.seen.push({ i: k, w: this.p[k].r === 'w', n: this.night });
+if (p.r === 'n') { safe = k; p.last = k; }
+if (p.r !== 'w' && this.p[k].r === 'w') p.hit++;
+}
+this.shot = -1;
+this.nxt = 'tag';
+const dead = prey >= 0 && prey !== safe ? prey : -1;
+if (dead >= 0) this.kill(dead, `in Nacht ${this.night} gefressen`);
+this.say = { t: 'morgen', i: dead, r: dead >= 0 ? this.p[dead].r : '', safe: prey >= 0 && prey === safe };
+this.to('morgen');
+this.ev('morgen', { p: dead >= 0 ? this.ids[dead] : null, r: this.say.r, safe: this.say.safe });
+this.wait = 6500;
+if (dead >= 0 && this.p[dead].r === 'f') this.shot = dead;
+}
+step() {
+if ((this.phase === 'morgen' || this.phase === 'urteil') && this.shot >= 0 && this.here(this.shot) && this.alive().length) { this.to('schuss', { ask: [this.shot], limit: 30000 }); this.ev('schuss', { p: this.ids[this.shot] }); return; }
+this.after();
+}
+after() {
+this.shot = -1;
+if (this.done()) return;
+if (this.nxt === 'tag') { this.vote = {}; this.to('tag', { ask: this.alive(), limit: [75000, 150000, 300000][this.opts.zeit === undefined ? 1 : this.opts.zeit] }); this.ev('tag', {}); } else this.dusk();
+}
+judge() {
+const by = {};
+for (const i of this.alive()) if (Number.isInteger(this.vote[i]) && this.here(this.vote[i])) (by[this.vote[i]] = by[this.vote[i]] || []).push(i);
+const most = Math.max(0, ...Object.values(by).map(b => b.length)), top = Object.keys(by).filter(k => by[k].length === most).map(Number), k = top.length === 1 ? top[0] : -1;
+this.shot = -1;
+this.nxt = 'nacht';
+if (k >= 0) { this.kill(k, `an Tag ${this.night} verurteilt`); if (this.p[k].r === 'f') this.shot = k; }
+this.say = { t: 'urteil', i: k, r: k >= 0 ? this.p[k].r : '', tie: top.length > 1, n: most };
+this.to('urteil');
+this.ev('urteil', { p: k >= 0 ? this.ids[k] : null, r: this.say.r, tie: top.length > 1 });
+this.wait = 6000;
+}
+left() { if (!this.wait) this.done(); }
+see(i) {
+const p = i >= 0 ? this.p[i] : null, ghost = !p || p.out || this.over, day = this.phase === 'tag' || this.phase === 'urteil', wolf = p && p.r === 'w';
+return {
+role: p ? p.r : '', night: this.night, out: this.p.map(x => x.out ? 1 : 0), known: this.p.map((x, k) => (x.out || (p && (p.out || k === i || (wolf && x.r === 'w'))) || this.over ? x.r : '')), ends: this.p.map(x => (x.out ? x.end : '')),
+seen: p ? p.seen : [], votes: day ? this.vote : {}, pack: wolf && this.phase === 'nacht' ? Object.fromEntries(this.wolves().filter(k => Number.isInteger(this.in[k])).map(k => [k, this.in[k]])) : {},
+my: p && this.phase === 'nacht' && Number.isInteger(this.in[i]) ? this.in[i] : -1, last: p && p.r === 'n' ? p.last : -1, say: this.say, shot: this.phase === 'schuss' ? this.shot : -1, count: this.roles(), ghost: !!ghost, dream: this.over ? this.p.map(x => x.hit) : null,
+};
+}
+roles() { const c = {}; for (const p of this.p) c[p.r] = (c[p.r] || 0) + 1; return c; }
+}
+Werwolf.ROLE = ROLE;
+HZ.ROLE = ROLE;
+HZ.party({
+id: 'werwolf', name: 'Werwolf', cat: 'party', min: 5, max: 20, Engine: Werwolf, think: [3200, 6500],
+short: 'Nachts jagen die Wölfe, am Tag sucht das Dorf die Schuldigen. Traut keinem.',
+options: [
+{ key: 'zeit', name: 'Redezeit', def: 1, choices: [['Kurze Tage', '75 Sekunden zum Reden'], ['Normale Tage', 'Zweieinhalb Minuten zum Reden'], ['Lange Tage', 'Fünf Minuten zum Reden']] },
+],
+rules: [
+'Jeder bekommt heimlich eine Rolle. Das Handy ist der Spielleiter, alle können mitspielen.',
+'Nachts tippt jeder jemanden an, auch die Dorfbewohner. So verrät sich keiner durch Tippen.',
+'Die Werwölfe wählen ein Opfer. Sie sehen, wer noch Wolf ist und wen die anderen Wölfe nehmen.',
+'Die Seherin erfährt jede Nacht von einer Person, ob sie ein Werwolf ist.',
+'Der Nachtwächter beschützt eine Person vor den Wölfen, aber nie zweimal hintereinander dieselbe.',
+'Trifft es den Förster, nimmt er noch jemanden mit.',
+'Am Tag wird geredet. Tipp jemanden an, um auf ihn zu zeigen, und leg dich dann fest. Wer allein die meisten Stimmen hat, fliegt raus. Bei Gleichstand passiert nichts.',
+'Das Dorf gewinnt, wenn alle Wölfe raus sind. Die Wölfe gewinnen, sobald sie die Hälfte der Lebenden sind.',
+'Wer raus ist, sieht alle Rollen und schweigt.',
+],
+soft: (v, a) => a.type === 'zeig',
+guess: (v, a) => { if (a.type === 'zeig') v.votes[v.me] = v.seats.findIndex(s => s.id === a.x); if (a.type === 'wer') v.my = v.seats.findIndex(s => s.id === a.x); },
+bot: (v) => {
+const live = v.seats.map((s, i) => i).filter(i => !v.out[i] && !v.seats[i].gone && i !== v.me), id = (i) => v.seats[i].id, wolf = (i) => v.known[i] === 'w';
+if (v.phase === 'rolle') return { type: 'ok' };
+if (v.phase === 'nacht') {
+if (v.role === 'w') { const p = Object.values(v.pack); const prey = live.filter(i => !wolf(i)); return prey.length ? { type: 'wer', x: id(p.length ? HZ.pick(p) : HZ.pick(prey)) } : null; }
+if (v.role === 's') { const l = live.filter(i => !v.seen.some(s => s.i === i)); return l.length ? { type: 'wer', x: id(HZ.pick(l)) } : null; }
+if (v.role === 'n') { const l = live.concat([v.me]).filter(i => i !== v.last); return l.length ? { type: 'wer', x: id(HZ.pick(l)) } : null; }
+return live.length ? { type: 'wer', x: id(HZ.pick(live)) } : null;
+}
+if (v.phase === 'schuss') { const l = live.filter(i => i !== v.shot); return l.length ? { type: 'wer', x: id(HZ.pick(l)) } : null; }
+if (v.phase === 'tag') {
+const mine = v.votes[v.me];
+if (mine !== undefined && HZ.random() < 0.65) return { type: 'fest' };
+const c = {};
+for (const k in v.votes) if (+k !== v.me) c[v.votes[k]] = (c[v.votes[k]] || 0) + 1;
+const known = v.role === 's' ? v.seen.filter(s => s.w && live.includes(s.i)).map(s => s.i) : [], clean = v.role === 's' ? v.seen.filter(s => !s.w).map(s => s.i) : [];
+let l = live.filter(i => !clean.includes(i) && !(v.role === 'w' && wolf(i)));
+if (known.length) l = known; else { const hot = l.filter(i => c[i]); if (hot.length && HZ.random() < 0.6) l = hot; }
+return l.length ? { type: 'zeig', x: id(HZ.pick(l)) } : { type: 'nix' };
+}
+return null;
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.MODE = { mime: 'Vormachen', wort: 'Erklären', lied: 'Summen' };
+class Scharade extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.p.forEach(p => { p.got = 0; });
+const n = this.actorsOf().length;
+this.rounds = n * [1, 2, 3][this.opts.len || 0];
+this.star = this.actorsOf()[HZ.rnd(n)];
+this.next1();
+}
+actorsOf() { const h = this.people(); return h.length > 1 ? h : this.all(); }
+next1() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+const who = this.actorsOf();
+this.star = this.next(this.star, i => who.includes(i));
+const alone = this.people().length < 2, m = this.opts.art || 0;
+this.mode = this.bot[this.star] || alone ? 'wort' : m ? ['mime', 'wort', 'lied'][m - 1] : HZ.pick(['mime', 'wort', 'wort', 'mime', 'lied']);
+this.done = [];
+this.tips = [];
+this.wrong = [];
+this.card();
+this.to('bereit', { ask: [this.star], limit: 40000 });
+this.ev('dran', { p: this.ids[this.star], m: this.mode });
+}
+card() {
+const C = HZ.content;
+this.tips = [];
+if (this.mode === 'wort') { const w = this.draw(C.woerter, 'wort'); this.word = { t: w.w, tabu: w.h.slice(0, 4), k: w.k }; } else this.word = { t: this.draw(C.scharade[this.mode], this.mode), tabu: [], k: '' };
+}
+play(i, a) {
+if (this.phase === 'bereit') { if (i !== this.star) throw new Error('Gleich geht es los.'); if (a.type === 'los') this.go(); return; }
+if (this.phase !== 'zeigen') throw new Error('Moment noch.');
+if (i === this.star) {
+if (a.type === 'hat') { const k = this.idx(a.x); if (k < 0 || k === i || !this.here(k)) return; this.solved(k); } else if (a.type === 'weiter') { this.done.push({ t: this.word.t, by: -1 }); this.ev('weiter', { t: this.word.t }); this.card(); } else if (a.type === 'tipp' && this.mode === 'wort') {
+const t = HZ.cleanText(a.x, 60);
+if (!t) return;
+const f = ' ' + HZ.fold(t) + ' ';
+if (f.replace(/ /g, '').includes(HZ.fold(this.word.t).replace(/ /g, ''))) throw new Error('Das Wort selbst ist verboten.');
+if (!this.bot[i]) for (const x of this.word.tabu) if (f.includes(HZ.fold(x))) throw new Error(`„${x}“ ist tabu.`);
+this.tips.push(t); if (this.tips.length > 8) this.tips.shift();
+this.ev('tipp', { p: this.ids[i], t });
+}
+return;
+}
+if (a.type !== 'rate') return;
+const t = HZ.cleanText(a.x, 50);
+if (!t) return;
+const ok = this.mode === 'mime' ? HZ.fold(t) === HZ.fold(this.word.t) || this.close(t) : HZ.alike(t, this.word.t);
+if (ok) this.solved(i); else { this.wrong.push({ i, t }); if (this.wrong.length > 5) this.wrong.shift(); this.ev('rate', { p: this.ids[i], t }); }
+}
+close(t) {
+const w = HZ.fold(this.word.t).split(' ').filter(x => x.length > 3 && !['einen', 'eine', 'einem', 'einer', 'jemand', 'seinen', 'beim', 'nicht', 'etwas', 'durch', 'nachmachen', 'machen'].includes(x)), g = HZ.fold(t).split(' ');
+return w.length > 0 && w.filter(x => g.some(y => HZ.alike(x, y))).length >= Math.max(1, Math.ceil(w.length * 0.6));
+}
+solved(k) {
+this.add(k, 1); this.p[k].got++;
+this.add(this.star, 1);
+this.done.push({ t: this.word.t, by: k });
+this.wrong = [];
+this.ev('hat', { p: this.ids[k], t: this.word.t });
+this.card();
+}
+go() {
+const mates = this.people().length < 2 ? this.all().filter(i => this.bot[i] && i !== this.star) : [];
+this.to('zeigen', { ask: [this.star].concat(mates), limit: 60000, hard: true }); this.ev('los', { p: this.ids[this.star] }); }
+full() {
+if (this.phase === 'bereit') this.go();
+else if (this.phase === 'zeigen') { this.last = this.word.t; this.to('bilanz', { limit: 14000 }); this.ev('ende', { n: this.done.filter(d => d.by >= 0).length }); } else if (this.phase === 'bilanz') this.next1();
+}
+skip(i) { if (i === this.star && this.phase !== 'bilanz') { this.in[i] = null; if (this.phase === 'bereit') { this.round--; this.next1(); } else this.full(); } }
+left(i) { if (i === this.star && this.phase !== 'bilanz') { this.rounds = Math.max(this.round, this.rounds - 1); this.round--; this.next1(); } }
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}, ${p.got} Mal erraten`; }
+super.end({ info });
+}
+see(i) {
+const me = i === this.star, z = this.phase === 'zeigen';
+return { star: this.star, mode: this.mode, word: me && (z || this.phase === 'bereit') ? (z ? this.word : null) : null, tips: this.tips, wrong: this.wrong, done: this.phase === 'bilanz' ? this.done : this.done.map(d => ({ by: d.by, t: d.t })), last: this.phase === 'bilanz' ? this.last : '', kat: this.mode === 'wort' && z ? this.word.k : '' };
+}
+}
+HZ.party({
+id: 'scharade', name: 'Scharade', cat: 'party', min: 2, max: 20, Engine: Scharade, think: [2600, 2600], people: true,
+short: 'Vormachen, erklären, summen. Eine Minute, so viele Begriffe wie möglich.',
+options: [
+{ key: 'art', name: 'Gemischt', def: 0, choices: [['Gemischt', 'Mal vormachen, mal erklären, mal summen'], ['Vormachen', 'Nur mit Händen und Füßen'], ['Erklären', 'Mit Worten, aber ohne die Tabuwörter'], ['Summen', 'Bekannte Melodien']] },
+{ key: 'len', name: 'Länge', def: 0, choices: [['Jeder 1 Mal', 'Schnelle Runde'], ['Jeder 2 Mal', 'Normale Runde'], ['Jeder 3 Mal', 'Lange Runde']] },
+],
+rules: [
+'Reihum steht einer auf und hat 60 Sekunden Zeit. Nur er sieht die Begriffe auf seinem Handy.',
+'Vormachen: ohne Worte und ohne Geräusche. Erklären: mit Worten, aber ohne das Wort selbst und ohne die vier Tabuwörter. Summen: nur die Melodie, kein Text.',
+'Alle anderen rufen laut, was es sein könnte. Wer nicht im selben Raum sitzt, tippt seinen Tipp ein.',
+'Hat es jemand, tippt der Vorführende auf dessen Gesicht. Sofort kommt der nächste Begriff.',
+'Für jeden erratenen Begriff bekommen beide 1 Punkt, der Vorführende und wer es erraten hat.',
+'Zu schwer? Mit „Nächster“ geht es ohne Punkt weiter.',
+],
+soft: () => true,
+guess: () => {},
+bot: (v, g) => {
+if (v.phase === 'bereit') return v.me === v.star ? { type: 'los' } : null;
+if (v.phase !== 'zeigen' || !g || v.mode !== 'wort') return null;
+const all = HZ.content.woerter, w = all.find(x => x.w === g.word.t);
+if (v.me !== v.star) {
+if (!v.tips.length || HZ.random() < 0.55) return { later: 2200 };
+return { type: 'rate', x: HZ.random() < 0.2 + 0.18 * v.tips.length ? w.w : HZ.pick(all.filter(x => x.k === w.k)).w };
+}
+const left = w.h.filter(t => !g.tips.includes(t));
+return left.length ? { type: 'tipp', x: left[0] } : { type: 'weiter' };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const BEAT = { s: ['c'], c: ['p'], p: ['s', 'b'], b: ['s', 'c'] };     // Stein, Schere, Papier, Brunnen
+class Schnick extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [1, 3, 5][this.opts.len || 0];
+this.p.forEach(p => { p.cups = 0; });
+this.cup();
+}
+signs() { return this.opts.brunnen ? ['s', 'c', 'p', 'b'] : ['s', 'c', 'p']; }
+cup() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+this.boss = this.p.map((_, i) => i);
+this.alive = HZ.shuffle(this.all());
+this.out = [];
+this.stage = 0;
+this.pairUp();
+}
+pairUp() {
+const a = this.alive = this.alive.filter(i => this.here(i));
+if (a.length < 2) { this.crown(); return; }
+this.stage++;
+this.pairs = [];
+this.bye = -1;
+HZ.shuffle(a);
+for (let k = 0; k + 1 < a.length; k += 2) this.pairs.push({ a: a[k], b: a[k + 1], wa: 0, wb: 0, need: a.length <= 2 ? 2 : 1, win: -1, pa: '', pb: '' });
+if (a.length % 2) this.bye = a[a.length - 1];
+this.duel(true);
+}
+duel(neu) {
+const open = this.pairs.filter(q => q.win < 0);
+for (const q of open) q.pa = q.pb = '';
+this.to('wahl', { ask: [].concat(...open.map(q => [q.a, q.b])), limit: neu ? 13000 : 9000, hard: true });
+this.ev(neu ? 'runde' : 'nochmal', { n: this.alive.length });
+}
+play(i, a) {
+if (a.type === 'hopp') {
+if (this.ask.includes(i)) return;
+const p = this.p[i];
+if (p.hp !== this.ph) { p.hp = this.ph; p.hn = 0; }
+if (++p.hn > 14) return;
+this.ev('hopp', { p: this.ids[i], to: this.ids[this.boss[i]] });
+return;
+}
+if (this.phase !== 'wahl') throw new Error('Moment noch.');
+if (a.type !== 'pick' || !this.signs().includes(a.x)) return;
+this.put(i, a.x);
+}
+full() {
+if (this.phase === 'sieger') { this.cup(); return; }
+if (this.phase !== 'wahl') return;
+for (const q of this.pairs) {
+if (q.win >= 0) { q.neu = false; continue; }
+q.neu = true;
+q.pa = this.in[q.a] || HZ.pick(this.signs());
+q.pb = this.in[q.b] || HZ.pick(this.signs());
+const x = BEAT[q.pa].includes(q.pb) ? 1 : BEAT[q.pb].includes(q.pa) ? -1 : 0;
+if (x > 0) q.wa++; else if (x < 0) q.wb++;
+if (q.wa >= q.need) this.beat(q, q.a, q.b); else if (q.wb >= q.need) this.beat(q, q.b, q.a);
+}
+this.to('zeig');
+this.ev('zeig', {});
+this.wait = 4300;
+}
+beat(q, w, l) {
+q.win = w;
+this.out.push(l);
+this.boss = this.boss.map(b => (b === l ? w : b));
+}
+step() {
+if (this.phase === 'zeig') {
+if (this.pairs.some(q => q.win < 0)) { this.duel(false); return; }
+this.alive = this.pairs.map(q => q.win).concat(this.bye >= 0 ? [this.bye] : []);
+if (this.alive.length > 1) this.pairUp(); else this.crown();
+}
+}
+crown() {
+const w = this.alive[0] === undefined ? this.all()[0] : this.alive[0];
+this.champ = w;
+this.p[w].cups++;
+this.add(w, 3);
+const f = this.out[this.out.length - 1];
+if (f !== undefined && f !== w) this.add(f, 2);
+for (const i of this.out.slice(-3, -1)) if (this.out.length > 2) this.add(i, 1);
+this.to('sieger', { limit: 8000 });
+this.ev('sieger', { p: this.ids[w] });
+}
+left(i) {
+if (this.phase === 'sieger') return;
+const q = this.pairs.find(x => x.win < 0 && (x.a === i || x.b === i));
+if (q) { this.beat(q, q.a === i ? q.b : q.a, i); this.ask = this.ask.filter(k => k !== q.a && k !== q.b); if (this.phase === 'wahl' && !this.wait && !this.open().length) { for (const x of this.pairs) if (x.win < 0) return; this.to('zeig'); this.wait = 1200; } }
+if (this.bye === i) this.bye = -1;
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}${p.cups ? `, ${p.cups} ${p.cups === 1 ? 'Turniersieg' : 'Turniersiege'}` : ''}`; }
+super.end({ info });
+}
+see(i) {
+const z = this.phase !== 'wahl';
+return { pairs: this.pairs.map(q => ({ a: q.a, b: q.b, wa: q.wa, wb: q.wb, need: q.need, win: q.win, neu: !!q.neu, pa: z || q.win >= 0 ? q.pa : '', pb: z || q.win >= 0 ? q.pb : '' })), bye: this.bye, boss: this.boss, stage: this.stage, left: this.alive.length, my: this.in[i] || '', signs: this.signs(), champ: this.phase === 'sieger' ? this.champ : -1 };
+}
+}
+HZ.party({
+id: 'schnick', name: 'Schnick, Schnack, Schnuck', cat: 'wuerfel', min: 2, max: 20, Engine: Schnick, think: [900, 1900],
+short: 'Schere, Stein, Papier als Turnier. Wer verliert, wird Fan des Siegers.',
+options: [
+{ key: 'len', name: 'Turniere', def: 0, choices: [['1 Turnier', 'Schnell entschieden'], ['3 Turniere', 'Wer dreimal vorn mitspielt, gewinnt'], ['5 Turniere', 'Für alle, die Revanche wollen']] },
+{ key: 'brunnen', name: 'Mit Brunnen', hint: 'Stein und Schere fallen in den Brunnen. Papier deckt ihn zu.', def: false },
+],
+rules: [
+'Alle werden zu Zweierpaaren ausgelost und spielen gleichzeitig.',
+'Stein macht die Schere stumpf, Schere schneidet Papier, Papier wickelt den Stein ein.',
+'Bei Gleichstand spielt das Paar sofort noch einmal.',
+'Wer verliert, ist ab jetzt Fan des Siegers. Alle seine Fans kommen mit.',
+'So geht es weiter, bis nur zwei übrig sind. Im Finale braucht man zwei Siege, und alle anderen feuern an.',
+'Der Turniersieg bringt 3 Punkte, das verlorene Finale 2 Punkte, das Halbfinale 1 Punkt.',
+],
+soft: (v, a) => a.type !== 'pick',
+guess: (v, a) => { if (a.type === 'pick') v.my = a.x; },
+bot: (v) => (v.phase === 'wahl' && !v.my ? { type: 'pick', x: HZ.pick(v.signs) } : null),
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+class Entweder extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+const n = ids.length, k = this.opts.len || 0;
+this.all4 = this.opts.art === 1;
+this.rounds = this.all4 ? [10, 20, 40][k] : Math.max(1, Math.round([10, 20, 40][k] / n)) * n;
+this.star = HZ.rnd(n);
+this.p.forEach(p => { p.a = 0; p.known = 0; });
+this.ask1();
+}
+ask1() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+this.star = this.all4 ? -1 : this.next(this.star, i => this.here(i));
+this.card = HZ.shuffle(this.draw(HZ.content.entweder, 'ent').slice());
+this.to('frage', { ask: this.all(), limit: 30000 });
+this.ev('karte', { p: this.star >= 0 ? this.ids[this.star] : null });
+}
+play(i, a) {
+if (this.phase !== 'frage') throw new Error('Moment noch.');
+if (a.type === 'a' || a.type === 'b') this.put(i, a.type);
+}
+full() {
+if (this.phase === 'zeig') { this.ask1(); return; }
+const A = this.all().filter(i => this.in[i] === 'a'), B = this.all().filter(i => this.in[i] === 'b');
+this.sides = [A, B];
+let won = '';
+if (this.all4) won = A.length === B.length ? '' : A.length > B.length ? 'a' : 'b'; else won = this.in[this.star] || HZ.pick(['a', 'b']);
+this.won = won;
+this.hit = (won === 'a' ? A : won === 'b' ? B : []).filter(i => i !== this.star);
+for (const i of this.hit) this.add(i, 1);
+if (!this.all4) this.p[this.star].known += this.hit.length;
+this.to('zeig', { limit: 13000 });
+this.ev('zeig', { won, n: this.hit.length, p: this.star >= 0 ? this.ids[this.star] : null });
+}
+left(i) { if (i === this.star && this.phase === 'frage') { this.round--; this.ask1(); } }
+see(i) {
+const z = this.phase === 'zeig';
+return { card: this.card, star: this.star, all4: this.all4, my: this.in[i] || '', sides: z ? this.sides : null, won: z ? this.won : '', hit: z ? this.hit : [], mine: z && i >= 0 && this.hit.includes(i) };
+}
+}
+HZ.party({
+id: 'entweder', name: 'Entweder oder', cat: 'grips', min: 2, max: 20, Engine: Entweder, think: [1500, 3200],
+short: 'Einer wählt heimlich. Kennst du ihn gut genug, um zu wissen, was er nimmt?',
+options: [
+{ key: 'art', name: 'Reihum', def: 0, choices: [['Reihum', 'Einer wählt, die anderen sagen voraus, was er nimmt'], ['Mehrheit', 'Alle wählen für sich, die größere Gruppe bekommt den Punkt']] },
+{ key: 'len', name: 'Länge', def: 0, choices: [['Kurz', 'Rund 10 Fragen'], ['Mittel', 'Rund 20 Fragen'], ['Lang', 'Rund 40 Fragen']] },
+],
+rules: [
+'Es gibt immer genau zwei Möglichkeiten, zum Beispiel Berge oder Meer.',
+'Reihum ist einer die Hauptperson und wählt heimlich, was er nehmen würde.',
+'Alle anderen tippen, was er wohl genommen hat. Richtig bringt 1 Punkt.',
+'Mit der Einstellung „Mehrheit“ wählen alle für sich selbst. Wer in der größeren Gruppe landet, bekommt 1 Punkt.',
+'Wer am Ende die meisten Punkte hat, kennt die anderen am besten.',
+],
+guess: (v, a) => { if (a.type === 'a' || a.type === 'b') v.my = a.type; },
+bot: (v) => (v.phase === 'frage' ? { type: HZ.pick(['a', 'b']) } : null),
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 const MAX = 20;
 const GRACE = 6000;          // so lange warten wir auf jemanden ohne Verbindung
 const TEMPI = [0, 60, 30, 15];
@@ -2718,11 +4434,11 @@ if (!g || !g.over || g.booked) return;
 g.booked = true;
 if (g.used) this.used[g.constructor.id] = g.used;
 const r = g.result || {};
-const w = this.member(r.winner), l = this.member(r.loser);
-if (w) w.w++;
+const team = (r.winners || [r.winner]).map(x => this.member(x)).filter(Boolean), w = team[0], l = this.member(r.loser);
+for (const x of team) x.w++;
 if (l) l.l++;
 this.last = this.gid === 'praesident' ? r.order.slice() : null;
-this.log.push({ g: g.constructor.id, win: w ? w.name : '', lose: l ? l.name : '' });
+this.log.push({ g: g.constructor.id, win: r.side || (w ? w.name : ''), lose: l ? l.name : '' });
 if (this.log.length > 30) this.log.shift();
 this.members = this.members.filter(m => {
 if (m.gone) this.sent.delete(m.id);
@@ -2859,7 +4575,7 @@ view.k = g.k;
 msg.g = view;
 const now = this.env.now(), left = {};
 for (const i in this.due.seat) { const d = this.due.seat[i]; if (d.limit) left[i] = [Math.max(0, Math.round(d.at - now)), d.limit]; }
-if (this.due.phase && this.due.phase.limit) left.all = [Math.max(0, Math.round(this.due.phase.at - now)), this.due.phase.limit];
+if (this.due.phase && this.due.phase.limit && !g.dark) left.all = [Math.max(0, Math.round(this.due.phase.at - now)), this.due.phase.limit];
 msg.left = left;
 }
 this.sent.set(id, { v: this.v, no: this.no, k: g ? g.k : 0 });
@@ -4863,6 +6579,7 @@ const { cx, cy, P, y0, s, c } = G.cam, t = (s * (y0 - cy) + c * P) / (s * (y - c
 return [t * (x - cx), (y0 - (cy + t * (y - cy))) / c];
 };
 G.world = (u, v, h) => { const { cx, y0, s, c } = G.cam; return [cx + u, y0 - v * c - h * s, -v * s + h * c]; };
+G.fromTable = (u, v, h) => { const p = G.world(u, v, h || 0); return G.screen(p[0], p[1], p[2]); };
 G.screen = (x, y, z) => { const { cx, cy, P } = G.cam, k = P / (P - z); return [cx + (x - cx) * k, cy + (y - cy) * k, k]; };
 G.resize = function (force) {
 const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -6301,6 +8018,13 @@ shuffle: (t) => { for (let k = 0; k < 13; k++) hiss(t + k * 0.026, 'bandpass', 2
 sting: (t) => { for (const [d, f] of [[0, 220], [0, 277.2], [0, 329.6], [0.16, 440]]) tone(t + d, 'sawtooth', f, f, 0.075, 0.012, 0.42, 1, 1700); },
 win: (t) => { const n = [392, 493.9, 587.3, 784, 987.8, 1174.7]; n.forEach((f, k) => { tone(t + k * 0.085, 'sawtooth', f, f, 0.075, 0.008, k === 5 ? 0.9 : 0.2, 1, 2600); tone(t + k * 0.085, 'triangle', f / 2, f / 2, 0.09, 0.008, 0.2); }); for (const f of [392, 587.3, 784]) tone(t + 0.6, 'sawtooth', f, f, 0.05, 0.02, 1, 1, 1900); },
 lose: (t) => { [[0, 233, 226], [0.3, 220, 213], [0.6, 208, 200], [0.9, 196, 146]].forEach(([d, a, b], k) => { tone(t + d, 'sawtooth', a, b, 0.13, 0.03, k === 3 ? 0.85 : 0.24, 1, 780); tone(t + d, 'square', a / 2, b / 2, 0.04, 0.03, 0.24, 0, 420); }); },
+boom: (t) => { hiss(t, 'lowpass', 2600, 60, 0.7, 0.9, 0.002, 0.9); tone(t, 'sine', 130, 26, 0.95, 0.002, 0.7); hiss(t + 0.03, 'bandpass', 900, 140, 0.8, 0.5, 0.004, 0.5); for (let k = 0; k < 10; k++) hiss(t + 0.15 + Math.random() * 0.8, 'highpass', 3500, 2400, 0.8, 0.09, 0.001, 0.03, 0); },
+howl: (t) => { const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(), v = ac.createOscillator(), vg = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(610, t + 0.7); o.frequency.setValueAtTime(610, t + 1.3); o.frequency.exponentialRampToValueAtTime(300, t + 2.7); v.frequency.value = 5.2; vg.gain.value = 9; v.connect(vg); vg.connect(o.frequency); f.type = 'bandpass'; f.frequency.value = 760; f.Q.value = 1.4; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.6); g.gain.setValueAtTime(0.16, t + 1.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8); o.connect(f); f.connect(g); g.connect(out); g.connect(room); o.start(t); v.start(t); o.stop(t + 2.9); v.stop(t + 2.9); },
+bell: (t) => { for (const d of [0, 1.1]) for (const [f, g, l] of [[196, 0.20, 2.4], [392, 0.12, 1.8], [470, 0.07, 1.4], [588, 0.06, 1.1], [784, 0.04, 0.9]]) tone(t + d, 'sine', f, f * 0.998, g, 0.004, l); },
+cricket: (t) => { for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) tone(t + k * 0.5 + j * 0.055, 'sine', 4350, 4300, 0.018, 0.004, 0.03, 0); },
+thud: (t) => { tone(t, 'sine', 95, 32, 0.8, 0.002, 0.5); hiss(t, 'lowpass', 500, 80, 0.8, 0.4, 0.002, 0.25); },
+fist: (t) => { tone(t, 'sine', 190, 88, 0.42, 0.001, 0.09); hiss(t, 'lowpass', 900, 300, 0.8, 0.22, 0.001, 0.05); },
+crowd: (t) => { for (let k = 0; k < 5; k++) { hiss(t + Math.random() * 0.12, 'bandpass', 700 + Math.random() * 900, 900 + Math.random() * 700, 2.2, 0.10, 0.09, 0.5); } for (let k = 0; k < 9; k++) hiss(t + 0.08 + Math.random() * 0.6, 'bandpass', 1900 + Math.random() * 900, 1500, 1.4, 0.10, 0.001, 0.03); },
 burn: (t) => { hiss(t, 'lowpass', 300, 2600, 0.8, 0.34, 0.12, 0.5); for (let k = 0; k < 8; k++) hiss(t + 0.1 + Math.random() * 0.5, 'highpass', 4000, 3000, 0.8, 0.08, 0.001, 0.02, 0); },
 };
 const lastAt = {};
@@ -6987,7 +8711,7 @@ spot() {},
 },
 };
 P.GAME = GAME;
-does.move = (t) => { const g = GAME[v.g]; if (g[t]) g[t](); else act({ type: t }); };
+does.move = (t, b) => { if (!v) return; const g = GAME[v.g], y = b && b.dataset.y; if (g[t]) g[t](y); else act(y === undefined ? { type: t } : { type: t, x: /^-?\d+$/.test(y) ? +y : y }); };
 does.wish = (s) => GAME.maumau.wish(s);
 does.claim = (r) => GAME.luegen.claim(r);
 does.bet = (n) => GAME.blackjack.bet(n);
@@ -7111,9 +8835,24 @@ tb.classList.toggle('wide', !T.L.port);
 seats(); labels(); bar(); head();
 if (party) {
 const s = $('stage'), L2 = T.L;
-s.style.cssText = `left:${L2.x0}px;top:${L2.y0}px;width:${L2.x1 - L2.x0}px;height:${Math.max(60, L2.y1 - L2.y0)}px`;
+const u0 = s.style.getPropertyValue('--u');
+s.style.cssText = `--u:${u0 || T.L.U};left:${L2.x0}px;top:${L2.y0}px;width:${L2.x1 - L2.x0}px;height:${Math.max(60, L2.y1 - L2.y0)}px`;
 const neu = HZ.Stage.morph(s, v.over && !ui.keep ? s._html || '' : ui.stage() || '');
+const size = `${s.clientWidth}x${s.clientHeight}`;
+if (neu || s._size !== size) { s._size = size; fit(s); }
 if (ui.after) ui.after(s, neu);
+}
+}
+function fit(s) {
+const U = T.L.U, H = s.clientHeight + 6 * U;
+let k = 1;
+for (let n = 0; n < 7; n++) {
+s.style.setProperty('--u', (U * k).toFixed(4));
+let h = 0, c = 0;
+for (const e of s.children) if (!e.classList.contains('arrows')) { h += e.offsetHeight; c++; }
+h += Math.max(0, c - 1) * 12 * U * k;
+if (h <= H || k <= 0.5) break;
+k = Math.max(0.5, k * Math.max(0.8, Math.min(0.97, H / h)));
 }
 }
 P.spotOf = function (id) {
@@ -7294,7 +9033,7 @@ does.arm = (k, b) => { arm = +k; for (const c of b.parentNode.children) c.classL
 does.say = (k) => { HZ.UI.close(); Net.send({ t: 'say', k: +k }); };
 does.hurl = (id) => { HZ.UI.close(); Net.send({ t: 'throw', k: arm, to: id }); };
 does.kick = (id) => { HZ.UI.close(); Net.send({ t: 'kick', id }); };
-does.seat = (id) => { if (id !== Net.id) P.talk(id); };
+does.seat = (id) => { const ui = v && GAME[v.g]; if (ui && ui.who && ui.who(id)) return; if (id !== Net.id) P.talk(id); };
 void I;
 })(globalThis.HZ);
 (function (HZ) {
@@ -7344,6 +9083,31 @@ o = o || {};
 const top = Math.max(1, ...rows.map(r => r.pts)), s = rows.slice().sort((a, b) => b.pts - a.pts);
 return `<div class="bars ${rows.length > 8 ? 'many' : ''}" data-k="${esc(o.k || 'stand')}">${s.map((r, k) => `<div class="rowb" data-k="b${esc(r.id)}" style="--i:${k}"><div class="face">${Art.avatar(mem(r.id).av)}</div><div class="track"><i style="width:${Math.max(4, r.pts / top * 100).toFixed(1)}%"></i><span>${esc(HZ.App.name(r.id))}</span></div><b>${r.pts}${r.add ? `<em>+${r.add}</em>` : ''}</b></div>`).join('')}</div>`;
 };
+St.votes = function (rows, o) {
+o = o || {};
+const top = Math.max(1, ...rows.map(r => r.n));
+return `<div class="votes ${rows.length > 6 ? 'many' : ''}" data-k="${esc(o.k || 'stimmen')}">${rows.map((r, k) => `<div class="vrow ${r.cls || ''}" data-k="r${esc(r.id)}" style="--i:${k}">${St.face(r.id)}<div class="vt"><span>${esc(HZ.App.name(r.id))}</span><div class="vby" style="width:${Math.max(16, r.n / top * 100).toFixed(1)}%">${r.by.map((b, j) => `<i style="--j:${k * 2 + j}" title="${esc(HZ.App.name(b))}">${Art.avatar(mem(b).av)}</i>`).join('')}</div></div><b>${r.n}</b></div>`).join('')}</div>`;
+};
+St.nums = (a, b, o) => `<div class="nums" data-k="${esc(o.k || 'zahlen')}">${Array.from({ length: b - a + 1 }, (_, k) => `<button data-do="move" data-x="${o.do}" data-y="${a + k}" class="${o.sel === a + k ? 'sel' : ''}">${a + k}</button>`).join('')}</div>`;
+St.more = (v) => (v.me < 0 ? [] : v.tapped ? [['more', `Weiter (${v.taps} von ${v.half})`, 'paper', true]] : [['more', 'Weiter', 'glow']]);
+St.clock = (k) => St.watch(Math.max(1, Math.round(P.left() / 1000)), k);
+St.arrows = function (list, k, col) {
+const L = T.L;
+if (!list.length) return '';
+const d = list.map(([a, b]) => {
+const p = L.seat[a], q = L.seat[b];
+if (!p || !q) return '';
+const dx = q.x - p.x, dy = q.y - p.y, l = Math.hypot(dx, dy) || 1, r = L.size * 0.62, x1 = p.x + dx / l * r - L.x0, y1 = p.y + dy / l * r - L.y0, x2 = q.x - dx / l * (r + 9 * L.U) - L.x0, y2 = q.y - dy / l * (r + 9 * L.U) - L.y0;
+const mx = (x1 + x2) / 2 + (L.cx - L.x0 - (x1 + x2) / 2) * 0.22, my = (y1 + y2) / 2 + (L.cy - L.y0 - (y1 + y2) / 2) * 0.22, w = Math.atan2(y2 - my, x2 - mx), h = 13 * L.U, f = (n) => n.toFixed(1);
+return `<g data-k="p${a}_${b}"><path class="sh" d="M${f(x1)} ${f(y1)}Q${f(mx)} ${f(my)} ${f(x2)} ${f(y2)}"/><path class="ln" d="M${f(x1)} ${f(y1)}Q${f(mx)} ${f(my)} ${f(x2)} ${f(y2)}"/><path class="hd" d="M${f(x2 + Math.cos(w) * h * 0.7)} ${f(y2 + Math.sin(w) * h * 0.7)}L${f(x2 + Math.cos(w + 2.5) * h)} ${f(y2 + Math.sin(w + 2.5) * h)}L${f(x2 + Math.cos(w - 2.5) * h)} ${f(y2 + Math.sin(w - 2.5) * h)}Z"/></g>`;
+}).join('');
+return `<svg class="arrows" data-k="${esc(k)}" style="--ar:${col || '#ff5638'};stroke-width:${(4.5 * L.U).toFixed(1)}">${d}</svg>`;
+};
+St.own = function (v, o) {
+if (v.me < 0 || v.wrote >= o.title.length || v.seats[v.me].done) return St.wait(v.seats.filter(s => s.ask && !s.done).length, 'schreiben noch.');
+const n = v.wrote;
+return `<div class="stagehead">${o.title[n]}<small>${o.sub[n] || o.sub[0]}</small></div>${St.input({ k: 'eig' + n, send: 'eigene', max: 120, ph: o.ph[n] || o.ph[0] })}`;
+};
 St.list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1]);
 document.addEventListener('submit', (e) => {
 const f = e.target.closest && e.target.closest('form[data-send]');
@@ -7389,7 +9153,8 @@ const n = parseFloat(w.style.getPropertyValue('--sec')), r = Math.max(0, Math.ce
 if (b.textContent !== String(r)) { b.textContent = r; if (r <= 3 && r > 0) A.go('slow'); if (r === 0) { w.classList.add('out'); A.go('sting'); A.haptic([60, 60, 120]); } }
 }
 }, 200);
-void Net; void stamp; void toast; void does; void $;
+does.vote = (id) => { P.party('vote', id); };
+void Net; void stamp; void toast; void $;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -7504,6 +9269,535 @@ schrieb: () => {},
 fazit(e, x) { run = 0; x.pop(e.p, e.ok ? `+${e.n}` : 'Gekniffen', e.ok ? 'good' : 'bad'); A.go(e.ok ? 'sting' : 'lose'); const q = P.spotOf(e.p); if (e.ok && q) P.FX.confetti(e.n * 34, q.x, q.y); },
 });
 void does;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, St = HZ.Stage;
+const V = () => P.v;
+P.add('nie', {
+must: () => { const v = V(); return v.phase === 'frage' && v.me >= 0 && !v.seats[v.me].done && !v.hold; },
+turn: () => false,
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: v.phase === 'zeig' && v.did.includes(i) ? 'star' : '', done: v.phase === 'frage' || v.phase === 'eigene' ? s.done : false }; },
+btns() {
+const v = V();
+if (v.phase === 'zeig') return St.more(v);
+if (v.phase === 'frage' && !v.say && !v.seats[v.me].done) return [['nein', 'Noch nie', 'blue'], ['ja', 'Hab ich schon', 'red']];
+return [];
+},
+hint: () => '',
+stage() {
+const v = V(), here = v.seats.filter(s => !s.gone).length;
+if (v.phase === 'eigene') return St.own(v, { title: ['Schreib einen Satz', 'Und noch einen'], sub: ['Er geht weiter nach: „Ich hab noch nie …“'], ph: ['im Kino geweint.', 'eine Ziege gestreichelt.'] });
+if (!v.card) return '';
+const by = v.card.by >= 0 ? `<small>Geschrieben von ${esc(P.at(v.card.by))}</small>` : '';
+const card = St.card({ k: 'n' + v.round, cls: v.phase === 'zeig' ? 'slim' : '', kick: 'Ich hab noch nie …', text: esc(v.card.t), more: by });
+if (v.phase === 'frage') {
+const n = v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+if (v.me < 0 || v.seats[v.me].done) return card + `<div class="mysay ${v.say}">${v.say === 'ja' ? 'Du: Hab ich schon' : v.say === 'nein' ? 'Du: Noch nie' : ''}${v.tip >= 0 ? `<small>Dein Tipp: ${v.tip}</small>` : ''}</div>` + St.wait(n, n === 1 ? 'überlegt noch.' : 'überlegen noch.');
+if (v.say) return card + `<div class="stagehead small">Wie viele von uns haben das schon?</div>${St.nums(0, here, { do: 'tipp', k: 'tipp' + v.round })}`;
+return card;
+}
+const did = v.did.map(i => v.seats[i].id), rest = v.seats.filter((s, i) => !s.gone && !v.did.includes(i)).map(s => s.id);
+const right = v.hit.filter(h => h[1] === 2).map(h => P.at(h[0])), near = v.hit.filter(h => h[1] === 1).length;
+return card + `<div class="big-n" data-k="n${v.round}"><b>${v.n}</b> von ${here} ${v.n === 1 ? 'hat' : 'haben'} das schon</div>`
++ (v.geheim ? '<div class="waiting">Wer? Das bleibt geheim.</div>' : `<div class="whos ${here > 8 ? 'many' : ''}" data-k="w${v.round}">${did.map((id, k) => `<div class="who hot" data-k="h${esc(id)}" style="animation-delay:${k * 90}ms">${St.face(id)}<span>${esc(HZ.App.name(id))}</span></div>`).join('')}${rest.map((id, k) => `<div class="who cold" data-k="c${esc(id)}" style="animation-delay:${(did.length + k) * 90}ms">${St.face(id)}<span>${esc(HZ.App.name(id))}</span></div>`).join('')}</div>`)
++ `<div class="waiting">${right.length ? `Genau getippt: ${esc(St.list(right))}${near ? `, knapp daneben: ${near}` : ''}` : near ? `Keiner genau, ${near} knapp daneben` : 'Darauf hat keiner getippt.'}</div>`;
+},
+}, {
+karte() { A.go('deal'); const c = V().card; if (c) St.speak('Ich hab noch nie ' + c.t); },
+zeig(e) {
+const v = V(), here = v.seats.filter(s => !s.gone).length;
+A.go('sting');
+for (let k = 0; k < Math.min(e.n, 12); k++) A.go('clink', 1, 0.15 + k * 0.09);
+if (here > 2 && e.n === here) stamp('Alle!', { ms: 1200 }); else if (here > 2 && e.n === 0) stamp('Keiner!', { ms: 1200 });
+const me = v.me >= 0 && v.hit.find(h => h[0] === v.me);
+if (me) setTimeout(() => { P.pop(v.seats[v.me].id, `+${me[1]}`, 'good'); const q = P.spotOf(v.seats[v.me].id); if (q) P.FX.confetti(26 * me[1], q.x, q.y); }, 700);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v;
+P.add('eher', {
+must: () => { const v = V(); return v.phase === 'frage' && v.me >= 0 && !v.seats[v.me].done && !v.hold; },
+turn: () => false,
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: v.top.includes(i) ? 'star' : '', done: v.phase === 'frage' || v.phase === 'eigene' ? s.done : false }; },
+btns: () => (V().phase === 'zeig' ? St.more(V()) : []),
+hint: () => { const v = V(); return v.phase === 'frage' ? (v.me >= 0 && !v.seats[v.me].done ? 'Tipp jemanden an. Auch dich selbst.' : `Noch ${v.seats.filter(s => s.ask && !s.done && !s.gone).length} überlegen.`) : ''; },
+stage() {
+const v = V();
+if (v.phase === 'eigene') return St.own(v, { title: ['Schreib eine Frage', 'Und noch eine'], sub: ['Sie geht weiter nach: „Wer würde eher …“'], ph: ['einen Bären umarmen?', 'im Stehen einschlafen?'] });
+if (!v.card) return '';
+const by = v.card.by >= 0 ? `<small>Geschrieben von ${esc(P.at(v.card.by))}</small>` : '';
+const card = St.card({ k: 'e' + v.round, cls: v.phase === 'zeig' ? 'slim' : '', kick: 'Wer würde eher …', text: esc(v.card.t), more: by });
+if (v.phase === 'frage') return card + St.faces(v.seats.filter(s => !s.gone).map(s => s.id), { sel: v.my >= 0 ? v.seats[v.my].id : '', off: v.me < 0 || v.seats[v.me].done });
+const rows = v.by.map((b, i) => ({ id: v.seats[i].id, n: b.length, by: b.map(k => v.seats[k].id), cls: v.top.includes(i) ? 'first' : '' })).filter(r => r.n).sort((a, b) => b.n - a.n);
+return card + (rows.length ? St.votes(rows, { k: 'st' + v.round }) : '<div class="waiting">Keiner hat gewählt.</div>');
+},
+}, {
+karte() { A.go('deal'); const c = V().card; if (c) St.speak('Wer würde eher ' + c.t); },
+zeig(e) {
+const v = V(), n = v.by ? v.by.filter(b => b.length).length : 0;
+A.go('whoosh');
+for (let k = 0; k < Math.min(n, 9); k++) A.go('slap', 0.7, 0.12 + k * 0.09);
+if (!e.top.length) return;
+const me = v.me >= 0 && e.top.includes(v.seats[v.me].id);
+setTimeout(() => {
+stamp(e.top.length > 2 ? 'Unentschieden' : e.top.map(id => (P.mine(id) ? 'Du' : P.nm(id))).join('\nund ') + '!', { ms: 1300, cls: 'soft', sound: 'sting' });
+G.shake = 5;
+if (me) A.haptic([40, 40, 120]);
+for (const id of e.top.slice(0, 3)) { const q = P.spotOf(id); if (q) P.FX.stars(q.x, q.y, 20, [1, 0.8, 0.35]); }
+}, 260);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, T = HZ.Table, A = HZ.Audio, G = HZ.Gfx, X = G.Thing, R = G.rot, St = HZ.Stage;
+const V = () => P.v;
+const k = { u: 0, v: 0, from: null, to: null, t: 1, spin: 0, on: false, lit: 0, tick: 0, last: 0, wob: 0, gone: 0 };
+const spotAt = (i) => {
+const L = T.L, q = L.seat[i], U = L.U;
+if (!q) return G.toTable(L.cx, L.cy);
+let x = L.cx + (q.x - L.cx) * (L.port ? 0.64 : 0.74), y = L.cy + (q.y - L.cy) * (L.port ? 0.70 : 0.62);
+const mid = L.cy - 34 * U;
+if (Math.abs(x - L.cx) < 166 * U && Math.abs(y - mid) < 82 * U) y = mid + (q.y < mid - 4 * U ? -86 : 86) * U;
+return G.toTable(x, y);
+};
+function fly(i, start) { k.to = i; k.from = start || [k.u, k.v]; k.t = 0; k.on = true; }
+function potato(v, L, t) {
+const dt = Math.min(0.05, Math.max(0, t - k.last)), U = L.U;
+k.last = t;
+if (v.phase === 'heiss') k.lit += dt; else if (v.phase === 'los') { k.lit = 0; if (!k.on || k.to !== v.holder) fly(v.holder, G.toTable(L.cx, L.cy)); }
+if (v.phase === 'bumm') { if (k.on) k.gone += dt; if (k.gone > 0.02) k.on = false; const [u, w] = spotAt(v.boom); G.decal(u, w, 0.6, 66 * U, [0.02, 0.01, 0.01], 0.75 * Math.min(1, k.gone * 6 + 0.6), 3, 0); G.decal(u, w, 0.8, 30 * U, [1, 0.35, 0.08], 0.45 * Math.max(0, 1 - k.gone / 2.4), 3, 0); if (k.gone && k.gone < 3 && Math.random() < 0.4) smoke(u, w, U, 0.9); k.gone += k.on ? 0 : dt; return; }
+k.gone = 0;
+if (!k.on) return;
+k.t = Math.min(1, k.t + dt / 0.46);
+const e = k.t < 1 ? k.t : 1, to = spotAt(k.to), s = 50 * U, heat = Math.min(1, 1 - Math.exp(-k.lit / 15)) * (0.9 + 0.1 * Math.sin(t * 21));
+k.u = k.from[0] + (to[0] - k.from[0]) * e; k.v = k.from[1] + (to[1] - k.from[1]) * e;
+k.spin += dt * (k.t < 1 ? 13 : 0);
+if (k.t >= 1) k.wob += dt * (2 + heat * 26);
+const h = s * 0.62 + Math.sin(e * Math.PI) * 190 * U + (k.t >= 1 ? Math.abs(Math.sin(k.wob)) * heat * 7 * U : 0), tw = k.t >= 1 ? Math.sin(k.wob * 1.7) * 0.10 * (0.2 + heat) : 0;
+const r = R.mul(R.z(tw), R.mul(R.y(0.5 + k.spin * 0.4), R.x(k.spin)));
+X.shade(k.u, k.v, s * 1.15, h - s * 0.6, 0.7);
+if (heat > 0.05) { G.decal(k.u, k.v, 0.7, s * (2.2 + heat * 2.4), [1, 0.36 + 0.2 * heat, 0.1], 0.5 * heat, 3, 0); }
+X.potato(k.u, k.v, h, s, r, heat);
+if (!G.lite && heat > 0.25 && Math.random() < heat * 0.55) spark(k.u, k.v, h, U, heat);
+if (!G.lite && heat > 0.45 && Math.random() < 0.18) smoke(k.u, k.v, U, 0.5);
+k.tick -= dt;
+if (v.phase === 'heiss' && k.tick <= 0) { k.tick = 0.62 - 0.46 * heat; A.go('tick'); if (v.holder === v.me) A.haptic(heat > 0.6 ? 16 : 8); }
+}
+const scr = (u, w, h) => G.fromTable(u, w, h);
+function spark(u, w, h, U) { const p = scr(u, w, h); P.FX.sparks(p[0], p[1], 30, 1, [1, 0.6, 0.2], 0.4); void U; }
+function smoke(u, w, U, a) { const p = scr(u, w, 40 * U); G.emit({ x: p[0] + (Math.random() - 0.5) * 20 * U, y: p[1], z: 30, vx: (Math.random() - 0.5) * 16, vy: -42 * U, vz: 0, d: 0.4, r: 9 * U, gr: 24 * U, c: [0.5, 0.45, 0.42], a: 0.20 * a, life: 1.1, kind: 10, m1: 0.4 }); }
+P.add('kartoffel', {
+mode: () => 'ring',
+must: () => { const v = V(); return v.phase === 'heiss' && v.holder === v.me && !v.hold; },
+turn: (i) => { const v = V(); return v.phase !== 'bumm' && i === v.holder; },
+seat: (s, i) => { const v = V(); return { out: s.gone, dots: v.bums[i], done: false, mark: i === v.boom ? 'burnt' : '' }; },
+sub: () => { const v = V(); return `Runde ${v.round} von ${v.rounds}`; },
+hint() {
+const v = V();
+if (v.phase === 'los') return v.holder === v.me ? 'Du fängst an!' : `${P.at(v.holder)} fängt an.`;
+if (v.phase === 'bumm') return v.boom === v.me ? 'Dich hat es erwischt.' : `${P.at(v.boom)} hat es erwischt.`;
+return v.holder === v.me ? (v.tippen ? '' : 'Sag was Passendes, dann weg damit!') : `${P.at(v.holder)} hat die Kartoffel.`;
+},
+btns() {
+const v = V(), b = [];
+if (v.phase !== 'heiss') return b;
+if (v.holder === v.me) return v.tippen ? b : [['wort', 'Weiter!', 'red glow']];
+if (v.from >= 0 && v.from !== v.me && v.nw) b.push(['nein', v.no ? `Gilt nicht (${v.no})` : 'Gilt nicht', 'paper']);
+return b;
+},
+deco(v, L, t) { potato(v, L, t); },
+items: () => [],
+stage() {
+const v = V(), me = v.holder === v.me, last = v.words.filter(w => w.w);
+const card = St.card({ k: 'k' + v.round, cls: 'slim kat', kick: v.phase === 'los' ? 'Neue Kategorie' : 'Nenne', text: esc(v.cat) });
+let more = '';
+if (v.phase === 'heiss' && v.tippen) {
+if (last.length) more += `<div class="wordrow">${last.slice(-3).map(w => `<span class="${w.bad ? 'bad' : ''}" data-k="w${esc(w.w)}">${esc(w.w)}</span>`).join('')}</div>`;
+if (me) more += St.input({ k: 'wort' + v.nw, send: 'wort', max: 40, ph: 'Schnell!', label: 'Weg!' });
+}
+return card + more;
+},
+after(el) { const v = V(); if (v.phase === 'heiss' && v.tippen && v.holder === v.me) { const i = el.querySelector('.say input'); if (i && document.activeElement !== i && matchMedia('(hover:hover)').matches) i.focus(); } },
+leave() { k.on = false; k.lit = 0; k.to = null; },
+}, {
+karte(e) { const v = V(); A.go('deal'); k.on = false; k.lit = 0; k.gone = 0; void e; St.speak(v.cat); },
+heiss(e) { A.go('burn'); if (P.mine(e.p)) { A.haptic([30, 30, 30]); } },
+pass(e, x) {
+const v = V(), i = v.seats.findIndex(s => s.id === e.to);
+fly(i); A.go('whoosh');
+if (e.w) x.pop(e.p, e.w, 'say');
+if (P.mine(e.to)) { A.haptic([25, 25, 50]); A.go('turn', 1, 0.3); }
+},
+back(e, x) { const v = V(), i = v.seats.findIndex(s => s.id === e.to); fly(i); A.go('no'); x.pop(e.to, e.w ? `„${e.w}“ gilt nicht` : 'Gilt nicht!', 'bad'); if (P.mine(e.to)) A.haptic([60, 40, 60]); },
+nein(e, x) { x.pop(e.p, `Gilt nicht (${e.n} von ${e.need})`, 'bad'); A.go('knock', 0.6); },
+bumm(e, x) {
+const v = V(), q = P.spotOf(e.p), p = T.L.seat[v.boom] ? spotAt(v.boom) : [0, 0], c = G.fromTable(p[0], p[1]);
+A.go('boom'); G.shake = 16; G.kick(1.1);
+stamp('Bumm!', { color: '#ff7a2a', ms: 1500 });
+P.FX.sparks(c[0], c[1], 40, G.lite ? 30 : 110, [1, 0.62, 0.2], 1.9);
+P.FX.sparks(c[0], c[1], 30, G.lite ? 10 : 46, [1, 0.9, 0.6], 1.1);
+P.FX.ring({ x: c[0], y: c[1], z: 0 }, 130 * x.U, [1, 0.5, 0.15], 1, 0.6);
+for (let j = 0; j < 12; j++) smoke(p[0] + (Math.random() - 0.5) * 60 * x.U, p[1] + (Math.random() - 0.5) * 40 * x.U, x.U, 1.6);
+if (P.mine(e.p)) A.haptic([220, 60, 160, 60, 260]); else A.haptic(90);
+if (q && q.e) { q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }
+x.pop(e.p, 'Ein Strich', 'bad', 500);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v;
+const NOTE = '<svg viewBox="0 0 120 66"><path d="M4 6h112v54H4Z" fill="#c7e3b0" stroke="#101833" stroke-width="5" stroke-linejoin="round"/><path d="M12 14h96v38H12Z" fill="none" stroke="#4c7f3c" stroke-width="3"/><circle cx="60" cy="33" r="17" fill="#e3aa3e" stroke="#101833" stroke-width="4"/><circle cx="54" cy="31" r="4.500" fill="#fff" stroke="#101833" stroke-width="2.500"/><circle cx="66" cy="31" r="4.500" fill="#fff" stroke="#101833" stroke-width="2.500"/><path d="M60 38c-4-3-9-2-11 2 3 5 9 4 11 1 2 3 8 4 11-1-2-4-7-5-11-2Z" fill="#5a3320" stroke="#101833" stroke-width="2"/></svg>';
+let hide = false;
+const own = (v) => (v.me < 0 ? '' : `<button class="secret ${hide ? 'zu' : ''}" data-k="geheim" data-do="move" data-x="zeig">${hide ? 'Geheimes Wort zeigen' : v.fake === v.me ? `Du bist der Fuffziger. Thema: ${esc(v.kat)}` : `Geheim: <b>${esc(v.word)}</b>`}</button>`);
+const hints = (v) => { const by = v.seats.map(() => []); for (const s of v.said) by[s.i].push(s.no ? '…' : s.t || 'laut gesagt'); return by; };
+P.add('fuffziger', {
+must: () => { const v = V(); return v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done && !v.hold; },
+turn: (i) => V().at === i,
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: v.phase === 'fazit' && i === v.fake ? 'star' : '', done: v.phase === 'wort' || v.phase === 'wahl' ? s.done : false }; },
+sub: () => { const v = V(); return `Wort ${v.round} von ${v.rounds}`; },
+hint() {
+const v = V(), me = v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done;
+if (v.phase === 'hinweis') return v.at === v.me ? '' : `${P.at(v.at)} gibt einen Hinweis.`;
+if (v.phase === 'wahl') return me ? 'Redet darüber. Wer ist der Falsche?' : '';
+return '';
+},
+btns() {
+const v = V(), me = v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done;
+if (v.phase === 'fazit') return St.more(v);
+if (v.phase === 'wort' && me) return [['ok', 'Verstanden', 'glow']];
+if (v.phase === 'hinweis' && v.at === v.me) return [['laut', 'Hab es laut gesagt', 'paper']];
+return [];
+},
+zeig() { hide = !hide; P.redraw(); },
+stage() {
+const v = V(), me = v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done, open = v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+if (v.phase === 'wort') {
+if (v.me < 0) return St.wait(open, 'schauen noch auf ihr Wort.');
+const card = v.fake === v.me ? St.card({ k: 'w' + v.round, cls: 'green', kick: 'Pst, nur für dich', title: 'Du bist der Falsche Fuffziger', more: `<div class="noteimg">${NOTE}</div><p class="mid">Das Thema ist <b>${esc(v.kat)}</b>. Mehr weißt du nicht. Tu so, als ob.</p>` })
+: St.card({ k: 'w' + v.round, kick: `Geheimes Wort, Thema ${esc(v.kat)}`, more: `<div class="wort">${esc(v.word)}</div><small>${v.nah ? 'Einer hat ein ähnliches Wort und weiß nichts davon. Vielleicht du?' : 'Einer am Tisch kennt es nicht. Findet ihn.'}</small>` });
+return card + (me ? '' : St.wait(open, open === 1 ? 'schaut noch.' : 'schauen noch.'));
+}
+const by = hints(v);
+if (v.phase === 'hinweis') {
+const mine = v.at === v.me;
+return `${own(v)}<div class="hints ${v.seats.length > 7 ? 'many' : ''}" data-k="hints">${v.seats.map((s, i) => (s.gone ? '' : `<div class="hrow ${i === v.at ? 'at' : ''}" data-k="h${i}">${St.face(s.id)}<b>${esc(P.at(i))}</b><span>${by[i].map(t => `<i class="${t === 'laut gesagt' ? 'laut' : ''}">${esc(t)}</i>`).join('')}${i === v.at ? '<em>…</em>' : ''}</span></div>`)).join('')}</div>`
++ (mine ? St.input({ k: 'tipp' + v.said.length, send: 'tipp', max: 30, ph: v.fake === v.me ? 'Bluff!' : 'Ein Hinweis, ein Wort', label: 'Sagen' }) : '');
+}
+if (v.phase === 'wahl') return `${own(v)}<div class="stagehead small">Wer ist der Falsche Fuffziger?</div>${St.faces(v.seats.filter((s, i) => !s.gone && i !== v.me).map(s => s.id), { sel: v.my >= 0 ? v.seats[v.my].id : '', off: !me, cls: 'noted', note: (id) => { const i = v.seats.findIndex(s => s.id === id); return `<small>${esc(by[i].filter(t => t !== 'laut gesagt').join(', ') || (by[i].length ? 'laut gesagt' : ''))}</small>`; } })}${me ? '' : St.wait(open, open === 1 ? 'überlegt noch.' : 'überlegen noch.')}`;
+if (v.phase === 'raten') {
+const f = v.fake === v.me;
+return f ? `<div class="stagehead">Ertappt!<small>Eine Chance hast du noch: Wie heißt das Wort? Thema ${esc(v.kat)}</small></div><div class="wordrow" data-k="alle">${v.said.filter(s => s.t && s.i !== v.fake).map((s, k) => `<span data-k="a${k}">${esc(s.t)}</span>`).join('')}</div>${St.input({ k: 'raten', send: 'raten', max: 30, ph: 'Das Wort ist …', label: 'Raten' })}` : `${St.who(v.seats[v.fake].id, 'big')}<div class="stagehead">Ertappt!<small>${esc(P.at(v.fake))} darf noch das Wort raten.</small></div>`;
+}
+if (v.phase !== 'fazit' || !v.res) return '';
+const r = v.res, rows = v.by.map((b, i) => ({ id: v.seats[i].id, n: b.length, by: b.map(k => v.seats[k].id), cls: i === v.fake ? 'first' : '' })).filter(x => x.n).sort((a, b) => b.n - a.n);
+return St.card({ k: 'f' + v.round, cls: 'slim', kick: v.near ? `Das Wort, der Fuffziger hatte „${esc(v.near)}“` : 'Das Wort war', more: `<div class="wort">${esc(v.word)}</div>` })
++ `<div class="stagehead small">${esc(P.at(v.fake))} ${v.fake === v.me ? 'warst' : 'war'} der Falsche Fuffziger<small>${r.caught ? (r.knew ? `Ertappt, aber das Wort erraten: 2 Punkte` : r.guess ? `Ertappt, und „${esc(r.guess)}“ war falsch geraten` : 'Ertappt!') : 'Davongekommen: 3 Punkte'}</small></div>`
++ (rows.length ? St.votes(rows, { k: 'v' + v.round }) : '');
+},
+leave() { hide = false; },
+}, {
+wort() { A.go('deal'); hide = false; },
+dran(e) { if (P.mine(e.p)) { A.go('turn'); A.haptic([25, 25, 50]); } },
+sagt(e, x) { x.pop(e.p, e.t || 'Laut gesagt', 'say'); A.go('tap'); if (e.t) St.speak(e.t); },
+wahl() { stamp('Wer blufft?', { ms: 1200, sound: 'sting' }); },
+ertappt(e) { stamp('Ertappt!', { ms: 1400, color: '#c7ff5a', sound: 'burn' }); G.shake = 7; if (P.mine(e.p)) A.haptic([60, 40, 120]); },
+weg(e) { HZ.UI.toast(`${P.nm(e.p)} war der Falsche Fuffziger und ist weg. Es gibt ein neues Wort.`); },
+fazit(e) {
+const v = V();
+stamp(e.caught ? (e.knew ? 'Trotzdem gewusst!' : 'Erwischt!') : 'Davongekommen!', { ms: 1500, sound: 'sting' });
+if (v.me < 0 || !v.res) return;
+const n = v.res.gain[v.me];
+if (n) setTimeout(() => { P.pop(v.seats[v.me].id, `+${n}`, 'good'); const q = P.spotOf(v.seats[v.me].id); if (q) P.FX.confetti(24 * n, q.x, q.y); }, 800);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, T = HZ.Table, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v;
+const S = 'stroke="#0b0f28" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"';
+const ART = {
+w: `<svg viewBox="-50 -50 100 100"><circle r="42" cy="-2" fill="#ffe9b0" ${S}/><path d="M-32 48c0-18 4-24 7-32l-7-40 17 14c10-4 20-4 30 0l17-14-7 40c3 8 7 14 7 32Z" fill="#4a5170" ${S}/><path d="M-21 6l15 4c-2 6-11 5-15-4Zm42 0L6 10c2 6 11 5 15-4Z" fill="#ffd34d" ${S} stroke-width="2.500"/><path d="M-11 18c4-5 18-5 22 0l-4 16c-4 5-10 5-14 0Z" fill="#8d95b5" ${S} stroke-width="3"/><path d="M-6 19c3-3 9-3 12 0-2 5-10 5-12 0Z" fill="#0b0f28"/><path d="M-13 33c7 6 19 6 26 0-3 14-23 14-26 0Z" fill="#7a1420" ${S} stroke-width="3"/><path d="M-9 36l2 6 3-5M9 36l-2 6-3-5" fill="#fff"/></svg>`,
+s: `<svg viewBox="-50 -50 100 100"><path d="M-26 32h52l6 14h-64Z" fill="#7a4a22" ${S}/><circle cy="-4" r="34" fill="#8a7bff" ${S}/><path d="M-22-10c4-14 14-20 24-19-10 5-15 11-16 24Z" fill="#fff" opacity=".6"/><path d="M-18 6C-8-8 8-8 18 6 8 18-8 18-18 6Z" fill="#fff" ${S} stroke-width="3"/><circle cy="5" r="6.500" fill="#0b0f28"/><path d="M34-40l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffd98c" ${S} stroke-width="2.500"/></svg>`,
+n: `<svg viewBox="-50 -50 100 100"><path d="M-12-30C-12-50 12-50 12-30" fill="none" ${S} stroke-width="6"/><path d="M-20-30h40l5 12h-50Z" fill="#c9862b" ${S}/><path d="M-22-18h44l-4 48h-36Z" fill="#ffe27a" ${S}/><path d="M0 24c-12-6-9-18 0-30 9 12 12 24 0 30Z" fill="#ff8a2a" ${S} stroke-width="3"/><path d="M-24 30h48v13h-48Z" fill="#c9862b" ${S}/><path d="M-12-18l2 48M12-18l-2 48" ${S} stroke-width="3" fill="none"/></svg>`,
+f: `<svg viewBox="-50 -50 100 100"><path d="M-46 16c10-10 26-12 46-12s36 2 46 12c-12 14-80 14-92 0Z" fill="#3f6b33" ${S}/><path d="M-26 8c0-30 6-42 18-38 6 2 10 2 16 0 12-4 18 8 18 38-12 7-40 7-52 0Z" fill="#4f8a3a" ${S}/><path d="M-26 2c14 6 38 6 52 0v9c-14 6-38 6-52 0Z" fill="#7a4a22" ${S} stroke-width="3"/><path d="M18 2C18-20 28-38 44-44c0 18-6 36-18 46" fill="#d3372a" ${S} stroke-width="3.500"/></svg>`,
+d: `<svg viewBox="-50 -50 100 100"><path d="M-34 44V0L0-30 34 0v44Z" fill="#f3dfae" ${S}/><path d="M-44 4 0-38 44 4" fill="none" stroke="#a83a26" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M-9 44V20H9v24Z" fill="#7a4a22" ${S}/><path d="M-26 8h12v12h-12ZM14 8h12v12H14Z" fill="#ffd34d" ${S} stroke-width="3"/><path d="M16-34v-10h9v18" fill="#a83a26" ${S} stroke-width="3"/></svg>`,
+};
+const WHAT = {
+w: 'Nachts sucht ihr zusammen ein Opfer aus. Am Tag tust du ganz harmlos.',
+s: 'Jede Nacht erfährst du von einer Person, ob sie ein Werwolf ist. Sei vorsichtig damit, was du sagst.',
+n: 'Jede Nacht beschützt du eine Person vor den Wölfen. Nie zweimal hintereinander dieselbe.',
+f: 'Du hast keine Aufgabe in der Nacht. Aber wenn es dich trifft, nimmst du noch jemanden mit.',
+d: 'Du hast keine besondere Gabe. Beobachte, frag nach und finde die Wölfe.',
+};
+const NIGHT = { w: 'Wen fresst ihr?', s: 'Wen willst du durchschauen?', n: 'Wen beschützt du?', f: 'Wen hast du im Verdacht?', d: 'Wen hast du im Verdacht?' };
+const count = (v) => St.list(['w', 's', 'n', 'f', 'd'].filter(r => v.count[r]).map(r => `${v.count[r]} ${v.count[r] === 1 ? HZ.ROLE[r] : { w: 'Werwölfe', d: 'Dorfbewohner' }[r] || HZ.ROLE[r]}`));
+const seen = (v) => (v.seen.length ? `<div class="sight" data-k="sight">${v.seen.slice(-6).map(s => `<span class="${s.w ? 'w' : ''}" data-k="s${s.i}">${esc(P.at(s.i))}: ${s.w ? 'Werwolf!' : 'harmlos'}</span>`).join('')}</div>` : '');
+const live = (v) => v.me >= 0 && !v.out[v.me];
+let chirp = 0;
+P.add('werwolf', {
+mode: (v) => (v.phase === 'rolle' ? 'bench' : 'ring'),
+must: () => { const v = V(); return v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done && !v.hold; },
+turn: (i) => V().shot === i,
+seat(s, i) {
+const v = V(), n = Object.values(v.votes).filter(x => x === i).length, k = v.known[i];
+return { out: s.gone || v.out[i], bd: n || '', tg: (v.out[i] || (k && i !== v.me && (k === 'w' || v.ghost))) ? HZ.ROLE[k] || '' : '', cls: k === 'w' ? 'hot' : '', mark: v.out[i] ? 'dead' : v.my === i ? (v.role === 'w' ? 'prey' : 'star') : k === 'w' && i !== v.me ? 'pack' : '', done: v.phase === 'nacht' || v.phase === 'tag' || v.phase === 'rolle' ? s.done : false };
+},
+sub: () => { const v = V(); return v.phase === 'rolle' ? '' : `${['tag', 'urteil', 'morgen'].includes(v.phase) ? 'Tag' : 'Nacht'} ${Math.max(1, v.night)}`; },
+who(id) {
+const v = V(), i = v.seats.findIndex(s => s.id === id);
+if (!live(v) && v.shot !== v.me) return false;
+if (v.hold || !v.seats[v.me].ask || v.seats[v.me].done) return false;
+if (v.phase === 'nacht' || v.phase === 'schuss') { P.act({ type: 'wer', x: id }); return true; }
+if (v.phase === 'tag' && i !== v.me) { if (!v.out[i]) P.act({ type: 'zeig', x: id }); return true; }
+return false;
+},
+hint() {
+const v = V(), me = v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done;
+if (v.phase === 'nacht') return me ? 'Tipp am Tisch jemanden an.' : live(v) ? 'Schlaf gut. Gleich wird es hell.' : 'Du siehst alles und schweigst.';
+if (v.phase === 'schuss') return v.shot === v.me ? 'Tipp jemanden an, der mitkommt.' : `${P.at(v.shot)} war der Förster und nimmt jemanden mit.`;
+if (v.phase === 'tag') return !live(v) ? 'Du siehst alles und schweigst.' : v.seats[v.me].done ? 'Warten auf die anderen.' : v.votes[v.me] === undefined ? 'Redet. Dann tipp jemanden an.' : `Du zeigst auf ${P.at(v.votes[v.me])}.`;
+return '';
+},
+btns() {
+const v = V(), me = v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done;
+if (!me) return [];
+if (v.phase === 'rolle') return [['ok', 'Verstanden', 'glow']];
+if (v.phase === 'tag') return v.votes[v.me] === undefined ? [['nix', 'Enthalten', 'paper']] : [['fest', 'Festlegen', 'red glow']];
+return [];
+},
+deco(v, L, t) {
+const night = v.phase === 'nacht' || v.phase === 'rolle' || (v.phase === 'schuss' && v.night), [u, w] = G.toTable(L.cx, L.cy);
+G.tintTo = v.over ? [1, 1, 1] : night ? [0.62, 0.70, 1.16] : v.phase === 'morgen' ? [1.08, 0.86, 0.80] : [1, 1, 1];
+if (night) { G.decal(u, w, 0.4, 170 * L.U, [0.55, 0.66, 1], 0.30 + 0.04 * Math.sin(t * 0.7), 3, 0); G.decal(u + Math.sin(t * 0.13) * 90 * L.U, w + 30 * L.U, 0.6, 120 * L.U, [0.02, 0.03, 0.10], 0.28, 3, 0); }
+if (night && t - chirp > 3.4) { chirp = t + Math.random() * 2; A.go('cricket'); }
+},
+items: () => [],
+stage() {
+const v = V(), alive = v.out.filter((o, i) => !o && !v.seats[i].gone).length, open = v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+if (v.phase === 'rolle') {
+if (v.me < 0) return St.wait(open, 'schauen sich ihre Rolle an.');
+const mates = v.known.map((k, i) => (k === 'w' && i !== v.me ? P.at(i) : '')).filter(Boolean);
+return St.card({ k: 'rolle', cls: 'night', kick: 'Nur für deine Augen', title: v.role === 'w' ? 'Du bist ein Werwolf' : v.role === 's' ? 'Du bist die Seherin' : v.role === 'n' ? 'Du bist der Nachtwächter' : v.role === 'f' ? 'Du bist der Förster' : 'Du wohnst im Dorf', more: `<div class="roleimg">${ART[v.role]}</div><p class="mid">${WHAT[v.role]}</p>${mates.length ? `<small>Mit dir im Rudel: ${esc(St.list(mates))}</small>` : ''}` })
++ `<div class="waiting">Im Spiel: ${esc(count(v))}</div>` + (v.seats[v.me].done ? St.wait(open, open === 1 ? 'schaut noch.' : 'schauen noch.') : '');
+}
+if (v.phase === 'nacht') {
+const a = Object.entries(v.pack).map(([x, y]) => [+x, y]);
+if (!live(v)) return `<div class="mid0 night"><h3>Nacht ${v.night}</h3><p>${St.wait(open, 'sind noch wach.')}</p></div>`;
+return St.arrows(a, 'rudel') + `<div class="mid0 night" data-k="nacht${v.night}"><div class="roleimg klein">${ART[v.role]}</div><h3>${v.my >= 0 ? (v.role === 'w' ? `${esc(P.at(v.my))} riecht lecker` : 'Augen zu') : NIGHT[v.role]}</h3>${v.role === 's' ? seen(v) : ''}${v.my >= 0 ? St.wait(open, open === 1 ? 'ist noch wach.' : 'sind noch wach.') : ''}</div>`;
+}
+if (v.phase === 'tag') {
+const a = Object.entries(v.votes).filter(([x]) => !v.out[x]).map(([x, y]) => [+x, y]);
+return St.arrows(a, 'finger') + `<div class="mid0" data-k="tag${v.night}"><h3>Wer ist ein Wolf?</h3><p>${alive} leben noch. Im Spiel waren am Anfang ${esc(count(v))}.</p>${v.role === 's' && live(v) ? seen(v) : ''}</div>`;
+}
+if (v.phase === 'schuss') return `<div class="mid0 night" data-k="schuss"><div class="roleimg klein">${ART.f}</div><h3>${v.shot === v.me ? 'Wen nimmst du mit?' : 'Der Förster zielt'}</h3></div>`;
+const s = v.say;
+if (!s) return '';
+const head = s.t === 'morgen' ? (s.i < 0 ? 'Alle leben noch!' : `${esc(P.at(s.i))} ${s.i === v.me ? 'wurdest' : 'wurde'} gefressen`) : s.t === 'schuss' ? `${esc(P.at(s.i))} ${s.i === v.me ? 'musst' : 'muss'} mit` : s.i < 0 ? (s.tie ? 'Unentschieden' : 'Niemand gewählt') : `${esc(P.at(s.i))} ${s.i === v.me ? 'fliegst' : 'fliegt'} raus`;
+const text = s.i < 0 ? (s.t === 'morgen' ? (s.safe ? 'Der Nachtwächter war rechtzeitig da.' : 'Die Wölfe haben nichts erwischt.') : 'Heute muss keiner gehen.') : `Das war: ${HZ.ROLE[s.r]}`;
+return `<div class="mid0 ${s.i >= 0 && s.r === 'w' ? 'gut' : ''}" data-k="${s.t}${v.ph}">${s.i >= 0 ? `<div class="roleimg klein">${ART[s.r]}</div>` : ''}<h3>${head}</h3><p>${text}</p></div>`;
+},
+title: (r) => (r.team === 'w' ? 'Die Werwölfe gewinnen' : 'Das Dorf gewinnt'),
+leave() { G.tintTo = [1, 1, 1]; },
+}, {
+nacht(e) { stamp(`Nacht ${e.n}`, { ms: 1500, cls: 'soft', color: '#8fa8ff' }); A.go('howl'); St.speak(e.n === 1 ? 'Es wird Nacht. Alle schließen die Augen. Die Werwölfe suchen sich ein Opfer.' : 'Es wird wieder Nacht.'); },
+morgen(e, x) {
+A.go('bell');
+St.speak(e.p ? `Es wird hell. ${P.nm(e.p)} wurde in der Nacht gefressen. Das war: ${HZ.ROLE[e.r]}.` : 'Es wird hell. Alle leben noch.');
+if (!e.p) { stamp('Alle leben!', { ms: 1500, color: '#ffd98c' }); return; }
+const q = P.spotOf(e.p);
+A.go('thud', 1, 0.5); G.shake = 8;
+if (q) setTimeout(() => P.FX.sparks(q.x, q.y, 20, 40, [0.8, 0.05, 0.08], 0.9), 500);
+if (P.mine(e.p)) A.haptic([200, 80, 260]);
+void x;
+},
+tag() { A.go('sting'); stamp('Redet!', { ms: 1000, cls: 'soft' }); },
+zeig(e) { A.go('tick'); if (P.mine(e.to)) A.haptic(22); },
+urteil(e) {
+A.go('knock'); A.go('thud', 1, 0.35); G.shake = 9;
+St.speak(e.p ? `${P.nm(e.p)} fliegt raus. Das war: ${HZ.ROLE[e.r]}.` : 'Unentschieden. Heute muss keiner gehen.');
+if (e.p && e.r === 'w') { stamp('Ein Wolf!', { ms: 1500, sound: 'sting', color: '#ffd98c' }); P.FX.confetti(70); } else if (e.p) stamp('Unschuldig!', { ms: 1500, cls: 'soft', color: '#ff8a78' });
+if (e.p && P.mine(e.p)) A.haptic([200, 80, 260]);
+},
+schuss(e) { A.go('sting'); if (P.mine(e.p)) A.haptic([60, 40, 60]); },
+tot(e) { A.go('boom'); G.shake = 12; St.speak(`${P.nm(e.p)} muss mit. Das war: ${HZ.ROLE[e.r]}.`); },
+});
+void T;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, St = HZ.Stage;
+const V = () => P.v;
+const S = 'stroke="#101833" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const ART = {
+mime: `<svg viewBox="-50 -50 100 100"><path d="M-28-4c0-38 56-38 56 0 0 24-14 38-28 38S-28 20-28-4Z" fill="#fff" ${S}/><path d="M-34-16c-8-22 24-34 46-28 22 6 24 22 12 28-16-8-42-8-58 0Z" fill="#d3372a" ${S}/><path d="M-12-10v22M12-10v22" fill="none" ${S}/><circle cx="-12" cy="2" r="4" fill="#101833"/><circle cx="12" cy="2" r="4" fill="#101833"/><path d="M-8 18c4 5 12 5 16 0" fill="none" ${S}/><path d="M-44 30v-18c0-5 7-5 7 0v-6c0-5 7-5 7 0v26Z" fill="#fff" ${S}/><path d="M44 30v-18c0-5-7-5-7 0v-6c0-5-7-5-7 0v26Z" fill="#fff" ${S}/></svg>`,
+wort: `<svg viewBox="-50 -50 100 100"><path d="M-40-34H36c6 0 8 4 8 8V8c0 6-4 8-8 8H2L-16 38V16h-24c-5 0-8-3-8-8v-34c0-5 3-8 8-8Z" fill="#fffaf0" ${S}/><path d="M-32-16h54M-32 0h36" fill="none" stroke="#a9b3c9" stroke-width="6" stroke-linecap="round"/><path d="M20 22 44 46M44 22 20 46" stroke="#d3372a" stroke-width="9" stroke-linecap="round"/></svg>`,
+lied: `<svg viewBox="-50 -50 100 100"><path d="M-14 26V-32l44-10v56" fill="none" ${S} stroke-width="8"/><path d="M-14-18 30-28" ${S} stroke-width="10"/><ellipse cx="-24" cy="28" rx="13" ry="10" fill="#e3aa3e" ${S}/><ellipse cx="20" cy="18" rx="13" ry="10" fill="#e3aa3e" ${S}/></svg>`,
+};
+const HOW = { mime: 'Nur mit Händen, Füßen und Gesicht. Kein Wort, kein Geräusch.', wort: 'Mit Worten, aber ohne das Wort selbst und ohne die vier Tabuwörter.', lied: 'Nur die Melodie summen oder pfeifen. Kein Text.' };
+const DO = { mime: 'macht etwas vor', wort: 'erklärt etwas', lied: 'summt ein Lied' };
+P.add('scharade', {
+must: () => { const v = V(); return v.me === v.star && (v.phase === 'bereit' || v.phase === 'zeigen'); },
+turn: (i) => { const v = V(); return v.phase !== 'bilanz' && i === v.star; },
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: i === v.star ? 'star' : '', done: false }; },
+sub: () => { const v = V(); return `${HZ.MODE[v.mode]}, ${v.round} von ${v.rounds}`; },
+btns() {
+const v = V();
+if (v.phase === 'bilanz') return St.more(v);
+if (v.me !== v.star) return [];
+return v.phase === 'bereit' ? [['los', 'Los, 60 Sekunden', 'glow']] : [['weiter', 'Nächster', 'paper']];
+},
+stage() {
+const v = V(), me = v.me === v.star, nm = esc(P.at(v.star)), got = v.done.filter(d => d.by >= 0).length;
+if (v.phase === 'bereit') return me ? St.card({ k: 'b' + v.round, cls: 'red', kick: 'Du bist dran', title: HZ.MODE[v.mode], more: `<div class="modeimg">${ART[v.mode]}</div><p class="mid">${HOW[v.mode]}</p>` })
+: `${St.who(v.seats[v.star].id, 'big')}<div class="stagehead">${v.star === v.me ? '' : `${nm} ${DO[v.mode]}`}<small>${v.mode === 'mime' ? 'Augen auf und laut raten!' : 'Ohren auf und laut raten!'}</small></div><div class="modeimg soft">${ART[v.mode]}</div>`;
+if (v.phase === 'zeigen') {
+const clock = St.clock('uhr' + v.ph), row = `<div class="cliprow" data-k="clip">${clock}<div class="score"><b>${got}</b><small>erraten</small></div></div>`;
+if (me) {
+if (!v.word) return row;
+return row + St.card({ k: 'z' + v.done.length, cls: 'slim', kick: HZ.MODE[v.mode], more: `<div class="wort ${v.word.t.length > 18 ? 'lang' : ''}">${esc(v.word.t)}</div>${v.word.tabu.length ? `<div class="tabu"><small>Tabu</small>${v.word.tabu.map(t => `<s>${esc(t)}</s>`).join('')}</div>` : ''}` })
++ (v.mode === 'wort' ? St.input({ k: 'tipp', send: 'tipp', max: 60, ph: 'Erklär laut oder tipp es', label: 'Sagen' }) : '')
++ `<div class="stagehead small">Wer hat es erraten?</div>${St.faces(v.seats.filter((s, i) => !s.gone && i !== v.me).map(s => s.id), { do: 'hat' })}`;
+}
+return row + `${St.who(v.seats[v.star].id, 'mid2')}<div class="stagehead small">${nm} ${DO[v.mode]}${v.kat ? `<small>Thema: ${esc(v.kat)}</small>` : ''}</div>`
++ (v.tips.length ? `<div class="wordrow tips" data-k="tips">${v.tips.map((t, k) => `<span data-k="t${v.done.length}_${k}">${esc(t)}</span>`).join('')}</div>` : '')
++ (v.wrong.length ? `<div class="wordrow falsch" data-k="wrong">${v.wrong.map((w, k) => `<span class="bad" data-k="x${k}${esc(w.t)}">${esc(w.t)}</span>`).join('')}</div>` : '')
++ (v.me >= 0 ? St.input({ k: 'rate', send: 'rate', max: 50, ph: 'Ruf es laut oder tipp es', label: 'Raten' }) : '');
+}
+return `<div class="stagehead" data-k="e${v.round}">${got} ${got === 1 ? 'Begriff' : 'Begriffe'} erraten<small>${v.star === v.me ? 'von dir gezeigt' : `gezeigt von ${nm}`}</small></div><div class="hints" data-k="bil${v.round}">${v.done.map((d, k) => `<div class="hrow" data-k="d${k}">${d.by >= 0 ? St.face(v.seats[d.by].id) : '<div class="face leer"></div>'}<b class="${d.by < 0 ? 'weg' : ''}">${esc(d.t)}</b><span>${d.by >= 0 ? `<i>${esc(P.at(d.by))}</i>` : ''}</span></div>`).join('')}</div>${v.last ? `<div class="waiting">Offen blieb: ${esc(v.last)}</div>` : ''}`;
+},
+}, {
+dran(e) { A.go('deal'); if (P.mine(e.p)) { A.go('turn', 1, 0.15); A.haptic([25, 25, 50]); } },
+los() { stamp('Los!', { ms: 700, sound: 'sting' }); },
+hat(e, x) { x.pop(e.p, `${e.t}!`, 'good'); A.go('sting'); const q = P.spotOf(e.p); if (q) P.FX.confetti(26, q.x, q.y); if (P.mine(e.p)) A.haptic([20, 30, 50]); },
+weiter(e) { A.go('whoosh'); if (V().me !== V().star) HZ.UI.toast(`Es war: ${e.t}`); },
+tipp(e, x) { x.pop(e.p, e.t, 'say'); A.go('tick'); St.speak(e.t, { queue: true }); },
+rate(e, x) { x.pop(e.p, `${e.t}?`, 'say'); A.go('no', 0.5); },
+ende(e) { stamp('Zeit um!', { ms: 1200, sound: 'burn' }); if (e.n > 3) P.FX.confetti(80); },
+});
+P.GAME.scharade.hat = (id) => P.act({ type: 'hat', x: id });
+HZ.UI.does.hat = (id) => P.GAME.scharade.hat(id);
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, T = HZ.Table, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v;
+const S = 'stroke="#101833" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"', skin = '#f3c79b', cuff = (c) => `<path d="M-20 34h40l4 16h-48Z" fill="${c}" ${S}/>`;
+const HAND = {
+s: (c) => `<svg viewBox="-50 -50 100 100">${cuff(c)}<path d="M-28 20C-36 6-36-14-27-20c5-5 14-4 16 1 3-8 16-8 18-1 4-6 14-5 16 2 8-1 12 6 11 14l-1 12C33 26 20 36 4 36h-9C-16 36-24 32-28 20Z" fill="${skin}" ${S}/><path d="M-11-18v15M7-17v14M23-14v12" fill="none" ${S}/><path d="M-27 4C-10-4 10-2 12 9c-2 10-22 9-32 6" fill="${skin}" ${S}/></svg>`,
+c: (c) => `<svg viewBox="-50 -50 100 100">${cuff(c)}<path d="M-12 4-24-36c-2-11 13-14 16-3L0-10 8-39c3-11 18-8 16 3L15 4" fill="${skin}" ${S}/><path d="M-20 22C-27 8-22-4-9-4h20c12 0 20 8 16 22-2 13-12 19-24 19S-16 33-20 22Z" fill="${skin}" ${S}/><path d="M-19 8C-8 0 8 2 9 11c-2 8-14 8-22 6" fill="${skin}" ${S}/></svg>`,
+p: (c) => `<svg viewBox="-50 -50 100 100">${cuff(c)}<path d="M-19 26C-28 14-40 6-41-3c1-8 10-7 15-1l6 7-5-33c-1-10 11-11 13-2l4 19 0-27c1-10 14-10 14 0l1 27 6-23c3-9 14-6 13 3l-4 27 7-13c5-8 14-4 11 5C37 6 34 18 27 27 20 37-10 38-19 26Z" fill="${skin}" ${S}/></svg>`,
+b: (c) => `<svg viewBox="-50 -50 100 100">${cuff(c)}<path d="M-31 6C-31-20-18-32 2-32s33 12 32 36C33 26 20 37 2 37S-31 28-31 6Z" fill="${skin}" ${S}/><ellipse cx="1" cy="-4" rx="18" ry="16" fill="#1c2b4d" ${S}/><path d="M-10-1c6 5 16 5 22 0" fill="none" stroke="#7fc6ff" stroke-width="4" stroke-linecap="round"/><path d="M-13-28c1 6 1 8 2 11M7-31c0 6 0 7-1 11M26-24c-3 5-5 7-8 10" fill="none" ${S}/></svg>`,
+};
+const NAME = { s: 'Stein', c: 'Schere', p: 'Papier', b: 'Brunnen' };
+const WHY = { sc: 'Stein macht Schere stumpf', cp: 'Schere schneidet Papier', ps: 'Papier wickelt Stein ein', bs: 'Stein fällt in den Brunnen', bc: 'Schere fällt in den Brunnen', pb: 'Papier deckt den Brunnen zu' };
+let shown = 0, timers = [];
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+function focus(v) {
+const has = (i) => v.pairs.findIndex(q => q.a === i || q.b === i);
+let k = v.me >= 0 ? has(v.me) : -1;
+if (k < 0 && v.me >= 0) k = has(v.boss[v.me]);
+return k < 0 ? 0 : k;
+}
+const fans = (v, i) => v.boss.filter((b, k) => b === i && k !== i && !v.seats[k].gone).length;
+function side(v, q, i, left) {
+const z = v.phase !== 'wahl', open = z && (shown === v.ph || !q.neu), sign = open ? (q.a === i ? q.pa : q.pb) : i === v.me && v.my ? v.my : '', w = q.a === i ? q.wa : q.wb, n = fans(v, i), c = left ? '#2a63b0' : '#d3372a';
+const cls = open && q.win >= 0 ? (q.win === i ? 'win' : 'lose') : '';
+return `<div class="duel ${cls} ${left ? 'l' : 'r'}" data-k="d${i}">${St.face(v.seats[i].id)}<b>${esc(P.at(i))}</b><small>${n ? `${n} ${n === 1 ? 'Fan' : 'Fans'}` : 'noch keine Fans'}</small>${q.need > 1 ? `<div class="wins">${'<i class="on"></i>'.repeat(Math.min(w, q.need))}${'<i></i>'.repeat(Math.max(0, q.need - w))}</div>` : ''}<div class="fist ${z && !open ? 'shake' : ''} ${sign && !z ? 'ready' : ''}" data-k="f${v.ph}${open ? 'o' : ''}">${HAND[sign || 's'](c)}</div><span class="sg">${sign ? NAME[sign] : z ? '' : i === v.me ? 'Wähl!' : v.seats[i].done ? 'Fertig' : 'überlegt'}</span></div>`;
+}
+let lastHopp = 0;
+P.add('schnick', {
+must: () => { const v = V(); return v.phase === 'wahl' && v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done && !v.hold; },
+turn: () => false,
+seat: (s, i) => { const v = V(), out = v.boss[i] !== i; return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: v.champ === i ? 'star' : out ? 'fan' : '', done: v.phase === 'wahl' ? s.done : false }; },
+sub: () => { const v = V(); return v.left === 2 ? 'Finale' : v.left > 2 ? `Noch ${v.left}` : ''; },
+hint() { const v = V(); if (v.phase === 'sieger') return ''; if (v.me >= 0 && v.bye === v.me) return 'Du hast Freilos und bist eine Runde weiter.'; return ''; },
+btns() {
+const v = V();
+if (v.me < 0) return [];
+if (v.phase === 'sieger') return St.more(v);
+return v.seats[v.me].ask || v.bye === v.me ? [] : [['hopp', `Für ${P.at(v.boss[v.me])} jubeln`, 'glow']];
+},
+hopp() { const n = performance.now(); if (n - lastHopp < 320) return; lastHopp = n; P.act({ type: 'hopp' }); },
+stage() {
+const v = V();
+if (v.phase === 'sieger') return `<div class="stagehead" data-k="sg">${v.champ === v.me ? 'Du gewinnst das Turnier!' : `${esc(P.at(v.champ))} gewinnt das Turnier!`}</div>${St.who(v.seats[v.champ].id, 'big')}<div class="waiting">${v.round < v.rounds ? `Turnier ${v.round} von ${v.rounds}. Gleich wird neu gelost.` : 'Das war das letzte Turnier.'}</div>`;
+const k = focus(v), q = v.pairs[k];
+if (!q) return '';
+const left = q.b === v.me || (v.me >= 0 && v.boss[v.me] === q.b && q.a !== v.me) ? q.b : q.a, right = left === q.a ? q.b : q.a, open = v.phase !== 'wahl' && (shown === v.ph || !q.neu), a = left === q.a ? q.pa : q.pb, b = left === q.a ? q.pb : q.pa;
+let mid = '';
+if (open) { const w = a === b ? '' : WHY[a + b] || WHY[b + a]; mid = `<div class="why" data-k="why${v.ph}">${a === b ? 'Gleichstand! Noch einmal.' : w}</div>`; }
+const pick = v.phase === 'wahl' && v.me >= 0 && v.seats[v.me].ask && !v.my;
+const rest = v.pairs.map((x, j) => [x, j]).filter(([, j]) => j !== k);
+return `<div class="versus" data-k="vs${q.a}_${q.b}">${side(v, q, left, true)}<div class="gegen">gegen</div>${side(v, q, right, false)}</div>${mid}`
++ (pick ? `<div class="signs" data-k="signs">${v.signs.map(x => `<button data-do="move" data-x="pick" data-y="${x}" aria-label="${NAME[x]}">${HAND[x]('#e3aa3e')}<span>${NAME[x]}</span></button>`).join('')}</div>` : '')
++ (rest.length && !pick ? `<div class="mini" data-k="mini">${rest.slice(0, 8).map(([x]) => { const o = v.phase !== 'wahl' && (shown === v.ph || !x.neu); return `<div data-k="m${x.a}_${x.b}"><span class="${o && x.win === x.a ? 'w' : o && x.win >= 0 ? 'x' : ''}">${St.face(v.seats[x.a].id)}</span><em>${o ? `${HAND[x.pa]('#2a63b0')}${HAND[x.pb]('#d3372a')}` : 'gegen'}</em><span class="${o && x.win === x.b ? 'w' : o && x.win >= 0 ? 'x' : ''}">${St.face(v.seats[x.b].id)}</span></div>`; }).join('')}</div>` : '');
+},
+leave() { timers.forEach(clearTimeout); timers = []; },
+}, {
+runde(e) { A.go('shuffle'); if (e.n === 2) stamp('Finale!', { ms: 1200, sound: 'sting' }); else if (e.n > 2 && V().stage > 1) stamp(e.n <= 4 ? 'Halbfinale' : `Noch ${e.n}`, { ms: 1000, cls: 'soft' }); },
+nochmal() { stamp('Noch mal!', { ms: 700, cls: 'soft' }); },
+zeig() {
+const no = V().ph;
+['Schnick', 'Schnack', 'Schnuck!'].forEach((w, k) => later(() => { if (!V() || V().ph !== no) return; stamp(w, { ms: 480, cls: 'soft' }); A.go('fist'); A.haptic(12); }, k * 520));
+later(() => {
+const v = V();
+if (!v || v.ph !== no) return;
+shown = no; P.redraw(); A.go('slap', 1.2); G.shake = 6;
+const q = v.pairs[focus(v)], me = q && (q.a === v.me || q.b === v.me);
+if (q && q.win >= 0) { if (me && q.win === v.me) { A.go('sting', 1, 0.1); const s = P.spotOf(v.seats[v.me].id); if (s) P.FX.confetti(40, s.x, s.y); A.haptic([20, 30, 60]); } else if (me) { A.go('no', 1, 0.15); A.haptic(120); } else A.go('crowd', 1, 0.1); }
+}, 3 * 520 + 60);
+},
+hopp(e, x) { x.pop(e.p, `${P.mine(e.to) ? 'Du' : P.nm(e.to)}!`, 'say'); A.go('crowd'); const q = P.spotOf(e.to); if (q) P.FX.confetti(9, q.x, q.y); },
+sieger(e) { stamp(P.mine(e.p) ? 'Du bist Meister!' : `${P.nm(e.p)}\nist Meister!`, { ms: 1700, sound: 'win' }); P.FX.confetti(120); if (P.mine(e.p)) A.haptic([40, 40, 40, 40, 120]); },
+});
+void T;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, St = HZ.Stage;
+const V = () => P.v;
+P.add('entweder', {
+must: () => { const v = V(); return v.phase === 'frage' && v.me >= 0 && !v.seats[v.me].done && !v.hold; },
+turn: (i) => { const v = V(); return v.phase === 'frage' && i === v.star; },
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: i === v.star ? 'star' : '', done: v.phase === 'frage' ? s.done : v.hit.includes(i) }; },
+btns: () => (V().phase === 'zeig' ? St.more(V()) : []),
+hint: () => { const v = V(); if (v.phase !== 'frage') return ''; const n = v.seats.filter(s => s.ask && !s.done && !s.gone).length; return v.me >= 0 && !v.seats[v.me].done ? (v.star === v.me ? 'Sei ehrlich. Die anderen raten gerade.' : '') : `Noch ${n} überlegen.`; },
+stage() {
+const v = V(), me = v.star === v.me, z = v.phase === 'zeig', done = v.me < 0 || v.seats[v.me].done || z;
+const head = v.all4 ? (z ? (v.won ? 'Die Mehrheit hat gesprochen' : 'Unentschieden, keine Punkte') : 'Was nimmst du?') : z ? `${esc(P.at(v.star))} nimmt …` : me ? 'Was nimmst du?' : `Was nimmt ${esc(P.at(v.star))}?`;
+const side = (k, cls) => {
+const q = 'ab'[k], ids = z ? v.sides[k].filter(i => i !== v.star).map(i => v.seats[i].id) : [];
+const c = `tcard ${cls} eo ${v.my === q ? 'mine' : ''} ${z ? (v.won === q ? 'won' : 'lostc') : ''}`;
+const inner = `<p class="${v.card[k].length > 26 ? 'mid' : ''}">${esc(v.card[k])}</p>${z ? `<div class="crew">${ids.map((id, j) => `<i style="--j:${j}">${HZ.Art.avatar((HZ.App.member(id) || { av: 0 }).av)}</i>`).join('')}</div>` : ''}`;
+return done ? `<div class="${c}" data-k="${q}${v.round}">${inner}</div>` : `<button class="${c}" data-k="${q}${v.round}" data-do="move" data-x="${q}">${inner}</button>`;
+};
+return `${v.star >= 0 ? St.who(v.seats[v.star].id, 'mid2') : ''}<div class="stagehead" data-k="kopf${v.round}${v.phase}">${head}</div><div class="eos" data-k="eos${v.round}">${side(0, 'red')}<div class="oder">oder</div>${side(1, 'blue')}</div>`;
+},
+}, {
+karte() { A.go('deal'); const v = V(); if (v.card) St.speak(`${v.card[0]}, oder ${v.card[1]}?`); },
+zeig(e) {
+const v = V();
+A.go('sting');
+if (v.mine) { stamp(v.all4 ? 'Mehrheit!' : 'Richtig!', { ms: 1000, cls: 'soft' }); const q = P.spotOf(v.seats[v.me].id); if (q) P.FX.confetti(34, q.x, q.y); A.haptic([20, 30, 40]); } else if (v.me >= 0 && v.my && v.me !== v.star && e.won) { A.haptic(60); A.go('no', 1, 0.2); }
+if (v.star === v.me && !e.n) stamp('Keiner kennt dich!', { ms: 1400, cls: 'soft' });
+},
+});
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -7743,14 +10037,14 @@ function results(again) {
 const v = P.v, r = v.result, id = Net.id, o = $('over'), isMe = (x) => x === id;
 const du = (x, a, b) => (isMe(x) ? `Du ${a}` : `${App.name(x)} ${b}`);
 const lead = { durak: r.loser, praesident: r.winner }[v.g] || r.winner;
-const title = { durak: () => (r.loser ? du(r.loser, 'bist der Durak', 'ist der Durak') : 'Unentschieden'), praesident: () => du(r.winner, 'bist Präsident', 'ist Präsident'), schwimmen: () => du(r.winner, 'bleibst trocken', 'bleibt trocken'), poker: () => du(r.winner, 'gewinnst alles', 'gewinnt alles'), blackjack: () => du(r.winner, 'gewinnst', 'gewinnt') }[v.g] || (() => du(r.winner, 'gewinnst', 'gewinnt'));
+const title = { durak: () => (r.loser ? du(r.loser, 'bist der Durak', 'ist der Durak') : 'Unentschieden'), praesident: () => du(r.winner, 'bist Präsident', 'ist Präsident'), schwimmen: () => du(r.winner, 'bleibst trocken', 'bleibt trocken'), poker: () => du(r.winner, 'gewinnst alles', 'gewinnt alles'), blackjack: () => du(r.winner, 'gewinnst', 'gewinnt') }[v.g] || (P.GAME[v.g].title ? () => P.GAME[v.g].title(r, du) : () => du(r.winner, 'gewinnst', 'gewinnt'));
 const lost = v.g === 'durak' && !!r.loser, host = App.amHost(), av = App.member(lead);
 const info = r.info || {}, boss = App.member(App.room.host);
 o.innerHTML = `<div class="menu res${lost ? ' lost' : ''}"><div class="face"><div class="hat">${Art.HAT[lost ? 'narr' : 'krone']}</div>${Art.avatar(av ? av.av : 0)}</div><h2>${esc(title())}</h2><div class="in">${r.order.map((x, k) => { const m = App.member(x) || { av: 0, l: 0, w: 0 }; return `<div class="rank${isMe(x) ? ' me' : ''}"><i>${v.g === 'durak' && x === r.loser ? '' : k + 1}</i><div class="av">${Art.avatar(m.av)}</div><div class="n">${esc(App.name(x))}${info[x] ? `<small>${esc(info[x])}</small>` : ''}</div>${m.l ? `<div class="strokes">${UI.tally(m.l)}</div>` : ''}</div>`; }).join('')}</div>
 <div class="ends">${host ? btn('start', 'Noch eine Runde', 'big') + btn('lobby', 'Anderes Spiel', 'mid paper') : `<p>${esc(boss ? boss.name : 'Der Gastgeber')} entscheidet, wie es weitergeht.</p>`}</div></div>`;
 o.hidden = false;
 if (again) return;
-const won = isMe(r.winner), bad = isMe(r.loser);
+const won = r.winners ? r.winners.includes(id) : isMe(r.winner), bad = isMe(r.loser) || (!!r.winners && !won && v.me >= 0);
 A.go(won ? 'win' : bad ? 'lose' : 'sting');
 if (won) { P.FX.confetti(170); A.haptic([40, 40, 40, 40, 90]); } else if (!bad) P.FX.confetti(60);
 if (bad) { A.haptic([200, 80, 260]); M.blink([[0, 1], [0.2, 0.15], [0.3, 0.8], [0.4, 0.05], [0.7, 0.5], [0.76, 0.1], [1.1, 1]]); }

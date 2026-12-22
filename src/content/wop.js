@@ -3,7 +3,7 @@
 
 // Fragen und Aufgaben für Wahrheit oder Pflicht. {x} wird durch jemanden aus der Runde ersetzt,
 // eine Zahl hinter dem senkrechten Strich startet eine Stoppuhr in Sekunden.
-const L = HZ.lines = (s) => s.split('\n').map(x => x.trim()).filter(Boolean);
+const L = HZ.lines;
 HZ.content = HZ.content || {};
 
 HZ.content.wop = {

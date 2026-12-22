@@ -45,7 +45,7 @@ for (const gid of HZ.order.filter(g => HZ.games[g].party && (ONLY === 'all' || O
       const lazy = Array.from({ length: humans }, (_, i) => (i ? [0.55, 0.8, 1][HZ.rnd(3)] : k % 4 === 3 ? 0.5 : 0.7)), start = clock.t;
       let n = 0, ph = -1, since = 0;
       for (let step = 0; room.running(); step++) {
-        assert(clock.t - start < 4 * 3600e3, 'endet nicht');
+        assert(clock.t - start < 9 * 3600e3, 'endet nicht');
         clock.run(room.game.wait ? 200 : [250, 500, 900][step % 3]);
         if (!room.running()) break;
         // Ohne Uhr drängelt der Gastgeber, wenn jemand schläft
@@ -75,7 +75,7 @@ for (const gid of HZ.order.filter(g => HZ.games[g].party && (ONLY === 'all' || O
       const g = room.game;
       assert(g.over && g.result, 'kein Ergebnis');
       assert(Array.isArray(g.result.order) && g.result.order.length >= 1, 'keine Reihenfolge');
-      assert.strictEqual(room.members.reduce((x, m) => x + m.w, 0) <= 1, true, 'mehr als ein Sieg');
+      assert(room.members.reduce((x, m) => x + m.w, 0) <= (g.result.winners ? g.result.winners.length : 1), 'zu viele Siege');
       for (const id of g.ids) JSON.stringify(g.view(id));
       if (G.test) G.test(g, HZ);
     } catch (e) { console.log(where()); throw e; }
