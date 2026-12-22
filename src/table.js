@@ -376,7 +376,7 @@ S.luegen = (v, L, ctx) => {
 };
 
 S.schwimmen = (v, L, ctx) => {
-  const it = [], U = L.U, show = !!v.show, y = show ? L.cy + 26 * U : L.cy + 20 * U, cs = Math.min(108, (L.span(y, 70 * U) * 2 / U - 20) / 3, (L.y1 - L.y0) / U * (L.port ? 0.42 : 0.62)), w = L.px(cs, y);
+  const it = [], U = L.U, show = !!v.show, y = show ? L.cy + 26 * U : L.cy + (L.port ? 20 : 2) * U, cs = Math.min(108, (L.span(y, 70 * U) * 2 / U - 20) / 3, (L.y1 - L.y0) / U * (L.port ? 0.42 : show ? 0.62 : 0.57)), w = L.px(cs, y);
   const wide = !L.port, dx = wide ? L.x0 + 50 * U : L.cx, dy = wide ? L.cy : L.y0 + 26 * U, dw = L.px(60, dy), deck = flat(dx, dy, dw, 0, 14, PI), sw = last(ctx.evs, 'swap'), all = last(ctx.evs, 'all');
   if (!show || wide) deckItems(it, dx, dy, dw, v.deck, L, L.port ? PI / 2 : 0);
   const act = sw || all, who = act ? T.seatOf(act.p) : -1, far = who >= 0 && who !== v.me;

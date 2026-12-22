@@ -12,7 +12,7 @@ P.add('gedanke', {
   must: () => { const v = V(); return v.phase === 'frage' && v.me >= 0 && !v.seats[v.me].done && !v.hold; },
   turn: () => false,
   seat: (s, i) => { const v = V(), g = v.res && v.res.find(x => x.by.includes(i)); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: g && g.by.length === 2 ? 'star' : '', done: v.phase === 'frage' ? s.done : false }; },
-  sub: () => { const v = V(); return `Frage ${v.round} von ${v.rounds}`; },
+  sub: () => { const v = V(); return `${v.round} von ${v.rounds}`; },
   btns: () => (V().phase === 'zeig' ? St.more(V()) : []),
   hint: () => { const v = V(), n = open(v); return v.phase === 'frage' && n && (v.me < 0 || v.seats[v.me].done) ? `Noch ${n} ${n === 1 ? 'denkt' : 'denken'} nach.` : ''; },
   stage() {

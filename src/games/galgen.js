@@ -102,7 +102,7 @@ HZ.party({
     if (v.phase === 'wort') return v.geb === v.me ? { type: 'wort', x: HZ.pick(worte()).w } : null;
     if (v.phase !== 'zug' || v.cur !== v.me) return null;
     const wort = g ? g.wort : '', rest = [...OFT].filter(c => !v.t.includes(c)), gut = rest.filter(c => wort.includes(c)), leer = v.w.filter(c => c === '_').length;
-    if (wort && leer <= 3 && HZ.random() < 0.4) return { type: 'loes', x: wort };
+    if (wort && leer <= Math.max(1, Math.floor(v.w.length * 0.4)) && HZ.random() < 0.3) return { type: 'loes', x: wort };
     // Computer kennen das Wort nicht, haben aber ein Gefühl für Sprache
     if (gut.length && HZ.random() < 0.42) return { type: 'b', x: gut[0] };
     return { type: 'b', x: rest[Math.min(rest.length - 1, Math.floor(HZ.random() * HZ.random() * 7))] };

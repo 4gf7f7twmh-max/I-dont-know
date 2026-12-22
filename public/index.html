@@ -1170,7 +1170,8 @@ button.satz:active{transform:scale(.97)}
 @keyframes tkrein{from{transform:translateY(-14px) scale(.6);opacity:0}}
 .wide .tkessels{max-width:calc(760px*var(--u));gap:calc(20px*var(--u))}
 .wide .tkessel{flex-direction:row;align-items:flex-end}.wide .tkessel.k1{flex-direction:row-reverse}
-.wide .tkplatz{flex:none;width:calc(128px*var(--u));height:calc(104px*var(--u))}.wide .tkliste{gap:calc(4px*var(--u))}.wide .tkinfo{padding:calc(4px*var(--u)) calc(9px*var(--u));font-size:calc(14.5px*var(--u))}</style>
+.wide .tkplatz{flex:none;width:calc(128px*var(--u));height:calc(104px*var(--u))}.wide .tkliste{gap:calc(4px*var(--u))}.wide .tkinfo{padding:calc(4px*var(--u)) calc(9px*var(--u));font-size:calc(14.5px*var(--u))}
+.wide #stage:has([data-k="topf"])>.topf{position:absolute;right:calc(64px*var(--u));top:10%}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -7529,7 +7530,7 @@ bot: (v, g) => {
 if (v.phase === 'wort') return v.geb === v.me ? { type: 'wort', x: HZ.pick(worte()).w } : null;
 if (v.phase !== 'zug' || v.cur !== v.me) return null;
 const wort = g ? g.wort : '', rest = [...OFT].filter(c => !v.t.includes(c)), gut = rest.filter(c => wort.includes(c)), leer = v.w.filter(c => c === '_').length;
-if (wort && leer <= 3 && HZ.random() < 0.4) return { type: 'loes', x: wort };
+if (wort && leer <= Math.max(1, Math.floor(v.w.length * 0.4)) && HZ.random() < 0.3) return { type: 'loes', x: wort };
 if (gut.length && HZ.random() < 0.42) return { type: 'b', x: gut[0] };
 return { type: 'b', x: rest[Math.min(rest.length - 1, Math.floor(HZ.random() * HZ.random() * 7))] };
 },
@@ -12598,7 +12599,7 @@ if (heap && !v.reveal) ctx.label('heap', L.cx, Math.min(L.y1 - 4 * U, y + cs * U
 return it;
 };
 S.schwimmen = (v, L, ctx) => {
-const it = [], U = L.U, show = !!v.show, y = show ? L.cy + 26 * U : L.cy + 20 * U, cs = Math.min(108, (L.span(y, 70 * U) * 2 / U - 20) / 3, (L.y1 - L.y0) / U * (L.port ? 0.42 : 0.62)), w = L.px(cs, y);
+const it = [], U = L.U, show = !!v.show, y = show ? L.cy + 26 * U : L.cy + (L.port ? 20 : 2) * U, cs = Math.min(108, (L.span(y, 70 * U) * 2 / U - 20) / 3, (L.y1 - L.y0) / U * (L.port ? 0.42 : show ? 0.62 : 0.57)), w = L.px(cs, y);
 const wide = !L.port, dx = wide ? L.x0 + 50 * U : L.cx, dy = wide ? L.cy : L.y0 + 26 * U, dw = L.px(60, dy), deck = flat(dx, dy, dw, 0, 14, PI), sw = last(ctx.evs, 'swap'), all = last(ctx.evs, 'all');
 if (!show || wide) deckItems(it, dx, dy, dw, v.deck, L, L.port ? PI / 2 : 0);
 const act = sw || all, who = act ? T.seatOf(act.p) : -1, far = who >= 0 && who !== v.me;
@@ -17599,7 +17600,7 @@ P.add('gedanke', {
 must: () => { const v = V(); return v.phase === 'frage' && v.me >= 0 && !v.seats[v.me].done && !v.hold; },
 turn: () => false,
 seat: (s, i) => { const v = V(), g = v.res && v.res.find(x => x.by.includes(i)); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: g && g.by.length === 2 ? 'star' : '', done: v.phase === 'frage' ? s.done : false }; },
-sub: () => { const v = V(); return `Frage ${v.round} von ${v.rounds}`; },
+sub: () => { const v = V(); return `${v.round} von ${v.rounds}`; },
 btns: () => (V().phase === 'zeig' ? St.more(V()) : []),
 hint: () => { const v = V(), n = open(v); return v.phase === 'frage' && n && (v.me < 0 || v.seats[v.me].done) ? `Noch ${n} ${n === 1 ? 'denkt' : 'denken'} nach.` : ''; },
 stage() {

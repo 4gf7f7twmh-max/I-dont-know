@@ -768,3 +768,4 @@ button.satz:active{transform:scale(.97)}
 .wide .tkessels{max-width:calc(760px*var(--u));gap:calc(20px*var(--u))}
 .wide .tkessel{flex-direction:row;align-items:flex-end}.wide .tkessel.k1{flex-direction:row-reverse}
 .wide .tkplatz{flex:none;width:calc(128px*var(--u));height:calc(104px*var(--u))}.wide .tkliste{gap:calc(4px*var(--u))}.wide .tkinfo{padding:calc(4px*var(--u)) calc(9px*var(--u));font-size:calc(14.5px*var(--u))}
+.wide #stage:has([data-k="topf"])>.topf{position:absolute;right:calc(64px*var(--u));top:10%}
