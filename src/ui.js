@@ -101,7 +101,7 @@ U.rules = function (id, plain, intro) {
 };
 const sw = (key, name, hint) => `<button class="row ${Prefs[key] ? 'on' : ''}" data-do="pref" data-x="${key}" role="switch" aria-checked="${!!Prefs[key]}"><span>${name}${hint ? `<small>${hint}</small>` : ''}</span><i class="sw"></i></button>`;
 U.settings = function () {
-  U.sheet('Einstellungen', sw('sound', 'Geräusche') + `<button class="row" data-do="box"><span>Musikbox<small>${U.platte()}</small></span><i class="mehr">${Art.ICON.note}</i></button>` + sw('film', 'Spiele erklären', 'Kurzer Film vor jedem Spiel, das du noch nicht kennst') + (window.speechSynthesis ? sw('speak', 'Vorlesen', 'Der Wirt liest Karten und Regeln vor') : '') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
+  U.sheet('Einstellungen', sw('sound', 'Geräusche') + `<button class="row" data-do="box"><span>Musikbox<small>${U.platte()}</small></span><i class="mehr">${Art.ICON.note}</i></button><button class="row" data-do="korken" data-x="buch"><span>Stammtischbuch<small>Wer wie oft gewonnen hat</small></span><i class="mehr">${Art.ICON.book}</i></button>` + sw('film', 'Spiele erklären', 'Kurzer Film vor jedem Spiel, das du noch nicht kennst') + (window.speechSynthesis ? sw('speak', 'Vorlesen', 'Der Wirt liest Karten und Regeln vor') : '') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
     + (HZ.Winter.zeit() ? sw('winter', 'Winterdeko', 'Lichterkette und Schnee im Startraum, bis 6. Januar') : '') + sw('four', 'Vier Farben', 'Karo blau, Kreuz grün, leichter zu unterscheiden') + sw('lite', 'Sparmodus', 'Weniger Effekte, schont den Akku'), { id: 'optionen' });
 };
 // Musikbox: jeder hört seine eigene Platte
