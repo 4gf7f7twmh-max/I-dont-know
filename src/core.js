@@ -19,6 +19,8 @@ HZ.seeded = function (seed) {
   };
 };
 HZ.rnd = (n) => Math.floor(HZ.random() * n);
+// Zu wievielt?
+HZ.zu = (n) => ['null', 'einem', 'zweit', 'dritt', 'viert', 'fünft', 'sechst', 'siebt', 'acht', 'neunt', 'zehnt', 'elft', 'zwölft'][n] || n + 't';
 HZ.pick = (a) => a[HZ.rnd(a.length)];
 HZ.shuffle = function (a) {
   for (let i = a.length - 1; i > 0; i--) {

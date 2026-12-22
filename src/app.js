@@ -200,7 +200,7 @@ function lobby() {
   const [pills, crowd, foot] = p.children;
   const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
   const ab = r.abend;
-  set(pills, `<button class="pill" data-do="rules">So geht’s</button>${ab ? `<button class="pill gold" data-do="abinfo">${I.crown}Spieleabend, Spiel ${Math.min(ab.n + 1, ab.list.length)} von ${ab.list.length}</button>` : host ? `<button class="pill gold" data-do="abend">${I.crown}Spieleabend</button>` : ''}${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
+  set(pills, `<button class="pill" data-do="rules">So geht’s</button><button class="pill gold" data-do="regal">${I.grid}Alle Spiele</button>${ab ? `<button class="pill gold" data-do="abinfo">${I.crown}Spieleabend, Spiel ${Math.min(ab.n + 1, ab.list.length)} von ${ab.list.length}</button>` : host ? `<button class="pill gold" data-do="abend">${I.crown}Spieleabend</button>` : ''}${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
   const seen = new Set();
   for (const m of r.members) {
     seen.add(m.id);
@@ -397,7 +397,7 @@ async function boot() {
   HZ.Korken.badge();
   for (const [id, icon] of [['korken', 'cap'], ['gear', 'gear'], ['prev', 'back'], ['next', 'back'], ['menu', 'menu'], ['talk', 'talk']]) { UI.icon(id, icon); $(id).dataset.do = id; }
   for (const id of ['who', 'share', 'qr']) $(id).dataset.do = id;
-  $('cats').innerHTML = HZ.CATS.map(([c, n]) => `<button data-do="cat" data-x="${c}">${n}</button>`).join('');
+  $('cats').innerHTML = HZ.CATS.map(([c, n]) => `<button data-do="cat" data-x="${c}">${n}</button>`).join('') + `<button data-do="regal" class="all" aria-label="Alle Spiele">${I.grid}</button>`;
   A.on = Prefs.sound; A.music = Prefs.music;
   G.lite = Prefs.lite;
   if (fixed) G.quality = +Q.get('q') || 1;

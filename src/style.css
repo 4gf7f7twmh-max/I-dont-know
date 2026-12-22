@@ -333,6 +333,20 @@ button.prow:active{background:var(--gold)}
 .prest svg{width:calc(25px*var(--u));height:calc(25px*var(--u))}
 .prest i{font:700 1.15em/1 var(--goth)}.prest em{font-style:normal;color:#ffe08a}
 
+/* Alle Spiele */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 6px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 5px 8px;border:2.5px solid var(--ink);border-radius:14px;color:#fff;background:radial-gradient(circle at 50% 34%,var(--a),var(--b) 78%);text-align:center;overflow:hidden;min-width:0;transition:transform .16s,box-shadow .16s}
+.tile canvas{width:72px;height:72px;margin:-2px 0 -4px}
+.tile b{font:700 17px/1.02 var(--goth);text-shadow:0 2px 0 var(--ink),0 0 5px var(--ink);display:flex;align-items:center;min-height:2.05em}
+.tile small{font-size:12.5px;font-weight:600;text-shadow:0 1px 3px #000;opacity:.95}
+.tile.eng{filter:saturate(.25) brightness(.72)}
+.tile:active{transform:scale(.96)}
+.tile.an{transform:scale(1.05);box-shadow:0 0 0 4px var(--gold),0 0 22px #ffb52e;z-index:1}
+.tile.da{animation:gewinn .5s 2}
+@keyframes gewinn{50%{transform:scale(1.14) rotate(-2deg);box-shadow:0 0 0 7px var(--gold),0 0 40px #ffb52e}}
+@media (min-width:560px){.menu.regal{width:min(94vw,680px);max-width:none}.tiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+.abend .uno{grid-template-columns:1fr}
+
 /* Kronkorken */
 #korken{position:relative;margin-left:auto;margin-right:calc(8px*var(--u))}
 #korken::after{content:attr(data-n);position:absolute;right:calc(-5px*var(--u));top:calc(-3px*var(--u));min-width:1.65em;padding:.12em .3em;border-radius:99px;background:var(--gold);color:var(--ink);font:700 calc(12px*var(--u))/1.35 var(--ui);text-align:center;border:1.5px solid var(--ink)}

@@ -12,7 +12,7 @@ const { KARTEN, PARTY, VORRAT } = require('./src/list.js');
 const JS = ['core.js', 'party.js', 'ink.js', ...VORRAT.map(g => `content/${g}.js`),
   ...PARTY.filter(g => fs.existsSync(path.join(dir, 'content', g + '.js'))).map(g => `content/${g}.js`),
   ...KARTEN.concat(PARTY).map(g => `games/${g}.js`),
-  'room.js', 'net.js', 'art/deck.js', 'art/backs.js', 'art/signs.js', 'art/figures.js', 'gfx.js', 'mesh.js', 'dice.js', 'props.js', 'table.js', 'audio.js', 'home.js', 'qr.js', 'ui.js', 'play.js', 'stage.js', 'guide.js', 'guides.js', 'pad.js', 'abend.js', 'korken.js', ...PARTY.map(g => `look/${g}.js`), 'app.js'];
+  'room.js', 'net.js', 'art/deck.js', 'art/backs.js', 'art/signs.js', 'art/figures.js', 'gfx.js', 'mesh.js', 'dice.js', 'props.js', 'table.js', 'audio.js', 'home.js', 'qr.js', 'ui.js', 'play.js', 'stage.js', 'guide.js', 'guides.js', 'pad.js', 'abend.js', 'korken.js', 'regal.js', ...PARTY.map(g => `look/${g}.js`), 'app.js'];
 
 const fonts = [
   face('Grenze Gotisch', '100 900', 'gotisch.woff2'), face('Grenze', 700, 'grenze-700.woff2'), face('Grenze', 800, 'grenze-800.woff2'),

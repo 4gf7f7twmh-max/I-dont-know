@@ -342,6 +342,19 @@ button.prow:active{background:var(--gold)}
 .prest span{display:flex;align-items:center;gap:6px;padding:2px 11px 2px 9px;border-radius:99px;background:rgba(18,10,8,.78);border:1.5px solid rgba(253,243,220,.3);font-weight:600;font-size:calc(14px*var(--u))}
 .prest svg{width:calc(25px*var(--u));height:calc(25px*var(--u))}
 .prest i{font:700 1.15em/1 var(--goth)}.prest em{font-style:normal;color:#ffe08a}
+/* Alle Spiele */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 6px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 5px 8px;border:2.5px solid var(--ink);border-radius:14px;color:#fff;background:radial-gradient(circle at 50% 34%,var(--a),var(--b) 78%);text-align:center;overflow:hidden;min-width:0;transition:transform .16s,box-shadow .16s}
+.tile canvas{width:72px;height:72px;margin:-2px 0 -4px}
+.tile b{font:700 17px/1.02 var(--goth);text-shadow:0 2px 0 var(--ink),0 0 5px var(--ink);display:flex;align-items:center;min-height:2.05em}
+.tile small{font-size:12.5px;font-weight:600;text-shadow:0 1px 3px #000;opacity:.95}
+.tile.eng{filter:saturate(.25) brightness(.72)}
+.tile:active{transform:scale(.96)}
+.tile.an{transform:scale(1.05);box-shadow:0 0 0 4px var(--gold),0 0 22px #ffb52e;z-index:1}
+.tile.da{animation:gewinn .5s 2}
+@keyframes gewinn{50%{transform:scale(1.14) rotate(-2deg);box-shadow:0 0 0 7px var(--gold),0 0 40px #ffb52e}}
+@media (min-width:560px){.menu.regal{width:min(94vw,680px);max-width:none}.tiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+.abend .uno{grid-template-columns:1fr}
 /* Kronkorken */
 #korken{position:relative;margin-left:auto;margin-right:calc(8px*var(--u))}
 #korken::after{content:attr(data-n);position:absolute;right:calc(-5px*var(--u));top:calc(-3px*var(--u));min-width:1.65em;padding:.12em .3em;border-radius:99px;background:var(--gold);color:var(--ink);font:700 calc(12px*var(--u))/1.35 var(--ui);text-align:center;border:1.5px solid var(--ink)}
@@ -477,6 +490,8 @@ button.pickc:active{transform:scale(.95)}
 .cats{position:absolute;left:0;right:0;top:calc(var(--signb) - 2px*var(--u));display:flex;justify-content:center;gap:calc(6px*var(--u));pointer-events:none!important;z-index:2}
 .cats button{pointer-events:auto;padding:.34em .8em .4em;border-radius:99px;font:600 calc(17px*var(--u))/1.1 var(--ui);color:var(--cream);background:rgba(12,6,5,.62);border:1.5px solid rgba(253,243,220,.26);text-shadow:0 1px 4px #000;transition:background .2s,color .2s,box-shadow .3s}
 .cats button.on{background:var(--cream);color:var(--ink);border-color:var(--ink);text-shadow:none;box-shadow:0 0 calc(18px*var(--u)) var(--neon)}
+.cats .all{padding-left:.62em;padding-right:.62em;display:grid;place-items:center}
+.cats .all svg{width:1.2em;height:1.2em}
 .lobby .cats{display:none}
 .pill.lvl{border-color:var(--gold);color:#ffd98c}
 @media (orientation:landscape) and (max-height:620px){.cats{right:auto;width:62vw}}
@@ -905,6 +920,7 @@ return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 };
 HZ.rnd = (n) => Math.floor(HZ.random() * n);
+HZ.zu = (n) => ['null', 'einem', 'zweit', 'dritt', 'viert', 'fünft', 'sechst', 'siebt', 'acht', 'neunt', 'zehnt', 'elft', 'zwölft'][n] || n + 't';
 HZ.pick = (a) => a[HZ.rnd(a.length)];
 HZ.shuffle = function (a) {
 for (let i = a.length - 1; i > 0; i--) {
@@ -8408,6 +8424,7 @@ talk: I('<path d="M4 5h16v11h-9l-4.5 4V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
 plus: I('<path d="M12 5v14M5 12h14"/>'),
 sound: I('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/>'),
 mute: I('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'),
+grid: I('<rect x="3.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.600"/>'),
 mix: I('<path d="M4 7h3.5c5 0 4.5 10 9.5 10H20M4 17h3.5c1.700 0 2.800-1.200 3.600-2.800M13 9.700C13.800 8.200 15 7 17 7h3M17.5 4.5L20 7l-2.5 2.5M17.5 14.5L20 17l-2.5 2.5"/>'),
 qr: I('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5M20 14v6h-6v-1.5M17.5 17.5h.1"/>'),
 door: I('<path d="M13 4H5v16h8M10 12h10M16.5 8l4 4-4 4"/>'),
@@ -12440,6 +12457,55 @@ Ko.badge = badge;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+const UI = HZ.UI, { $, esc, btn, does, sheet } = UI, Art = HZ.Art, A = HZ.Audio, I = Art.ICON;
+const cat = (id) => HZ.games[id].cat || 'karten';
+const lobby = () => HZ.App.scr === 'lobby' && HZ.App.room;
+const heads = () => (lobby() ? HZ.App.room.members.filter(m => !m.gone && (m.bot || m.on)).length : 0);
+const span = (g) => (g.min === g.max ? `${g.min}` : g.max >= 20 ? `ab ${g.min}` : `${g.min} bis ${g.max}`);
+const fits = (id) => { const n = heads(), g = HZ.games[id]; return !n || (n >= g.min && n <= g.max); };
+let only = 'alle', timer = 0;
+function tile(id) {
+const g = HZ.games[id], t = Art.THEME[id], n = heads(), why = !n || fits(id) ? '' : n < g.min ? `erst ab ${g.min}` : `höchstens ${g.max}`;
+return `<button class="tile${why ? ' eng' : ''}" data-do="nimm" data-x="${id}" style="--a:${t.sky || t.felt || '#2f6a55'};--b:${t.back || '#26304f'}"><canvas data-emb="${id}"></canvas><b>${esc(g.name)}</b><small>${why || span(g) + ' Leute'}</small></button>`;
+}
+does.regal = function () {
+clearInterval(timer);
+const n = heads(), list = (c) => HZ.order.filter(id => cat(id) === c);
+sheet(`${HZ.order.length} Spiele`, `<div class="seg wide">${[['alle', 'Alle'], ...HZ.CATS].map(([k, x]) => `<button data-do="regalc" data-x="${k}" class="${k === only ? 'on' : ''}">${x}</button>`).join('')}</div>${n ? `<p class="hint">${n === 1 ? 'Du bist noch allein.' : n < 13 ? `Ihr seid zu ${HZ.zu(n)}.` : `Ihr seid ${n} Leute.`} Abgedunkelte Spiele passen dafür nicht.</p>` : ''}${HZ.CATS.filter(([c]) => only === 'alle' || only === c).map(([c, name]) => `${only === 'alle' ? `<h3>${name}</h3>` : ''}<div class="tiles">${list(c).map(tile).join('')}</div>`).join('')}<div class="duo uno">${btn('zufall', 'Überrasch mich', 'mid', undefined, 'mix')}</div>`, { id: 'regal', cls: 'abend regal' });
+UI.emblems($('sheet'));
+};
+does.regalc = (c) => { only = c; A.go('tap'); does.regal(); };
+does.nimm = function (id) {
+clearInterval(timer);
+const g = HZ.games[id];
+if (HZ.App.scr === 'home') { HZ.Home.show(id, true); HZ.Home.blink([[0, 0.15], [0.07, 0.9], [0.12, 0.2], [0.2, 1]]); HZ.Home.onpick(id, false); UI.close(); return; }
+if (!HZ.App.amHost()) { UI.rules(id); return; }
+if (!fits(id)) UI.toast(heads() < g.min ? `${g.name} geht erst ab ${g.min} Leuten.` : `${g.name} geht nur bis ${g.max} Leute, der Rest schaut zu.`);
+UI.close();
+HZ.Home.onpick(id, false);
+};
+does.zufall = function () {
+const all = [...document.querySelectorAll('.tile:not(.eng)')];
+if (!all.length) return;
+clearTimeout(timer);
+const goal = HZ.pick(all), hops = Math.min(17, 7 + all.length);
+let k = 0, last = null;
+const step = () => {
+if (UI.open !== 'regal') return;
+const e = k >= hops ? goal : HZ.pick(all.filter(x => x !== last && (k < hops - 1 || x !== goal))) || goal;
+if (last) last.classList.remove('an');
+e.classList.add('an');
+if (k > hops - 4 || k === 0) e.scrollIntoView({ block: 'center', behavior: 'smooth' });
+last = e;
+if (k++ >= hops) { e.classList.add('da'); A.go('sting'); A.haptic([30, 40, 60]); timer = setTimeout(() => { if (UI.open === 'regal') does.nimm(e.dataset.x); }, 950); return; }
+A.go('tick'); A.haptic(6);
+timer = setTimeout(step, 60 + k * k * 1.7);
+};
+step();
+};
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 const { esc, stamp, does } = HZ.UI;
 const P = HZ.Play, T = HZ.Table, A = HZ.Audio, G = HZ.Gfx, X = G.Thing, R = G.rot, St = HZ.Stage;
 const PI = Math.PI, TAU = PI * 2;
@@ -14208,7 +14274,7 @@ if (!p.querySelector('.crowd')) { p.innerHTML = '<div class="pills"></div><div c
 const [pills, crowd, foot] = p.children;
 const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
 const ab = r.abend;
-set(pills, `<button class="pill" data-do="rules">So geht’s</button>${ab ? `<button class="pill gold" data-do="abinfo">${I.crown}Spieleabend, Spiel ${Math.min(ab.n + 1, ab.list.length)} von ${ab.list.length}</button>` : host ? `<button class="pill gold" data-do="abend">${I.crown}Spieleabend</button>` : ''}${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
+set(pills, `<button class="pill" data-do="rules">So geht’s</button><button class="pill gold" data-do="regal">${I.grid}Alle Spiele</button>${ab ? `<button class="pill gold" data-do="abinfo">${I.crown}Spieleabend, Spiel ${Math.min(ab.n + 1, ab.list.length)} von ${ab.list.length}</button>` : host ? `<button class="pill gold" data-do="abend">${I.crown}Spieleabend</button>` : ''}${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
 const seen = new Set();
 for (const m of r.members) {
 seen.add(m.id);
@@ -14387,7 +14453,7 @@ async function boot() {
 HZ.Korken.badge();
 for (const [id, icon] of [['korken', 'cap'], ['gear', 'gear'], ['prev', 'back'], ['next', 'back'], ['menu', 'menu'], ['talk', 'talk']]) { UI.icon(id, icon); $(id).dataset.do = id; }
 for (const id of ['who', 'share', 'qr']) $(id).dataset.do = id;
-$('cats').innerHTML = HZ.CATS.map(([c, n]) => `<button data-do="cat" data-x="${c}">${n}</button>`).join('');
+$('cats').innerHTML = HZ.CATS.map(([c, n]) => `<button data-do="cat" data-x="${c}">${n}</button>`).join('') + `<button data-do="regal" class="all" aria-label="Alle Spiele">${I.grid}</button>`;
 A.on = Prefs.sound; A.music = Prefs.music;
 G.lite = Prefs.lite;
 if (fixed) G.quality = +Q.get('q') || 1;

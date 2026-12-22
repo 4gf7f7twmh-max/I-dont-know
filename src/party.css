@@ -96,6 +96,8 @@ button.pickc:active{transform:scale(.95)}
 .cats{position:absolute;left:0;right:0;top:calc(var(--signb) - 2px*var(--u));display:flex;justify-content:center;gap:calc(6px*var(--u));pointer-events:none!important;z-index:2}
 .cats button{pointer-events:auto;padding:.34em .8em .4em;border-radius:99px;font:600 calc(17px*var(--u))/1.1 var(--ui);color:var(--cream);background:rgba(12,6,5,.62);border:1.5px solid rgba(253,243,220,.26);text-shadow:0 1px 4px #000;transition:background .2s,color .2s,box-shadow .3s}
 .cats button.on{background:var(--cream);color:var(--ink);border-color:var(--ink);text-shadow:none;box-shadow:0 0 calc(18px*var(--u)) var(--neon)}
+.cats .all{padding-left:.62em;padding-right:.62em;display:grid;place-items:center}
+.cats .all svg{width:1.2em;height:1.2em}
 .lobby .cats{display:none}
 .pill.lvl{border-color:var(--gold);color:#ffd98c}
 @media (orientation:landscape) and (max-height:620px){.cats{right:auto;width:62vw}}
