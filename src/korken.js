@@ -81,9 +81,11 @@ Ko.show = function (wait) {
 const badge = () => { const e = $('korken'); if (e) e.dataset.n = Ko.have(); };
 
 // ---------- Sammlung ansehen ----------
-does.korken = function () {
+does.korken = function (seite) {
+  const reiter = `<div class="seg wide"><button class="${seite === 'buch' ? '' : 'on'}" data-do="korken">Kronkorken</button><button class="${seite === 'buch' ? 'on' : ''}" data-do="korken" data-x="buch">Stammtischbuch</button></div>`;
+  if (seite === 'buch') { sheet('Stammtischbuch', reiter + HZ.Buch.seite(), { id: 'korken', cls: 'korken' }); return; }
   const cell = (html, x) => `<button data-do="kork" data-x="${x}">${html}</button>`;
-  sheet('Kronkorken', `<p class="hint">${Ko.have()} von ${Ko.total()}. Für den ersten Sieg in einem Spiel gibt es einen, nach fünf Siegen wird der Rand silbern, nach zehn golden.</p><div class="kinfo" id="kinfo">Tipp einen Kronkorken an.</div>${HZ.CATS.map(([c, n]) => `<h3>${n}</h3><div class="kgrid">${HZ.order.filter(g => (HZ.games[g].cat || 'karten') === c).map(g => cell(gameCap(g), g)).join('')}</div>`).join('')}<h3>Besondere</h3><div class="kgrid">${EXTRA.map(x => cell(cap(D.s[x[0]] ? x[3] : '#5a5148', D.s[x[0]] ? '#ffd34d' : RIM[0], x[4], !D.s[x[0]]), '+' + x[0])).join('')}</div>`, { id: 'korken', cls: 'korken' });
+  sheet('Kronkorken', `${reiter}<p class="hint">${Ko.have()} von ${Ko.total()}. Für den ersten Sieg in einem Spiel gibt es einen, nach fünf Siegen wird der Rand silbern, nach zehn golden.</p><div class="kinfo" id="kinfo">Tipp einen Kronkorken an.</div>${HZ.CATS.map(([c, n]) => `<h3>${n}</h3><div class="kgrid">${HZ.order.filter(g => (HZ.games[g].cat || 'karten') === c).map(g => cell(gameCap(g), g)).join('')}</div>`).join('')}<h3>Besondere</h3><div class="kgrid">${EXTRA.map(x => cell(cap(D.s[x[0]] ? x[3] : '#5a5148', D.s[x[0]] ? '#ffd34d' : RIM[0], x[4], !D.s[x[0]]), '+' + x[0])).join('')}</div>`, { id: 'korken', cls: 'korken' });
   UI.emblems($('sheet'));
 };
 does.kork = function (x, b) {

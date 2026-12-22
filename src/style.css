@@ -414,3 +414,14 @@ button.prow:active{background:var(--gold)}
 .schnee b{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:schnee 12s linear infinite}
 @keyframes schnee{0%{transform:translate3d(0,-3vh,0)}25%{transform:translate3d(var(--w),24vh,0)}50%{transform:translate3d(0,51vh,0)}75%{transform:translate3d(var(--w),78vh,0)}100%{transform:translate3d(0,106vh,0)}}
 @media (prefers-reduced-motion:reduce){.kette i,.schnee b{animation:none}}
+/* Stammtischbuch */
+.buch h3{margin:14px 0 8px}
+.bzeile{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1.5px solid rgba(40,50,110,.18)}.bzeile.ich{background:rgba(227,170,62,.22);border-radius:10px}
+.bplatz{width:1.3em;text-align:center;font:700 21px/1 var(--goth)}.bzeile:first-of-type .bplatz{color:#b3261c}
+.bzeile .av{width:44px;height:44px;flex:none}.bname{flex:1;min-width:0}.bname b{display:block;font-size:17px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bname i{display:block;height:7px;margin:4px 0 3px;border-radius:4px;background:linear-gradient(90deg,#e3aa3e,#d3372a);animation:bwuchs .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:0 50%}
+@keyframes bwuchs{from{transform:scaleX(0)}}
+.bname small,.bsieg small{display:block;font-size:13px;line-height:1.2;opacity:.8}.bsieg{text-align:center;font:700 25px/1 var(--goth)}.bsieg small{font:600 12.5px/1.1 var(--ui)}
+.btag{margin:10px 0 2px;font:700 17px/1 var(--goth);color:#b3261c}
+.beintrag{display:flex;justify-content:space-between;gap:12px;padding:5px 2px;border-bottom:1.5px solid rgba(40,50,110,.14);font-size:15px;line-height:1.2}.beintrag span{text-align:right}
+.bweg{display:block;margin:16px auto 2px}.buchleer{text-align:center}.bwirt{width:118px;margin:6px auto 4px}

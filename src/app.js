@@ -57,7 +57,7 @@ function game(m) {
   P.state(g, m.left);
   if (m.r) P.repaint();
   if (!g.over) Ab.stop();
-  if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; HZ.Korken.result(g); const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && (!$('over').hidden || Ab.live)) results(true); } else if (!$('over').hidden) $('over').hidden = true;
+  if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; HZ.Buch.partie(g); HZ.Korken.result(g); const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && (!$('over').hidden || Ab.live)) results(true); } else if (!$('over').hidden) $('over').hidden = true;
   if (UI.open === 'menue' && (menu.run !== !g.over || menu.speed !== App.room.speed)) menu();
 }
 function fx(m) {
@@ -270,7 +270,7 @@ does.score = () => {
 // ---------- Ergebnis ----------
 function results(again) {
   const v = P.v, r = v.result, id = Net.id, o = $('over'), isMe = (x) => x === id, ab = App.room.abend;
-  if (ab && ab.done) { const first = !Ab.live; Ab.podium(again); if (first && ab.pts[id] !== undefined) HZ.Korken.evening(Object.keys(ab.pts).every(x => ab.pts[x] <= ab.pts[id])); return; }
+  if (ab && ab.done) { const first = !Ab.live; Ab.podium(again); if (first && ab.pts[id] !== undefined) HZ.Buch.abend(ab.pts); if (first && ab.pts[id] !== undefined) HZ.Korken.evening(Object.keys(ab.pts).every(x => ab.pts[x] <= ab.pts[id])); return; }
   if (again && o.dataset.k === 'stand') { Ab.stand(true); return; }
   o.dataset.k = 'res';
   const du = (x, a, b) => (isMe(x) ? `Du ${a}` : `${App.name(x)} ${b}`);

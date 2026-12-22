@@ -1,6 +1,6 @@
 # Hinterzimmer
 
-42 Spiele im Browser, jeder am eigenen Handy. Acht Kartenspiele auf einem 3D-Tisch, dazu Partyspiele, Ratespiele und Würfelspiele. Es braucht kein Konto und keine Installation. Die Seite ist eine einzige Datei von rund 1,3 MB.
+42 Spiele im Browser, jeder am eigenen Handy. Acht Kartenspiele auf einem 3D-Tisch, dazu Partyspiele, Ratespiele und Würfelspiele. Es braucht kein Konto und keine Installation. Die Seite ist eine einzige Datei von rund 1,4 MB.
 
 ## Online spielen
 
@@ -25,6 +25,8 @@ Grips: Entweder oder, Wer bin ich, Wackelstuhl, Teekesselchen, Käsekästchen, S
 Würfel und Reflexe: Schnick Schnack Schnuck, Mäxchen, Zehntausend, Lügenbecher, Kneipensport.
 
 Die meisten Spiele gehen mit bis zu 20 Leuten. Wo weniger passen, steht es auf dem Plakat. Beim Spieleabend stellt ihr mehrere Spiele zusammen, die Punkte werden addiert und am Ende gibt es eine Siegerehrung.
+
+Das Stammtischbuch (oben rechts hinter dem Kronkorken) schreibt mit, wer wie oft gewonnen hat und wer der Durak war, sobald mindestens zwei Menschen mitspielen. Es liegt nur auf dem eigenen Handy. Vom 1. Dezember bis 6. Januar hängt im Startraum eine Lichterkette, abschaltbar in den Einstellungen.
 
 Beim Poker und Blackjack geht es um Spielchips ohne Geldwert.
 

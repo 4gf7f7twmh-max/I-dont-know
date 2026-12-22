@@ -420,6 +420,17 @@ button.prow:active{background:var(--gold)}
 .schnee b{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:schnee 12s linear infinite}
 @keyframes schnee{0%{transform:translate3d(0,-3vh,0)}25%{transform:translate3d(var(--w),24vh,0)}50%{transform:translate3d(0,51vh,0)}75%{transform:translate3d(var(--w),78vh,0)}100%{transform:translate3d(0,106vh,0)}}
 @media (prefers-reduced-motion:reduce){.kette i,.schnee b{animation:none}}
+/* Stammtischbuch */
+.buch h3{margin:14px 0 8px}
+.bzeile{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1.5px solid rgba(40,50,110,.18)}.bzeile.ich{background:rgba(227,170,62,.22);border-radius:10px}
+.bplatz{width:1.3em;text-align:center;font:700 21px/1 var(--goth)}.bzeile:first-of-type .bplatz{color:#b3261c}
+.bzeile .av{width:44px;height:44px;flex:none}.bname{flex:1;min-width:0}.bname b{display:block;font-size:17px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bname i{display:block;height:7px;margin:4px 0 3px;border-radius:4px;background:linear-gradient(90deg,#e3aa3e,#d3372a);animation:bwuchs .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:0 50%}
+@keyframes bwuchs{from{transform:scaleX(0)}}
+.bname small,.bsieg small{display:block;font-size:13px;line-height:1.2;opacity:.8}.bsieg{text-align:center;font:700 25px/1 var(--goth)}.bsieg small{font:600 12.5px/1.1 var(--ui)}
+.btag{margin:10px 0 2px;font:700 17px/1 var(--goth);color:#b3261c}
+.beintrag{display:flex;justify-content:space-between;gap:12px;padding:5px 2px;border-bottom:1.5px solid rgba(40,50,110,.14);font-size:15px;line-height:1.2}.beintrag span{text-align:right}
+.bweg{display:block;margin:16px auto 2px}.buchleer{text-align:center}.bwirt{width:118px;margin:6px auto 4px}
 /* ---------- Bühne der Partyspiele ---------- */
 #stage{position:absolute;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(12px*var(--u));pointer-events:none;text-align:center;perspective:900px}
 .party #stage{display:flex}
@@ -15170,6 +15181,61 @@ if (t > 11 && Math.random() < 0.006) P.FX.confetti(50);
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+const UI = HZ.UI, { $, esc, does, sheet } = UI, Art = HZ.Art;
+const Bu = HZ.Buch = {}, MAX = 120;
+const load = () => { try { return JSON.parse(localStorage.getItem('hz-buch')) || {}; } catch (e) { return {}; } };
+const D = Object.assign({ p: {}, l: [], n: 0 }, load());
+const save = () => { try { localStorage.setItem('hz-buch', JSON.stringify(D)); } catch (e) { /* privater Modus */ } };
+const leute = (ids) => ids.map(id => HZ.App.member(id)).filter(m => m && !m.bot);
+function merke(ms, sieger, durak) {
+for (const m of ms) {
+const p = D.p[m.id] = D.p[m.id] || { g: 0, w: 0, d: 0, e: 0 };
+p.n = m.name; p.a = m.av; p.at = Date.now();
+if (sieger) { p.g++; if (sieger.includes(m.id)) p.w++; if (durak === m.id) p.d++; }
+}
+const ids = Object.keys(D.p);
+if (ids.length > 60) ids.sort((a, b) => D.p[a].at - D.p[b].at).slice(0, ids.length - 60).forEach(id => { delete D.p[id]; });
+}
+const zeile = (o) => { D.l.unshift(o); D.l.length = Math.min(D.l.length, MAX); };
+Bu.partie = function (v) {
+if (v.me < 0) return;
+const r = v.result, ids = v.seats.filter(s => !s.gone).map(s => s.id), ms = leute(ids);
+if (ms.length < 2) return;
+const sieger = r.winners && r.winners.length ? r.winners : r.winner ? [r.winner] : [], durak = v.g === 'durak' ? r.loser : null;
+merke(ms, sieger, durak);
+D.n++;
+zeile({ t: Date.now(), g: v.g, w: sieger.slice(0, 6).map(HZ.App.name), l: durak ? HZ.App.name(durak) : '' });
+save();
+};
+Bu.abend = function (pts) {
+const ids = Object.keys(pts), ms = leute(ids), top = Math.max(...ids.map(x => pts[x]));
+if (ms.length < 2) return;
+merke(ms, null, null);
+const vorn = ids.filter(x => pts[x] === top);
+for (const id of vorn) if (D.p[id]) D.p[id].e++;
+zeile({ t: Date.now(), g: '', w: vorn.map(HZ.App.name), l: '' });
+save();
+};
+const tag = (t) => { const d = new Date(t), h = new Date(), a = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), n = Math.round((a(h) - a(d)) / 864e5); return n === 0 ? 'Heute' : n === 1 ? 'Gestern' : `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear() === h.getFullYear() ? '' : String(d.getFullYear()).slice(2)}`; };
+const viele = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+Bu.seite = function () {
+const ps = Object.keys(D.p).map(id => Object.assign({ id }, D.p[id])).filter(p => p.g || p.e).sort((a, b) => b.w - a.w || b.w / Math.max(1, b.g) - a.w / Math.max(1, a.g) || b.e - a.e || b.g - a.g);
+if (!ps.length) return `<div class="buchleer"><div class="bwirt">${Art.WIRT}</div><p>Noch leer. Sobald du mit mindestens einem anderen Menschen eine Partie zu Ende spielst, schreibe ich hier mit: wer gewonnen hat, wie oft, und wer der Durak war.</p></div>`;
+const top = Math.max(1, ps[0].w);
+let tagalt = '';
+return `<div class="buch"><h3>${viele(D.n, 'Partie', 'Partien')} zusammen gespielt</h3>${ps.slice(0, 20).map((p, k) => `<div class="bzeile${HZ.App.isMe(p.id) ? ' ich' : ''}"><b class="bplatz">${k + 1}</b><div class="av">${Art.avatar(p.a || 0)}</div><div class="bname"><b>${esc(p.n || 'Gast')}</b><i style="width:${Math.max(3, p.w / top * 100).toFixed(0)}%"></i><small>${viele(p.g, 'Partie', 'Partien')}${p.d ? `, ${p.d} Mal Durak` : ''}${p.e ? `, ${viele(p.e, 'Spieleabend', 'Spieleabende')} gewonnen` : ''}</small></div><div class="bsieg">${p.w}<small>${p.w === 1 ? 'Sieg' : 'Siege'}</small></div></div>`).join('')}
+<h3>Letzte Partien</h3>${D.l.slice(0, 40).map(o => { const t = tag(o.t), neu = t !== tagalt; tagalt = t; return `${neu ? `<div class="btag">${t}</div>` : ''}<div class="beintrag"><b>${o.g ? esc((HZ.games[o.g] || { name: 'Spiel' }).name) : 'Spieleabend'}</b><span>${o.l ? `${esc(o.l)} ist der Durak` : o.w.length ? `${esc(o.w.slice(0, 3).join(', '))}${o.w.length > 3 ? ' und andere' : ''} ${o.w.length > 1 ? 'gewinnen' : 'gewinnt'}` : 'Unentschieden'}</span></div>`; }).join('')}
+<button class="btn paper small bweg" data-do="buchweg">Buch leeren</button></div>`;
+};
+does.buchweg = function (x, b) {
+if (b.dataset.sicher) { D.p = {}; D.l = []; D.n = 0; save(); does.korken('buch'); return; }
+b.dataset.sicher = 1; b.textContent = 'Wirklich alles löschen?'; b.classList.remove('paper');
+};
+Bu.daten = D;
+void $; void sheet;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 const UI = HZ.UI, { $, esc, does, sheet } = UI, Art = HZ.Art, A = HZ.Audio;
 const Ko = HZ.Korken = {};
 const load = () => { try { return JSON.parse(localStorage.getItem('hz-korken')) || {}; } catch (e) { return {}; } };
@@ -15242,9 +15308,11 @@ setTimeout(() => { d.remove(); busy = false; badge(); Ko.show(150); }, 3300);
 }, wait || 0);
 };
 const badge = () => { const e = $('korken'); if (e) e.dataset.n = Ko.have(); };
-does.korken = function () {
+does.korken = function (seite) {
+const reiter = `<div class="seg wide"><button class="${seite === 'buch' ? '' : 'on'}" data-do="korken">Kronkorken</button><button class="${seite === 'buch' ? 'on' : ''}" data-do="korken" data-x="buch">Stammtischbuch</button></div>`;
+if (seite === 'buch') { sheet('Stammtischbuch', reiter + HZ.Buch.seite(), { id: 'korken', cls: 'korken' }); return; }
 const cell = (html, x) => `<button data-do="kork" data-x="${x}">${html}</button>`;
-sheet('Kronkorken', `<p class="hint">${Ko.have()} von ${Ko.total()}. Für den ersten Sieg in einem Spiel gibt es einen, nach fünf Siegen wird der Rand silbern, nach zehn golden.</p><div class="kinfo" id="kinfo">Tipp einen Kronkorken an.</div>${HZ.CATS.map(([c, n]) => `<h3>${n}</h3><div class="kgrid">${HZ.order.filter(g => (HZ.games[g].cat || 'karten') === c).map(g => cell(gameCap(g), g)).join('')}</div>`).join('')}<h3>Besondere</h3><div class="kgrid">${EXTRA.map(x => cell(cap(D.s[x[0]] ? x[3] : '#5a5148', D.s[x[0]] ? '#ffd34d' : RIM[0], x[4], !D.s[x[0]]), '+' + x[0])).join('')}</div>`, { id: 'korken', cls: 'korken' });
+sheet('Kronkorken', `${reiter}<p class="hint">${Ko.have()} von ${Ko.total()}. Für den ersten Sieg in einem Spiel gibt es einen, nach fünf Siegen wird der Rand silbern, nach zehn golden.</p><div class="kinfo" id="kinfo">Tipp einen Kronkorken an.</div>${HZ.CATS.map(([c, n]) => `<h3>${n}</h3><div class="kgrid">${HZ.order.filter(g => (HZ.games[g].cat || 'karten') === c).map(g => cell(gameCap(g), g)).join('')}</div>`).join('')}<h3>Besondere</h3><div class="kgrid">${EXTRA.map(x => cell(cap(D.s[x[0]] ? x[3] : '#5a5148', D.s[x[0]] ? '#ffd34d' : RIM[0], x[4], !D.s[x[0]]), '+' + x[0])).join('')}</div>`, { id: 'korken', cls: 'korken' });
 UI.emblems($('sheet'));
 };
 does.kork = function (x, b) {
@@ -17849,7 +17917,7 @@ const g = m.g;
 P.state(g, m.left);
 if (m.r) P.repaint();
 if (!g.over) Ab.stop();
-if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; HZ.Korken.result(g); const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && (!$('over').hidden || Ab.live)) results(true); } else if (!$('over').hidden) $('over').hidden = true;
+if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; HZ.Buch.partie(g); HZ.Korken.result(g); const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && (!$('over').hidden || Ab.live)) results(true); } else if (!$('over').hidden) $('over').hidden = true;
 if (UI.open === 'menue' && (menu.run !== !g.over || menu.speed !== App.room.speed)) menu();
 }
 function fx(m) {
@@ -18049,7 +18117,7 @@ sheet('Strichliste', `<div>${ms.map(m => `<div class="rank${App.isMe(m.id) ? ' m
 };
 function results(again) {
 const v = P.v, r = v.result, id = Net.id, o = $('over'), isMe = (x) => x === id, ab = App.room.abend;
-if (ab && ab.done) { const first = !Ab.live; Ab.podium(again); if (first && ab.pts[id] !== undefined) HZ.Korken.evening(Object.keys(ab.pts).every(x => ab.pts[x] <= ab.pts[id])); return; }
+if (ab && ab.done) { const first = !Ab.live; Ab.podium(again); if (first && ab.pts[id] !== undefined) HZ.Buch.abend(ab.pts); if (first && ab.pts[id] !== undefined) HZ.Korken.evening(Object.keys(ab.pts).every(x => ab.pts[x] <= ab.pts[id])); return; }
 if (again && o.dataset.k === 'stand') { Ab.stand(true); return; }
 o.dataset.k = 'res';
 const du = (x, a, b) => (isMe(x) ? `Du ${a}` : `${App.name(x)} ${b}`);
