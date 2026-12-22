@@ -79,6 +79,7 @@ export class World {
   // Richtung zum Ziel entlang des Feldes; null, wenn kein Weg.
   steer(F, x, z, out) {
     const N = this.nav; if (!N || !F) return null; const { w, h, block } = N, ci = clamp(Math.floor((x - N.x0) / N.cell), 0, w - 1), cj = clamp(Math.floor((z - N.z0) / N.cell), 0, h - 1); let bx = 0, bz = 0, b = F.d[cj * w + ci], f = false;
+    if (block[cj * w + ci]) { let bd = 1e9; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const X = ci + i, Z = cj + j; if (X < 0 || Z < 0 || X >= w || Z >= h || F.d[Z * w + X] === 65535) continue; const ex = N.x0 + (X + 0.5) * N.cell - x, ez = N.z0 + (Z + 0.5) * N.cell - z, e = (ex * ex + ez * ez) * 12 + F.d[Z * w + X] * 0.5; if (e < bd) { bd = e; bx = ex; bz = ez; } } if (bd > 1e8) return null; const l = Math.hypot(bx, bz) || 1; return out.set(bx / l, 0, bz / l); } // in einer Ecke festgeklemmt: erst zur nächsten freien Zelle
     for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { if (!i && !j) continue; const X = ci + i, Z = cj + j; if (X < 0 || Z < 0 || X >= w || Z >= h) continue; const k = Z * w + X; if (F.d[k] === 65535 || F.d[k] >= b) continue; if (Math.abs(i) + Math.abs(j) > 1) { const mi = ci + Math.sign(i), mj = cj + Math.sign(j); if (block[mj * w + mi] || block[cj * w + mi] || block[mj * w + ci]) continue; } b = F.d[k]; bx = i; bz = j; f = true; }
     if (!f) return F.d[cj * w + ci] === 0 ? out.set(0, 0, 0) : null; const X = N.x0 + (ci + bx + 0.5) * N.cell - x, Z = N.z0 + (cj + bz + 0.5) * N.cell - z, l = Math.hypot(X, Z) || 1; return out.set(X / l, 0, Z / l);
   }

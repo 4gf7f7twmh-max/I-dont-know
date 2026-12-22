@@ -2,7 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { Level } from '../game/level.js';
 import { STL, BLK, RED, GLD, WHT, WDD, WOD, MT, SP, FAB, WD, signMat, paintMat, gCyl, gSph, gBox, oneMesh } from '../gfx/kit.js';
-import { post, schlund, birnen, traverse } from './sets.js';
+import { post, schlund, birnen, traverse, klohut } from './sets.js';
 import { PI, TAU } from '../core/util.js';
 
 export function buildK2(game) {
@@ -44,7 +44,7 @@ export function buildK2(game) {
   k.at(-14.0, 0, -6.4, PI / 2, () => { k.rod(-1.2, 1.7, 0, 1.2, 1.7, 0, 0.02, STL, MT); for (const s of [-1, 1]) { k.rod(s * 1.2, 0, 0, s * 1.2, 1.7, 0, 0.02, STL, MT); k.rod(s * 1.2, 0.05, -0.3, s * 1.2, 0.05, 0.3, 0.02, STL, MT); } for (let i = 0; i < 9; i++) k.p(gBox(0.09, 0.95, 0.42, 0.03), [0xd8107a, 0xffd040, 0x2060c0, 0x1a1a1e, 0x40a060, 0xb03020][i % 6], FAB, -1.0 + i * 0.25, 1.15, 0, 0, r.range(-0.2, 0.2), 0); k.col(2.4, 1.7, 0.5, 0, 0, 0, 0, { bullets: false }); });
   k.at(-16.0, 0, 7.6, 0, () => { k.bx(3.2, 0.04, 0.8, WHT, FAB, 0, 0.8, 0); k.bx(3.24, 0.7, 0.84, 0xe8e0d8, FAB, 0, 0.44, 0, 0, 0, 0, 0.02); k.igel(-1.0, 0.82, 0, 1.2); k.igel(0.1, 0.82, 0.05, 0.9); k.sekt(1.0, 0.82, 0, 3); for (let i = 0; i < 6; i++) k.mug(0.45 + i * 0.09, 0.82, 0.25); k.col(3.2, 0.82, 0.8, 0, 0, 0, 0, { low: true, kind: 'stoff' }); });
   k.door(-18.86, 4.8, PI / 2, 1.3, 2.3, 0x4a5a6a, { sign: 'KÜNSTLER' }); post(k, 'RUHE!\nAUFNAHME LÄUFT WEG', -13.24, 2.0, 1.4, -PI / 2, 1.5, 0.7, { bg: '#a01018', color: '#fff' }); post(k, 'WERBEKUNDEN DÜRFEN\nIMMER REIN. AUCH NACKT.', -18.88, 2.1, 7.2, PI / 2, 1.6, 0.6, { bg: '#e8e0c8', color: '#22181a' }); k.tube(-16, 3.3, -3, 1.2, PI / 2, 0xffe8d0, 7, 8); k.tube(-16, 3.3, 3.4, 1.2, PI / 2, 0xffe8d0, 7, 8, { flick: 0.35 });
-  k.crate(-14.0, 1.4, 0.15, 0.9, 0, 'KULISSE'); k.crate(-14.1, 2.3, -0.1, 0.8, 0, 'ATTRAPPEN'); k.sofa(-14.1, -1.6, -PI / 2, 2.0, 0x4a1a5a); k.plant(-18.3, 8.3, 1.1); k.plant(-18.4, 1.2, 0.9); L.tacker = { x: -14.0, y: 0.74, z: 1.4 };
+  klohut(k, -18.52, 0.805, -1.55, 1.25); k.light(-16.4, 2.5, 5.4, 0xffdcb4, 11, 6.5); k.light(-15.2, 2.6, 2.2, 0xffd8c8, 7, 6); k.crate(-14.0, 1.4, 0.15, 0.9, 0, 'KULISSE'); k.crate(-14.1, 2.3, -0.1, 0.8, 0, 'ATTRAPPEN'); k.sofa(-14.1, -1.6, -PI / 2, 2.0, 0x4a1a5a); k.plant(-18.3, 8.3, 1.1); k.plant(-18.4, 1.2, 0.9); L.tacker = { x: -14.0, y: 0.74, z: 1.4 };
   for (const [x, z] of [[-17.8, -6.4], [-17.8, -3.8], [-17.7, -1.2], [15.2, -6.4], [15.3, -4.6]]) L.props.add('stuhl', x, 0, z, r() * TAU); for (const [x, z, y] of [[-15.0, 7.5, 0.84], [-17.2, 7.4, 0.84], [-11, 2, 0], [9, 2.4, 0]]) L.props.add('flasche', x, y, z); L.props.add('eimer', -11.6, 0, -2.4); L.props.add('eimer', 10.6, 0, 1.4); for (let i = 0; i < 4; i++) L.props.add('ordner', 14.4 + i * 0.5, 0, 2.6 + (i % 2) * 0.4); L.props.add('crt', -9.6, 0, -7.4); L.props.add('crt', 9.6, 0, -7.6); L.props.add('topf', 5.9, 0.32, -4.4); L.props.add('topf', -5.9, 0.32, -4.4);
   L.hazard(3.3, -6.1, 0.85, 'wolf', { y: 0.3, h: 1.7, fn: schlund(L, 'wolf', { out: [0, 1] }) }); L.finish(); return L;
 }
