@@ -16,13 +16,17 @@ import import_wikibooks as wb
 import translate_en as te
 from diet import diet
 import kategorie
-import translate_llm as llm
+import lektorat, translate_llm as llm
 
 WEB = os.path.join(HERE, '..', 'data', 'web')
 SRC = os.path.join(HERE, 'translations', 'en_src.json.gz')
 UA = 'KochatlasImageMatcher/1.0 (recipe app; low-volume batch)'
 
 # Nicht im Familienkochbuch: leere Vorlagen, Rezepte mit Cannabis, geschützte Tiere, Hund, Plazenta, reine Technikseite
+# Portionen und Stückzahl aus dem Fließtext der Seite („für 18 Stück“), die der Parser nicht zuordnet: ID → (Portionen, Stück oder 0)
+MENGE = {'wb-de-27': (18, 18), 'wb-de-160': (12, 0), 'wb-de-190': (8, 8), 'wb-de-195': (16, 16), 'wb-de-212': (10, 40), 'wb-de-215': (4, 0), 'wb-de-248': (2, 0), 'wb-de-333': (6, 12), 'wb-de-349': (25, 25),
+         'wb-de-350': (9, 36), 'wb-de-358': (15, 15), 'wb-de-409': (12, 24), 'wb-de-414': (16, 0), 'wb-de-451': (4, 0), 'wb-de-461': (10, 10), 'wb-de-462': (5, 20), 'wb-de-498': (12, 12), 'wb-de-511': (18, 18),
+         'wb-de-515': (20, 20), 'wb-de-551': (10, 0), 'wb-de-579': (4, 0), 'wb-de-582': (3, 0), 'wb-de-608': (8, 15), 'wb-de-633': (5, 0), 'wb-de-641': (9, 35)}
 RAUS = {'wb-de-311', 'wb-de-450', 'wb-de-606', 'wb-en-1160', 'wb-en-2600', 'wb-en-3758', 'wb-en-2062', 'wb-en-2052', 'wb-en-979',
         'wb-en-3620', 'wb-en-2270', 'wb-en-3436', 'wb-en-3188', 'wb-en-3189', 'wb-en-3812', 'wb-en-3694', 'wb-en-714'}
 # Heute übliche Namen; Tippfehler und Kleinschreibung aus der Quelle stehen in translations/namen_de.tsv
@@ -74,17 +78,39 @@ SZ = re.compile(r'\b([Dd]a|[Mm]u|[Mm]ü|[Pp]a|[Ll]ä|[Ll]a|[Nn]a|[Bb]i|[Gg]ewi|[
 WORTE_DE = [(r'\b(\w*(?:Nu|Gu|Schu|Schlu|Imbi|Bi|Genu|Flu|Übergu|Absch?lu))ß\b', r'\1ss'), (r'\bNuß', 'Nuss'), (r'\bEß', 'Ess'), (r'\bSoya', 'Soja'), (r'\beinrühen\b', 'einrühren'), (r'\bserviert erden\b', 'serviert werden'), (r'\bCrumpets with prunes and cream\.', 'Crumpets schmecken auch mit Pflaumen und Sahne.')]
 
 
+# Schritte, die in Wahrheit Zwischenüberschriften sind, und Zeilen ohne Inhalt
+KOPF_DE = set('''Der Teig|Die Äpfel|Braten|Biskuitteig|Füllung|Farfalle|Käsesauce|Für den gegrillten Spargel|Für die Tomaten-Salsa|Optional|Fondant|Creme|Teig|Soße Bolognese|Béchamelsoße|Lasagne|Vorbereitung der Auberginen|
+Braten der Auberginen|Beigabe der Tomaten und Gewürze|Zugabe des Käses|Die Béchamelsauce|Das Zusammenfügen in der Form|Für den Keks|Für die Schlagsahne|Montage|Varianten|Kuchenboden|Kuchenbelag|Streusel|Backen|Aprikosen|Währenddessen'''.replace('\n', '').split('|'))
+LEER_DE = re.compile(r'(?:guten appetit|et voil[àa]|genießen sie ihr essen|fertig|originalrezept|lasst? es (?:euch|dir) schmecken)[^\w]*$', re.I)
+
+
+def schritte_de(L):
+    return ['#' + x if x.rstrip(':') in KOPF_DE else '#Gleichzeitig' if x == 'GLEICHZEITIG' else x for x in L if not LEER_DE.match(x)]
+
+
+VERWEIS = re.compile(r'(?:Dänisches |Schwedisches )?Rezept: Kochbuch/.*$|\s*,?\s*siehe auch Kochbuch/ (?:saurer Linseneintopf|Eierpfannkuchen)|\s*Siehe dazu den Wikipedia-Artikel \W\w+\W\.|\s*Eine ausführliche Beschreibung des Begriffes finden Sie bei Wikipedia\.?|\s*(?:[;:]-?\)|😊)|\s*Guten Appetit!$')
+WEG_DE = re.compile(r'^Kochbuch/|\[\[|https?://|für eine kurze Einleitung mit|findet man im Rezept .* in diesem Kochbuch')
+
+
 def text_de(x):
     if not x or x.startswith('#'): return x
+    x = VERWEIS.sub('', x)
+    if not x.strip() or WEG_DE.search(x): return ''
     for a, b in WORTE_DE: x = re.sub(a, b, x)
     x = SZ.sub(r'\1ss', x); x = re.sub(r'\b([Ll])äß(?=t\b)', r'\1äss', x)
     x = re.sub(r'([\d½¼¾⅓⅔])\s*(?:-|–)\s*(?=[\d½¼¾⅓⅔])', r'\1–', x)
     x = re.sub(r'(\d)\s*[°º](?:\s*C\b|\s*Grad(?: C(?:elsius)?)?\b)?(?!\s*(?:F\b|gedreht|dreh|wend))', r'\1 °C', x); x = re.sub(r'(\d)\s*(?:Grad(?: C(?:elsius)?)?|C°)(?!\w|\s*(?:gedreht|dreh|wend))', r'\1 °C', x)
     x = re.sub(r'(\d)\s*(?:[Mm]in\b\.?|[Mm]ins\b|[Mm]inuten\b)', r'\1 Minuten', x); x = re.sub(r'\b1 Minuten\b', '1 Minute', x); x = re.sub(r'(\d)\s*[Ss]td\b\.?', r'\1 Stunden', x); x = re.sub(r'(?<![\d,.–])1 Stunden\b', '1 Stunde', x)
     x = re.sub(r'(\d)(g|kg|ml|cl|dl|cm|mm)\b(?!-)', r'\1 \2', x); x = re.sub(r'„([^“"]{1,80})"', r'„\1“', x); x = re.sub(r'"([^"]{1,140})"', r'„\1“', x)
+    x = re.sub(r'(?<![\d/])(?:(\d+)\s+)?(1/2|1/4|3/4|1/3|2/3|1/8)(?![\d/])(?! ?[lL]iter-)', lambda m: (m.group(1) or '') + BRUCH[m.group(2)], x)
+    x = ML.sub(lambda m: LOEFFEL[m.group(1)] + ' ' + m.group(2), x)
     x = re.sub(r'(?<=[a-zäöüß]),(?=[A-Za-zÄÖÜäöü])', ', ', x); x = re.sub(r'(?<=[a-zäöüß]{3})([.!])(?=[A-ZÄÖÜ])', r'\1 ', x)
     x = re.sub(r'\s+([,;.!?)])', r'\1', x); x = re.sub(r'\(\s+', '(', x); x = re.sub(r'\s+', ' ', x).strip()
     return x[:1].upper() + x[1:]
+
+
+LOEFFEL = {'5': '1 TL', '10': '2 TL', '15': '1 EL', '30': '2 EL'}
+ML = re.compile(r'(?<![\d,–.])(5|10|15|30) ?m[lL] (?=(Zimt|Backpulver|Vanilleextrakt|Salz|Natron)\b)(?:Zimt|Backpulver|Vanilleextrakt|Salz|Natron)')
 
 
 def clean_de(x):
@@ -95,6 +121,9 @@ def clean_de(x):
     x = re.sub(r'^Zutat \d+\s*:\s*', '', x)
     for a, b in ALT: x = re.sub(a, b, x)
     x = re.sub(r'(?<![\d/])3/8(?=\s*l)', '⅜', x)
+    x = ML.sub(lambda m: LOEFFEL[m.group(1)] + ' ' + m.group(2), x)
+    x = re.sub(r'([½¼¾⅓⅔⅛])\s*-\s*(?=[\d½¼¾⅓⅔⅛])', r'\1–', x); x = re.sub(r'(?<![\d.])(\d)\.(\d)(?=\s*(?:-|–|bis)\s*\d+(?:[.,]\d)?\s*(?:g|kg|l|ml|dl|cl|EL|TL)\b)', r'\1,\2', x)
+    x = re.sub(r'\bEi\(er\)', 'Eier', x); x = re.sub(r'\bSt\. Vollei\b', 'Eier', x)
     x = re.sub(r'(\d)(g|kg|ml|cl|dl|EL|TL)\b(?!-)', r'\1 \2', x); x = re.sub(r'(\d) ?(g|ml)-(?=[A-Z])', r'\1-\2-', x); x = re.sub(r'^z\. ?B\.', 'Zum Beispiel', x)
     x = re.sub(r'\bEl\b\.?|\bEL\.|\bEssl\.', 'EL', x); x = re.sub(r'\bTl\b\.?|\bTL\.|\bTeel\.', 'TL', x)
     x = re.sub(r'\s+([,;.)])', r'\1', x); x = re.sub(r'\(\s+', '(', x); x = re.sub(r'(?<=[a-zäöüß]),(?=[A-Za-zÄÖÜäöü])', ', ', x); x = re.sub(r'[,;:]$', '', x.strip())
@@ -109,6 +138,35 @@ def clean_de(x):
         x = re.sub(r'^((?:ca\.?|etwa|circa)?\s*[\d½¼¾⅓⅔⅛][\d½¼¾⅓⅔⅛.,–\s]*(?:bis\s+[\d½¼¾⅓⅔⅛,]+\s*)?(?:gestr(?:ichene?r?|\.)?\s+|gehäufte?r?\s+|geh\.\s+)?)' + rx + r'(?=\s|$|,)', lambda m: m.group(1).rstrip() + ' ' + u, x, flags=re.I)
     x = re.sub(r'^((?:ca\.?|etwa)?\s*[\d½¼¾⅓⅔⅛,–]+)(g|kg|ml|l|EL|TL)(?=\s|$)', r'\1 \2', x)
     return gross(re.sub(r'\s+', ' ', x).strip())
+
+
+def _zutaten_regeln():
+    alle, eigene = [], {}
+    for l in open(os.path.join(HERE, 'translations', 'zutaten_de.tsv'), encoding='utf8'):
+        p = l.rstrip('\n').split('\t')
+        if l.startswith('#') or len(p) < 2: continue
+        if p[0] == '*': alle.append((re.compile(p[1]), p[2] if len(p) > 2 else ''))
+        else: eigene[p[0], p[1]] = p[2] if len(p) > 2 else ''
+    return alle, eigene
+
+
+def _ersatz(b):
+    """Ersatztext mit \\u und \\l für einen großen oder kleinen Anfangsbuchstaben der folgenden Gruppe"""
+    return lambda m: re.sub(r'\\([ul])\\(\d)|\\g<(\d)>|\\(\d)', lambda k: (lambda t: t[:1].upper() + t[1:] if k.group(1) == 'u' else t[:1].lower() + t[1:] if k.group(1) == 'l' else t)(m.group(int(k.group(2) or k.group(3) or k.group(4))) or ''), b)
+
+
+BENUTZT = set()
+
+
+def zutaten_de(i, L, regeln=_zutaten_regeln()):
+    out = []
+    for x in (clean_de(x) for x in L):
+        for rx, b in regeln[0]: x = rx.sub(_ersatz(b), x)
+        x = re.sub(r'\s+', ' ', x).strip(); x = '#' + gross(x[1:].strip()) if x.startswith('#') else x
+        if x.startswith('#'): x = '#' + x[1:2].upper() + x[2:]
+        if (i, x) in regeln[1]: BENUTZT.add((i, x)); out += [y for y in regeln[1][i, x].split(' | ') if y]
+        elif x: out.append(x)
+    return out
 
 
 # ---------------- Laden ----------------
@@ -176,7 +234,7 @@ def main():
                 if '%s:%d' % (f, i) in o: old[r['i']] = o['%s:%d' % (f, i)]
     T = {k: te.load(k + '.tsv') for k in ('names', 'cores', 'preps', 'heads')}; miss = {k: set() for k in T}
     head, index, tail = read_index(); ix = {e[0]: e for e in index}
-    C = collections.Counter()
+    C = collections.Counter(); de_src = {}
     for f in files:
         out = []
         for r in chunks[f][1]:
@@ -192,16 +250,20 @@ def main():
                 r['g'] = ['#Optional' if x.strip().lower() == 'optional' else te.translate_line(x, T, miss) for x in s['g']]
                 base = s
             else:
-                if q: r.update({x: q[x] for x in ('s', 'x', 'desc')}); r['g'] = [y for y in (clean_de(x) for x in q['g']) if y]
-                r['s'] = [text_de(x) for x in r['s']]; r['x'] = [text_de(x) for x in r.get('x') or []]; r['desc'] = text_de(r.get('desc') or '')
-                base = r
+                if q: r.update({x: q[x] for x in ('s', 'x', 'desc')}); r['g'] = zutaten_de(i, q['g'])
+                r['s'] = schritte_de([y for y in map(text_de, r['s']) if y]); r['x'] = [y for y in map(text_de, r.get('x') or []) if y]; r['desc'] = text_de(r.get('desc') or '')
+                name = NAMEN_DE.get(r['n'], r['n'][:1].upper() + r['n'][1:])
+                if re.sub(r'\W', '', r['desc']).lower() in (re.sub(r'\W', '', name).lower(), re.sub(r'\W', '', r['n']).lower()): r['desc'] = ''        # wiederholt nur den Namen
+                de_src[i] = {'n': name, 'g': r['g'], 's': r['s'], 'x': r['x'], 'desc': r['desc']}; base = dict(r)
+                r['s'], r['x'], r['desc'] = lektorat.deutsch(i, de_src[i]); C['überarbeitet'] += r['s'] != base['s']
             r.pop('og', None)
             if i in NAME: r['n'] = NAME[i]
             if r['l'] == 'de': r['n'] = NAMEN_DE.get(r['n'], r['n'][:1].upper() + r['n'][1:])
             if q:
                 for x in ('c', 'k', 'p', 't', 'd'): r[x] = q[x]
                 r['pe'], r['y'] = q['pe'], q['y']; r.pop('te', None)
-            r['v'] = diet(base['g'], base.get('n', r['n']) if r['l'] == 'en' else r['n'], q['v'] if q else 0)
+            if i in MENGE: r['p'], y = MENGE[i]; r['pe'], r['y'] = 0, y or r['y']
+            r['v'] = diet(base['g'] if r['l'] == 'en' else r['g'], base.get('n', r['n']) if r['l'] == 'en' else r['n'], q['v'] if q else 0)
             r['c'] = kategorie.fix(i, r['n'], r['c'], r['v'])
             C['Ernährung %d' % r['v']] += 1
             if r.get('te') or not r['t']:
@@ -217,7 +279,9 @@ def main():
         open(os.path.join(WEB, f), 'w', encoding='utf8').write(chunks[f][0] + dump(out) + chunks[f][2])
     index = [e for e in index if e[0] not in RAUS]
     open(os.path.join(WEB, 'index.js'), 'w', encoding='utf8').write(head + dump(index) + tail)
+    with gzip.GzipFile(lektorat.SRC, 'wb', mtime=0) as fh: fh.write(json.dumps({i: s for i, s in sorted(de_src.items()) if i not in RAUS}, ensure_ascii=False).encode('utf8'))
     with gzip.GzipFile(SRC, 'wb', mtime=0) as fh: fh.write(json.dumps({i: s for i, s in sorted(src.items()) if i not in RAUS}, ensure_ascii=False).encode('utf8'))
+    print('Zutatenregeln ohne Treffer:', [k for k in _zutaten_regeln()[1] if k not in BENUTZT])
     print(len(index), 'Rezepte,', dict(C)); print('fehlende Übersetzungen:', {k: len(v) for k, v in miss.items()})
 
 

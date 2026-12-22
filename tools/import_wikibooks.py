@@ -57,8 +57,17 @@ def strip_templates(t):
         i += 1
     return ''.join(out)
 
+def listentabelle(m):
+    """Zutaten in Tabellenspalten („Für den Boden:“ | „Für die Füllung:“, darunter je eine Liste) werden Überschrift und Liste"""
+    zeilen = re.split(r'^\s*\|-.*$', m.group(0), flags=re.M)
+    if len(zeilen) != 2: return m.group(0)
+    koepfe = re.findall(r"'{3}(.+?):?'{3}", zeilen[0]); listen = re.split(r'^\s*\|(?![}-]).*$', zeilen[1], flags=re.M)[1:]
+    if len(koepfe) != len(listen) or not all(re.search(r'^\s*\*', x, re.M) for x in listen): return m.group(0)
+    return '\n'.join('* %s:\n%s' % (k, re.sub(r'^\s*\*', '**', x.replace('|}', ''), flags=re.M).strip()) for k, x in zip(koepfe, listen) if not re.search(r'gerät', k, re.I)) + '\n'
+
+
 def strip_tables(t):
-    out, depth = [], 0
+    out, depth = [], 0; t = re.sub(r'^\{\|.*?^\|\}', listentabelle, t, flags=re.S | re.M)
     for line in t.split('\n'):
         s = line.strip()
         if s.startswith('{|'): depth += 1; continue
@@ -93,6 +102,7 @@ def clean_inline(s):
     s = re.sub(r'\[https?://\S+\]', '', s)
     s = re.sub(r"'{2,}", '', s)
     s = re.sub(r'<br\s*/?>', ' ', s, flags=re.I)
+    s = re.sub(r'(?:(?<!\d)(\d+)\s*)?<sup>\s*(\d)\s*</sup>\s*[/⁄]\s*<sub>\s*(\d)\s*</sub>', lambda m: (m.group(1) or '') + FRAC.get((m.group(2), m.group(3)), ' %s/%s' % (m.group(2), m.group(3))), s, flags=re.I)
     s = re.sub(r'<[^>]+>', '', s)
     s = html.unescape(s)
     s = re.sub(r'\s+', ' ', s).strip(' :;-–')
@@ -121,7 +131,7 @@ LANG = {
 }
 
 # Zeilen im Abschnitt Zubereitung, die kein Arbeitsschritt sind: Sprachverweise, Unterschriften, Reste von Vorlagen
-KEIN_SCHRITT = re.compile(r'^(?:[a-z]{2,3}|simple|zh-[a-z-]+):\S|^(?:von|erfasst von|by):?\s\w+$|\(CES?T\)$|nur wo notwendig \(sonst löschen\)|^siehe auch in der wikipedia|^erfasst von$|^einzelnachweise$', re.I)
+KEIN_SCHRITT = re.compile(r'^(?:[a-z]{2,3}|simple|zh-[a-z-]+):\S|^(?:von|erfasst von|by):?\s\w+$|\(CES?T\)$|nur wo notwendig \(sonst löschen\)|^siehe auch in der wikipedia|^erfasst von$|^einzelnachweise$|^\(?aus (?:der )?wikipedia\b|benutzer(?:in)?:', re.I)
 def step_text(c):
     c = re.sub(r'^(?:Schritt|Step)\s*\d+\s*(?:[:.)–-]\s*|$)', '', c, flags=re.I)
     return re.sub(r'^\d{1,2}\s?[.)]\s*(?=[^\W\d])', '', c).strip()
@@ -132,10 +142,37 @@ def step_head(h):
     if re.match(r'(zubereitung|zutaten|ingredients?|preparation|procedures?|methods?|directions?|instructions?|steps?|einzelnachweise|references|recipe|cooking instructions|guten appetit!?|dazu|beachte|erfasst von)$', h, re.I) or len(h) > 70: return ''
     return gross(h)
 
-def list_items(lines):
+KOPF_FEST = {                                                   # Überschriften, die auf der Seite als ganzer Satz stehen
+    'Für eine etwas kleinere Menge Fladenbrot empfehlen sich folgende Mengen': 'Kleinere Menge',
+    'In Genua gibt es eine Variante mit Bohnen und Kartoffeln. Dafür werden zusätzlich benötigt': 'Für die Genueser Variante zusätzlich',
+    'Diese Zutaten sind für den Grundteig notwendig': 'Für den Grundteig', 'je Toast': 'Je Toast', 'wahlweise noch': 'Wahlweise noch', 'Außerdem': 'Außerdem',
+    'For ~½ cup': 'For ~½ cup', 'For ~1¾ cup': 'For ~1¾ cup', 'Main Ingredients': 'Main ingredients', 'Zu gleichen Volumsteilen': 'Zu gleichen Teilen',
+    'Depending on taste you can add any combination of the following': 'Optional', 'Use any of the following (to taste)': 'Any of these, to taste', 'Choose 1 or 2 of the following items': 'Choose 1 or 2',
+}
+KEIN_KOPF = re.compile(r'\b(?:person\w*|stücke?|portion\w*|people|servings?|benötig\w*|tipps?|zutaten|quantities|ingredients|\w*blech)\b(?![^(]*\))|^(?:zutaten|ingredients?|you |any )', re.I)
+
+
+def ing_kopf(it, c):
+    """Zeile ohne Listenzeichen im Zutatenabschnitt: Text der Zwischenüberschrift oder '' """
+    t = c.strip(' :'); k = KOPF_FEST.get(re.sub(r'\s+', ' ', t))
+    if k: return k
+    m = re.fullmatch(r'\d\. (\w{4,20})', t)
+    if m: return m.group(1)
+    t = re.sub(r'^zutaten\s+(?=\w)', '', t, flags=re.I)
+    if t.lower() in ('or', 'oder'): return gross(t)
+    if len(t) > 46 or len(t) < 3 or re.search(r'\d', re.sub(r'\([^)]*\)', '', t)) or KEIN_KOPF.search(t) or re.search(r'[.!?]$|[–-] ', t): return ''
+    fett = re.fullmatch(r"\s*'{2,5}[^']+'{2,5}\s*:?\s*", it)
+    return gross(t) if re.search(r":\s*'*\s*$", it) or fett or re.match(r'(?:für|zum|zur) (?:die|den|das|dem|der)\b|for (?:the )?\w+$', t, re.I) else ''
+
+
+def list_items(lines, unter=False, einzeln=False):
+    """unter: ein Punkt mit Unterliste gilt als Zwischenüberschrift; einzeln: jede Zeile ohne Listenzeichen ist ein eigener Eintrag"""
     items, para = [], []
-    for raw in lines:
-        l = raw.rstrip()
+    for n, raw in enumerate(lines):
+        l = raw.rstrip(); m = re.match(r'^\s*([*#:]+)\s*(.*)$', l); f = re.match(r'^\s*([*#:]+)', next((x for x in lines[n + 1:] if x.strip()), ''))
+        if unter and m and f and len(f.group(1)) > len(m.group(1)) and re.fullmatch(r"(?:'''?)?[^:.'!?]{2,45}(?:'''?)?\s*:\s*(?:'''?)?|'''[^:.'!?]{2,45}'''", FILE_RE.sub('', m.group(2)).strip()):      # Punkt mit Unterliste: Zwischenüberschrift
+            if para: items.append(('p', ' '.join(para))); para = []
+            items.append(('li', '\x02' + clean_inline(m.group(2)))); continue
         if l.startswith('\x01'):                     # Bildunterschrift aus einer Galerie
             if para: items.append(('p', ' '.join(para))); para = []
             items.append(('bild', re.sub(r'^\s*(?:(?:Step|Schritt)\s*)?\d+[.:)]\s*', '', l[1:])))
@@ -147,14 +184,16 @@ def list_items(lines):
             items.append(('li', re.sub(r'^\s*[*#:]+\s*', '', l)))
         elif l.strip() == '':
             if para: items.append(('p', ' '.join(para))); para = []
+        elif einzeln: items.append(('p', l.strip()))
         else:
             para.append(l.strip())
     if para: items.append(('p', ' '.join(para)))
     return items
 
+ABK = re.compile(r'(?:\b(?:ca|bzw|evtl|ggf|max|mind|min|z\. ?B|u\. ?a|d\. ?h|o\. ?ä|usw|vgl|Std|Nr|approx|e\. ?g|i\. ?e|tsp|tbsp|oz|lbs?|vs|No)|\([^)]*[.!?])\. ?(?<= )', re.I)
 def split_long(text, maxlen=260):
     if len(text) <= maxlen: return [text]
-    sents = re.split(r'(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])', text)
+    sents = re.split(r'(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])', ABK.sub(lambda m: m.group(0).replace(' ', '\x03'), text)); sents = [x.replace('\x03', ' ') for x in sents]
     out, cur = [], ''
     for s in sents:
         if cur and len(cur) + len(s) > maxlen: out.append(cur.strip()); cur = s
@@ -475,26 +514,38 @@ def parse(title, text, lang):
     body = strip_tables(strip_templates(expand_templates(body)))
     secs = sections(body)
     ing, steps, tips, desc, persons, bild = [], [], [], '', 0, []
-    mode, seen_body = None, False
+    mode, seen_body, ober, fertig = None, False, 9, 0
     for lvl, head, lines in secs:
         h = head.lower()
+        if lvl and re.match(r'(zutaten|ingredients)\b', h):    # Seite mit mehreren Rezepten: das erste übernehmen, zu dem es eine Zubereitung gibt
+            if len([x for x in ing if x[0] != '#']) > 1 and ober < lvl and mode != 'tips' and not fertig:
+                if any(x[0] != '#' for x in steps): fertig = ober
+                else: ing = []
+            ober = 9
+        elif lvl: ober = min(ober, lvl)
+        if fertig and (lvl > fertig or not re.search(L['tips'], h)): mode = None; continue
         if lvl == 0 or (lvl == 1 and not seen_body and mode is None and not re.search(L['ing'], h)):
             desc = desc or lead(lines, title)
             continue
         seen_body = True
         sub = None
         if lvl <= 2:
-            mode = 'ing' if re.search(L['ing'], h) and not re.search(L['steps'], h) else 'steps' if re.search(L['steps'], h) else 'tips' if re.search(L['tips'], h) else None
+            mode = 'ing' if re.search(L['ing'], h) and (not re.search(L['steps'], h) or re.match(r'zutaten für ', h)) else 'steps' if re.search(L['steps'], h) else 'tips' if re.search(L['tips'], h) else None
         else:
             if mode is None:
                 if re.search(L['ing'], h): mode = 'ing'
                 elif re.search(L['steps'], h): mode = 'steps'
+            elif lang == 'de' and mode == 'steps' and re.match(r'zutaten\b(?!.*(?:vorbereit|misch|schneid|verarbeit|wiegen))', h): mode = 'ing'      # „== Grundrezept ==“ mit eigenen Unterabschnitten
+            elif lang == 'de' and mode == 'ing' and re.match(r'zubereitung\b', h): mode = 'steps'
             sub = head
         if mode == 'ing':
             persons = persons or head_servings(h)
+            if h.startswith('bezug'): continue                       # Bezugsquellen
             if lvl > 2 and head and not re.match(r'(zutaten|ingredients)$', h): ing.append('#' + head)
             elif lvl <= 2 and re.search(r'für (die|den|das) ', h): ing.append('#' + gross(re.sub(r'^zutaten\s*', '', head, flags=re.I).strip()))
-            for k, it in list_items(lines):
+            elif lang == 'de' and lvl <= 2 and not re.search(r'^zutaten|bezug|(?:grund|der )zutaten', h) and len(head) < 40: ing.append('#' + gross(head.strip(' :')))
+            elif lang == 'de' and re.match(r'zutaten\b.*\(([A-ZÄÖÜ][a-zäöüß -]{2,30})\)$', head, re.I) and not re.search(r'person|portion|stück|optional', h): ing.append('#' + gross(re.search(r'\(([^)]*)\)$', head).group(1)))
+            for k, it in list_items(lines, lang == 'de', True):
                 c = clean_inline(it.lstrip('\x02'))
                 if it.startswith('\x02'):
                     if c and not SIG.match(c): ing.append('#' + gross(re.sub(r'^zutaten\s+(?=für)', '', c, flags=re.I)))
@@ -504,12 +555,16 @@ def parse(title, text, lang):
                     g = pm.group(1).lower(); persons = persons or (int(g) if g.isdigit() else ZAHLWORT.get(g, 0)); continue
                 if not c or len(c) > 220 or SKIP_ING.match(c) or SIG.match(c): continue
                 if k == 'li': ing.append(c)
+                elif ing_kopf(it, c):
+                    kopf = ing_kopf(it, c)
+                    if not (ing and ing[-1][0] == '#') or ing[-1].startswith('#Und '): ing.append('#' + kopf)
+                    elif kopf != 'Optional': ing[-1] += ': ' + kopf[0].lower() + kopf[1:]
         elif mode == 'steps':
             tipp = sub and re.match(r'(tipps?|tips?|notes?|hinweise?|anmerkungen?|storage|lagerung)$', h)     # Tipps als Unterabschnitt der Zubereitung
             if sub and not tipp:
                 x = step_head(head)
                 if x: steps.append('#' + x)
-            for k, it in list_items(lines):
+            for k, it in list_items(lines, lang == 'de'):
                 kopf = it.startswith('\x02'); it = it.lstrip('\x02')
                 c = step_text(clean_inline(it))
                 if len(c) < 3 or SIG.match(c) or CREDIT.search(c) or KEIN_SCHRITT.search(c): continue

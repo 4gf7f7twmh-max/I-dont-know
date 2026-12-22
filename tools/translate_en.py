@@ -388,7 +388,55 @@ def translate_line(line, T, miss):
     txt = re.sub(r'(?<!,),(?= (?:oder|und|bzw\.) )', '', txt).replace(',,', ',')
     txt = txt.replace('entkernt, entkernt', 'entkernt')
     txt = re.sub(r'^([\d,½¼¾⅓⅔⅛ –]+ (?:ml|g)) [\d,½¼¾⅓⅔⅛]+ (?:ml|g)(?= )', r'\1', txt)      # „¾ cup 250 ml oil“: eine Menge genügt
-    return merge_parens(re.sub(r'(?<=\d)\.(?=\d+ ?(?:ml|l|cl|dl|g|kg|cm|mm|%)\b)', ',', txt))
+    return glatt(merge_parens(re.sub(r'(?<=\d)\.(?=\d+ ?(?:ml|l|cl|dl|g|kg|cm|mm|%)\b)', ',', txt)), p)
+
+
+BRUCH = {'1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾', '1/5': '⅕', '1/6': '⅙', '1/8': '⅛'}
+# Mehrzahl, wenn das englische Original nach einer Zahl in der Einzahl steht („3 large onion“)
+MEHRZAHL = {**{x: x + 'n' for x in 'Zwiebel Schalotte Gurke Möhre Kartoffel Tomate Zitrone Limette Orange Banane Chilischote Paprikaschote Knoblauchzehe Aubergine Dattel Olive Pflaume Feige Kochbanane Okraschote'.split()},
+            **{x: x + 's' for x in 'Chili Jalapeño Avocado Hähnchenfilet Chapati Durian'.split()}, **{x: x + 'e' for x in 'Volumenteil Fladenbrot Wels Räucherfisch'.split()}, 'Kürbis': 'Kürbisse', 'Blumenkohl': 'Blumenkohlköpfe',
+            'Kokosnuss': 'Kokosnüsse', 'Kerzennuss': 'Kerzennüsse', 'Lorbeerblatt': 'Lorbeerblätter', 'Knoblauchknolle': 'Knoblauchknollen', 'Fisch': 'Fische', 'Apfel': 'Äpfel', 'Portion': 'Portionen', 'Dose': 'Dosen'}
+EINZAHL = {b: a for a, b in MEHRZAHL.items() if b not in ('Fische', 'Dosen')}
+
+
+def hoch_zahl(z):
+    return max([float(x.replace(',', '.')) for x in re.findall(r'\d+(?:,\d+)?', z)] or [0])
+
+
+def stamm(w):
+    return re.sub(r'(?:en|n|e|s)$', '', fold(w))
+
+
+def glatt(txt, p):
+    """Beugung nach der Zahl, doppelte Wörter und Mengenreste in einer übersetzten Zutat"""
+    q, unit = p.get('q') or '', p.get('unit')
+    if unit and unit[0] == 'Zehe' and not p['core']: txt = re.sub(r'\bZehe(n?)\b', r'Gewürznelke\1', txt, count=1)      # „4 cloves“ ohne Knoblauch
+    txt = re.sub(r'(?<![\d/])(\d/\d)(?![\d/])', lambda m: BRUCH.get(m.group(1), m.group(1)), txt)
+    txt = re.sub(r'^1 (?=eine? )', '', txt); txt = re.sub(r'^([2-9]|\d\d) ein Dutzend\b', r'\1 Dutzend', txt)
+    txt = re.sub(r'\b(Dosen?|Becher|Packung(?:en)?|Beutel|Glas|Stück) \1\b', r'\1', txt)
+    txt = re.sub(r'\bKoriander \(Koriander(?:grün|blätter)\)', 'Koriander', txt)
+    txt = re.sub(r'\b([A-ZÄÖÜ][\wäöüß-]{3,}) \((\1\w{3,})\)', r'\2', txt)                                       # Kardamom (Kardamomkapseln)
+    if re.match(r'[\d–]+ g Dose ', txt): txt = merge_parens(re.sub(r'^([\d–]+ g) Dose ([^,(]+?)(?= \(|,|$)', r'1 Dose \2 (\1)', txt)); q = '1'      # 400 g Dose Tomaten
+    def klammer(m):                                                                                     # Aubergine (Aubergine), Mohn (Mohn, Khus Khus)
+        vor = {stamm(w) for w in re.findall(r'[\w-]+', txt[:m.start()])}; teile = m.group(1).split(', ')
+        rest = [t for t in teile if re.search(r'\d', t) or not all(stamm(w) in vor for w in re.findall(r'[\w-]+', t))]
+        return ' (' + ', '.join(rest) + ')' if rest else ''
+    vorher = txt; txt = re.sub(r' \(([^()]*)\)', klammer, txt)
+    if txt != vorher: txt = re.sub(r'(\([^(),]*), (oder|und) (?=[^(),]*\))', r'\1 \2 ', txt)                         # (Savoiardi, oder Biskuit)
+    z = num_range(q) if q else None; hoch = max([x for x in (z or ()) if x is not None] or [0])
+    m = re.match(r'^([\d,½¼¾⅓⅔⅛⅕⅙ –-]+(?:oder \d+ )?)((?:[a-zäöüß-]+ )*)([A-ZÄÖÜ][\wÄÖÜäöüßñé-]*)', txt)
+    if m:
+        zahl, adj, nomen = m.groups(); teil = nomen.split('-')[-1]; vorn = nomen[:len(nomen) - len(teil)]
+        if re.match(r'(?:g|kg|ml|l|cl|dl|cm|mm) ', adj):                                                  # 300 g Zwiebel -> 300 g Zwiebeln
+            if teil != 'Dose' and MEHRZAHL.get(teil) == teil + 'n' and (adj.startswith('kg ') or hoch_zahl(zahl) >= 100): teil += 'n'
+        elif 'mehr ' in adj or 'aus ' in adj: pass
+        elif hoch > 1:
+            adj = re.sub(r'\b(?!oder |über |unter |immer |lieber )([a-zäöüß-]{3,})(?:er|es)(?= )', r'\1e', adj)
+            if teil in MEHRZAHL: teil = MEHRZAHL[teil]
+        elif 0 < hoch <= 1 and teil in EINZAHL and not re.search(r'[½¼¾⅓⅔⅛]', zahl): teil = EINZAHL[teil]
+        txt = zahl + adj + vorn + teil + txt[m.end():]
+        if teil.endswith('n'): txt = re.sub(r'\boder Schalotte\b', 'oder Schalotten', txt)
+    return txt
 
 
 def spoons(q, unit, core):

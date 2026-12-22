@@ -1,0 +1,340 @@
+# Korrekturen an den Zutatenlisten der deutschen Rezepte, angewendet nach clean_de() in refresh_wikibooks.py
+# * TAB regulärer Ausdruck TAB Ersatz          gilt für alle Rezepte, in dieser Reihenfolge
+# wb-de-12 TAB ganze Zeile TAB neue Zeile(n)   mehrere Zeilen mit „ | “ getrennt, leer = Zeile entfällt
+*	^1 (\w+)\(e?[ns]\)	1 \1
+*	(\w)\(e?([ns])\)	\1\2
+*	\b(\w+)/n\b	\1n
+*	\bSoviel\b	So viel
+*	\bsoviel\b	so viel
+*	\b(?:z\. ?B|zB)\b\.? ?:? ?	z. B. 
+*	\bo\. ?ä\.	o. Ä.
+*	\bu\. ?a\. ?m\.	u. a.
+*	\bd\. ?h\. ?	d. h. 
+*	\bev\. ?	evtl. 
+*	\bevt\.	evtl.
+*	\bca (?=\d)	ca. 
+*	\bCa\.	ca.
+*	\b[Mm]in\. (?=\d)	mindestens 
+*	\bMind\. (?=\d)	mindestens 
+*	([\d½¼¾⅓⅔⅛]) [-–] (?=[\d½¼¾⅓⅔⅛])	\1–
+*	(\d)%(?!i)	\1 %
+*	(\d) ?° ?C\b	\1 °C
+*	(\d) ?gr\b\.?	\1 g
+*	(\d)(kg|g|ml|l)\b	\1 \2
+*	([½¼¾⅓⅔⅛])(kg|g|ml|l)\b	\1 \2
+*	\b(\d+) mal (?=[A-ZÄÖÜ])	\1 
+*	\bChill(?:ie|i)s?\b	Chili
+*	\bChilies\b	Chilis
+*	\bCumin \(Kreuzkümmel\)	Kreuzkümmel
+*	\bKumin\b|\bCumin/Kreuzkümmel\b	Kreuzkümmel
+*	\bCumin\b(?! ?\)|,)	Kreuzkümmel
+*	\b[KC]urcuma\b	Kurkuma
+*	\bCha(?:mpignos|mpingons)\b	Champignons
+*	\bKoblauch\b	Knoblauch
+*	\bPlanzenöl\b	Pflanzenöl
+*	\bTymian\b	Thymian
+*	\bRu(?:ccola|kola)\b	Rucola
+*	\bWeisskohl\b	Weißkohl
+*	\bPorr?e[eé]\b|\bPorrée\b	Porree
+*	\bJalapenos\b	Jalapeños
+*	\bMajonnaise\b	Mayonnaise
+*	\bBackmagarine\b	Backmargarine
+*	\bLöffelbiscuit\b	Löffelbiskuits
+*	\bBisquit	Biskuit
+*	\bMadaira\b	Madeira
+*	\bKuverüre\b	Kuvertüre
+*	\bGemüßebrühe\b	Gemüsebrühe
+*	\bHünherbrühe\b	Hühnerbrühe
+*	\bSoja[- ]?[cC]auce\b|\bSoja-Sauce\b	Sojasauce
+*	\bAusernsauce\b	Austernsauce
+*	\bPfirische\b	Pfirsiche
+*	\bParprika	Paprika
+*	\bPlundertteig\b	Plunderteig
+*	\bSprudeĺwasser\b	Sprudelwasser
+*	\bFestochende\b	Festkochende
+*	\bSamba Olek\b	Sambal Oelek
+*	\bSchmant\b	Schmand
+*	\b1 Spitzer\b	1 Spritzer
+*	\bMiracle Wip\b	Miracel Whip
+*	\bsüssen\b	süßen
+*	\bStengel\b	Stängel
+*	\bgepreßt\b	gepresst
+*	\bVanillin-Zucker\b	Vanillinzucker
+*	\bVanille[- ]Zucker\b	Vanillezucker
+*	\bVanille Puddingpulver\b	Vanillepuddingpulver
+*	\bFrischer Basilikum\b	Frisches Basilikum
+*	\bSprituosen\b	Spirituosen
+*	\bGreyezer\b	Greyerzer
+*	\bSchalottenzwiebel\b	Schalotten
+*	\bChalotten\b	Schalotten
+*	\bAgar Agar\b	Agar-Agar
+*	\bPak choi\b	Pak Choi
+*	\bsüß-sauer\b	süßsauer
+*	\bKokosnussraspel\b	Kokosraspel
+*	\bKokosnussmilch\b	Kokosmilch
+*	\b[Rr]ote Bee?te\b	Rote Bete
+*	\bGarnier(?=ung)	Garnier
+*	\bzum (garnieren|ausrollen|bestreichen|ablöschen|anbraten|braten|backen|bestreuen|verzieren|abschmecken|einfetten)\b	zum \u\1
+*	\bnach belieben\b	nach Belieben
+*	\bam Besten\b	am besten
+*	\bein Achtel Liter\b	⅛ l
+*	\bca\. (\d+) dag\b	ca. \g<1>0 g
+*	\bfür 50 dag Mehl\b	für 500 g Mehl
+*	\bca\. 25–30 dag\b	ca. 250–300 g
+*	\bGetr\. 	Getrockneter 
+*	([a-zäöüß)])(?<![rR]ind)(?<![sS]alz) & (?=[A-ZÄÖÜ])	\1 und 
+*	Salz & Pfeffer	Salz und Pfeffer
+*	Rind & (halb )?Schwein	Rind und \1Schwein
+*	\brot & halb\b	rot und halb
+*	\(\?\?\)|\s*\?\?\?	
+*	\s*\((?:BIO|Bio)\)	 (Bio)
+*	\bMsr\.sp\.	Msp.
+*	\bKL\b	TL
+*	([\d½¼¾⅓⅔⅛] (?:g|kg|ml|l|EL|TL|Pck\.|Tassen?|Becher|Dosen?|Stück|Beutel)|^\d+(?:–\d+)?|\boder|\bdrei Becher|\bersatzweise|^\w+eiche) (Gelbe|Getrocknete[srn]?|Ungeschälte|Chinesische|Grüner|Saure|Gewürfelte[rs]?|Rote(?! Beete| Bete)|Luftige|Feine[srn]?|Gemahlene[srn]?|Griffiges|Mittelgroße|Geriebene[rs]?|Helle|Schwarzer?|Frische[rs]?|Weißer|Italienischer|Vegane|Gelber|Weiße[srn]?|Gehackte|Gekochte[rs]?|Geräucherter?|Süße|Reife)(?= )	\1 \l\2
+*	^[Ee]ine? halbe[rs]? 	½ 
+*	^[Hh]albe[rs]? (?=[A-ZÄÖÜ])	½ 
+*	^[Ee]in(?:e[nr]?)? (?!paar|wenig|bisschen|Viertel|Drittel|Achtel|Schicht|Teil|Rest|oder|bis)	1 
+*	^[Zz]wei bis vier 	2–4 
+*	^[Vv]ier bis sechs 	4–6 
+*	^[Zz]wei (?=[a-zäöüA-ZÄÖÜ])(?!Drittel|Sorten|bis)	2 
+*	^[Dd]rei (?!Viertel|bis)	3 
+*	^[Vv]ier (?!bis)	4 
+*	^[Ss]echs (?!bis)	6 
+*	^[Zz]ehn (?!bis)	10 
+*	^1 (gehäuft|gestrichen|knapp|groß|klein)en (?=Teelöffel|Esslöffel|Löffel)	1 \1er 
+*	([\d½¼¾⅓⅔⅛] (?:\w+e[rn]? )?)Teelöffel\b	\1TL
+*	([\d½¼¾⅓⅔⅛] (?:\w+e[rn]? )?)Esslöffel\b	\1EL
+*	(?<![,–\d])(\d),5 dl\b	\g<1>50 ml
+*	(?<![,–\d])(\d) dl\b	\g<1>00 ml
+*	¾ dl\b	75 ml
+wb-de-18	Kornbrand (Korn, Doppelkorn), Weinbrand, Wodka oder Rum oder andere Spirituosen ohne starken Eigengeschmack, Ouzo z. B. ist ungeeignet.	Kornbrand (Korn, Doppelkorn), Weinbrand, Wodka, Rum oder eine andere Spirituose ohne starken Eigengeschmack (kein Ouzo)
+wb-de-18	Früchte nach Wahl (Kirschen, Himbeeren, rote oder schwarze Johannisbeeren, Schlehen).	Früchte nach Wahl (Kirschen, Himbeeren, rote oder schwarze Johannisbeeren, Schlehen)
+wb-de-26	2 sehr reife Banane	2 sehr reife Bananen
+wb-de-35	1 kleiner Weißkohl, gevierteilter	1 kleiner Weißkohl, geviertelt
+wb-de-35	1,5 kg Fisch, Barsch (weißer Fisch)	1,5 kg Barsch oder anderer weißer Fisch
+wb-de-35	125 g Fisch, Trockenfisch (wenn vorhanden)	125 g Trockenfisch (wenn vorhanden)
+wb-de-36	Packung Frischhefe (42 g)	1 Packung Frischhefe (42 g)
+wb-de-36	Prise Salz	1 Prise Salz
+wb-de-42	1 großen, backofengeeigneten Topf (also ohne Kunststoffgriffe)	
+wb-de-42	1 Schale/Schüssel	
+wb-de-44	1 TL Worcestershire Sauce	1 TL Worcestersauce | Zum Abschmecken: Salz, weißer Pfeffer, Cayennepfeffer, Muskat und Petersilie
+wb-de-56	Sbrinz Käse: Der Sbrinz kommt aus der Innerschweiz	Sbrinz (Schweizer Extrahartkäse), gerieben
+wb-de-56	Es handelt sich um einen vollfetten Extrahartkäse der durch Gerinnung mit Lab aus Rohmilch hergestellt wird.	
+wb-de-56	Die Reifung dauert etwa 18 Monate. Die Rinde soll hart, trocken und goldbraun sein.	
+wb-de-56	Der Käse ist mürbe und von bröckeliger Struktur. Er weist keine oder nur eine geringe Lochung in Stecknadelkopfgröße auf.	
+wb-de-56	Der Käse ist reib-, hobel-, schnitt- und brechfähig	
+wb-de-56	OldElPaso Salsa Dip (Chunky)	Salsa-Dip, stückig
+wb-de-59	4 Blätterteig (beim Asiaten oder Türken zu finden)	4 Blätter Brik- oder Yufkateig (aus dem asiatischen oder türkischen Laden)
+wb-de-59	2–3 Kartoffeln (mittelgroß)	2–3 mittelgroße Kartoffeln
+wb-de-60	200 g Kartoffel	200 g Kartoffeln
+wb-de-60	50 g Cheddar, oder würziger Käse	50 g Cheddar oder anderer würziger Käse
+wb-de-65	Bohnen (250 g)	250 g Bohnen
+wb-de-65	Haferflocken (150 g)	150 g Haferflocken
+wb-de-65	Frisch gemahlener Dinkel (150 g)	150 g frisch gemahlener Dinkel
+wb-de-65	Gewürzmischung aus Maismehl, Chili, Zwiebel, Knoblauch, Pfeffer, Paprika und Natriumglutamat (optional) (kommerziell z. B. als Mexican Taco Seasoning Mix)	Gewürzmischung aus Maismehl, Chili, Zwiebel, Knoblauch, Pfeffer und Paprika (gibt es fertig als Taco-Gewürz)
+wb-de-66	Haferflocken (150 g)	150 g Haferflocken
+wb-de-66	Tofu (250 g)	250 g Tofu
+wb-de-66	Gemahlenen Dinkel (150 g)	150 g gemahlener Dinkel
+wb-de-66	Soja-Lecithin-Pulver	Sojalecithin-Pulver
+wb-de-67	Reis (400 g)	400 g Reis
+wb-de-67	Weizenmehl (150 g)	150 g Weizenmehl
+wb-de-67	Soja Lecithin Pulver	Sojalecithin-Pulver
+wb-de-67	Gewürzmischung aus Maismehl, Chili, Zwiebel, Knoblauch Pfeffer, Paprika und Natriumglutamat (optional) (kommerziell z. B. als Mexican Taco Seasoning Mix)	Gewürzmischung aus Maismehl, Chili, Zwiebel, Knoblauch, Pfeffer und Paprika (gibt es fertig als Taco-Gewürz)
+wb-de-79	ca. 3/8 Liter Milch	ca. ⅜ l Milch
+wb-de-79	Butter für die Serviette (ich nehme eingefettete Alufolie)	Butter für die Serviette (oder eingefettete Alufolie)
+wb-de-88	Chilis / scharfe Paprika / Peperoni je nach gewünschter Schärfe (ca. 3–4 scharfe)	3–4 Chilis oder Peperoni, je nach gewünschter Schärfe
+wb-de-99	1 kg Gemüse z. B.	#1 kg Gemüse, z. B.
+wb-de-104	2,5–3 dl Milch (handwarm)	250–300 ml Milch (handwarm)
+wb-de-104	300 ml warme Milch	300 ml warme Milch
+wb-de-104	(wer will kann auch noch etwas Zitronenaroma hinzugeben)	etwas Zitronenaroma (optional)
+wb-de-111	½ Packung (125 Gramm) Butter	125 g Butter
+wb-de-111	½ Packung (100 Gramm) Haselnüsse	100 g Haselnüsse
+wb-de-111	½ Packung (100 Gramm) Mandeln	100 g Mandeln
+wb-de-111	½ Packung (125 Gramm) Rosinen	125 g Rosinen
+wb-de-111	½ Packung (50 Gramm) Orangeat	50 g Orangeat
+wb-de-111	50 Zentiliter Rum	5 cl Rum
+wb-de-111	Gemahlene Gewürze	#Gemahlene Gewürze
+wb-de-112	So viel Knoblauch wie gewünscht	Knoblauch nach Geschmack
+wb-de-131	0,25 g Natriumhydrogencarbonat ("Kaiser-Natron"), alternativ ca. die doppelte Menge Backpulver	0,25 g Natron oder etwa die doppelte Menge Backpulver
+wb-de-147	1 Portion / Päckchen (Trocken)Hefe	1 Päckchen Trockenhefe
+wb-de-147	10 g bzw. 1 TL Salz	10 g Salz (1 TL)
+wb-de-147	nochmal 200 ml warmes Wasser	200 ml warmes Wasser
+wb-de-147	2 EL Sonnenblumen- (oder Raps-)öl	2 EL Sonnenblumen- oder Rapsöl
+wb-de-147	Vegetarisch: 200 g geriebenen Käse (Emmentaler, Appenzeller, Greyerzer, evtl. gemischt, je nach Geschmack)	Vegetarisch: 200 g geriebener Käse (Emmentaler, Appenzeller, Greyerzer oder gemischt)
+wb-de-147	„karnisch“: 150 g Speck in feinen Streifen oder Würfeln	Mit Fleisch: 150 g Speck in feinen Streifen oder Würfeln
+wb-de-168	Getrocknete Chilischoten*	Getrocknete Chilischoten
+wb-de-168	Lorbeerblätter*	Lorbeerblätter
+wb-de-168	Kurkuma (gemahlen)*	Kurkuma (gemahlen)
+wb-de-168	Safran (Fäden)*	Safranfäden
+wb-de-204	Gewürze: Salz, Pfeffer, frisches Muskat	Salz, Pfeffer und frische Muskatnuss
+wb-de-209	Gemahlenem Zimt	Gemahlener Zimt
+wb-de-221	2 reife Avocado	2 reife Avocados
+wb-de-223	Gulaschstücke oder Streifen vom Rind und/ oder Schwein und evtl. auch gut durchwachsener Bauchspeck.	Gulaschstücke oder Streifen vom Rind und/oder Schwein, evtl. auch gut durchwachsener Bauchspeck (150–200 g pro Portion)
+wb-de-223	1 typische Rezeptangabe lautet: "ein Teil Rind, ein Teil Schwein, ein Teil durchwachsener Speck"	Übliche Mischung: ein Teil Rind, ein Teil Schwein, ein Teil durchwachsener Speck
+wb-de-223	Etwa 1 große Zwiebel pro 500 g Fleisch. (Nach Belieben mehr.)	Etwa 1 große Zwiebel pro 500 g Fleisch, nach Belieben mehr
+wb-de-223	1 typische Rezeptangabe lautet: "So viel Fleisch, so viel Zwiebeln".	
+wb-de-223	etwas Stärke/Mehl zum Andicken	etwas Stärke oder Mehl zum Andicken (nur wenn die Zwiebeln nicht genug binden)
+wb-de-223	für Jägergulasch: Pilze (Waldpilze oder Champignons (frisch oder aus der Dose), evtl. etwas Sahne	Für Jägergulasch: Waldpilze oder Champignons (frisch oder aus der Dose), evtl. etwas Sahne
+wb-de-223	für Zigeunergulasch: Paprika aus dem Glas, evtl. ein kleines Glas Mixed Pickles, Tomatenmark, Knoblauch, Paprikapulver (edelsüß) Nach Belieben: ein Lorbeerblatt, dunkler Balsamico, saure Sahne, Chili	Für Paprikagulasch: Paprika aus dem Glas, Tomatenmark, Knoblauch, edelsüßes Paprikapulver, nach Belieben ein kleines Glas Mixed Pickles, ein Lorbeerblatt, dunkler Balsamico, saure Sahne und Chili
+wb-de-223	für ungarischen Gulasch: ähnlich wie Zigeunergulasch, nur frische Paprikaschoten, und ohne säuerliche Einlagen, und ohne Essig, evtl. Crème fraîche, und falls erhältlich, Paprikapaste (mild) aus der Tube.	Für ungarisches Gulasch: wie Paprikagulasch, aber mit frischen Paprikaschoten, ohne eingelegtes Gemüse und ohne Essig, evtl. Crème fraîche und milde Paprikapaste aus der Tube
+wb-de-223	für Szegediner Gulasch: zum Anbraten Gänse- oder Schweineschmalz, Sauerkraut, Kümmel, Paprikapulver, Tomatenmark, evtl. Knoblauch, saure Sahne	Für Szegediner Gulasch: Gänse- oder Schweineschmalz zum Anbraten, Sauerkraut, Kümmel, Paprikapulver, Tomatenmark, saure Sahne und evtl. Knoblauch
+wb-de-223	Alle Gerichte können mit einem passenden Wein abgeschmeckt werden.	Passender Wein zum Abschmecken
+wb-de-224	Gewürze	#Gewürze
+wb-de-224	Tomatenmark (1 Tube)	1 Tube Tomatenmark
+wb-de-229	Butter (ca. 100 g)	ca. 100 g Butter
+wb-de-244	Gefrorene Himbeeren (600 g)	600 g gefrorene Himbeeren
+wb-de-244	3 Päckchen rote Grütze (glatt)	3 Päckchen Rote Grütze (glatt)
+wb-de-256	1 Pck.Mozzarella	1 Pck. Mozzarella
+wb-de-256	5 TL, gehäuft Pesto	5 gehäufte TL Pesto
+wb-de-256	500 g Tomaten, passiert	500 g passierte Tomaten
+wb-de-258	1 Kochtopf mit 2 l Wasser	2 l Wasser
+wb-de-263	3 Kardamom	3 Kardamomkapseln
+wb-de-269	250 g Krakauer Wurst oder Andouille sausage oder Kielbasa oder andere Rauchwurst, in Scheiben	250 g Krakauer, Andouille, Kiełbasa oder andere Rauchwurst, in Scheiben
+wb-de-269	Wenige Schwarze Oliven, in Scheiben	Wenige schwarze Oliven, in Scheiben
+wb-de-286	500 g Kartoffel	500 g Kartoffeln
+wb-de-286	3 Päck Backpulver	3 Pck. Backpulver
+wb-de-309	500 g Quark (am besten 40%igen)	500 g Quark (am besten mit 40 % Fett)
+wb-de-316	Statt Zucker können – z. B. für Diabetiker – die Ausstauchstoffe Xylit oder Erythrit verwendet werden. Die Menge schwankt je nach Süßkraft etwas.	Statt Zucker geht auch Xylit oder Erythrit, etwa für Diabetiker. Die Menge hängt von der Süßkraft ab.
+wb-de-316	Statt Mehl sind die Lowcarb-Produkte Macadamianussmehl, Mandelmehl oder Sesammehl möglich.	Statt Mehl geht auch Macadamianuss-, Mandel- oder Sesammehl.
+wb-de-316	Statt Magerquark ist auch Halbfett- oder Sahnequark möglich, die Schlagsahne und das Wasser können durch knapp 500 ml Milch ersetzt werden.	Statt Magerquark geht auch Halbfett- oder Sahnequark, statt Schlagsahne und Wasser knapp 500 ml Milch.
+wb-de-322	1 TL-EL Senf	1 TL bis 1 EL Senf
+wb-de-336	Würzmischung	#Würzmischung
+wb-de-336	1 TL Chingkiang-Essig	1 TL Chinkiang-Essig (ersatzweise italienischer Balsamico-Essig)
+wb-de-336	(ersatzweise italienischer Balsamico-Essig, schmeckt genauso)	
+wb-de-336	1 TL Shao Hsing-Reiswein oder halbtrockener Sherry	1 TL Shaoxing-Reiswein oder halbtrockener Sherry
+wb-de-336	½ TL Melasse (Zuckerrübensirup, z. B. Gravschafter Goldsaft)	½ TL Melasse oder Zuckerrübensirup
+wb-de-363	300 g mehl (griffig)	300 g Mehl (griffig)
+wb-de-363	1 eigelb	1 Eigelb
+wb-de-363	ca. 250 ml milch oder bissl weniger, man muss es ausprobieren	ca. 250 ml Milch (nach Bedarf etwas weniger)
+wb-de-363	80 g semmelwürfel	80 g Semmelwürfel
+wb-de-363	10 g germ	10 g Hefe (Germ)
+wb-de-373	Flüssigkeit	#Flüssigkeit
+wb-de-373	¼ trockener Weißwein	¼ l trockener Weißwein
+wb-de-373	Gewürze	#Gewürze
+wb-de-377	eventuell 2 TL Backpulver	eventuell 2 TL Backpulver
+wb-de-377	Muffinformen aus Papier	
+wb-de-377	Möglichst ein Muffinblech	
+wb-de-377	1 Backofen	
+wb-de-418	1,5 Zwiebel	1½ Zwiebeln
+wb-de-419	Ganze Pfefferkörner 1 EL	1 EL ganze Pfefferkörner
+wb-de-419	Butter 2 EL	2 EL Butter
+wb-de-419	Schalotten 2 Stck	2 Schalotten
+wb-de-419	Madeira ⅛ Ltr	⅛ l Madeira
+wb-de-419	Brühe ⅛ Ltr	⅛ l Brühe
+wb-de-419	Sahne 0,2 Ltr	0,2 l Sahne
+wb-de-424	½ lauwarme Milch	lauwarme Milch
+wb-de-441	1 Quicheform	
+wb-de-441	200 g rohen oder geräucherten elsässischen Schinken	200 g roher oder geräucherter elsässischer Schinken
+wb-de-441	200 g nicht zu salzigen geriebenen Käse	200 g geriebener, nicht zu salziger Käse
+wb-de-441	#Für das Teig-Grundrezept	#Für den Teig
+wb-de-447	#Fülle: nach Belieben	#Füllung, nach Belieben
+wb-de-452	4 Pfund Miesmuscheln	2 kg Miesmuscheln
+wb-de-452	2 EL groben Pfeffer	2 EL grober Pfeffer
+wb-de-459	etwa 2 EL Curry-Pulver english style (das vom Aldi!)	etwa 2 EL Currypulver (englische Art)
+wb-de-473	250 g Zucker Crystal oder Pulver	250 g Zucker (Kristall- oder Puderzucker)
+wb-de-473	250 g Mandeln oder Haselnüsse (gerieben)/ho preso 200 g Mandeln und 50 g Haselnüsse	250 g geriebene Mandeln oder Haselnüsse (z. B. 200 g Mandeln und 50 g Haselnüsse)
+wb-de-473	1 Zitronensaft und Schale gerieben	Saft und abgeriebene Schale von 1 Zitrone
+wb-de-473	100 ml Cointreu liquore orange	100 ml Cointreau (Orangenlikör)
+wb-de-475	4 Dosen Mandarinen (Abtropfgewicht ? g)	4 Dosen Mandarinen
+wb-de-486	ca. 300 g Faschiertes (zumeist Schwein und Rind)	ca. 300 g Hackfleisch (meist Schwein und Rind)
+wb-de-486	1 Rolle Plunderteig oder Blätterteig (ca. 250–300 g)	1 Rolle Plunderteig oder Blätterteig (ca. 250–300 g)
+wb-de-526	~120 ml Yofu (Vanille oder Erdbeer)	ca. 120 ml Sojajoghurt (Vanille oder Erdbeere)
+wb-de-526	158 ml Sojadrink (Neutral oder Aroma, bspw.: Vanille)	158 ml Sojadrink (neutral oder mit Aroma, z. B. Vanille)
+wb-de-526	75–100 ml Zartbitterschokolade oder ähnliches	75–100 ml Zartbitterschokolade oder Ähnliches
+wb-de-528	Gewürze: z. B. Bohnenkraut, Gyrosgewürz, Salz, Chilis, Pfeffer oder Curry, Paprikapulver, Chilis, Pfeffer, Salz	Salz, Pfeffer und Chilis, dazu z. B. Bohnenkraut und Gyrosgewürz oder Curry und Paprikapulver
+wb-de-528	40 % Bohnenmuss (Weiße Bohnen oder Kidneybohnen, gekocht und zerkleinert) statt Dinkel	40 % Bohnenmus (weiße Bohnen oder Kidneybohnen, gekocht und zerkleinert) statt Dinkel
+wb-de-528	Eiersatz für 1–2 Eier (oder, für nicht-Veganer, 1–2 Eier)	Ei-Ersatz für 1–2 Eier (oder, wenn es nicht vegan sein muss, 1–2 Eier)
+wb-de-541	1–2 Zwiebeln, 1–2 Knoblauchzehen	1–2 Zwiebeln | 1–2 Knoblauchzehen
+wb-de-541	200 g weißer und/oder grüner Spargel pro Kopf	200 g weißer und/oder grüner Spargel pro Person
+wb-de-548	Schluck Öl	1 Schluck Öl
+wb-de-548	Schluck Milch	1 Schluck Milch
+wb-de-548	125 g Butter oder Margarine (die Streusel gelingen am besten, wenn man etwas mehr Fett als Zucker nimmt)	125 g Butter oder Margarine
+wb-de-548	je nach persönlichem Geschmack: 1 TL Zimt (gemahlen)	1 TL gemahlener Zimt (nach Geschmack)
+wb-de-550	ca. 2 cl Sauerrahm (wenn nicht verfügbar gehen auch sehr gut 2 EL von 40%igen Quark und 2 cl Wasser)	ca. 2 cl Sauerrahm (oder 2 EL Quark mit 40 % Fett und 2 cl Wasser)
+wb-de-550	Nur das Eiweiß von einem Ei, kein Eidotter	1 Eiweiß
+wb-de-562	2 x Gemüse z. B.	#Zwei Sorten Gemüse, z. B.
+wb-de-562	Blumenkohl ½	½ Blumenkohl
+wb-de-562	Kartoffeln 3–4	3–4 Kartoffeln
+wb-de-562	Paprika 1–2	1–2 Paprika
+wb-de-562	Zucchini 2–3	2–3 Zucchini
+wb-de-562	Bohnen (in Schale) 200–300 g	200–300 g grüne Bohnen
+wb-de-562	Sellerie ¼ Knolle	¼ Knolle Sellerie
+wb-de-562	Rettich ½	½ Rettich
+wb-de-562	Porree Lauch 1–2	1–2 Stangen Porree
+wb-de-562	Obst z. B.	#Obst, z. B.
+wb-de-562	500 ml Kokosmilch	#Außerdem | 500 ml Kokosmilch
+wb-de-562	Currypaste (Yellow)	Gelbe Currypaste
+wb-de-562	Fleisch 200–300 g (würfelfähig)	200–300 g Fleisch, in Würfeln
+wb-de-571	12 Zwiebel, fein gehackt	1–2 Zwiebeln, fein gehackt
+wb-de-571	5 Knoblauchzehe, fein gehackt	5 Knoblauchzehen, fein gehackt
+wb-de-571	1 Karotten, geraspelt	1 Karotte, geraspelt
+wb-de-577	¼–1 getrocknete (winzige) Peperoncino oder Pfeffer	¼–1 getrockneter kleiner Peperoncino oder Pfeffer
+wb-de-577	etwas frischen Zitronensaft (Balsamicoessig wird eher in der nördliche Küche um Bologna, Parma verwendet; man sollte die Sauce auch nicht zu süß machen.)	etwas frischer Zitronensaft (Balsamicoessig nimmt man eher in der Gegend um Bologna und Parma)
+wb-de-577	Fein gehackte glatte Petersilie-Blätter, 1–3 Prisen (al gusto) Origano, 1 Lorbeerblatt.	Glatte Petersilie, fein gehackt | 1–3 Prisen Oregano | 1 Lorbeerblatt
+wb-de-581	Gekochter Schinken (200 g)	200 g gekochter Schinken
+wb-de-582	Kartoffeln 500 g (für eine Person 2 große)	500 g Kartoffeln (für eine Person 2 große)
+wb-de-582	Eier 6 Stück (für eine Person 2 Stück)	6 Eier (für eine Person 2)
+wb-de-582	Con Chorizo (spanische Salami)	Chorizo (spanische Paprikawurst)
+wb-de-582	Con Jamón (geräucherter oder gekochter Schinken)	Roher oder gekochter Schinken (Jamón)
+wb-de-582	Con Pimientos (Paprika)	Paprika (Pimientos)
+wb-de-582	Con Espinacas (Spinat)	Spinat (Espinacas)
+wb-de-582	Con Queso z. B. de Cabra (Ziegenkäse) de Manchego (Schafskäse)...	Käse, z. B. Ziegenkäse oder Manchego (Queso)
+wb-de-582	Con Setas (Pilze)	Pilze (Setas)
+wb-de-582	Con Ajillo (Knoblauch)	Knoblauch (Ajo)
+wb-de-582	Con Aspargos (Spargel)	Spargel (Espárragos)
+wb-de-582	Con Olivas (Oliven)	Oliven (Olivas)
+wb-de-582	Con Chiles (Chili)	Chili (Chiles)
+wb-de-582	Con Anchovis	Sardellen (Anchoas)
+wb-de-582	Con Tomate	Tomate
+wb-de-582	Con...	
+wb-de-587	(3 spitze rote Paprika)	3 rote Spitzpaprika (optional)
+wb-de-587	2 800-g-Konservengläser	
+wb-de-593	Sojasauce (20 ml)	20 ml Sojasauce
+wb-de-593	Delikata (1 TL)	1 TL Delikata
+wb-de-594	Beutel Backpulver (2x20 g)	2 Beutel Backpulver (je 20 g)
+wb-de-594	2 Gläser Preiselbeeren (2x250 g)	2 Gläser Preiselbeeren (je 250 g)
+wb-de-594	Abrieb einer Zitrone oder geriebenen Ingwer	Abrieb einer Zitrone oder geriebener Ingwer
+wb-de-603	1 mittelgroßer Zucchino oder 1 große Aubergine	1 mittelgroße Zucchini oder 1 große Aubergine
+wb-de-605	200 g Vollkornweizen-, Buchweizen-, oder Dinkelmehl	200 g Vollkornweizen-, Buchweizen- oder Dinkelmehl
+wb-de-622	400 ml Kokosmilch mit	400 ml Kokosmilch
+wb-de-622	200 ml Wasser verdünnt	200 ml Wasser
+wb-de-622	9 TL Xaucuti Masala Gewürzmischung	9 TL Xacuti-Masala (Gewürzmischung)
+wb-de-622	1 Chili, getrocknet ganz	1 getrocknete Chilischote, ganz
+wb-de-624	für ca. 40 Schnecken	
+wb-de-624	100 g weiche Butter oder Margarine, 85 g Zucker, 2 EL Zimt	100 g weiche Butter oder Margarine | 85 g Zucker | 2 EL Zimt
+wb-de-624	1 Ei, Hagelzucker (oder gehobelte Mandeln)	1 Ei | Hagelzucker oder gehobelte Mandeln
+wb-de-25	½ kleinen Löffel Salz	½ TL Salz
+wb-de-25	1 kleiner Löffel Backpulver	1 TL Backpulver
+wb-de-25	2 große Löffel Öl	2 EL Öl
+wb-de-582	#Obligatorisch	#Grundrezept
+wb-de-52	1 (gestrichener) Suppenlöffel Butter	1 gestrichener EL Butter
+wb-de-52	1 (gestrichener) Suppenlöffel Zimtpulver	1 gestrichener EL Zimtpulver
+wb-de-52	1 (gestrichener) Suppenlöffel Puderzucker	1 gestrichener EL Puderzucker
+wb-de-123	1 Kaffeelöffel Kartoffelmehl	1 TL Kartoffelmehl
+wb-de-179	1 kleiner Löffel Honig	1 TL Honig
+wb-de-194	1 halber gestrichener Teelöffel gemahlene Nelken	½ gestrichener TL gemahlene Nelken
+wb-de-346	3 Stück Lorbeerblätter	3 Lorbeerblätter
+wb-de-346	1 Stück Gemüsezwiebel	1 Gemüsezwiebel
+wb-de-346	4 Stück Möhren	4 Möhren
+wb-de-346	6 Stück kleine Kartoffeln	6 kleine Kartoffeln
+wb-de-346	1 Stück Zucchini	1 Zucchini
+wb-de-346	1 Stück kleine Lauchstange	1 kleine Stange Lauch
+wb-de-259	2 Stück Hühnerbrust	2 Hühnerbrüste
+wb-de-162	1–2 Stück Kopfsalat	1–2 Kopfsalate
+wb-de-509	65 cl flüssige Sahne	650 ml flüssige Sahne
+wb-de-296	Das Grüne von 4 Zwiebelpiepen	Das Grüne von 4 Frühlingszwiebeln | Olivenöl | Zitronensaft | Salz, Pfeffer
+wb-de-371	3 Brötchenhälften, eingeweicht in	3 Brötchenhälften, eingeweicht in etwas Milch
+wb-de-371	etwas Milch	
+wb-de-371	50 g Semmelbrösel	50 g Semmelbrösel | Butter und Semmelbrösel für die Form | #Zum Servieren | warme Schokoladensoße | süße Schlagsahne
+wb-de-446	Gewürze (Menge je nach gewünschter Intensität und Schärfe)	Salz, Pfeffer, Piment, Lorbeerblätter, Wacholderbeeren, Thymian, Salbei, Orangenschale und Preiselbeeren (Menge nach Geschmack)
+wb-de-472	Abgeriebene Schale einer Zitrone (Bio)	Abgeriebene Schale einer Zitrone (Bio) | Butter zum Einfetten | #Zuckerguss | Saft von 1½ Zitronen | etwa 1½ Päckchen Puderzucker
+wb-de-482	1 TL Essig	1 TL Essig | etwas Milch, Butter oder Marmelade für die Form
+wb-de-557	1 Prise Salz	1 Prise Salz | etwa 20 g Zimtzucker zum Bestreuen
+wb-de-641	1 Prise Salz	1 Prise Salz | nach Belieben Gewürze wie Zimt, Kardamom oder geriebene Zitronenschale | #Zum Dekorieren | Puderzucker, Zuckerguss, Streusel oder Schokolade
+wb-de-139	je nach gewünschter Kloßmenge, 1,2 kg jedenfalls mehlige Kartoffeln	1,2 kg mehlig kochende Kartoffeln (je nach gewünschter Kloßmenge)
+wb-de-145	Je nach Fischmenge ein eingeweichtes Brötchen oder Toastbrot	1 eingeweichtes Brötchen oder Toastbrot (je nach Fischmenge)
+wb-de-140	Je nach Größe 1–2 Fenchelknollen	1–2 Fenchelknollen (je nach Größe)
+wb-de-153	je nach Vorliebe, Rosinen und/oder gehobelte Mandeln	Rosinen und/oder gehobelte Mandeln nach Belieben
+wb-de-159	je nach Fruchtart Saft einer halben Zitrone	Saft von ½ Zitrone (je nach Fruchtart)
+wb-de-317	eine Schicht Puderzucker auf den noch warmen Kuchen gibt den letzten Pfiff	Puderzucker zum Bestäuben des noch warmen Kuchens
+wb-de-537	je 1 TL Oregano, Basilikum	je 1 TL Oregano und Basilikum

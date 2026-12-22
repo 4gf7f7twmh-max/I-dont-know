@@ -110,9 +110,9 @@ def auftraege(ordner):
     src, da = quelle(), fertig(); os.makedirs(ordner, exist_ok=True)
     rec = {r['i']: r for f in te.chunk_files() for r in te.read_chunk(f)[1]}
     idx = json.loads(re.search(r'=\s*(\[.*\]);?\s*$', open(os.path.join(HERE, '..', 'data', 'web', 'index.js'), encoding='utf8').read(), re.S).group(1))
-    foto = {e[0] for e in idx if e[10]}
+    foto, guete = {e[0] for e in idx if e[10]}, {e[0]: e[13] for e in idx}
     offen = [i for i, s in src.items() if i in rec and any(summe(t) not in da.get(i, {}) for _, t in zeilen(s))]
-    random.Random(42).shuffle(offen); J = collections.defaultdict(list)
+    random.Random(42).shuffle(offen); offen.sort(key=lambda i: -guete.get(i, 0)); J = collections.defaultdict(list)   # die Rezepte zuerst, die in den Listen oben stehen
     for i in offen:
         L = zeilen(src[i]); n = sum(len(t) for _, t in L)
         frage = 'Rezept: %s (%s)\nZutaten: %s\n' % (rec[i]['n'], src[i]['n'], zutaten(rec[i]['g'])) + '\n'.join('%s| %s' % x for x in L)
@@ -233,7 +233,7 @@ def korrekturen():
         if os.path.exists(KORR):
             for z in open(KORR, encoding='utf8'):
                 p = z.rstrip('\n').split('\t')
-                if len(p) == 3 and not z.startswith('#'): _K[p[0]].append((p[1], p[2]))
+                if len(p) in (2, 3) and not z.startswith('#'): _K[p[0]].append((p[1], p[2] if len(p) == 3 else ''))
     return _K
 
 
@@ -241,10 +241,10 @@ def fassen(i, de, en, k):
     K = korrekturen(); eigene = K.get(i + '/' + k, []) + K.get(i, [])
     for a, b in eigene:
         if a == '=': return b
-        de = de.replace(a, b)
+        if a != 'ok': de = de.replace(a, b)
     t = glatt(de, en, k)
     for a, b in K.get('*', []): t = re.sub(a, b, t)
-    for a, b in eigene: t = t.replace(a, b) if a not in b else t
+    for a, b in eigene: t = t.replace(a, b) if a != 'ok' and a not in b else t
     return t
 
 

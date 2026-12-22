@@ -73,8 +73,14 @@
   }
   KA.act.szene = function (el) { spiel(el); };
 
-  /* Fotos, die nicht laden, geben den Blick auf das Symbol frei */
-  document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG' && e.target.closest('.ph')) e.target.remove(); }, true);
+  /* Fotos, die nicht laden: zweimal neu versuchen, denn Wikimedia lehnt bei vielen Anfragen auf einmal kurz ab. Danach den Blick auf das Symbol freigeben. */
+  document.addEventListener('error', function (e) {
+    var b = e.target; if (!b || b.tagName !== 'IMG' || !b.closest('.ph')) return;
+    var u = b.getAttribute('src') || '', n = b._n = (b._n || 0) + 1;
+    if (n > 2 || u.indexOf('https:') || navigator.onLine === false) { b.remove(); return; }
+    b.style.visibility = 'hidden'; setTimeout(function () { if (b.isConnected) b.src = u; }, n * 1500 + Math.random() * 1500);
+  }, true);
+  document.addEventListener('load', function (e) { if (e.target._n) e.target.style.visibility = ''; }, true);
 
   KA.preis4 = preis4; KA.preis1 = preis1; KA.zeitKurz = zeitKurz; KA.AUFWAND = AUFWAND; KA.kost = kost; KA.breite = breite; KA.img = img; KA.foto = foto; KA.card = card; KA.reihe = reihe; KA.kopf = kopf; KA.leer = leer; KA.herz = herz;
   KA.szenen = szenen; KA.spiel = spiel; KA.marke = marke;
