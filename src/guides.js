@@ -301,9 +301,11 @@ F.werbin = [
 ];
 const hocker = (x, y, w, c) => S.svg(`<svg viewBox="0 0 80 84"><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="#a5672c" stroke-width="5" stroke-linecap="round"/><path d="M6 16C6 4 74 4 74 16V24C74 36 6 36 6 24Z" fill="${c || '#d3372a'}" ${LN}/></svg>`, x, y, w || 46, (w || 46) * 1.05, 0, 3);
 const noten = (x, y) => S.svg('<svg viewBox="0 0 60 50"><path d="M16 38V12L46 6V32" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linejoin="round"/><ellipse cx="10" cy="39" rx="8" ry="6" fill="#ffd34d"/><ellipse cx="40" cy="33" rx="8" ry="6" fill="#ffd34d"/></svg>', x, y, 40, 33);
+const runde = (o, a) => { const at = (w) => [170 + Math.cos(w) * 122, 108 + Math.sin(w) * 66]; o.at = at; [0.3, 0.9, 1.5, 2.1, 2.7, 3.3].forEach((t, k) => o.to(t, ...at(a + (k + 1) * 0.62))); return o; };
+const lauf = (k, a, w) => runde(av(k, 170 + Math.cos(a) * 122, 108 + Math.sin(a) * 66, w || 38), a);
 F.stuhl = [
   ['Im Kreis', 'Solange die Musik spielt, laufen alle um die Hocker. Finger weg vom Bildschirm.', () => [
-    hocker(128, 112, 44), hocker(170, 124, 44, '#2a6fc0'), hocker(212, 112, 44, '#e3aa3e'), ...[['me', 60, 70], [4, 120, 40], [9, 226, 40], [15, 284, 76]].map(([a, x, y], k) => av(a, x, y, 38).to(0.6 + k * 0.05, x + 34, y + (k < 2 ? -8 : 14)).to(1.6 + k * 0.05, x + 62, y + (k < 2 ? 12 : 46)).to(2.6, x + 20, y + 84)), noten(60, 176).in(0.3).wob(1), noten(276, 176).in(0.9).wob(1.4)]],
+    hocker(126, 108, 44), hocker(170, 122, 44, '#2a6fc0'), hocker(214, 108, 44, '#e3aa3e'), lauf('me', 2.6, 44), lauf(4, 4.2), lauf(9, 5.8), lauf(15, 7.4), noten(30, 30).in(0.3).wob(1), noten(310, 30).in(0.9).wob(1.4)]],
   ['Hinsetzen', 'Stoppt die Musik, tippst du sofort auf einen freien Hocker. Ist er besetzt, such den nächsten.', () => [
     hocker(80, 130, 56), hocker(170, 138, 56, '#2a6fc0'), hocker(260, 130, 56, '#e3aa3e'), text('Stopp!', 170, 34, 34).in(0.4).out(2.4), av(4, 80, 30, 44).to(1, 80, 88), av(9, 316, 60, 44).to(1.3, 260, 88), av('me', 170, 60, 46).in(1).to(2, 170, 96), tap(170, 128, 1.7)]],
   ['Raus', 'Wer keinen Hocker bekommt, ist raus. Dann kommt ein Hocker weg und die Musik spielt weiter.', () => [
@@ -343,11 +345,28 @@ const setzer = (w, x, y, c) => S.svg(`<svg viewBox="0 0 ${w.length * 30} 40">${[
 const kippel = (n, weg) => S.svg(`<svg viewBox="0 0 140 130"><g ${weg ? 'transform="rotate(64 70 116)"' : ''}><path d="M30 10V74M104 10V74" stroke="${K}" stroke-width="14"/><path d="M30 10V74M104 10V74M30 24H104" stroke="#8a5423" stroke-width="7"/><svg x="32" y="0" width="72" height="78" viewBox="0 0 130 140">${Art.WIRT.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg><rect x="20" y="72" width="94" height="12" rx="3" fill="#c0803c" ${LN}/><path d="M32 84V122" stroke="${K}" stroke-width="13"/><path d="M32 84V120" stroke="#8a5423" stroke-width="7"/><path d="M92 84H108V${100}L${108 - n * 2} 103L108 106V122H92Z" fill="#a5672c" ${LN}/></g>${weg ? '' : `<path d="M${108 - n * 2} 98L138 94V110L${108 - n * 2} 107Z" fill="#dfe5ee" ${LN}/>`}</svg>`, 78, 100, 150, 139, 0, 2);
 F.galgen = [
   ['Buchstaben raten', 'Wer dran ist, tippt einen Buchstaben an. Kommt er vor, gibt es Punkte und du bist noch mal dran.', () => [
-    kippel(0), tag('Ein Tier', 242, 34), setzer('_____', 242, 80), sign('E', 206, 150, '#fff6e2', K, 44), tap(206, 154, 0.8), setzer('___E_', 242, 80).in(1.4), tag('+1, noch mal', 262, 180).in(1.7)]],
+    kippel(0), tag('Ein Tier', 242, 34), setzer('_____', 242, 80), setzer('E', 206, 150), tap(206, 154, 0.8), setzer('___E_', 242, 80).in(1.4), tag('+1, noch mal', 262, 180).in(1.7)]],
   ['Die Säge', 'Kommt der Buchstabe nicht vor, wird am Stuhl vom Wirt gesägt und der Nächste ist dran.', () => [
-    kippel(1).out(1.5), kippel(4).in(1.5).wob(2), setzer('___E_', 242, 80), sign('X', 206, 150, '#fff6e2', K, 44), tap(206, 154, 0.7), no(250, 150).in(1.3)]],
+    kippel(1).out(1.5), kippel(4).in(1.5).wob(2), setzer('___E_', 242, 80), setzer('X', 206, 150), tap(206, 154, 0.7), no(250, 150).in(1.3)]],
   ['Rumms', 'Nach acht Schnitten bricht der Stuhl und alle Punkte aus der Runde sind weg. Löst das Wort vorher!', () => [
     kippel(7).out(1.2), kippel(8, 1).in(1.2), text('Rumms!', 236, 60, 36).in(1.4), tag('Punkte weg', 236, 120, 'red').in(1.9)]],
+];
+F.werwars = [
+  ['Heimlich schreiben', 'Alle bekommen dieselbe Frage und schreiben eine Antwort. Namen stehen nicht dabei.', () => [
+    note('Womit kann man dich bestechen?', 170, 38, 236, 'red'), av('me', 60, 122, 52), note('Kuchen', 60, 180, 90).in(0.8), av(6, 170, 122, 46), note('Käsebrot', 170, 180, 90).in(1.3), av(11, 280, 122, 46), note('Ein freier Montag', 280, 180, 104).in(1.7)]],
+  ['Von wem ist das?', 'Eine Antwort nach der anderen erscheint. Tipp auf den, der sie geschrieben hat.', () => [
+    note('Käsebrot', 170, 50, 190), av(3, 70, 140, 50), av(6, 170, 140, 50), av(11, 270, 140, 50), tap(170, 144, 1.2), ok(196, 112).in(1.8), text('+2', 170, 194, 30).in(2)]],
+  ['Verstellen', 'Ist es deine eigene Antwort, bekommst du einen Punkt für jeden, der danebentippt.', () => [
+    note('Kuchen', 170, 50, 190), av('me', 170, 134, 58), av(3, 64, 134, 44), no(64, 92).in(0.8), av(11, 276, 134, 44), no(276, 92).in(1.2), text('+2', 170, 190, 32).in(1.7)]],
+];
+const bildkarte = (g, x, y, w) => sign(g, x, y, w || 60);
+F.paare = [
+  ['Zwei aufdecken', 'Alle Karten liegen verdeckt. Wer dran ist, tippt zwei an.', () => [
+    ...[0, 1, 2, 3].flatMap(c => [0, 1].map(r => S.svg(`<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#22779f" stroke="#fdf3dc" stroke-width="4"/><text x="30" y="47" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="32" fill="#ffd98c">?</text></svg>`, 68 + c * 68, 62 + r * 88, 60, 70, 0, 2))), S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', 136, 62, 60, 70, 0, 3).in(1), bildkarte('kartoffel', 136, 62, 50).in(1.1), tap(136, 66, 0.6)]],
+  ['Passt!', 'Zeigen beide dasselbe Bild, gehört dir das Paar und du bist gleich noch mal dran.', () => [
+    ...[110, 230].flatMap(x => [S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', x, 80, 84, 98, 0, 2).in(x > 200 ? 0.8 : 0), bildkarte('kartoffel', x, 80, 70).in(x > 200 ? 0.9 : 0)]), text('=', 170, 82, 40).in(1.4), av('me', 110, 176, 46), tag('Dein Paar, noch mal!', 226, 176).in(1.7)]],
+  ['Merken', 'Passen sie nicht, drehen sie sich wieder um und der Nächste ist dran. Merk dir, was wo lag.', () => [
+    S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', 110, 80, 84, 98, 0, 2).out(2), bildkarte('kartoffel', 110, 80, 70).out(2), S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#3a78c9" stroke="#fdf3dc" stroke-width="4"/></svg>', 230, 80, 84, 98, 0, 2).out(2), bildkarte('maexchen', 230, 80, 70).out(2), no(170, 80).in(0.8).out(2), ...[110, 230].map(x => S.svg(`<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#22779f" stroke="#fdf3dc" stroke-width="4"/><text x="30" y="47" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="32" fill="#ffd98c">?</text></svg>`, x, 80, 84, 98, 0, 2).in(2.1)), av(8, 170, 176, 46).in(2.4)]],
 ];
 void sign; void hid;
 })(globalThis.HZ);

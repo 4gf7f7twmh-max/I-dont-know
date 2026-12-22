@@ -30,6 +30,8 @@ Object.assign(Art.THEME, {
   busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
   stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
   galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
+  werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
+  paare:       { felt: '#1c5a7a', felt2: '#0a2636', neon: '#6fe0ff', back: '#22779f', dark: '#0a2836', pop: '#ff8a5a', sky: '#3aa5d0' },
   bingo:       { felt: '#7a1a56', felt2: '#360925', neon: '#ff5ac0', back: '#a3206f', dark: '#340820', pop: '#5affc8', sky: '#d43c98' },
   kaestchen:   { felt: '#2a5a5a', felt2: '#0f2828', neon: '#7dfff0', back: '#2f7a7a', dark: '#0c2828', pop: '#ff9a5a', sky: '#47a8a8' },
 });
@@ -260,6 +262,14 @@ Object.assign(E, {
     p.form('M-36 60 L-40 -6 L40 -6 L36 60 Z', '#b9793a', 4.6, L); p.line('M-20 -6 L-18 60 M20 -6 L18 60', L, 3.4);
     p.at(-46, 84, 1, 0.5, () => { p.form('M-30 -9 L44 -9 L44 9 L-30 5 Z', '#dfe5ee', 3.6, L); });
     p.at(0, -46, 1, 0, () => { const s = ['?', 'A', '_']; s.forEach((c, k) => p.at((k - 1) * 48, 0, 1, (k - 1) * 0.1, () => { p.form('M-20 -26 L20 -26 L20 26 L-20 26 Z', C.cream, 4.4, L); p.text(c, 0, 13, '800 38px Grenze', k ? L : C.red); })); });
+  },
+  werwars(p, t) {
+    p.at(-14, 0, 1, -0.1, () => { p.form('M-56 -78 L44 -78 L58 -62 L58 78 L-56 78 Z', C.cream, 5, L); p.line('M-38 -48 L36 -48 M-38 -24 L40 -24 M-38 0 L20 0', '#b9a98a', 6); p.text('?', 6, 66, '800 62px Grenze', C.red); });
+    p.at(36, 26, 1, 0.5, () => { p.form('M-9 34 L9 34 L12 86 L-12 86 Z', C.gold, 4.6, L); p.ball(0, 0, 38, '#bfe6ff', 5.4); p.ball(-13, -4, 7, L, 1); p.ball(13, -4, 7, L, 1); p.dot(-15, -7, 2.4, '#fff'); p.dot(11, -7, 2.4, '#fff'); p.line('M-14 17 C-6 9 6 9 14 17', L, 4); });
+  },
+  paare(p, t) {
+    const karte = (x, r) => p.at(x, 0, 1, r, () => { p.form('M-40 -62 Q-40 -70 -32 -70 L32 -70 Q40 -70 40 -62 L40 62 Q40 70 32 70 L-32 70 Q-40 70 -40 62 Z', C.cream, 5, L); p.form('M-30 -58 L30 -58 L30 58 L-30 58 Z', t.back, 2.6, L); p.at(0, 4, 0.62, 0, () => p.form(Art.SUIT.H, C.gold, 5, L)); });
+    karte(-32, -0.2); karte(32, 0.18);
   },
   bingo(p, t) {
     p.at(-14, 8, 1, -0.1, () => { p.form('M-62 -62 L62 -62 L62 70 L-62 70 Z', C.cream, 5, L); p.form('M-62 -62 L62 -62 L62 -34 L-62 -34 Z', C.red, 4, L); p.text('BINGO', 0, -40, '800 27px Grenze', '#fff'); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = -40 + c * 40, y = -14 + r * 33; p.line(`M${x - 18} ${y - 14} L${x + 18} ${y - 14} L${x + 18} ${y + 15} L${x - 18} ${y + 15} Z`, L, 2.4); if (r === c) p.dot(x, y, 12, '#5ac8ff'); p.text(['7', '21', '34', '12', '45', '60', '3', '28', '75'][r * 3 + c], x, y + 8, '800 21px Grenze', L); } });

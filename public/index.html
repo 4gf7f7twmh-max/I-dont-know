@@ -1029,7 +1029,37 @@ button.satz:active{transform:scale(.97)}
 .wide #stage:has(.wst)>*{max-width:calc(352px*var(--u))}
 .wide #stage:has(.wsk) .wst{width:calc(224px*var(--u))}
 .seat .tg.tinte{padding:.02em .62em .1em;border-radius:99px;color:#fff;font-weight:800;border:1.5px solid rgba(255,255,255,.75);text-shadow:none}
-.seat .tg.t0{background:#2456b8}.seat .tg.t1{background:#d2322a}.seat .tg.t2{background:#1f8a48}.seat .tg.t3{background:#1d1f2b}.seat .tg.t4{background:#c9680c}.seat .tg.t5{background:#8a35a8}</style>
+.seat .tg.t0{background:#2456b8}.seat .tg.t1{background:#d2322a}.seat .tg.t2{background:#1f8a48}.seat .tg.t3{background:#1d1f2b}.seat .tg.t4{background:#c9680c}.seat .tg.t5{background:#8a35a8}
+/* Wer war's? */
+.wwq{max-width:calc(340px*var(--u));font-weight:700;font-size:calc(18px*var(--u));line-height:1.2;color:#ffd98c;text-shadow:0 1px 5px #000}
+.wwz{position:relative;width:100%;max-width:calc(330px*var(--u));min-height:calc(108px*var(--u));padding:calc(16px*var(--u)) calc(22px*var(--u)) calc(18px*var(--u));background:linear-gradient(172deg,#fffdf4,#f1e3c2);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);border-radius:calc(5px*var(--u));box-shadow:0 calc(5px*var(--u)) 0 var(--ink),0 calc(16px*var(--u)) calc(34px*var(--u)) rgba(0,0,0,.55);transform:rotate(-1.4deg);animation:wwein .5s cubic-bezier(.2,1.3,.4,1) both;display:flex;align-items:center;justify-content:center}
+@keyframes wwein{0%{transform:translateY(-60px) rotate(9deg) scale(.7);opacity:0}}
+.wwz p{font:700 calc(27px*var(--u))/1.12 var(--goth);overflow-wrap:anywhere}
+.wwz u{position:absolute;right:calc(-9px*var(--u));bottom:calc(-13px*var(--u));width:calc(40px*var(--u));height:calc(40px*var(--u));border-radius:50%;background:var(--red);color:#fff;border:calc(3px*var(--u)) solid var(--ink);font:800 calc(25px*var(--u))/calc(32px*var(--u)) var(--goth);text-decoration:none}
+.wwf{position:absolute;right:calc(-12px*var(--u));bottom:calc(-34px*var(--u));display:flex;align-items:center;gap:calc(7px*var(--u));padding:0 calc(14px*var(--u)) 0 0;border-radius:99px;background:var(--gold);border:calc(3px*var(--u)) solid var(--ink);animation:slam .45s .25s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 0 calc(26px*var(--u)) #ffb52e}
+.wwf .face{width:calc(58px*var(--u));height:calc(58px*var(--u));margin:calc(-6px*var(--u)) 0 calc(-6px*var(--u)) calc(-6px*var(--u))}.wwf .face svg{width:100%;height:100%;display:block}.wwf b{font:800 calc(24px*var(--u))/1 var(--goth);padding-bottom:.12em}
+.wwr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(6px*var(--u));max-width:calc(350px*var(--u))}
+.wwz+.wwr{margin-top:calc(34px*var(--u))}
+.wwr span{padding:.1em .7em .2em;border-radius:99px;font-weight:700;font-size:calc(15px*var(--u));background:#2f8f4e;border:1.5px solid var(--ink)}.wwr.no span{background:#5b4048}
+.wwr>div{position:relative}.wwr .face{width:calc(38px*var(--u));height:calc(38px*var(--u))}.wwr .face svg{width:100%;height:100%;display:block}
+.wwr i{position:absolute;right:calc(-6px*var(--u));bottom:calc(-6px*var(--u))}.wwr i .face{width:calc(22px*var(--u));height:calc(22px*var(--u));border-radius:50%;overflow:hidden;border:1.5px solid var(--ink)}
+.wide #stage:has(.wwz){flex-flow:column wrap;align-content:center;column-gap:calc(34px*var(--u))}
+/* Pärchen */
+.prk{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:calc(6px*var(--u));width:100%;max-width:calc(min(366px,var(--n)*76px)*var(--u))}
+.prk button{position:relative;aspect-ratio:.86;border-radius:calc(9px*var(--u));background:none;perspective:500px;opacity:1}
+.prk s,.prk em{position:absolute;inset:0;border-radius:inherit;border:calc(3px*var(--u)) solid var(--cream);box-shadow:0 calc(3px*var(--u)) calc(7px*var(--u)) rgba(0,0,0,.5);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .42s cubic-bezier(.3,.1,.3,1.2);display:grid;place-items:center;font-style:normal}
+.prk s{text-decoration:none;background:radial-gradient(circle at 50% 50%,#1a4f74 0 34%,transparent 35%),repeating-conic-gradient(from 0deg at 50% 50%,#22779f 0 15deg,#1a5f80 15deg 30deg)}
+.prk s::before{content:"";position:absolute;inset:calc(4px*var(--u));border-radius:calc(4px*var(--u));border:1.5px solid rgba(255,217,140,.6)}
+.prk s::after{content:"?";font:800 calc(27px*var(--u))/1 var(--goth);color:#ffd98c;text-decoration:none;display:inline-block}
+.prk em{transform:rotateY(180deg);background:radial-gradient(circle at 50% 35%,var(--a,#fff),var(--b,#ddd))}
+.prk em canvas{width:88%;height:auto;aspect-ratio:1;pointer-events:none!important}
+.prk .auf s{transform:rotateY(-180deg)}.prk .auf em{transform:none}
+.prk.dran button:not(.auf):active s{transform:scale(.93)}
+.prk .paar em{animation:gutt .5s .35s cubic-bezier(.2,1.6,.4,1) both;border-color:var(--gold);box-shadow:0 0 calc(18px*var(--u)) #ffc648}
+.prk .nix em{animation:hurtx .35s .5s}
+.prk .weg em{opacity:.26;filter:saturate(.4);box-shadow:none}
+.prw{position:absolute;left:50%;top:50%;width:58%;transform:translate(-50%,-50%);animation:pop2 .35s both}.prw .face{width:100%;height:auto}.prw .face svg{width:100%;height:100%;display:block}
+.wide .prk{width:auto;max-width:none;height:100%;grid-template-columns:repeat(var(--m),1fr);grid-template-rows:repeat(var(--n),1fr)}.wide .prk button{height:100%;width:auto}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -2173,6 +2203,55 @@ Ich kann gleichzeitig an mehreren Tischen sitzen.
 Mein Lieblingsessen ist Kartoffelsalat ohne Mayonnaise.
 `.trim().split('\n\n').map(b => HZ.lines(b)),
 };
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.werwars = HZ.lines(`
+Was machst du als Erstes, wenn du im Lotto gewinnst?|Niemandem davon erzählen;Einen Pool voller Götterspeise;Kündigen, aber höflich;Pommes für alle;Erst mal hinlegen
+Was sollte es endlich geben?|Socken, die sich selbst wiederfinden;Ein Montagsverbot;Kaugummi, das nie den Geschmack verliert;Pause-Taste für das Leben;Kühlschrank mit Nachschub
+Womit bringt man dich auf die Palme?|Lautes Kauen;Leute, die im Weg stehen;Langsames Internet;Wenn jemand mein Eis probiert;Rasenmähen am Sonntag
+Was hast du zuletzt heimlich gegessen?|Die letzte Praline;Käse direkt aus der Packung;Kuchen zum Frühstück;Die Pommes von jemand anderem;Nudeln um zwei Uhr nachts
+Wie würde dein Restaurant heißen?|Zum satten Biber;Hauptsache Soße;Bei Muttern war es besser;Der letzte Teller;Käse und Zufriedenheit
+Welche Superkraft hättest du gern?|Immer einen Parkplatz finden;Schlafen mit offenen Augen;Unsichtbar beim Abwasch;Mit Tauben reden;Wäsche per Blick falten
+Was war dein blödester Kauf?|Ein Trimmrad als Kleiderständer;Zehn Kilo Kichererbsen;Eine Nudelmaschine;Schuhe, zwei Nummern zu klein;Ein Zelt ohne Stangen
+Was würdest du nie im Leben essen?|Rosenkohl;Lakritz mit Fisch;Etwas, das noch guckt;Kantinen-Lasagne;Sellerie, freiwillig
+Welche Schlagzeile würde über dich in der Zeitung stehen?|Person schläft in der Bahn und landet in Polen;Rekord im Ausreden erfunden;Streit um das letzte Brötchen;Hamster rettet Halter;Niemand weiß, was hier los ist
+Was sagst du, wenn du zu spät kommst?|Der Hund hatte Fragen;Ich war innerlich schon hier;Stau im Treppenhaus;Die Uhr geht vor;Ihr seid zu früh
+Was liegt schon viel zu lange in deiner Wohnung herum?|Ein Karton vom letzten Umzug;Eine einzelne Socke;Bedienungsanleitungen;Ein geliehenes Buch;Ladekabel für nichts
+Wovon verstehst du mehr als alle anderen hier?|Vom Ausschlafen;Von Käse;Vom Abwarten;Von schlechten Witzen;Von Pfandflaschen
+Was würdest du verbieten, wenn du einen Tag regieren dürftest?|Montage;Jeans am Sofatag;Rosinen im Kuchen;Wecker;Gruppenchats mit mehr als fünf Leuten
+Was war als Kind dein Traumberuf?|Baggerfahrer;Tierärztin für Drachen;Astronaut;Eisverkäufer;Zauberin
+Welches Tier wärst du?|Faultier;Dachs mit schlechter Laune;Möwe an der Pommesbude;Katze mit eigenem Sofa;Otter
+Was würdest du einem Außerirdischen als Erstes zeigen?|Die Pommesbude;Das Pfandsystem;Eine Katze;Den Baumarkt am Samstag;Wie man Schleifen bindet
+Was machst du, wenn keiner zuguckt?|In der Küche tanzen;Mit den Pflanzen reden;Aus dem Topf essen;Preisreden üben;Socken rutschen
+Was ist das Schlimmste am Aufstehen?|Das Aufstehen;Der Boden ist kalt;Andere Menschen;Der Weg zur Kaffeemaschine;Dass das Bett dableibt
+Was gehört auf keinen Fall auf eine Pizza?|Ananas;Rosenkohl;Eine zweite Pizza, leider;Spaghetti;Spinat
+Welchen Satz sagst du viel zu oft?|Nur noch fünf Minuten;Bin gleich da;Wo ist mein Handy;Hab ich doch gesagt;Morgen fange ich an
+Was wäre dein Kampfname im Wrestling?|Die eiserne Brezel;Der müde Bär;Tornado aus Hintertupfingen;Doktor Schmerz lass nach;Die Dampfwalze
+Womit kann man dich bestechen?|Kuchen;Schokolade, jederzeit;Einem freien Montag;Käsebrot;Rückenkratzen
+Was steht auf deinem Grabstein?|Ich hab doch gesagt, ich bin krank;Bin gleich wieder da;Hier liegt noch Pfand;Endlich ausschlafen;Akku leer
+Was würdest du auf eine einsame Insel mitnehmen?|Ein Boot;Klopapier;Jemanden, der kochen kann;Ein sehr dickes Buch;Den Pizzaboten
+Was hast du als Kind kaputt gemacht und nie zugegeben?|Omas Vase;Das Garagentor;Den Gartenzwerg vom Nachbarn;Eine Fensterscheibe;Den Fernseher mit einem Joghurt
+Was kannst du richtig schlecht?|Einparken;Geschenke einpacken;Singen, aber laut;Mich entscheiden;Bettdecken beziehen
+Was ist dein geheimes Talent?|Mit den Ohren wackeln;Brötchen exakt halbieren;Überall einschlafen;Preise schätzen;Rülpsen auf Kommando
+Welche Regel sollte in jeder Wohngemeinschaft gelten?|Wer kocht, spült nicht;Käse ist kein Gemeingut;Kein Schlagzeug nach acht;Müll wartet nicht;Handtücher haben Besitzer
+Wie heißt der Film über dein Leben?|Später vielleicht;Der mit dem Snack tanzt;Noch fünf Minuten;Allein im Baumarkt;Gulasch und Größenwahn
+Welcher Geruch macht dich glücklich?|Frisches Brot;Sommerregen;Benzin, tut mir leid;Omas Küche;Neue Bücher
+Was würdest du deinem Chef gern mal sagen?|Die Besprechung hätte eine Mail sein können;Ich gehe dann mal;Mehr Geld, weniger Mails;Der Kaffee ist furchtbar;Nichts, der liest hier mit
+Was gibt es bei dir, wenn unerwartet Besuch kommt?|Leitungswasser mit Haltung;Nudeln mit Nudeln;Kekse vom letzten Jahr;Ich mache nicht auf;Pizza vom Lieferdienst
+Worauf bist du völlig grundlos stolz?|Mein erstes Seepferdchen;Eine Topfpflanze, die noch lebt;Dass ich nie Nasenbluten habe;Meine Handschrift;Den Punktestand von 2011
+Was machst du, wenn dir an der Kasse Geld fehlt?|Den Käse zurücklegen;So tun, als wäre es Absicht;Fluchtweg prüfen;Freundlich gucken;Den Brokkoli opfern
+Welche Durchsage würdest du gern am Bahnhof machen?|Der Zug kommt, wann er will;Bitte alle mal lächeln;Gleis drei ist jetzt eine Disko;Wer hat die Brezel verloren?;Heute fahren wir ans Meer
+Was denkt dein Haustier über dich, auch wenn du keins hast?|Personal mit Aufstiegschancen;Der Dosenöffner singt wieder;Zu selten zu Hause;Nett, aber laut;Bewegt sich kaum
+Was wäre das schlechteste Geschenk für dich?|Ein Gutschein für Frühsport;Socken, schon wieder;Eine Trommel für die Nachbarskinder;Duftkerze Fisch;Ein Terminkalender
+Was hättest du gern als Klingelton für dein Leben?|Applaus;Eine Kuhglocke;Trommelwirbel;Meeresrauschen;Die Titelmusik vom Sandmännchen
+Was würdest du tun, wenn du einen Tag unsichtbar wärst?|Umsonst ins Kino;Leuten die Hüte vertauschen;Ausschlafen, wie immer;Im Zoo hinter die Kulissen;Möbel verrücken
+Welches Essen könntest du jeden Tag essen?|Nudeln;Kartoffeln in jeder Form;Pizza;Käsebrot;Milchreis
+Was ist die beste Ausrede für eine unordentliche Wohnung?|Das ist Kunst;Einbrecher, vermutlich;Ich ziehe bald um, seit sechs Jahren;Der Hund, den ich nicht habe;Ich sortiere gerade
+Was war die schlechteste Idee deines Lebens?|Pony selbst schneiden;Chili-Wettessen;Barfuß im Schnee;Tapezieren zu zweit;Der dritte Nachtisch
+Worüber könntest du eine Stunde lang reden?|Brotsorten;Die richtige Art, Spülmaschinen einzuräumen;Vögel;Mein altes Fahrrad;Warum früher mehr Lametta war
+Was würdest du mit einer Zeitmaschine machen?|Gestern früher ins Bett gehen;Dinosaurier füttern;Das letzte Stück Kuchen retten;Lottozahlen notieren;Omas Rezept aufschreiben
+`).map(l => { const [q, a] = l.split('|'); return { q, a: a.split(';').map(x => x.trim()) }; });
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -5280,6 +5359,87 @@ return v.phase === 'rate' ? { type: 'tipp', x: HZ.rnd(3) } : null;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+class WerWars extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [3, 5, 8][this.opts.len === undefined ? 0 : this.opts.len];
+this.dran = ids.map(() => 0);
+this.frage();
+}
+frage() {
+this.round++;
+const c = HZ.content.werwars, k = c.indexOf(this.draw(c, 'werwars'));
+this.q = k; this.t = {}; this.liste = []; this.at = -1; this.von = -1; this.stimmen = {};
+this.to('schreib', { ask: this.all(), limit: 90000 });
+this.ev('frage', {});
+}
+play(i, a) {
+if (this.phase === 'schreib' && a.type === 'text') { const t = HZ.cleanText(a.x, 70); if (!t) throw new Error('Schreib erst was.'); this.put(i, t); return; }
+if (this.phase === 'raten' && a.type === 'vote') {
+const k = this.idx(a.x);
+if (k < 0 || k === i || (!this.t[k] && !this.here(k))) throw new Error('Such dir jemand anderen aus.');
+this.put(i, k);
+return;
+}
+throw new Error('Moment noch.');
+}
+naechste() {
+this.at++;
+if (this.at >= this.liste.length) { if (this.round >= this.rounds) this.end(); else { this.to('stand', { limit: 9000 }); } return; }
+this.von = this.liste[this.at];
+this.to('raten', { ask: this.all(), limit: 26000 });
+this.ev('raten', { n: this.at });
+}
+full() {
+if (this.phase === 'schreib') {
+for (const i of this.ask) if (this.in[i]) this.t[i] = this.in[i];
+this.liste = HZ.shuffle(Object.keys(this.t).map(Number)).sort((a, b) => this.dran[a] - this.dran[b]).slice(0, this.p.length > 8 ? 5 : 6);
+HZ.shuffle(this.liste);
+for (const i of this.liste) this.dran[i]++;
+if (!this.liste.length) { this.ev('leer', {}); if (this.round >= this.rounds) this.end(); else this.frage(); return; }
+this.naechste();
+} else if (this.phase === 'raten') {
+this.stimmen = {};
+let f = 0;
+for (const i of this.ask) {
+if (i === this.von || !Number.isInteger(this.in[i])) continue;
+this.stimmen[i] = this.in[i];
+if (this.in[i] === this.von) this.add(i, 2); else f++;
+}
+if (this.here(this.von)) this.add(this.von, f);
+this.f = f;
+this.to('loesung', { limit: 11000 });
+this.ev('loesung', { p: this.ids[this.von], ok: Object.keys(this.stimmen).filter(i => this.stimmen[i] === this.von).map(i => this.ids[i]), f });
+} else if (this.phase === 'loesung') this.naechste(); else if (this.phase === 'stand') this.frage();
+}
+see(i) {
+const z = this.phase === 'loesung', r = this.phase === 'raten' || z;
+return { q: this.q, n: this.liste.length, at: this.at, text: r ? this.t[this.von] : '', eigen: r && i === this.von, von: z ? this.von : -1, st: z ? this.stimmen : null, f: z ? this.f : 0, wahl: Object.keys(this.t).map(Number) };
+}
+}
+HZ.party({
+id: 'werwars', name: 'Wer war’s?', cat: 'party', min: 3, max: 16, Engine: WerWars, think: [2600, 5200],
+short: 'Alle beantworten dieselbe Frage. Danach ratet ihr, wer was geschrieben hat.',
+options: [{ key: 'len', name: 'Länge', def: 0, choices: [['Drei Fragen', 'Rund acht Minuten'], ['Fünf Fragen', 'Rund eine Viertelstunde'], ['Acht Fragen', 'Gut 25 Minuten']] }],
+rules: [
+'Alle bekommen dieselbe Frage und schreiben heimlich eine Antwort.',
+'Dann erscheint eine Antwort nach der anderen, ohne Namen. Jeder tippt, von wem sie ist.',
+'Ist es deine eigene, tipp einfach auf jemand anderen, damit keiner was merkt.',
+'Richtig geraten bringt zwei Punkte.',
+'Wer die Antwort geschrieben hat, bekommt einen Punkt für jeden, der danebenliegt. Verstell dich also.',
+'Bei mehr als acht Leuten kommen pro Frage nur fünf Antworten dran.',
+],
+guess: (v, a) => { if (a.type === 'vote') v.my = v.seats.findIndex(s => s.id === a.x); },
+bot: (v) => {
+if (!v.seats[v.me].ask || v.seats[v.me].done) return null;
+if (v.phase === 'schreib') return { type: 'text', x: HZ.pick(HZ.content.werwars[v.q].a) };
+if (v.phase === 'raten') { const o = v.wahl.filter(i => i !== v.me); return { type: 'vote', x: v.seats[HZ.pick(o.length ? o : v.seats.map((_, i) => i).filter(i => i !== v.me))].id }; }
+return null;
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 const row = (k) => (k < 4 ? 1 : k < 7 ? 2 : k < 9 ? 3 : 4);
 const red = (c) => c[0] === 'H' || c[0] === 'D';
 const WAHL = [['rot', 'schwarz'], ['hoch', 'tief'], ['innen', 'aussen'], ['S', 'H', 'D', 'C']];
@@ -6850,6 +7010,75 @@ rules: [
 ],
 guess: (v, a) => { if (a.type === 'strich') { v.e = v.e.slice(0, a.x) + v.me.toString(36) + v.e.slice(+a.x + 1); v.last = +a.x; } },
 bot: (v) => (v.phase === 'zug' && v.cur === v.me ? { type: 'strich', x: HZ.random() < 0.07 ? HZ.pick([...v.e].map((c, k) => (c === '.' ? k : -1)).filter(k => k >= 0)) : zug(v.w, v.h, [...v.e].map(c => (c === '.' ? -1 : parseInt(c, 36)))) } : null),
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const MOTIV = ['wop', 'nie', 'kartoffel', 'fuffziger', 'werwolf', 'scharade', 'schnick', 'maexchen', 'zehntausend', 'sport', 'quiz', 'schaetzen', 'lexikon', 'gedanke', 'slf', 'malen', 'post', 'stuhl', 'busfahrer', 'bingo', 'galgen', 'kaestchen', 'poker', 'schwimmen', 'luegen'];
+class Paare extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+const g = this.opts.size === undefined ? 1 : this.opts.size;
+[this.w, this.h] = [[4, 5], [5, 6], [6, 7]][g];
+const n = this.w * this.h / 2, m = HZ.shuffle(MOTIV.slice()).slice(0, n);
+this.kk = HZ.shuffle(m.concat(m));
+this.weg = this.kk.map(() => -1);
+this.auf = [];
+this.kennt = {};                          // was schon mal offen lag: Platz -> Zug, für die Computer
+this.zug = 0;
+this.cur = HZ.pick(this.all());
+this.dran();
+}
+dran() { this.zug++; this.auf = []; this.to('zug', { ask: [this.cur], limit: 25000 }); }
+weiter() { const n = this.p.length; for (let k = 1; k <= n; k++) { const i = (this.cur + k) % n; if (this.here(i)) { this.cur = i; break; } } this.dran(); }
+play(i, a) {
+if (this.phase !== 'zug' || a.type !== 'auf') throw new Error('Moment noch.');
+if (i !== this.cur) throw new Error('Du bist nicht dran.');
+const k = Math.floor(+a.x);
+if (!(k >= 0 && k < this.kk.length) || this.weg[k] >= 0 || this.auf.includes(k)) return;
+this.dreh(k);
+}
+dreh(k) {
+this.auf.push(k);
+this.kennt[k] = this.zug;
+this.ev('auf', { p: this.ids[this.cur], k, n: this.auf.length });
+if (this.auf.length < 2) { this.limit = 25000; this.ph++; return; }
+const [a, b] = this.auf, ok = this.kk[a] === this.kk[b];
+this.ok = ok;
+if (ok) { this.weg[a] = this.weg[b] = this.cur; this.add(this.cur, 1); this.ev('paar', { p: this.ids[this.cur] }); } else this.ev('nix', { p: this.ids[this.cur] });
+this.to('zeig');
+this.wait = ok ? 1300 : 2100;
+}
+full() { if (this.phase === 'zug') { const l = this.kk.map((_, k) => k).filter(k => this.weg[k] < 0 && !this.auf.includes(k)); this.dreh(HZ.pick(l)); } }
+step() {
+if (this.phase !== 'zeig') return;
+if (this.weg.every(x => x >= 0)) { this.auf = []; this.end(); return; }
+if (this.ok && this.here(this.cur)) this.dran(); else this.weiter();
+}
+left(i) { if (this.phase === 'zug' && i === this.cur) this.weiter(); }
+unit(n) { return n === 1 ? 'Paar' : 'Paare'; }
+see() { return { w: this.w, h: this.h, weg: this.weg, auf: this.auf, bild: this.kk.map((m, k) => (this.auf.includes(k) || this.weg[k] >= 0 ? m : '')), cur: this.cur, ok: this.phase === 'zeig' ? !!this.ok : null }; }
+}
+HZ.party({
+id: 'paare', name: 'Pärchen', cat: 'grips', min: 2, max: 8, Engine: Paare, think: [900, 900],
+short: 'Zwei Karten aufdecken. Passen sie zusammen, gehören sie dir.',
+options: [{ key: 'size', name: 'Karten', def: 1, choices: [['20 Karten', 'Zehn Paare, für zwei Leute oder kleine Kinder'], ['30 Karten', 'Fünfzehn Paare'], ['42 Karten', 'Einundzwanzig Paare, für gute Köpfe']] }],
+rules: [
+'Alle Karten liegen verdeckt. Jedes Bild gibt es genau zweimal.',
+'Wer dran ist, tippt zwei Karten an.',
+'Zeigen beide dasselbe Bild, bekommst du das Paar und bist gleich noch mal dran.',
+'Sonst drehen sie sich wieder um und der Nächste ist dran. Gut merken!',
+'Sind alle Karten weg, gewinnt, wer die meisten Paare hat.',
+],
+bot: (v, g) => {
+if (v.phase !== 'zug' || v.cur !== v.me || !g) return null;
+const frei = g.kk.map((_, k) => k).filter(k => g.weg[k] < 0 && !g.auf.includes(k));
+const weiss = frei.filter(k => g.kennt[k] !== undefined && HZ.random() < Math.max(0.25, 0.86 - (g.zug - g.kennt[k]) * 0.05));
+if (g.auf.length) { const q = weiss.find(k => g.kk[k] === g.kk[g.auf[0]]); return { type: 'auf', x: q !== undefined ? q : HZ.pick(frei.filter(k => g.kennt[k] === undefined).concat(frei.length < 3 ? frei : [])) || HZ.pick(frei) }; }
+for (const a of weiss) if (weiss.some(b => b !== a && g.kk[b] === g.kk[a])) return { type: 'auf', x: a };
+const neu = frei.filter(k => g.kennt[k] === undefined);
+return { type: 'auf', x: HZ.pick(neu.length ? neu : frei) };
+},
 });
 })(globalThis.HZ);
 (function (HZ) {
@@ -9303,6 +9532,8 @@ stuhl:       { felt: '#5e1f52', felt2: '#290a24', neon: '#ffb35a', back: '#83286
 busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
 stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
 galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
+werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
+paare:       { felt: '#1c5a7a', felt2: '#0a2636', neon: '#6fe0ff', back: '#22779f', dark: '#0a2836', pop: '#ff8a5a', sky: '#3aa5d0' },
 bingo:       { felt: '#7a1a56', felt2: '#360925', neon: '#ff5ac0', back: '#a3206f', dark: '#340820', pop: '#5affc8', sky: '#d43c98' },
 kaestchen:   { felt: '#2a5a5a', felt2: '#0f2828', neon: '#7dfff0', back: '#2f7a7a', dark: '#0c2828', pop: '#ff9a5a', sky: '#47a8a8' },
 });
@@ -9508,6 +9739,14 @@ p.form('M-60 60 L60 60 L52 72 L-52 72 Z', '#a5672c', 4.6, L); p.line('M-44 72 L-
 p.form('M-36 60 L-40 -6 L40 -6 L36 60 Z', '#b9793a', 4.6, L); p.line('M-20 -6 L-18 60 M20 -6 L18 60', L, 3.4);
 p.at(-46, 84, 1, 0.5, () => { p.form('M-30 -9 L44 -9 L44 9 L-30 5 Z', '#dfe5ee', 3.6, L); });
 p.at(0, -46, 1, 0, () => { const s = ['?', 'A', '_']; s.forEach((c, k) => p.at((k - 1) * 48, 0, 1, (k - 1) * 0.1, () => { p.form('M-20 -26 L20 -26 L20 26 L-20 26 Z', C.cream, 4.4, L); p.text(c, 0, 13, '800 38px Grenze', k ? L : C.red); })); });
+},
+werwars(p, t) {
+p.at(-14, 0, 1, -0.1, () => { p.form('M-56 -78 L44 -78 L58 -62 L58 78 L-56 78 Z', C.cream, 5, L); p.line('M-38 -48 L36 -48 M-38 -24 L40 -24 M-38 0 L20 0', '#b9a98a', 6); p.text('?', 6, 66, '800 62px Grenze', C.red); });
+p.at(36, 26, 1, 0.5, () => { p.form('M-9 34 L9 34 L12 86 L-12 86 Z', C.gold, 4.6, L); p.ball(0, 0, 38, '#bfe6ff', 5.4); p.ball(-13, -4, 7, L, 1); p.ball(13, -4, 7, L, 1); p.dot(-15, -7, 2.4, '#fff'); p.dot(11, -7, 2.4, '#fff'); p.line('M-14 17 C-6 9 6 9 14 17', L, 4); });
+},
+paare(p, t) {
+const karte = (x, r) => p.at(x, 0, 1, r, () => { p.form('M-40 -62 Q-40 -70 -32 -70 L32 -70 Q40 -70 40 -62 L40 62 Q40 70 32 70 L-32 70 Q-40 70 -40 62 Z', C.cream, 5, L); p.form('M-30 -58 L30 -58 L30 58 L-30 58 Z', t.back, 2.6, L); p.at(0, 4, 0.62, 0, () => p.form(Art.SUIT.H, C.gold, 5, L)); });
+karte(-32, -0.2); karte(32, 0.18);
 },
 bingo(p, t) {
 p.at(-14, 8, 1, -0.1, () => { p.form('M-62 -62 L62 -62 L62 70 L-62 70 Z', C.cream, 5, L); p.form('M-62 -62 L62 -62 L62 -34 L-62 -34 Z', C.red, 4, L); p.text('BINGO', 0, -40, '800 27px Grenze', '#fff'); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = -40 + c * 40, y = -14 + r * 33; p.line(`M${x - 18} ${y - 14} L${x + 18} ${y - 14} L${x + 18} ${y + 15} L${x - 18} ${y + 15} Z`, L, 2.4); if (r === c) p.dot(x, y, 12, '#5ac8ff'); p.text(['7', '21', '34', '12', '45', '60', '3', '28', '75'][r * 3 + c], x, y + 8, '800 21px Grenze', L); } });
@@ -13339,9 +13578,11 @@ av('me', 80, 116, 84), note('?', 80, 80, 66, 'sheet').out(2.4), say('Bin ich der
 ];
 const hocker = (x, y, w, c) => S.svg(`<svg viewBox="0 0 80 84"><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="#a5672c" stroke-width="5" stroke-linecap="round"/><path d="M6 16C6 4 74 4 74 16V24C74 36 6 36 6 24Z" fill="${c || '#d3372a'}" ${LN}/></svg>`, x, y, w || 46, (w || 46) * 1.05, 0, 3);
 const noten = (x, y) => S.svg('<svg viewBox="0 0 60 50"><path d="M16 38V12L46 6V32" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linejoin="round"/><ellipse cx="10" cy="39" rx="8" ry="6" fill="#ffd34d"/><ellipse cx="40" cy="33" rx="8" ry="6" fill="#ffd34d"/></svg>', x, y, 40, 33);
+const runde = (o, a) => { const at = (w) => [170 + Math.cos(w) * 122, 108 + Math.sin(w) * 66]; o.at = at; [0.3, 0.9, 1.5, 2.1, 2.7, 3.3].forEach((t, k) => o.to(t, ...at(a + (k + 1) * 0.62))); return o; };
+const lauf = (k, a, w) => runde(av(k, 170 + Math.cos(a) * 122, 108 + Math.sin(a) * 66, w || 38), a);
 F.stuhl = [
 ['Im Kreis', 'Solange die Musik spielt, laufen alle um die Hocker. Finger weg vom Bildschirm.', () => [
-hocker(128, 112, 44), hocker(170, 124, 44, '#2a6fc0'), hocker(212, 112, 44, '#e3aa3e'), ...[['me', 60, 70], [4, 120, 40], [9, 226, 40], [15, 284, 76]].map(([a, x, y], k) => av(a, x, y, 38).to(0.6 + k * 0.05, x + 34, y + (k < 2 ? -8 : 14)).to(1.6 + k * 0.05, x + 62, y + (k < 2 ? 12 : 46)).to(2.6, x + 20, y + 84)), noten(60, 176).in(0.3).wob(1), noten(276, 176).in(0.9).wob(1.4)]],
+hocker(126, 108, 44), hocker(170, 122, 44, '#2a6fc0'), hocker(214, 108, 44, '#e3aa3e'), lauf('me', 2.6, 44), lauf(4, 4.2), lauf(9, 5.8), lauf(15, 7.4), noten(30, 30).in(0.3).wob(1), noten(310, 30).in(0.9).wob(1.4)]],
 ['Hinsetzen', 'Stoppt die Musik, tippst du sofort auf einen freien Hocker. Ist er besetzt, such den nächsten.', () => [
 hocker(80, 130, 56), hocker(170, 138, 56, '#2a6fc0'), hocker(260, 130, 56, '#e3aa3e'), text('Stopp!', 170, 34, 34).in(0.4).out(2.4), av(4, 80, 30, 44).to(1, 80, 88), av(9, 316, 60, 44).to(1.3, 260, 88), av('me', 170, 60, 46).in(1).to(2, 170, 96), tap(170, 128, 1.7)]],
 ['Raus', 'Wer keinen Hocker bekommt, ist raus. Dann kommt ein Hocker weg und die Musik spielt weiter.', () => [
@@ -13381,11 +13622,28 @@ const setzer = (w, x, y, c) => S.svg(`<svg viewBox="0 0 ${w.length * 30} 40">${[
 const kippel = (n, weg) => S.svg(`<svg viewBox="0 0 140 130"><g ${weg ? 'transform="rotate(64 70 116)"' : ''}><path d="M30 10V74M104 10V74" stroke="${K}" stroke-width="14"/><path d="M30 10V74M104 10V74M30 24H104" stroke="#8a5423" stroke-width="7"/><svg x="32" y="0" width="72" height="78" viewBox="0 0 130 140">${Art.WIRT.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg><rect x="20" y="72" width="94" height="12" rx="3" fill="#c0803c" ${LN}/><path d="M32 84V122" stroke="${K}" stroke-width="13"/><path d="M32 84V120" stroke="#8a5423" stroke-width="7"/><path d="M92 84H108V${100}L${108 - n * 2} 103L108 106V122H92Z" fill="#a5672c" ${LN}/></g>${weg ? '' : `<path d="M${108 - n * 2} 98L138 94V110L${108 - n * 2} 107Z" fill="#dfe5ee" ${LN}/>`}</svg>`, 78, 100, 150, 139, 0, 2);
 F.galgen = [
 ['Buchstaben raten', 'Wer dran ist, tippt einen Buchstaben an. Kommt er vor, gibt es Punkte und du bist noch mal dran.', () => [
-kippel(0), tag('Ein Tier', 242, 34), setzer('_____', 242, 80), sign('E', 206, 150, '#fff6e2', K, 44), tap(206, 154, 0.8), setzer('___E_', 242, 80).in(1.4), tag('+1, noch mal', 262, 180).in(1.7)]],
+kippel(0), tag('Ein Tier', 242, 34), setzer('_____', 242, 80), setzer('E', 206, 150), tap(206, 154, 0.8), setzer('___E_', 242, 80).in(1.4), tag('+1, noch mal', 262, 180).in(1.7)]],
 ['Die Säge', 'Kommt der Buchstabe nicht vor, wird am Stuhl vom Wirt gesägt und der Nächste ist dran.', () => [
-kippel(1).out(1.5), kippel(4).in(1.5).wob(2), setzer('___E_', 242, 80), sign('X', 206, 150, '#fff6e2', K, 44), tap(206, 154, 0.7), no(250, 150).in(1.3)]],
+kippel(1).out(1.5), kippel(4).in(1.5).wob(2), setzer('___E_', 242, 80), setzer('X', 206, 150), tap(206, 154, 0.7), no(250, 150).in(1.3)]],
 ['Rumms', 'Nach acht Schnitten bricht der Stuhl und alle Punkte aus der Runde sind weg. Löst das Wort vorher!', () => [
 kippel(7).out(1.2), kippel(8, 1).in(1.2), text('Rumms!', 236, 60, 36).in(1.4), tag('Punkte weg', 236, 120, 'red').in(1.9)]],
+];
+F.werwars = [
+['Heimlich schreiben', 'Alle bekommen dieselbe Frage und schreiben eine Antwort. Namen stehen nicht dabei.', () => [
+note('Womit kann man dich bestechen?', 170, 38, 236, 'red'), av('me', 60, 122, 52), note('Kuchen', 60, 180, 90).in(0.8), av(6, 170, 122, 46), note('Käsebrot', 170, 180, 90).in(1.3), av(11, 280, 122, 46), note('Ein freier Montag', 280, 180, 104).in(1.7)]],
+['Von wem ist das?', 'Eine Antwort nach der anderen erscheint. Tipp auf den, der sie geschrieben hat.', () => [
+note('Käsebrot', 170, 50, 190), av(3, 70, 140, 50), av(6, 170, 140, 50), av(11, 270, 140, 50), tap(170, 144, 1.2), ok(196, 112).in(1.8), text('+2', 170, 194, 30).in(2)]],
+['Verstellen', 'Ist es deine eigene Antwort, bekommst du einen Punkt für jeden, der danebentippt.', () => [
+note('Kuchen', 170, 50, 190), av('me', 170, 134, 58), av(3, 64, 134, 44), no(64, 92).in(0.8), av(11, 276, 134, 44), no(276, 92).in(1.2), text('+2', 170, 190, 32).in(1.7)]],
+];
+const bildkarte = (g, x, y, w) => sign(g, x, y, w || 60);
+F.paare = [
+['Zwei aufdecken', 'Alle Karten liegen verdeckt. Wer dran ist, tippt zwei an.', () => [
+...[0, 1, 2, 3].flatMap(c => [0, 1].map(r => S.svg(`<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#22779f" stroke="#fdf3dc" stroke-width="4"/><text x="30" y="47" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="32" fill="#ffd98c">?</text></svg>`, 68 + c * 68, 62 + r * 88, 60, 70, 0, 2))), S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', 136, 62, 60, 70, 0, 3).in(1), bildkarte('kartoffel', 136, 62, 50).in(1.1), tap(136, 66, 0.6)]],
+['Passt!', 'Zeigen beide dasselbe Bild, gehört dir das Paar und du bist gleich noch mal dran.', () => [
+...[110, 230].flatMap(x => [S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', x, 80, 84, 98, 0, 2).in(x > 200 ? 0.8 : 0), bildkarte('kartoffel', x, 80, 70).in(x > 200 ? 0.9 : 0)]), text('=', 170, 82, 40).in(1.4), av('me', 110, 176, 46), tag('Dein Paar, noch mal!', 226, 176).in(1.7)]],
+['Merken', 'Passen sie nicht, drehen sie sich wieder um und der Nächste ist dran. Merk dir, was wo lag.', () => [
+S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', 110, 80, 84, 98, 0, 2).out(2), bildkarte('kartoffel', 110, 80, 70).out(2), S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#3a78c9" stroke="#fdf3dc" stroke-width="4"/></svg>', 230, 80, 84, 98, 0, 2).out(2), bildkarte('maexchen', 230, 80, 70).out(2), no(170, 80).in(0.8).out(2), ...[110, 230].map(x => S.svg(`<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#22779f" stroke="#fdf3dc" stroke-width="4"/><text x="30" y="47" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="32" fill="#ffd98c">?</text></svg>`, x, 80, 84, 98, 0, 2).in(2.1)), av(8, 170, 176, 46).in(2.4)]],
 ];
 void sign; void hid;
 })(globalThis.HZ);
@@ -14279,6 +14537,48 @@ stamp('Gelogen!', { ms: 1100, color: '#ff5638' });
 for (const i in v.res.g) { const id = v.seats[i].id, q = P.spotOf(id); P.pop(id, `+${v.res.g[i]}`, 'good', 500); if (q && +i === v.me) { P.FX.confetti(20 + 12 * v.res.g[i], q.x, q.y); A.haptic([20, 30, 40]); } }
 if (e.f > 2) setTimeout(() => stamp(`${e.f} sind\nreingefallen`, { ms: 1300, cls: 'soft', sound: 'crowd' }), 1200);
 }, 1150);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, St = HZ.Stage;
+const V = () => P.v;
+const frage = (v) => HZ.content.werwars[v.q].q;
+P.add('werwars', {
+must: () => { const v = V(); return v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done; },
+turn: () => false,
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', done: s.done, mark: v.von === i ? 'star' : '' }; },
+sub: () => { const v = V(); return `Frage ${v.round} von ${v.rounds}${v.at >= 0 && v.at < v.n && v.phase !== 'stand' ? `, Antwort ${v.at + 1} von ${v.n}` : ''}`; },
+hint() {
+const v = V(), n = v.seats.filter(s => s.ask && !s.done && !s.gone).length;
+if (v.phase === 'raten') return v.eigen ? 'Das ist deine. Tipp auf jemand anderen und lass dir nichts anmerken.' : v.me >= 0 && !v.seats[v.me].done ? 'Von wem ist das?' : `Noch ${n} überlegen.`;
+return '';
+},
+btns: () => (['loesung', 'stand'].includes(V().phase) ? St.more(V()) : []),
+stage() {
+const v = V(), me = v.me >= 0 ? v.seats[v.me] : null;
+if (v.phase === 'schreib') return `<div class="tcard ink big" data-k="q${v.round}"><p>${esc(frage(v))}</p></div>${me && !me.done ? St.input({ k: 'ww' + v.round, send: 'text', ph: 'Deine Antwort', max: 70 }) : St.wait(v.seats.filter(s => s.ask && !s.done && !s.gone).length, 'schreiben noch.')}`;
+if (v.phase === 'stand') return `<div class="stagehead">Zwischenstand</div>${St.scores(v.seats.filter(s => !s.gone).map(s => ({ id: s.id, pts: s.pts })), { k: 'ww' + v.round })}`;
+const blatt = `<div class="wwq" data-k="wq">${esc(frage(v))}</div><div class="wwz${v.phase === 'loesung' ? ' auf' : ''}" data-k="z${v.round}_${v.at}"><p>${esc(v.text)}</p>${v.phase === 'loesung' ? `<div class="wwf" data-k="wf">${St.face(v.seats[v.von].id)}<b>${v.von === v.me ? 'Du' : esc(P.at(v.von))}</b></div>` : '<u>?</u>'}</div>`;
+if (v.phase === 'raten') return blatt + St.faces(v.wahl.filter(i => i !== v.me && !v.seats[i].gone).map(i => v.seats[i].id), { sel: v.my >= 0 ? v.seats[v.my].id : '', off: !me || me.done });
+const ok = Object.keys(v.st).map(Number).filter(i => v.st[i] === v.von), no = Object.keys(v.st).map(Number).filter(i => v.st[i] !== v.von);
+const zeile = (l, cls, t) => (l.length ? `<div class="wwr ${cls}" data-k="${cls}"><span>${t}</span>${l.map(i => `<div data-k="s${i}">${St.face(v.seats[i].id)}${cls === 'no' ? `<i>${St.face(v.seats[v.st[i]].id)}</i>` : ''}</div>`).join('')}</div>` : '');
+return blatt + zeile(ok, 'ok', 'Erkannt, +2') + zeile(no, 'no', 'Daneben');
+},
+vote(id) { const v = V(); if (v.phase !== 'raten' || v.seats[v.me].done) return; A.go('tap'); P.act({ type: 'vote', x: id }); },
+leave() { St.hush(); },
+}, {
+frage() { A.go('deal'); St.speak(frage(V())); },
+raten() { A.go('whoosh', 0.7); St.speak(V().text); },
+leer() { stamp('Keiner schreibt was?', { ms: 1300, cls: 'soft' }); },
+loesung(e, x) {
+const me = V().me >= 0 ? V().seats[V().me].id : '';
+A.go('sting');
+if (e.ok.includes(me)) { A.go('turn', 1, 0.3); A.haptic([25, 25, 50]); const q = P.spotOf(me); if (q) P.FX.confetti(24, q.x, q.y); }
+if (P.mine(e.p) && e.f) { x.pop(e.p, `+${e.f}`, 'say good', 500); A.haptic(40); }
+if (!e.ok.length && e.f > 1) stamp('Keiner hat’s gewusst!', { ms: 1200, cls: 'soft', sound: 'crowd' });
 },
 });
 })(globalThis.HZ);
@@ -15464,6 +15764,34 @@ zeit(e, x) { x.pop(e.p, 'Zu langsam', 'bad'); },
 fertig() { A.go('sting'); },
 });
 void esc; void T;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { stamp, emblems } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, St = HZ.Stage, Art = HZ.Art;
+const V = () => P.v;
+const dran = (v) => v.phase === 'zug' && v.cur === v.me && !v.hold && v.auf.length < 2;
+P.add('paare', {
+bare: true,
+must: () => dran(V()),
+turn: (i) => V().cur === i && V().phase !== 'ende',
+seat: (s) => ({ out: s.gone, tg: s.pts ? `${s.pts} ${s.pts === 1 ? 'Paar' : 'Paare'}` : '', done: false }),
+sub: () => { const n = V().weg.filter(x => x < 0).length / 2; return `Noch ${n} ${n === 1 ? 'Paar' : 'Paare'}`; },
+hint() { const v = V(); return v.phase !== 'zug' ? '' : dran(v) ? (v.auf.length ? 'Und die zweite?' : 'Tipp zwei Karten an.') : `${P.at(v.cur)} ist dran. Gut hinschauen!`; },
+stage() {
+const v = V();
+return `<div class="prk${dran(v) ? ' dran' : ''}" data-k="prk" style="--n:${v.w};--m:${v.h}">${v.bild.map((m, k) => {
+const t = m && Art.THEME[m], weg = v.weg[k] >= 0 && !v.auf.includes(k);
+return `<button data-k="q${k}" data-do="move" data-x="auf" data-y="${k}" class="${m ? 'auf' : ''}${weg ? ' weg' : ''}${v.auf.includes(k) && v.ok ? ' paar' : ''}${v.auf.includes(k) && v.ok === false ? ' nix' : ''}" ${m || !dran(v) ? 'disabled' : ''}><s></s><em${t ? ` style="--a:${t.sky || t.back};--b:${t.back}"` : ''}>${m ? `<canvas data-own="1" data-k="c${m}" data-emb="${m}"></canvas>` : ''}</em>${weg ? `<div class="prw">${St.face(v.seats[v.weg[k]].id)}</div>` : ''}</button>`;
+}).join('')}</div>`;
+},
+after(el) { emblems(el); },
+}, {
+auf() { A.go('slap', 0.8); A.haptic(12); },
+paar(e, x) { setTimeout(() => { A.go('turn'); x.pop(e.p, 'Paar!', 'say good'); const q = P.spotOf(e.p); if (q) P.FX.confetti(P.mine(e.p) ? 26 : 10, q.x, q.y); if (P.mine(e.p)) A.haptic([25, 25, 60]); }, 380); },
+nix() { setTimeout(() => A.go('no', 0.4), 420); },
+});
+void stamp;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
