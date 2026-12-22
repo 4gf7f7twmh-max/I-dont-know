@@ -7,7 +7,10 @@ const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const AK = { m: [0, 3, 7, 10], m6: [0, 3, 7, 9], '7': [0, 4, 7, 10], M: [0, 4, 7, 11], d: [0, 4, 7, 12] };
 // "71,2 74,1 | r,3": Ton als MIDI-Nummer, Länge in Schlägen, r ist eine Pause
 const noten = (s) => s.split('|').map((b) => { let at = 0; return b.trim().split(/\s+/).map((x) => { const [m, d] = x.split(','), e = { at, m: +m || 0, d: +d }; at += e.d; return e; }); });
-const akkorde = (s) => s.trim().split(/\s+/).map((x) => { const [r, k] = x.split(':'); return [+r, k || 'd']; });
+const akkord = (x) => { const [r, k] = x.split(':'); return [+r, k || 'd']; };
+const akkorde = (s) => s.trim().split(/\s+/).map(akkord);
+// Zwei Akkorde in einem Takt: "48:7/53"
+const doppelt = (s) => s.trim().split(/\s+/).map((x) => x.split('/').map(akkord));
 
 // Die Spielleute für einen Tonkanal
 function spielleute(ac, noise, ziele) {
@@ -108,7 +111,20 @@ const PLATTEN = [
     if (i === 0 && bar % 2 === 0 && bar > 3 && S.motiv) for (const [d, m] of S.motiv) I.glocke(t + Math.floor(d) * q + (d % 1 ? sw : 0), [m], 1.3, q * 1.1);
   } },
 ];
+// Alte Winterlieder als Spieluhr. Alle drei sind gemeinfrei: O Tannenbaum (1824), Stille Nacht (1818), Jingle Bells (1857)
+const spieluhr = (mel, ak) => (I, S, bar, i, t, q) => {
+  const l = ak[bar], a = i ? l[l.length - 1] : l[0];
+  if (i === 0) { I.bass(t, a[0], 0.75); for (const n of mel[bar]) if (n.m) I.glocke(t + n.at * q, [n.m + 12, n.m + 24], 1.25, Math.max(0.5, n.d * q * 1.3)); } else I.glocke(t, lage(a[0], a[1], 60).slice(i % 2, 3), 0.42, q * 0.9);
+};
+const TANNE = '65,.75 65,.25 65,1 67,1 | 69,.75 69,.25 69,1.5 69,.5 | 67,.5 69,.5 70,1 64,1 |', TA = ' 53 53 48:7 ';
+PLATTEN.push(
+  { id: 'tanne', winter: true, name: 'O Tannenbaum', art: 'Als Spieluhr', c: '#1f7a3f', laut: 1.2, bpm: 96, takt: 3, form: 17, play: spieluhr(noten(`r,2 60,1 | ${TANNE} 67,1 65,1 60,1 | ${TANNE} 67,1 65,1 r,.5 72,.5 | 72,.5 69,.5 74,1.5 72,.5 | 72,.5 70,.5 70,1.5 70,.5 | 70,.5 67,.5 72,1.5 70,.5 | 70,.5 69,.5 69,1 60,1 | ${TANNE} 67,1 65,2`), doppelt(`53 ${TA} 48:7/53 ${TA} 48:7/53 53 48:7 48:7 53 ${TA} 48:7/53`)) },
+  { id: 'nacht', winter: true, name: 'Stille Nacht', art: 'Als Spieluhr, ganz leise', c: '#27407a', laut: 1.1, bpm: 84, takt: 3, form: 24, play: spieluhr(noten('67,1.5 69,.5 67,1 | 64,3 | 67,1.5 69,.5 67,1 | 64,3 | 74,2 74,1 | 71,3 | 72,2 72,1 | 67,3 | 69,2 69,1 | 72,1.5 71,.5 69,1 | 67,1.5 69,.5 67,1 | 64,3 | 69,2 69,1 | 72,1.5 71,.5 69,1 | 67,1.5 69,.5 67,1 | 64,3 | 74,2 74,1 | 77,1.5 74,.5 71,1 | 72,3 | 76,3 | 72,1 67,1 64,1 | 67,1.5 65,.5 62,1 | 60,3 | r,3'), doppelt('48 48 48 48 43:7 43:7 48 48 53 53 48 48 53 53 48 48 43:7 43:7 48 48 48 43:7 48 48')) },
+  { id: 'glocke', winter: true, name: 'Jingle Bells', art: 'Mit Schellen', c: '#c8202a', laut: 1.25, bpm: 176, takt: 4, form: 16, play: (() => { const s = spieluhr(noten('76,1 76,1 76,2 | 76,1 76,1 76,2 | 76,1 79,1 72,1.5 74,.5 | 76,4 | 77,1 77,1 77,1.5 77,.5 | 77,1 76,1 76,1 76,.5 76,.5 | 76,1 74,1 74,1 76,1 | 74,2 79,2 | 76,1 76,1 76,2 | 76,1 76,1 76,2 | 76,1 79,1 72,1.5 74,.5 | 76,4 | 77,1 77,1 77,1.5 77,.5 | 77,1 76,1 76,1 76,.5 76,.5 | 79,1 79,1 77,1 74,1 | 72,4').map(b => b.map(n => ({ at: n.at, d: n.d, m: n.m && n.m - 12 }))), doppelt('48 48 48 48 53 48 50:7 43:7 48 48 48 48 53 48 43:7 48')); return (I, S, bar, i, t, q) => { s(I, S, bar, i, t, q); I.blech(t, i % 2 ? 0.8 : 1.1, 0.07); I.blech(t + q / 2, 0.45, 0.04); }; })() },
+);
 A.platten = PLATTEN;
+// Winterlieder stehen nur in der Winterzeit in der Kiste
+A.kiste = () => PLATTEN.filter(p => !p.winter || (HZ.Winter && HZ.Winter.an()));
 
 // Ein Spieler plant die Töne ein kleines Stück voraus
 A.spieler = function (ac, noise, ziele, id, wechsel) {
@@ -118,7 +134,7 @@ A.spieler = function (ac, noise, ziele, id, wechsel) {
       const pl = P.pl, q = 60 / pl.bpm, takt = Math.floor(P.beat / pl.takt);
       pl.play(I, S, takt % pl.form, P.beat % pl.takt, P.at + Math.random() * 0.006, q);
       P.at += q; P.beat++;
-      if (wechsel && P.beat >= pl.takt * pl.form * (pl.form < 20 ? 3 : 1)) { P.pl = PLATTEN[(PLATTEN.indexOf(pl) + 1) % PLATTEN.length]; P.beat = 0; P.at += 1.2; P.g.gain.setValueAtTime(0.5 * (P.pl.laut || 1), P.at - 0.05); if (P.neu) P.neu(P.pl); }
+      if (wechsel && P.beat >= pl.takt * pl.form * (pl.form < 20 ? 3 : 1)) { const l = A.kiste(); P.pl = l[(l.indexOf(pl) + 1) % l.length]; P.beat = 0; P.at += 1.2; P.g.gain.setValueAtTime(0.5 * (P.pl.laut || 1), P.at - 0.05); if (P.neu) P.neu(P.pl); }
     }
   };
   return P;
@@ -131,7 +147,7 @@ A.play = function (on) {
   if (!on || !k) { if (band) { clearInterval(band.iv); const g = band.P.g, ac = band.ac; g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.linearRampToValueAtTime(0.0001, ac.currentTime + 0.3); setTimeout(() => g.disconnect(), 700); band = null; } return; }
   if (band) return;
   const { ac, noise, out, room } = k, id = (HZ.Prefs && HZ.Prefs.platte) || 'blues', wechsel = id === 'alle';
-  const P = A.spieler(ac, noise, [out, room], wechsel ? HZ.pick(PLATTEN).id : id, wechsel);
+  const P = A.spieler(ac, noise, [out, room], wechsel ? HZ.pick(A.kiste()).id : id, wechsel);
   P.g.gain.value = 0.0001; P.g.gain.linearRampToValueAtTime(0.5 * (P.pl.laut || 1), ac.currentTime + 1);
   P.at = ac.currentTime + 0.15;
   P.neu = () => { if (A.onplatte) A.onplatte(); };

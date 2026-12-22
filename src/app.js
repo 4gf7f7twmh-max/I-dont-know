@@ -330,6 +330,7 @@ App.pref = function (key) {
   if (key === 'lite') { G.lite = Prefs.lite; size(true); }
   if (key === 'four') paintCards();
   if (key === 'vib') A.haptic(30);
+  if (key === 'winter') HZ.Winter.bau(App.scr);
 };
 
 // ---------- Kartenblatt malen, in Häppchen neben dem laufenden Bild ----------
@@ -362,6 +363,7 @@ document.addEventListener('focusin', (e) => { if (!e.target.matches('#stage inpu
 document.addEventListener('focusout', (e) => { if (e.target !== typing) return; typing = null; setTimeout(() => { if (typing) return; lift(); window.scrollTo(0, 0); size(); }, 90); });
 if (vv) { vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); }
 function resized() { if (typing && innerWidth === Math.round(G.W) && innerHeight < G.H - 90) { lift(); return; } size(); }
+let bilder = 0;
 function loop(t) {
   requestAnimationFrame(loop);
   if (document.hidden || !G.ok) { last = 0; return; }
@@ -376,7 +378,8 @@ function loop(t) {
   dt = Math.min(0.05, held);
   if (!calm && !fixed) govern(held);
   held = 0;
-  if (App.scr === 'table') { if (G.mode === 'table') { T.update(dt); G.frame(dt, T.draw); } } else { M.update(dt); G.frame(dt, M.draw); }
+  if (App.scr === 'table') { if (G.mode === 'table') { T.update(dt); G.frame(dt, T.draw); } } else { M.update(dt); HZ.Winter.tick(dt, M); G.frame(dt, M.draw); }
+  if (++bilder % 15 === 0) HZ.Winter.bau(App.scr);
   beat += dt;
   if (beat > 0.5) { beat = 0; P.tick(); }
 }

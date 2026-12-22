@@ -8,7 +8,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '
 
 // ---------- Einstellungen ----------
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
-const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true, platte: 'blues' }, load('hz-prefs', {}));
+const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true, platte: 'blues', winter: true }, load('hz-prefs', {}));
 if (!Prefs.name) Prefs.name = HZ.cleanName(load('durak-name', '') || '');
 if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * Art.AV_NAME.length);
 if (!HZ.games[Prefs.game]) Prefs.game = 'durak';
@@ -102,13 +102,13 @@ U.rules = function (id, plain, intro) {
 const sw = (key, name, hint) => `<button class="row ${Prefs[key] ? 'on' : ''}" data-do="pref" data-x="${key}" role="switch" aria-checked="${!!Prefs[key]}"><span>${name}${hint ? `<small>${hint}</small>` : ''}</span><i class="sw"></i></button>`;
 U.settings = function () {
   U.sheet('Einstellungen', sw('sound', 'Geräusche') + `<button class="row" data-do="box"><span>Musikbox<small>${U.platte()}</small></span><i class="mehr">${Art.ICON.note}</i></button>` + sw('film', 'Spiele erklären', 'Kurzer Film vor jedem Spiel, das du noch nicht kennst') + (window.speechSynthesis ? sw('speak', 'Vorlesen', 'Der Wirt liest Karten und Regeln vor') : '') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
-    + sw('four', 'Vier Farben', 'Karo blau, Kreuz grün, leichter zu unterscheiden') + sw('lite', 'Sparmodus', 'Weniger Effekte, schont den Akku'), { id: 'optionen' });
+    + (HZ.Winter.zeit() ? sw('winter', 'Winterdeko', 'Lichterkette und Schnee im Startraum, bis 6. Januar') : '') + sw('four', 'Vier Farben', 'Karo blau, Kreuz grün, leichter zu unterscheiden') + sw('lite', 'Sparmodus', 'Weniger Effekte, schont den Akku'), { id: 'optionen' });
 };
 // Musikbox: jeder hört seine eigene Platte
 U.platte = () => { if (!Prefs.music) return 'Aus'; if (Prefs.platte === 'alle') return 'Alle Platten im Wechsel'; const p = HZ.Audio.platten.find(x => x.id === Prefs.platte); return p ? p.name : 'Hinterzimmer-Blues'; };
 const boxstand = () => { const jetzt = Prefs.music ? HZ.Audio.spielt() || Prefs.platte : ''; for (const b of document.querySelectorAll('.platte')) b.classList.toggle('on', b.dataset.x === jetzt); for (const b of document.querySelectorAll('.boxb .btn')) b.classList.toggle('glow', b.dataset.do === 'ruhe' ? !Prefs.music : Prefs.music && Prefs.platte === 'alle'); };
 U.does.box = () => {
-  U.sheet('Musikbox', `<p>Sechs eigene Stücke, live gespielt von deinem Handy. Nur du hörst sie.</p><div class="plattenkiste">${HZ.Audio.platten.map(p => `<button class="platte" data-do="auflegen" data-x="${p.id}" style="--c:${p.c}"><span class="vinyl"><i></i></span><b>${esc(p.name)}</b><small>${esc(p.art)}</small></button>`).join('')}</div><div class="boxb">${U.btn('auflegen', 'Im Wechsel', 'paper mid', 'alle')}${U.btn('ruhe', 'Musik aus', 'paper mid')}</div>`, { id: 'musikbox' });
+  U.sheet('Musikbox', `<p>Sechs eigene Stücke${HZ.Winter.an() ? ' und drei alte Winterlieder' : ''}, live gespielt von deinem Handy. Nur du hörst sie.</p><div class="plattenkiste">${HZ.Audio.kiste().map(p => `<button class="platte" data-do="auflegen" data-x="${p.id}" style="--c:${p.c}"><span class="vinyl"><i></i></span><b>${esc(p.name)}</b><small>${esc(p.art)}</small></button>`).join('')}</div><div class="boxb">${U.btn('auflegen', 'Im Wechsel', 'paper mid', 'alle')}${U.btn('ruhe', 'Musik aus', 'paper mid')}</div>`, { id: 'musikbox' });
   boxstand();
 };
 U.does.auflegen = (id) => { Prefs.music = true; HZ.Audio.unlock(); HZ.Audio.go('neon'); HZ.Audio.auflegen(id); HZ.savePrefs(); boxstand(); };

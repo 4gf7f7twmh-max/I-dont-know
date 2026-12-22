@@ -412,6 +412,14 @@ button.prow:active{background:var(--gold)}
 @keyframes platte{to{transform:rotate(360deg)}}
 .boxb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (orientation:landscape) and (max-height:520px){.plattenkiste{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 12px}.platte{font-size:11.5px;hyphens:auto}.platte small{display:none}}
+/* Winterdeko */
+#winter{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.kette{position:absolute;left:0;right:0;top:var(--st,0px)}.kette svg{position:absolute;left:0;top:0}
+.kette i{position:absolute;width:44px;height:44px;margin:-17px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,#fff 0 5%,var(--c) 11% 14%,transparent 15%),radial-gradient(circle,var(--c) 0,transparent 62%);animation:licht 2.8s ease-in-out infinite}
+@keyframes licht{0%,42%,100%{opacity:1}60%,82%{opacity:.28}}
+.schnee b{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:schnee 12s linear infinite}
+@keyframes schnee{0%{transform:translate3d(0,-3vh,0)}25%{transform:translate3d(var(--w),24vh,0)}50%{transform:translate3d(0,51vh,0)}75%{transform:translate3d(var(--w),78vh,0)}100%{transform:translate3d(0,106vh,0)}}
+@media (prefers-reduced-motion:reduce){.kette i,.schnee b{animation:none}}
 /* ---------- Bühne der Partyspiele ---------- */
 #stage{position:absolute;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(12px*var(--u));pointer-events:none;text-align:center;perspective:900px}
 .party #stage{display:flex}
@@ -12673,7 +12681,9 @@ const A = HZ.Audio;
 const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const AK = { m: [0, 3, 7, 10], m6: [0, 3, 7, 9], '7': [0, 4, 7, 10], M: [0, 4, 7, 11], d: [0, 4, 7, 12] };
 const noten = (s) => s.split('|').map((b) => { let at = 0; return b.trim().split(/\s+/).map((x) => { const [m, d] = x.split(','), e = { at, m: +m || 0, d: +d }; at += e.d; return e; }); });
-const akkorde = (s) => s.trim().split(/\s+/).map((x) => { const [r, k] = x.split(':'); return [+r, k || 'd']; });
+const akkord = (x) => { const [r, k] = x.split(':'); return [+r, k || 'd']; };
+const akkorde = (s) => s.trim().split(/\s+/).map(akkord);
+const doppelt = (s) => s.trim().split(/\s+/).map((x) => x.split('/').map(akkord));
 function spielleute(ac, noise, ziele) {
 const g = ac.createGain();
 for (const z of ziele) g.connect(z);
@@ -12768,7 +12778,18 @@ if (i === 0 && bar % 4 === 0) { S.motiv = Array.from({ length: 4 }, () => [HZ.pi
 if (i === 0 && bar % 2 === 0 && bar > 3 && S.motiv) for (const [d, m] of S.motiv) I.glocke(t + Math.floor(d) * q + (d % 1 ? sw : 0), [m], 1.3, q * 1.1);
 } },
 ];
+const spieluhr = (mel, ak) => (I, S, bar, i, t, q) => {
+const l = ak[bar], a = i ? l[l.length - 1] : l[0];
+if (i === 0) { I.bass(t, a[0], 0.75); for (const n of mel[bar]) if (n.m) I.glocke(t + n.at * q, [n.m + 12, n.m + 24], 1.25, Math.max(0.5, n.d * q * 1.3)); } else I.glocke(t, lage(a[0], a[1], 60).slice(i % 2, 3), 0.42, q * 0.9);
+};
+const TANNE = '65,.75 65,.25 65,1 67,1 | 69,.75 69,.25 69,1.5 69,.5 | 67,.5 69,.5 70,1 64,1 |', TA = ' 53 53 48:7 ';
+PLATTEN.push(
+{ id: 'tanne', winter: true, name: 'O Tannenbaum', art: 'Als Spieluhr', c: '#1f7a3f', laut: 1.2, bpm: 96, takt: 3, form: 17, play: spieluhr(noten(`r,2 60,1 | ${TANNE} 67,1 65,1 60,1 | ${TANNE} 67,1 65,1 r,.5 72,.5 | 72,.5 69,.5 74,1.5 72,.5 | 72,.5 70,.5 70,1.5 70,.5 | 70,.5 67,.5 72,1.5 70,.5 | 70,.5 69,.5 69,1 60,1 | ${TANNE} 67,1 65,2`), doppelt(`53 ${TA} 48:7/53 ${TA} 48:7/53 53 48:7 48:7 53 ${TA} 48:7/53`)) },
+{ id: 'nacht', winter: true, name: 'Stille Nacht', art: 'Als Spieluhr, ganz leise', c: '#27407a', laut: 1.1, bpm: 84, takt: 3, form: 24, play: spieluhr(noten('67,1.5 69,.5 67,1 | 64,3 | 67,1.5 69,.5 67,1 | 64,3 | 74,2 74,1 | 71,3 | 72,2 72,1 | 67,3 | 69,2 69,1 | 72,1.5 71,.5 69,1 | 67,1.5 69,.5 67,1 | 64,3 | 69,2 69,1 | 72,1.5 71,.5 69,1 | 67,1.5 69,.5 67,1 | 64,3 | 74,2 74,1 | 77,1.5 74,.5 71,1 | 72,3 | 76,3 | 72,1 67,1 64,1 | 67,1.5 65,.5 62,1 | 60,3 | r,3'), doppelt('48 48 48 48 43:7 43:7 48 48 53 53 48 48 53 53 48 48 43:7 43:7 48 48 48 43:7 48 48')) },
+{ id: 'glocke', winter: true, name: 'Jingle Bells', art: 'Mit Schellen', c: '#c8202a', laut: 1.25, bpm: 176, takt: 4, form: 16, play: (() => { const s = spieluhr(noten('76,1 76,1 76,2 | 76,1 76,1 76,2 | 76,1 79,1 72,1.5 74,.5 | 76,4 | 77,1 77,1 77,1.5 77,.5 | 77,1 76,1 76,1 76,.5 76,.5 | 76,1 74,1 74,1 76,1 | 74,2 79,2 | 76,1 76,1 76,2 | 76,1 76,1 76,2 | 76,1 79,1 72,1.5 74,.5 | 76,4 | 77,1 77,1 77,1.5 77,.5 | 77,1 76,1 76,1 76,.5 76,.5 | 79,1 79,1 77,1 74,1 | 72,4').map(b => b.map(n => ({ at: n.at, d: n.d, m: n.m && n.m - 12 }))), doppelt('48 48 48 48 53 48 50:7 43:7 48 48 48 48 53 48 43:7 48')); return (I, S, bar, i, t, q) => { s(I, S, bar, i, t, q); I.blech(t, i % 2 ? 0.8 : 1.1, 0.07); I.blech(t + q / 2, 0.45, 0.04); }; })() },
+);
 A.platten = PLATTEN;
+A.kiste = () => PLATTEN.filter(p => !p.winter || (HZ.Winter && HZ.Winter.an()));
 A.spieler = function (ac, noise, ziele, id, wechsel) {
 const I = spielleute(ac, noise, ziele), S = { prev: 45 }, P = { g: I.g, at: 0, beat: 0, pl: PLATTEN.find(p => p.id === id) || PLATTEN[0] };
 P.tick = (bis) => {
@@ -12776,7 +12797,7 @@ while (P.at < bis) {
 const pl = P.pl, q = 60 / pl.bpm, takt = Math.floor(P.beat / pl.takt);
 pl.play(I, S, takt % pl.form, P.beat % pl.takt, P.at + Math.random() * 0.006, q);
 P.at += q; P.beat++;
-if (wechsel && P.beat >= pl.takt * pl.form * (pl.form < 20 ? 3 : 1)) { P.pl = PLATTEN[(PLATTEN.indexOf(pl) + 1) % PLATTEN.length]; P.beat = 0; P.at += 1.2; P.g.gain.setValueAtTime(0.5 * (P.pl.laut || 1), P.at - 0.05); if (P.neu) P.neu(P.pl); }
+if (wechsel && P.beat >= pl.takt * pl.form * (pl.form < 20 ? 3 : 1)) { const l = A.kiste(); P.pl = l[(l.indexOf(pl) + 1) % l.length]; P.beat = 0; P.at += 1.2; P.g.gain.setValueAtTime(0.5 * (P.pl.laut || 1), P.at - 0.05); if (P.neu) P.neu(P.pl); }
 }
 };
 return P;
@@ -12788,7 +12809,7 @@ const k = A.kanal();
 if (!on || !k) { if (band) { clearInterval(band.iv); const g = band.P.g, ac = band.ac; g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.linearRampToValueAtTime(0.0001, ac.currentTime + 0.3); setTimeout(() => g.disconnect(), 700); band = null; } return; }
 if (band) return;
 const { ac, noise, out, room } = k, id = (HZ.Prefs && HZ.Prefs.platte) || 'blues', wechsel = id === 'alle';
-const P = A.spieler(ac, noise, [out, room], wechsel ? HZ.pick(PLATTEN).id : id, wechsel);
+const P = A.spieler(ac, noise, [out, room], wechsel ? HZ.pick(A.kiste()).id : id, wechsel);
 P.g.gain.value = 0.0001; P.g.gain.linearRampToValueAtTime(0.5 * (P.pl.laut || 1), ac.currentTime + 1);
 P.at = ac.currentTime + 0.15;
 P.neu = () => { if (A.onplatte) A.onplatte(); };
@@ -12985,7 +13006,7 @@ const Art = HZ.Art, I = Art.ICON;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
-const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true, platte: 'blues' }, load('hz-prefs', {}));
+const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true, platte: 'blues', winter: true }, load('hz-prefs', {}));
 if (!Prefs.name) Prefs.name = HZ.cleanName(load('durak-name', '') || '');
 if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * Art.AV_NAME.length);
 if (!HZ.games[Prefs.game]) Prefs.game = 'durak';
@@ -13067,12 +13088,12 @@ U.sheet(g.name, `<p>${esc(g.short)} Für ${g.min} bis ${g.max} Leute.</p><ol>${g
 const sw = (key, name, hint) => `<button class="row ${Prefs[key] ? 'on' : ''}" data-do="pref" data-x="${key}" role="switch" aria-checked="${!!Prefs[key]}"><span>${name}${hint ? `<small>${hint}</small>` : ''}</span><i class="sw"></i></button>`;
 U.settings = function () {
 U.sheet('Einstellungen', sw('sound', 'Geräusche') + `<button class="row" data-do="box"><span>Musikbox<small>${U.platte()}</small></span><i class="mehr">${Art.ICON.note}</i></button>` + sw('film', 'Spiele erklären', 'Kurzer Film vor jedem Spiel, das du noch nicht kennst') + (window.speechSynthesis ? sw('speak', 'Vorlesen', 'Der Wirt liest Karten und Regeln vor') : '') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
-+ sw('four', 'Vier Farben', 'Karo blau, Kreuz grün, leichter zu unterscheiden') + sw('lite', 'Sparmodus', 'Weniger Effekte, schont den Akku'), { id: 'optionen' });
++ (HZ.Winter.zeit() ? sw('winter', 'Winterdeko', 'Lichterkette und Schnee im Startraum, bis 6. Januar') : '') + sw('four', 'Vier Farben', 'Karo blau, Kreuz grün, leichter zu unterscheiden') + sw('lite', 'Sparmodus', 'Weniger Effekte, schont den Akku'), { id: 'optionen' });
 };
 U.platte = () => { if (!Prefs.music) return 'Aus'; if (Prefs.platte === 'alle') return 'Alle Platten im Wechsel'; const p = HZ.Audio.platten.find(x => x.id === Prefs.platte); return p ? p.name : 'Hinterzimmer-Blues'; };
 const boxstand = () => { const jetzt = Prefs.music ? HZ.Audio.spielt() || Prefs.platte : ''; for (const b of document.querySelectorAll('.platte')) b.classList.toggle('on', b.dataset.x === jetzt); for (const b of document.querySelectorAll('.boxb .btn')) b.classList.toggle('glow', b.dataset.do === 'ruhe' ? !Prefs.music : Prefs.music && Prefs.platte === 'alle'); };
 U.does.box = () => {
-U.sheet('Musikbox', `<p>Sechs eigene Stücke, live gespielt von deinem Handy. Nur du hörst sie.</p><div class="plattenkiste">${HZ.Audio.platten.map(p => `<button class="platte" data-do="auflegen" data-x="${p.id}" style="--c:${p.c}"><span class="vinyl"><i></i></span><b>${esc(p.name)}</b><small>${esc(p.art)}</small></button>`).join('')}</div><div class="boxb">${U.btn('auflegen', 'Im Wechsel', 'paper mid', 'alle')}${U.btn('ruhe', 'Musik aus', 'paper mid')}</div>`, { id: 'musikbox' });
+U.sheet('Musikbox', `<p>Sechs eigene Stücke${HZ.Winter.an() ? ' und drei alte Winterlieder' : ''}, live gespielt von deinem Handy. Nur du hörst sie.</p><div class="plattenkiste">${HZ.Audio.kiste().map(p => `<button class="platte" data-do="auflegen" data-x="${p.id}" style="--c:${p.c}"><span class="vinyl"><i></i></span><b>${esc(p.name)}</b><small>${esc(p.art)}</small></button>`).join('')}</div><div class="boxb">${U.btn('auflegen', 'Im Wechsel', 'paper mid', 'alle')}${U.btn('ruhe', 'Musik aus', 'paper mid')}</div>`, { id: 'musikbox' });
 boxstand();
 };
 U.does.auflegen = (id) => { Prefs.music = true; HZ.Audio.unlock(); HZ.Audio.go('neon'); HZ.Audio.auflegen(id); HZ.savePrefs(); boxstand(); };
@@ -13109,6 +13130,44 @@ Art.emblem(new Art.Pen(g, null), c.dataset.emb, 0, 0, 1);
 }
 };
 U.icon = (id, name) => { $(id).innerHTML = I[name]; };
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const Art = HZ.Art, G = HZ.Gfx, Prefs = HZ.Prefs, W = HZ.Winter = { heute: () => new Date() };
+W.zeit = () => { const d = W.heute(), m = d.getMonth(), t = d.getDate(); return m === 11 || (m === 0 && t < 7); };
+W.silvester = () => { const d = W.heute(), m = d.getMonth(), t = d.getDate(); return (m === 11 && t === 31) || (m === 0 && t === 1); };
+W.an = () => Prefs.winter !== false && W.zeit();
+const WIRT = Art.WIRT, LN = 'stroke="#101833" stroke-width="3.4"';
+const MUETZE = `<g><path d="M27 30 C28 8 50 -3 72 2 C96 7 112 20 119 42 C110 32 101 30 96 34 Z" fill="#c8202a" ${LN}/><path d="M60 5 C78 6 96 16 106 28" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/><path d="M19 33 C18 24 30 21 41 24 C56 28 78 28 91 24 C104 20 113 25 111 33 C109 42 97 41 88 40 C74 44 54 44 42 40 C31 42 20 42 19 33 Z" fill="#fff" ${LN}/><circle cx="119" cy="45" r="8.500" fill="#fff" ${LN}/></g>`;
+Object.defineProperty(Art, 'WIRT', { get: () => (W.an() ? WIRT.replace('</svg>', MUETZE + '</svg>') : WIRT) });
+const FARBE = ['#ff4a3a', '#ffc94d', '#49d06a', '#4aa8ff'];
+let box = null, sig = '';
+function kette(w, U) {
+const n = w > 700 ? 5 : 3, je = Math.max(5, Math.round(w / n / (25 * U))), sag = 21 * U, y0 = 3 * U, p = [], l = [];
+for (let a = 0; a < n; a++) {
+const x0 = a * w / n, x1 = (a + 1) * w / n;
+p.push(`M${x0.toFixed(1)} ${y0} Q${((x0 + x1) / 2).toFixed(1)} ${(y0 + sag * 2).toFixed(1)} ${x1.toFixed(1)} ${y0}`);
+for (let k = 0; k < je; k++) { const f = (k + 0.5) / je, x = x0 + (x1 - x0) * f, y = y0 + sag * 4 * f * (1 - f), nr = a * je + k; l.push(`<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${FARBE[nr % 4]};animation-delay:${(-(nr % 4) * 0.7).toFixed(1)}s"></i>`); }
+}
+return `<svg width="${w}" height="${sag * 2 + 8}"><path d="${p.join('')}" fill="none" stroke="#0b1a10" stroke-width="${2.6 * U}"/></svg>${l.join('')}`;
+}
+const flocken = (w, h, n) => Array.from({ length: n }, (_, k) => { const s = 3 + (k * 37 % 10) / 2; return `<b style="left:${(k * 61.8) % 100}%;width:${s}px;height:${s}px;opacity:${(0.25 + (k * 29 % 10) / 18).toFixed(2)};--w:${((k * 53 % 9) - 4) * 9}px;animation-duration:${9 + (k * 47 % 11)}s;animation-delay:${-(k * 3.7 % 20).toFixed(1)}s"></b>`; }).join('');
+W.bau = function (scr) {
+const w = G.W, h = G.H, da = W.an() && scr !== 'table', s = da ? [w, h, G.lite].join() : '';
+if (s === sig) return;
+sig = s;
+if (!box) { box = document.createElement('div'); box.id = 'winter'; box.setAttribute('aria-hidden', 'true'); document.getElementById('cv').after(box); }
+box.innerHTML = da ? `<div class="kette">${kette(w, Math.max(0.85, Math.min(1.5, G.unit || 1)))}</div><div class="schnee">${flocken(w, h, G.lite ? 12 : 30)}</div>` : '';
+};
+let naechste = 0.6;
+W.tick = function (dt, M) {
+if (!W.an() || !W.silvester() || G.lite) return;
+naechste -= dt;
+if (naechste > 0) return;
+naechste = 0.7 + Math.random() * 1.5;
+const x = G.W * (0.1 + Math.random() * 0.8), y = M.signY + (Math.random() - 0.2) * 150 * M.U, c = [[1, 0.35, 0.25], [1, 0.8, 0.3], [0.35, 0.9, 0.5], [0.4, 0.7, 1], [1, 0.5, 0.9]][Math.floor(Math.random() * 5)], U = M.U;
+for (let k = 0; k < 34; k++) { const a = Math.random() * 6.283, v = (60 + Math.random() * 150) * U; G.emit({ x, y, z: 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 0, g: 90 * U, d: 1.4, r: (2 + Math.random() * 2.6) * U, c, a: 1, life: 0.9 + Math.random() * 0.9 }); }
+};
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -17742,6 +17801,7 @@ if (key === 'music') A.play(Prefs.music);
 if (key === 'lite') { G.lite = Prefs.lite; size(true); }
 if (key === 'four') paintCards();
 if (key === 'vib') A.haptic(30);
+if (key === 'winter') HZ.Winter.bau(App.scr);
 };
 let job = null;
 function paintCards() { job = G.paint(Prefs.four); }
@@ -17769,6 +17829,7 @@ document.addEventListener('focusin', (e) => { if (!e.target.matches('#stage inpu
 document.addEventListener('focusout', (e) => { if (e.target !== typing) return; typing = null; setTimeout(() => { if (typing) return; lift(); window.scrollTo(0, 0); size(); }, 90); });
 if (vv) { vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); }
 function resized() { if (typing && innerWidth === Math.round(G.W) && innerHeight < G.H - 90) { lift(); return; } size(); }
+let bilder = 0;
 function loop(t) {
 requestAnimationFrame(loop);
 if (document.hidden || !G.ok) { last = 0; return; }
@@ -17782,7 +17843,8 @@ if (calm && (skip = !skip)) return;
 dt = Math.min(0.05, held);
 if (!calm && !fixed) govern(held);
 held = 0;
-if (App.scr === 'table') { if (G.mode === 'table') { T.update(dt); G.frame(dt, T.draw); } } else { M.update(dt); G.frame(dt, M.draw); }
+if (App.scr === 'table') { if (G.mode === 'table') { T.update(dt); G.frame(dt, T.draw); } } else { M.update(dt); HZ.Winter.tick(dt, M); G.frame(dt, M.draw); }
+if (++bilder % 15 === 0) HZ.Winter.bau(App.scr);
 beat += dt;
 if (beat > 0.5) { beat = 0; P.tick(); }
 }
