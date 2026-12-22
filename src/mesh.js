@@ -179,6 +179,10 @@ const MAKE = {
   topf: () => lathe([[0.001, 0.0], [0.42, 0.0], [0.47, 0.03], [0.485, 0.08], [0.485, 0.60], [0.515, 0.625], [0.515, 0.66], [0.465, 0.665], [0.455, 0.12], [0.001, 0.10]], 44),
   topfd: () => lathe([[0.525, 0.0], [0.535, 0.02], [0.52, 0.04], [0.33, 0.13], [0.09, 0.175], [0.06, 0.20], [0.105, 0.26], [0.085, 0.315], [0.001, 0.33]], 44),
   loeffel: () => lathe([[0.001, 0.0], [0.09, 0.02], [0.15, 0.11], [0.165, 0.22], [0.13, 0.36], [0.065, 0.48], [0.044, 0.62], [0.046, 1.6], [0.036, 1.66], [0.001, 1.67]], 22),
+  // Teekessel: Bauch mit Tülle, Deckel, Bügel
+  kessel: () => { const s = lathe([[0.001, 0.02], [0.36, 0.02], [0.43, 0.05], [0.485, 0.15], [0.49, 0.28], [0.45, 0.42], [0.36, 0.53], [0.27, 0.585], [0.27, 0.61], [0.24, 0.62], [0.001, 0.62]], 44); tube(arc(14, t => [0.40 + 0.40 * t, 0.20 + 0.46 * (t * t * 0.55 + t * 0.45), 0]), (t) => 0.115 - 0.055 * t, 16, s); return s; },
+  kdeckel: () => lathe([[0.265, 0.0], [0.27, 0.02], [0.22, 0.07], [0.11, 0.105], [0.035, 0.115], [0.03, 0.14], [0.07, 0.17], [0.07, 0.205], [0.035, 0.235], [0.001, 0.24]], 36),
+  kgriff: () => tube(arc(24, t => { const a = Math.PI * (1.06 - 1.12 * t); return [Math.cos(a) * 0.37, 0.50 + Math.sin(a) * 0.60, 0]; }), (t) => (t > 0.3 && t < 0.7 ? 0.052 : 0.026), 12),
   // Teelicht: dickes Glas, Wachs darin
   glas: () => lathe([[0.001, 0.07], [0.33, 0.07], [0.33, 0.07], [0.35, 0.0], [0.385, 0.02], [0.40, 0.08], [0.43, 0.6], [0.45, 0.96], [0.44, 1.0], [0.415, 0.985], [0.405, 0.94]], 32),
   wachs: () => lathe([[0.001, 0.0], [0.375, 0.0], [0.375, 0.0], [0.392, 0.93], [0.392, 1.0], [0.36, 0.95], [0.20, 0.90], [0.001, 0.89]], 28),
@@ -427,6 +431,16 @@ Thing.topf = function (u, v, s, offen, a) {
   for (const k of [-1, 1]) { const q = R.at(R.y(0.35), [k * 0.55 * s, 0, 0]); G.solid({ mesh: 'ball', mat: 8, u: u + q[0], v: v + q[2], h: s * 0.50, s: s * 0.105, r, col: [0.86, 0.66, 0.32], par: [0.9, 1, 0, 0], a }); }
   G.solid({ mesh: 'topf', mat: 8, u, v, h: 0, s, r, col: cu, par: [0.9, 1, 0, 0], both: true, a });
   G.solid({ mesh: 'topfd', mat: 8, u: u + o * s * 0.34, v: v - o * s * 0.10, h: s * (0.655 + o * 0.62), s, r: R.mul(R.z(-o * 0.75), r), col: cu, par: [0.9, 1, 0, 0], both: true, a });
+};
+// Gibt die Stelle zurück, an der der Dampf austritt
+Thing.kessel = function (u, v, s, turn, col, hub) {
+  const r = R.y(turn), gl = [0.95, 0, 1, 0];
+  Thing.shade(u, v, s * 0.92, s * 0.4, 0.7); Thing.shade(u, v, s * 0.58, 0, 0.6);
+  G.solid({ mesh: 'kessel', mat: 0, u, v, h: 0, s, r, col, col2: col, par: gl });
+  G.solid({ mesh: 'kdeckel', mat: 0, u, v, h: s * (0.615 + hub), s, r: R.mul(R.z(hub * 1.6), r), col, col2: col, par: gl, both: true });
+  G.solid({ mesh: 'kgriff', mat: 8, u, v, h: 0, s, r, col: [0.92, 0.80, 0.56], par: [0.9, 1, 0, 0] });
+  const q = R.at(r, [0.84 * s, 0.70 * s, 0]);
+  return [u + q[0], v + q[2], q[1]];
 };
 Thing.loeffel = function (u, v, h, s, r) { Thing.shade(u, v, s * 0.24, h, 0.55 / (1 + h / s)); G.solid({ mesh: 'loeffel', mat: 10, u, v, h, s, r, col: [0.74, 0.50, 0.27], par: [0.35, 0, 0, 0] }); };
 Thing.potato = function (u, v, h, s, r, heat) { G.solid({ mesh: 'potato', mat: 5, u, v, h, s, r, par: [0.1, 0, 0, heat || 0] }); };

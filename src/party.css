@@ -753,3 +753,18 @@ button.satz:active{transform:scale(.97)}
 .flott{display:flex;justify-content:center;gap:calc(9px*var(--u));margin-top:calc(8px*var(--u))}
 .flott i{width:calc(13px*var(--u)*var(--l));height:calc(10px*var(--u));border-radius:30% 50% 50% 30%/50%;background:#c4d0dc;border:1.5px solid #101833}.flott i.weg{background:#d3372a;opacity:.55}
 @media (orientation:landscape){.seeschlacht{flex-direction:row;justify-content:center;align-items:flex-end;gap:calc(34px*var(--u))}.fremd{width:min(42vw,54vh)}.hafen.klein{width:min(26vw,36vh)}.hafen.gross{width:min(50vw,56vh)}}
+/* Teekesselchen */
+.tkopf{display:flex;align-items:center;justify-content:center;gap:calc(14px*var(--u))}.tkopf .watch{flex:none;width:calc(58px*var(--u));height:calc(58px*var(--u));font-size:calc(24px*var(--u))}
+.tktitel{font:600 calc(24px*var(--u))/1.05 var(--goth);color:#fff;text-shadow:0 0 14px var(--neon),0 2px 4px #000;text-align:left}
+.tkwert{margin-top:calc(4px*var(--u));font-weight:600;font-size:calc(16px*var(--u));color:var(--cream);text-shadow:0 1px 4px #000;text-align:left}.tkwert b{color:#ffd98c}.tkwert .luecke{justify-content:flex-start}
+.tkessels{display:flex;width:100%;max-width:calc(420px*var(--u));gap:calc(10px*var(--u));justify-content:center;align-items:flex-start}
+.tkessel{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.tkplatz{width:100%;height:calc(112px*var(--u))}
+.tkliste{width:100%;display:flex;flex-direction:column;gap:calc(5px*var(--u))}
+.tkname{align-self:center;padding:calc(2px*var(--u)) calc(11px*var(--u));border-radius:99px;font-weight:700;font-size:calc(14px*var(--u));color:#fff;background:#b3261c;border:2px solid #101833}.k1 .tkname{background:#1f56a8}
+.tkinfo{padding:calc(6px*var(--u)) calc(9px*var(--u));border-radius:calc(10px*var(--u));background:var(--cream);color:var(--ink);font-weight:600;font-size:calc(15.5px*var(--u));line-height:1.15;text-align:center;text-wrap:balance;box-shadow:0 3px 9px rgba(0,0,0,.45);animation:tkrein .38s cubic-bezier(.2,1.5,.4,1) both}
+.tkinfo.neu{box-shadow:0 0 0 2.5px var(--gold),0 3px 14px rgba(255,180,70,.55)}
+@keyframes tkrein{from{transform:translateY(-14px) scale(.6);opacity:0}}
+.wide .tkessels{max-width:calc(760px*var(--u));gap:calc(20px*var(--u))}
+.wide .tkessel{flex-direction:row;align-items:flex-end}.wide .tkessel.k1{flex-direction:row-reverse}
+.wide .tkplatz{flex:none;width:calc(128px*var(--u));height:calc(104px*var(--u))}.wide .tkliste{gap:calc(4px*var(--u))}.wide .tkinfo{padding:calc(4px*var(--u)) calc(9px*var(--u));font-size:calc(14.5px*var(--u))}

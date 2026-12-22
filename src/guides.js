@@ -409,6 +409,17 @@ F.topf = [
 ];
 const see = (x, y, w, m) => S.svg(`<svg viewBox="0 0 120 120"><rect x="3" y="3" width="114" height="114" rx="10" fill="#1f6fa8" ${LN}/>${[1, 2, 3].map(k => `<path d="M${3 + k * 28.500} 3V117M3 ${3 + k * 28.500}H117" stroke="rgba(255,255,255,.28)" stroke-width="2"/>`).join('')}${m || ''}</svg>`, x, y, w, w, 0, 1);
 const boot = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="#93a3b5" stroke="${K}" stroke-width="3"/>`;
+const kessel = (x, y, w, c, um) => S.svg(`<svg viewBox="-70 -84 170 160"><g${um ? ' transform="translate(30 0) scale(-1 1)"' : ''}><path d="M-34 -34C-40 -90 40 -90 34 -34" fill="none" stroke="${K}" stroke-width="12"/><path d="M-34 -34C-40 -90 40 -90 34 -34" fill="none" stroke="#e3aa3e" stroke-width="6"/><path d="M44 2C62 4 66-28 86-34L94-20C84-12 78 30 50 36Z" fill="${c}" ${LN}/><path d="M-40-28H40C66-8 66 50 44 64H-44C-66 50-66-8-40-28Z" fill="${c}" ${LN}/><path d="M-34-28C-28-46 28-46 34-28Z" fill="${c}" ${LN}/><circle cy="-47" r="7" fill="#e3aa3e" ${LN}/><path d="M-46-4C-54 14-52 38-42 50-46 30-44 8-34-12Z" fill="rgba(255,255,255,.45)"/></g></svg>`, x, y, w, w * 0.94, 0, 5);
+F.kessel = [
+  ['Ein Wort, zwei Dinge', 'Gesucht wird ein Wort, das zwei verschiedene Dinge heißt. Jeder Kessel beschreibt eins davon.', () => [
+    kessel(70, 120, 96, '#d3372a'), kessel(270, 120, 96, '#2b6fd6', 1), say('steht im Park', 78, 40).in(0.6), say('hat einen Tresor', 256, 40).in(1.8), text('Bank', 170, 110, 32).in(3.2), tag('Sitzbank', 70, 182, 'paper').in(3.8), tag('Geldbank', 270, 182, 'paper').in(4)]],
+  ['Erst schwer, dann leicht', 'Abwechselnd kommt aus jedem Kessel ein Hinweis. Mit jedem wird es leichter.', () => [
+    kessel(58, 110, 86, '#d3372a'), kessel(282, 110, 86, '#2b6fd6', 1), tag('kitzelt', 148, 50, 'paper').in(0.5, 58, 80), tag('ist aus Metall', 196, 86, 'paper').in(1.5, 282, 80), tag('wächst am Vogel', 144, 122, 'paper').in(2.5, 58, 80), tag('steckt in der Matratze', 190, 158, 'paper').in(3.5, 282, 80)]],
+  ['Eintippen', 'Weißt du es, tippst du das Wort ein. Falsch raten kostet nichts, versuch es so oft du willst.', () => [
+    av('me', 60, 92, 60), say('Stift?', 150, 50).in(0.6).out(1.9), no(150, 84, 26).in(1.2).out(1.9), say('Feder!', 156, 56, 'gold').in(2.3), ok(222, 56).in(2.8), btn('Raten', 250, 150).in(0.2).big(2.2, 0.9), tap(2.1, 250, 152), tag('+4', 60, 146).in(3.1)]],
+  ['Punkte', 'Beim ersten Hinweis gibt es sechs Punkte, beim letzten noch einen. Dann hilft dir auch der erste Buchstabe.', () => [
+    ...[6, 5, 4, 3, 2, 1].map((n, k) => tag(`${n}`, 50 + k * 48, 72 + k * 5, k ? (k > 4 ? 'red' : 'paper') : 'green').in(0.3 + k * 0.3)), text('F _ _ _ _', 170, 146, 34).in(2.6)]],
+];
 F.schiffe = [
   ['Deine Flotte', 'Deine Schiffe liegen schon im Wasser. Gefällt dir das nicht, verteilst du sie neu.', () => [
     see(110, 104, 170, boot(7, 7, 80, 22) + boot(64, 64, 22, 50) + boot(7, 64, 22, 22)), btn('Neu verteilen', 262, 84, 'paper').in(0.4), btn('Passt so', 262, 138).in(0.7), tap(1.4, 262, 140)]],

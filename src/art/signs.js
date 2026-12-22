@@ -31,6 +31,7 @@ Object.assign(Art.THEME, {
   huetchen:    { felt: '#7a2430', felt2: '#33090f', neon: '#ffcf5a', back: '#8e2b38', dark: '#2c0a10', pop: '#ffd34d', sky: '#d0503f' },
   topf:        { felt: '#2c4a5e', felt2: '#0f1e2a', neon: '#ff8a4a', back: '#35607a', dark: '#0c1a24', pop: '#ffc94d', sky: '#4f8fb3' },
   schiffe:     { felt: '#123f63', felt2: '#061a2c', neon: '#6fd3ff', back: '#175a8c', dark: '#051524', pop: '#ff8a4a', sky: '#3b9bd6' },
+  kessel:      { felt: '#7a3416', felt2: '#331206', neon: '#ffb86a', back: '#9c4a1e', dark: '#2f1206', pop: '#7fd6ff', sky: '#d9803a' },
   stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
   galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
   werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
@@ -281,6 +282,14 @@ Object.assign(E, {
   stiche(p, t) {
     for (const [a, s, c] of [[-0.42, 'D', C.red], [0, 'S', L], [0.42, 'H', C.red]]) p.at(0, 70, 1, a, () => { p.form('M-34 -148 Q-34 -156 -26 -156 L26 -156 Q34 -156 34 -148 L34 -52 Q34 -44 26 -44 L-26 -44 Q-34 -44 -34 -52 Z', C.cream, 4.6, L); p.at(0, -104, 0.5, 0, () => p.fill(Art.SUIT[s], c)); });
     p.form('M-54 40 C-20 24 20 24 54 40 L46 84 C16 96 -16 96 -46 84 Z', C.gold, 5, L); p.text('3!', 0, 76, '800 46px Grenze', L);
+  },
+  kessel(p, t) {
+    p.line('M-34 -34 C-40 -96 40 -96 34 -34', L, 15); p.line('M-34 -34 C-40 -96 40 -96 34 -34', C.gold, 7);
+    p.form('M44 2 C62 4 66 -28 86 -34 L94 -20 C84 -12 78 30 50 36 Z', '#d3372a', 5, L);
+    p.form('M-40 -28 L40 -28 C66 -8 66 50 44 64 L-44 64 C-66 50 -66 -8 -40 -28 Z', '#e0483a', 5.4, L); p.fill('M-46 -4 C-54 14 -52 38 -42 50 C-46 30 -44 8 -34 -12 Z', 'rgba(255,255,255,.45)');
+    p.form('M-34 -28 C-28 -46 28 -46 34 -28 Z', '#ef6a55', 4.8, L); p.ball(0, -48, 8, C.gold, 4);
+    p.text('2×', 2, 40, '800 46px Grenze', C.cream);
+    for (const [x, y, r] of [[92, -46, 0.2], [104, -70, -0.1]]) p.at(x, y, 1, r, () => p.line('M0 0 C8 -10 -8 -18 0 -28', t.pop, 7));
   },
   galgen(p, t) {
     p.form('M-60 60 L60 60 L52 72 L-52 72 Z', '#a5672c', 4.6, L); p.line('M-44 72 L-52 98 M44 72 L52 98', '#7a4a22', 9); p.line('M-44 72 L-52 98 M44 72 L52 98', L, 2);

@@ -1,7 +1,7 @@
 {
   "name": "hinterzimmer",
   "version": "3.0.0",
-  "description": "41 Karten- und Partyspiele im Browser, jeder am eigenen Handy",
+  "description": "42 Karten- und Partyspiele im Browser, jeder am eigenen Handy",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

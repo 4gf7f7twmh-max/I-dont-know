@@ -73,6 +73,7 @@ const SND = {
   drum: (t) => { for (let k = 0; k < 16; k++) hiss(t + k * 0.052, 'bandpass', 420 + Math.random() * 80, 300, 1.2, 0.05 + 0.011 * k, 0.001, 0.045); },
   thud: (t) => { tone(t, 'sine', 95, 32, 0.8, 0.002, 0.5); hiss(t, 'lowpass', 500, 80, 0.8, 0.4, 0.002, 0.25); },
   fist: (t) => { tone(t, 'sine', 190, 88, 0.42, 0.001, 0.09); hiss(t, 'lowpass', 900, 300, 0.8, 0.22, 0.001, 0.05); },
+  pfiff: (t) => { for (const [a, b, g] of [[1500, 2140, 0.055], [1890, 2690, 0.04]]) { tone(t, 'sine', a, b, g, 0.16, 0.42); tone(t + 0.42, 'sine', b, b * 1.02, g, 0.05, 0.5); } hiss(t, 'highpass', 3200, 6400, 0.6, 0.10, 0.18, 0.75); },
   crowd: (t) => { for (let k = 0; k < 5; k++) { hiss(t + Math.random() * 0.12, 'bandpass', 700 + Math.random() * 900, 900 + Math.random() * 700, 2.2, 0.10, 0.09, 0.5); } for (let k = 0; k < 9; k++) hiss(t + 0.08 + Math.random() * 0.6, 'bandpass', 1900 + Math.random() * 900, 1500, 1.4, 0.10, 0.001, 0.03); },
   quiek: (t) => { for (const [d, a, b, l] of [[0, 700, 1500, 0.09], [0.10, 1500, 520, 0.26], [0.42, 620, 1100, 0.06], [0.49, 1100, 430, 0.2]]) { tone(t + d, 'sawtooth', a, b, 0.10, 0.008, l, 1, 2600); tone(t + d, 'square', a * 1.01, b * 1.01, 0.035, 0.008, l, 0, 1900); } },
   schmatz: (t) => { hiss(t, 'bandpass', 900, 3200, 3.4, 0.26, 0.05, 0.045); tone(t + 0.085, 'sine', 420, 1500, 0.22, 0.002, 0.05); hiss(t + 0.09, 'highpass', 3000, 5000, 0.6, 0.16, 0.001, 0.03); },
