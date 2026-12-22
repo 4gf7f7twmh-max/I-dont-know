@@ -91,6 +91,8 @@ const back = (t) => { t = Math.max(0, Math.min(1, t)); const c = 1.6; return 1 +
 const METAL = [[1, 0.72, 0.28], [0.80, 0.85, 0.92], [0.88, 0.50, 0.27]];
 // Wann der Block hochfährt und wann der Kopf landet, je Platz
 const UP = [[4.3, 6.6], [2.5, 3.7], [0.9, 2.0]];
+// Wer den Abend gewonnen hat: Punkte, bei Gleichstand Siege. Mehrere nur, wenn auch die gleich sind
+Ab.sieger = (a) => { const t = table(a); return t.filter(x => x.p === t[0].p && x.w === t[0].w).map(x => x.id); };
 Ab.podium = function (again) {
   const a = Ab.now();
   if (!a || !a.done) return;

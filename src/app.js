@@ -270,7 +270,7 @@ does.score = () => {
 // ---------- Ergebnis ----------
 function results(again) {
   const v = P.v, r = v.result, id = Net.id, o = $('over'), isMe = (x) => x === id, ab = App.room.abend;
-  if (ab && ab.done) { const first = !Ab.live; Ab.podium(again); if (first && ab.pts[id] !== undefined) HZ.Buch.abend(ab.pts); if (first && ab.pts[id] !== undefined) HZ.Korken.evening(Object.keys(ab.pts).every(x => ab.pts[x] <= ab.pts[id])); return; }
+  if (ab && ab.done) { const first = !Ab.live; Ab.podium(again); if (first && ab.pts[id] !== undefined) HZ.Buch.abend(ab); if (first && ab.pts[id] !== undefined) HZ.Korken.evening(Ab.sieger(ab).includes(id)); return; }
   if (again && o.dataset.k === 'stand') { Ab.stand(true); return; }
   o.dataset.k = 'res';
   const du = (x, a, b) => (isMe(x) ? `Du ${a}` : `${App.name(x)} ${b}`);

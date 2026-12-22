@@ -30,11 +30,11 @@ Bu.partie = function (v) {
   zeile({ t: Date.now(), g: v.g, w: sieger.slice(0, 6).map(HZ.App.name), l: durak ? HZ.App.name(durak) : '' });
   save();
 };
-Bu.abend = function (pts) {
-  const ids = Object.keys(pts), ms = leute(ids), top = Math.max(...ids.map(x => pts[x]));
+Bu.abend = function (a) {
+  const ms = leute(Object.keys(a.pts));
   if (ms.length < 2) return;
   merke(ms, null, null);
-  const vorn = ids.filter(x => pts[x] === top);
+  const vorn = HZ.Abend.sieger(a);
   for (const id of vorn) if (D.p[id]) D.p[id].e++;
   zeile({ t: Date.now(), g: '', w: vorn.map(HZ.App.name), l: '' });
   save();
