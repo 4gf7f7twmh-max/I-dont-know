@@ -381,6 +381,15 @@ class Room {
         this.settle();
         break;
       }
+      case 'ink': {
+        // Striche beim Zeichnen: gehen sofort an alle weiter, ohne den ganzen Stand zu verschicken
+        const g = this.game, i = g ? g.idx(id) : -1, o = g && g.ink && i >= 0 ? g.ink(i, msg) : null;
+        if (!o) return;
+        const out = Object.assign({ t: 'fx', k: 'ink', r: g.round, n: g.inkN }, o);
+        for (const x of this.members) if (!x.bot && x.on && !x.gone && x.id !== id) this.out(x.id, out);
+        if (this.onChange && this.env.now() - (this.inkAt || 0) > 2500) { this.inkAt = this.env.now(); this.onChange(); }
+        return;
+      }
       case 'sync':
         // Dem Gerät fehlen Nachrichten: Raumdaten und alle verpassten Ereignisse noch einmal
         if (msg.no === this.no && this.game && Number.isInteger(msg.k)) this.sent.set(id, { v: 0, no: this.no, k: msg.k });

@@ -1,0 +1,10 @@
+(function (HZ) {
+'use strict';
+// Kritzelei: Wörter zum Zeichnen, nach Schwierigkeit
+const W = (s) => s.split(',').map(x => x.trim()).filter(Boolean);
+HZ.content.malen = [
+  W('Apfel,Auge,Auto,Ball,Ballon,Banane,Baum,Bett,Biene,Bleistift,Blume,Brille,Brot,Brücke,Buch,Ei,Eis,Ente,Erdbeere,Fahrrad,Feuer,Fisch,Flasche,Flugzeug,Fußball,Gabel,Gesicht,Gitarre,Hammer,Hand,Haus,Herz,Hose,Hund,Hut,Igel,Kaktus,Karotte,Katze,Kerze,Kirsche,Koffer,Krone,Kuchen,Lampe,Leiter,Löffel,Maus,Messer,Mond,Nase,Pilz,Pizza,Rakete,Regen,Regenschirm,Ring,Roboter,Schere,Schiff,Schlange,Schlüssel,Schmetterling,Schnecke,Schneemann,Schuh,Schwein,Sonne,Spinne,Stern,Stuhl,Tasse,Telefon,Tisch,Tür,Uhr,Vogel,Wolke,Wurst,Zahn,Zug'),
+  W('Achterbahn,Adventskranz,Angel,Astronaut,Aufzug,Badewanne,Bagger,Briefkasten,Burg,Clown,Dinosaurier,Dusche,Einhorn,Eisbär,Engel,Fallschirm,Fernseher,Feuerwehr,Fledermaus,Frosch,Geist,Giraffe,Grill,Hängematte,Hexe,Hubschrauber,Insel,Kamel,Känguru,Käse,Kaugummi,Kinderwagen,Klavier,Kochtopf,Kran,Krokodil,Kühlschrank,Lagerfeuer,Leuchtturm,Lupe,Mikrofon,Mülleimer,Mumie,Nikolaus,Nest,Oktopus,Palme,Papagei,Pfau,Pinguin,Pirat,Polizei,Popcorn,Rasenmäher,Regenbogen,Ritter,Rollschuh,Rutsche,Sandburg,Schaukel,Schildkröte,Schlitten,Schornstein,Seiltänzer,Skateboard,Socke,Staubsauger,Tannenbaum,Taucher,Toilette,Trompete,Vampir,Vulkan,Waschmaschine,Windmühle,Wippe,Zauberer,Zebra,Zelt,Zwerg'),
+  W('Alptraum,Armdrücken,Blitzer,Dauerwelle,Diebstahl,Echo,Ehekrach,Eifersucht,Erkältung,Feierabend,Flaschenpost,Flohmarkt,Frühstück im Bett,Führerschein,Gänsehaut,Geburtstag,Glückspilz,Hamsterkauf,Heimweh,Hitzewelle,Hochzeit,Kaffeeklatsch,Karaoke,Kater,Klassenfahrt,Langeweile,Liebeskummer,Lottogewinn,Montag,Muskelkater,Nachbarn,Ohrwurm,Pechvogel,Quatsch,Rückwärtsgang,Schadenfreude,Schatzkarte,Schlafwandler,Schluckauf,Schnäppchen,Schwarzfahrer,Seekrank,Sonnenbrand,Stau,Stille Post,Stromausfall,Tauziehen,Trittbrettfahrer,Überraschung,Umzug,Unsichtbar,Urlaub,Verspätung,Waschbrettbauch,Weltreise,Winterschlaf,Zeitreise,Zahnarzt,Zielgerade,Zugluft,Zwillinge'),
+];
+})(globalThis.HZ);

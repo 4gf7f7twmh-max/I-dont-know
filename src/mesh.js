@@ -65,7 +65,7 @@ void main(){
   for(int i=0;i<2;i++){float yy=i==0?u_par.z:u_par.w;float b=smoothstep(.022,.014,abs(y-yy));float an=atan(v_l.z,v_l.x);float st=step(.42,fract(an*9.5));float line=smoothstep(.008,.004,abs(y-yy));c=mix(c,c*.6,b*.6);c=mix(c,vec3(.93,.80,.52),line*st);}
   n=normalize(n+(vec3(s,vn(v_l*42.+7.),g)-.5)*.22);}
  else if(u_k<8.5){vec3 r=reflect(-e,n);float br=vn(vec3(v_l.y*90.,atan(v_l.z,v_l.x)*3.,1.));vec3 en=env(normalize(r+(br-.5)*.05));float fr=pow(1.-max(dot(n,e),0.),4.);
-  vec3 m=u_col*(en*1.9+.10*u_warm+max(dot(n,l),0.)*fall*.42*u_warm);m+=u_warm*pow(max(dot(n,normalize(l+e)),0.),70.)*1.2*u_col+en*fr*.6;gl_FragColor=vec4(m*ao*a,a);return;}
+  vec3 eg=mix(vec3(dot(en,vec3(.35,.5,.15)))*1.2,en,.38);float sb=smoothstep(.80,.93,sin(atan(r.x,-r.z)*2.+.9))*smoothstep(-.35,.15,r.y);vec3 m=u_col*(eg*2.2+(.17+sb*.55)*u_warm+max(dot(n,l),0.)*fall*.5*u_warm);m+=u_warm*pow(max(dot(n,normalize(l+e)),0.),70.)*1.2*u_col+en*fr*.6;gl_FragColor=vec4(m*ao*a,a);return;}
  else if(u_k<9.5){float y=v_l.y;vec3 r=reflect(-e,n);float fr=.05+.6*pow(1.-max(dot(n,e),0.),3.);vec3 en=env(r);
   if(u_side<0.){gl_FragColor=vec4(vec3(1.,.86,.60)*1.5*u_warm,1.);return;}
   c=y>u_par.z?vec3(.80,.56,.22):u_col;float rim=smoothstep(.035,.02,y);c=mix(c,vec3(.95,.9,.8),rim);
@@ -344,7 +344,8 @@ Thing.lamp = function (u, v, h, s, tilt) {
 Thing.cap = function (u, v, h, s, r, col) { const c = col || [0.78, 0.09, 0.07]; r = r || R.id(); G.solid({ mesh: 'cap', mat: 0, u, v, h, s, r, col: c, col2: c, par: [0.85, 0, 1, 0], both: true }); G.solid({ mesh: 'cap', mat: 0, u, v, h: h + s * 0.14, s: s * 0.52, sy: 1.25, r, col: [0.86, 0.58, 0.20], col2: [0.86, 0.58, 0.20], par: [0.9, 0, 1, 0] }); };
 Thing.trophy = function (u, v, h, s, turn, col) {
   const r = R.y(turn || 0);
-  G.solid({ mesh: 'plinth', mat: 0, u, v, h, s, r: R.y((turn || 0) + PI / 4), col: [0.11, 0.05, 0.03], col2: [0.2, 0.09, 0.05], par: [0.6, 0, 6, 1] });
+  if (h < s * 0.2) { Thing.shade(u, v, s * 0.62, s * 0.5, 0.55); Thing.shade(u, v, s * 0.42, 0, 0.6); }
+  G.solid({ mesh: 'plinth', mat: 0, u, v, h, s, r: R.y((turn || 0) + PI / 4), col: [0.42, 0.19, 0.08], col2: [0.52, 0.26, 0.11], par: [0.6, 0, 6, 1] });
   G.solid({ mesh: 'trophy', mat: 8, u, v, h, s, r, col: col || [1, 0.74, 0.30], par: [0.9, 1, 0, 0], both: false });
 };
 })(globalThis.HZ);

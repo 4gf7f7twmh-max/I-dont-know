@@ -48,6 +48,7 @@ const SND = {
   slap: (t, p) => { const v = p || 1; hiss(t, 'bandpass', 2400, 900, 0.7, 0.42 * v, 0.001, 0.055); hiss(t, 'highpass', 5200, 3000, 0.4, 0.16 * v, 0.001, 0.02, 0); tone(t, 'sine', 170, 62, 0.40 * v, 0.002, 0.085); },
   trump: (t) => { SND.slap(t, 1.25); tone(t, 'sine', 110, 34, 0.62, 0.003, 0.26); for (const [f, g] of [[932, 0.07], [1397, 0.05], [1865, 0.035], [2794, 0.022]]) tone(t + 0.012, 'triangle', f, f * 0.997, g, 0.004, 0.5); },
   whoosh: (t) => hiss(t, 'bandpass', 500, 1900, 0.9, 0.16, 0.09, 0.14),
+  kratz: (t) => hiss(t, 'bandpass', 2600 + Math.random() * 1500, 2200, 1.1, 0.05, 0.004, 0.05, 0),
   chip: (t) => { for (let k = 0; k < 3; k++) { const f = 3000 + Math.random() * 1900, d = k * (0.028 + Math.random() * 0.02); tone(t + d, 'triangle', f, f * 0.985, 0.085, 0.001, 0.045); hiss(t + d, 'bandpass', 5200, 4800, 2, 0.06, 0.001, 0.014, 0); } },
   turn: (t) => { for (const [d, f] of [[0, 659.3], [0.11, 987.8]]) { tone(t + d, 'sine', f, f, 0.13, 0.004, 0.3); tone(t + d, 'sine', f * 3.98, f * 3.98, 0.02, 0.002, 0.07); } },
   no: (t) => { tone(t, 'square', 138, 118, 0.07, 0.003, 0.09, 0, 700); tone(t + 0.10, 'square', 118, 100, 0.07, 0.003, 0.12, 0, 700); },

@@ -481,6 +481,7 @@ function bar() {
   } else clockEnd = 0;
   placePick();
 }
+P.ink = (m) => { const g = v && GAME[v.g]; if (g && g.ink) g.ink(m); };
 P.tick = function () { // zweimal je Sekunde: letzte Sekunden anmahnen
   if (!v || v.over) return;
   if (GAME[v.g].tick) GAME[v.g].tick();
@@ -522,9 +523,9 @@ function fit(s) {
   let k = 1;
   for (let n = 0; n < 7; n++) {
     s.style.setProperty('--u', (U * k).toFixed(4));
-    let h = 0, c = 0;
-    for (const e of s.children) if (!/\b(arrows|hit)\b/.test(e.getAttribute('class') || '')) { h += e.offsetHeight; c++; }
-    h += Math.max(0, c - 1) * 12 * U * k;
+    let a = 1e9, b = -1e9;
+    for (const e of s.children) if (e.offsetHeight && !/\b(arrows|hit)\b/.test(e.getAttribute('class') || '')) { a = Math.min(a, e.offsetTop); b = Math.max(b, e.offsetTop + e.offsetHeight); }
+    const h = b - a;
     if (h <= H || k <= 0.5) break;
     k = Math.max(0.5, k * Math.max(0.8, Math.min(0.97, H / h)));
   }

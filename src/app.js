@@ -49,6 +49,7 @@ function game(m) {
 function fx(m) {
   const later = (f) => setTimeout(f, 80);
   if (m.k === 'join') later(() => { if (!App.isMe(m.id) && App.scr) { toast(`${App.name(m.id)} ist da.`); A.go('clink'); } });
+  else if (m.k === 'ink') P.ink(m);
   else if (m.k === 'host') later(() => toast(App.isMe(m.id) ? 'Du bist jetzt der Gastgeber.' : `${App.name(m.id)} ist jetzt der Gastgeber.`));
   else if (m.k === 'slow') { P.pop(m.id, 'Zeit um', 'bad'); if (App.isMe(m.id)) toast(m.auto ? 'Der Computer spielt für dich weiter, bis du wieder tippst.' : 'Zeit um. Der Computer hat für dich gespielt.', true); } else if (m.k === 'say') { P.pop(m.id, HZ.SAYS[m.n], 'say'); A.go('tap'); if (m.n === 0 && App.scr === 'table') HZ.Props.cheers(); } else if (m.k === 'throw') P.throwAt(m.id, m.to, m.n);
 }
@@ -257,7 +258,7 @@ function results(again) {
   const lost = v.g === 'durak' && !!r.loser, host = App.amHost(), av = App.member(lead);
   const info = r.info || {}, boss = App.member(App.room.host);
   o.innerHTML = `<div class="menu res${lost ? ' lost' : ''}"><div class="face"><div class="hat">${Art.HAT[lost ? 'narr' : 'krone']}</div>${Art.avatar(av ? av.av : 0)}</div><h2>${esc(title())}</h2><div class="in">${r.order.map((x, k) => { const m = App.member(x) || { av: 0, l: 0, w: 0 }; return `<div class="rank${isMe(x) ? ' me' : ''}"><i>${v.g === 'durak' && x === r.loser ? '' : k + 1}</i><div class="av">${Art.avatar(m.av)}</div><div class="n">${esc(App.name(x))}${info[x] ? `<small>${esc(info[x])}</small>` : ''}</div>${m.l ? `<div class="strokes">${UI.tally(m.l)}</div>` : ''}</div>`; }).join('')}</div>
-    <div class="ends">${host ? btn('start', 'Noch eine Runde', 'big') + btn('lobby', 'Anderes Spiel', 'mid paper') : `<p>${esc(boss ? boss.name : 'Der Gastgeber')} entscheidet, wie es weitergeht.</p>`}</div></div>`;
+    <div class="ends">${host ? btn('start', 'Noch eine Runde', 'big') + btn('lobby', 'Anderes Spiel', 'mid paper') + (HZ.Pad.gallery.length && (v.g === 'malen' || v.g === 'post') ? btn('galerie', 'Galerie', 'mid paper') : '') : `<p>${esc(boss ? boss.name : 'Der Gastgeber')} entscheidet, wie es weitergeht.</p>${HZ.Pad.gallery.length && (v.g === 'malen' || v.g === 'post') ? btn('galerie', 'Galerie', 'mid paper') : ''}`}</div></div>`;
   o.hidden = false;
   if (again) return;
   const won = r.winners ? r.winners.includes(id) : isMe(r.winner), bad = isMe(r.loser) || (!!r.winners && !won && v.me >= 0);
@@ -321,6 +322,21 @@ function size(force) {
   if (!G.resize(force) && !force) return;
   if (App.scr === 'table') P.relayout(); else if (App.scr) M.layout();
 }
+// Schiebt sich die Handytastatur über ein Eingabefeld, rutscht der Tisch so weit hoch, dass man sieht, was man tippt
+const vv = window.visualViewport;
+let typing = null, lifted = 0;
+function lift() {
+  let y = 0;
+  if (typing && typing.isConnected) {
+    const low = vv ? vv.offsetTop + vv.height : innerHeight, r = typing.getBoundingClientRect(), was = new DOMMatrix(getComputedStyle($('table')).transform).m42;
+    y = Math.max(0, Math.round(Math.min(r.bottom - was + 16 - low, r.top - was - 70)));
+  }
+  if (y !== lifted) { lifted = y; document.documentElement.style.setProperty('--lift', -y + 'px'); }
+}
+document.addEventListener('focusin', (e) => { if (!e.target.matches('#stage input')) return; typing = e.target; for (const t of [60, 260, 520]) setTimeout(lift, t); });
+document.addEventListener('focusout', (e) => { if (e.target !== typing) return; typing = null; setTimeout(() => { if (typing) return; lift(); window.scrollTo(0, 0); size(); }, 90); });
+if (vv) { vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); }
+function resized() { if (typing && innerWidth === Math.round(G.W) && innerHeight < G.H - 90) { lift(); return; } size(); }
 function loop(t) {
   requestAnimationFrame(loop);
   if (document.hidden || !G.ok) { last = 0; return; }
@@ -373,7 +389,7 @@ async function boot() {
   M.blink([[0, 0], [0.35, 0.7], [0.41, 0], [0.62, 1], [0.68, 0.2], [0.8, 1]]);
   paintCards();
   requestAnimationFrame(loop);
-  window.addEventListener('resize', () => size());
+  window.addEventListener('resize', resized);
   window.addEventListener('orientationchange', () => setTimeout(() => size(true), 250));
   $('boot').className = 'go';
   setTimeout(() => $('boot').remove(), 600);
