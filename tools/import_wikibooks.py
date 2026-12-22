@@ -120,6 +120,18 @@ LANG = {
                tips=r'note|tip|variation|warning|serving'),
 }
 
+# Zeilen im Abschnitt Zubereitung, die kein Arbeitsschritt sind: Sprachverweise, Unterschriften, Reste von Vorlagen
+KEIN_SCHRITT = re.compile(r'^(?:[a-z]{2,3}|simple|zh-[a-z-]+):\S|^(?:von|erfasst von|by):?\s\w+$|\(CES?T\)$|nur wo notwendig \(sonst löschen\)|^siehe auch in der wikipedia|^erfasst von$|^einzelnachweise$', re.I)
+def step_text(c):
+    c = re.sub(r'^(?:Schritt|Step)\s*\d+\s*(?:[:.)–-]\s*|$)', '', c, flags=re.I)
+    return re.sub(r'^\d{1,2}\s?[.)]\s*(?=[^\W\d])', '', c).strip()
+def gross(h):
+    return h[:1].upper() + h[1:]
+def step_head(h):
+    h = re.sub(r'^(?:\d{1,2}[.)]\s*|(?:Schritt|Step)\s*\d+\s*(?:[:.)–-]\s*|$))', '', h, flags=re.I).strip(' :.-–')
+    if re.match(r'(zubereitung|zutaten|ingredients?|preparation|procedures?|methods?|directions?|instructions?|steps?|einzelnachweise|references|recipe|cooking instructions|guten appetit!?|dazu|beachte|erfasst von)$', h, re.I) or len(h) > 70: return ''
+    return gross(h)
+
 def list_items(lines):
     items, para = [], []
     for raw in lines:
@@ -127,6 +139,9 @@ def list_items(lines):
         if l.startswith('\x01'):                     # Bildunterschrift aus einer Galerie
             if para: items.append(('p', ' '.join(para))); para = []
             items.append(('bild', re.sub(r'^\s*(?:(?:Step|Schritt)\s*)?\d+[.:)]\s*', '', l[1:])))
+        elif re.match(r'^;\s*[^:]{2,60}:?\s*$', l):   # Definitionsliste ohne Erklärung: Zwischenüberschrift
+            if para: items.append(('p', ' '.join(para))); para = []
+            items.append(('li', '\x02' + l[1:].strip(' :')))
         elif re.match(r'^\s*[*#:]+', l):
             if para: items.append(('p', ' '.join(para))); para = []
             items.append(('li', re.sub(r'^\s*[*#:]+\s*', '', l)))
@@ -478,31 +493,47 @@ def parse(title, text, lang):
         if mode == 'ing':
             persons = persons or head_servings(h)
             if lvl > 2 and head and not re.match(r'(zutaten|ingredients)$', h): ing.append('#' + head)
-            elif lvl <= 2 and re.search(r'für (die|den|das) ', h): ing.append('#' + re.sub(r'^zutaten\s*', '', head, flags=re.I).strip().capitalize())
+            elif lvl <= 2 and re.search(r'für (die|den|das) ', h): ing.append('#' + gross(re.sub(r'^zutaten\s*', '', head, flags=re.I).strip()))
             for k, it in list_items(lines):
-                c = clean_inline(it)
+                c = clean_inline(it.lstrip('\x02'))
+                if it.startswith('\x02'):
+                    if c and not SIG.match(c): ing.append('#' + gross(re.sub(r'^zutaten\s+(?=für)', '', c, flags=re.I)))
+                    continue
                 pm = PORTION_LINE.match(c)
                 if pm:
                     g = pm.group(1).lower(); persons = persons or (int(g) if g.isdigit() else ZAHLWORT.get(g, 0)); continue
                 if not c or len(c) > 220 or SKIP_ING.match(c) or SIG.match(c): continue
                 if k == 'li': ing.append(c)
         elif mode == 'steps':
+            tipp = sub and re.match(r'(tipps?|tips?|notes?|hinweise?|anmerkungen?|storage|lagerung)$', h)     # Tipps als Unterabschnitt der Zubereitung
+            if sub and not tipp:
+                x = step_head(head)
+                if x: steps.append('#' + x)
             for k, it in list_items(lines):
-                c = clean_inline(it)
-                if len(c) < 3 or SIG.match(c) or CREDIT.search(c): continue
+                kopf = it.startswith('\x02'); it = it.lstrip('\x02')
+                c = step_text(clean_inline(it))
+                if len(c) < 3 or SIG.match(c) or CREDIT.search(c) or KEIN_SCHRITT.search(c): continue
                 if k == 'bild': bild.append(c); continue
+                if tipp:
+                    if 15 < len(c) < 500 and len(tips) < 8: tips.append(c)
+                    continue
+                if re.match(r"\s*(?:'''[^']{2,60}'''|\*\*[^*]+\*\*)\s*:?\s*$", it) or kopf:        # ganze Zeile fett: Zwischenüberschrift
+                    x = step_head(c)
+                    if x: steps.append('#' + x)
+                    continue
                 steps.extend(split_long(c))
         elif mode == 'tips':
             for k, it in list_items(lines):
-                c = clean_inline(it)
-                if k == 'bild' or SIG.match(c) or CREDIT.search(c): continue
+                c = clean_inline(it.lstrip('\x02'))
+                if k == 'bild' or SIG.match(c) or CREDIT.search(c) or KEIN_SCHRITT.search(c): continue
                 if 15 < len(c) < 500 and len(tips) < 8: tips.append(c)
     ing = [x for x in ing if x != '#']
-    if len(steps) < 2 and len(bild) > 2: steps = steps + bild        # Anleitung nur als Bilderfolge
+    if len([x for x in steps if x[0] != '#']) < 2 and len(bild) > 2: steps = steps + bild        # Anleitung nur als Bilderfolge
     # leere Gruppenüberschriften entfernen
-    ing = [x for i, x in enumerate(ing) if not (x.startswith('#') and (i + 1 == len(ing) or ing[i + 1].startswith('#')))]
+    leer = lambda L: [x for i, x in enumerate(L) if not (x.startswith('#') and (i + 1 == len(L) or L[i + 1].startswith('#')))]
+    ing, steps = leer(ing), leer(steps[:70])
     real_ing = [x for x in ing if not x.startswith('#')]
-    if len(real_ing) < 2 or len(steps) < 1: return None
+    if len(real_ing) < 2 or not any(x[0] != '#' for x in steps): return None
     name = re.sub(r'^(Kochbuch/\s*|Cookbook:)', '', title).strip()
     if '/' in name: return None
     if desc and desc[0].islower(): desc = name + ' ' + desc
@@ -517,7 +548,7 @@ def parse(title, text, lang):
     pp = pp or persons
     url = ('https://de.wikibooks.org/wiki/' if lang == 'de' else 'https://en.wikibooks.org/wiki/') + title.replace(' ', '_')
     return {'n': name, 'c': cat, 'k': country, 'p': pp or 4, 'pe': 0 if pp else 1, 'y': stk, 't': t, 'd': d, 'v': v, 'l': lang,
-            'g': ing[:80], 's': steps[:60], 'x': tips, 'desc': desc, 'img': img, 'u': url, 'main': main}
+            'g': ing[:80], 's': steps, 'x': tips, 'desc': desc, 'img': img, 'u': url, 'main': main}
 
 DEV_RX = [
     ('a', r'air ?fryer|heißluftfritteuse'), ('d', r'pressure cooker|instant pot|schnellkochtopf|dampfdrucktopf'),

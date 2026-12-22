@@ -13,6 +13,7 @@
       "server-data/**",
       "tools/**",
       "docs/**",
+      "tests/**",
       "Dockerfile",
       "package.json",
       "README.md"

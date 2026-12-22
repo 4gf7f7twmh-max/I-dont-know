@@ -4,60 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kochatlas</title>
-<meta name="description" content="Kochbuch-App mit über 4500 Rezepten, animierten Schritt-für-Schritt-Anleitungen für jedes Küchengerät, Sterneküche mit Anrichte-Plänen und geteilter Einkaufsliste.">
-<meta name="theme-color" content="#07080b">
+<meta name="description" content="Unser Familienkochbuch: über 4500 Rezepte mit gezeichneten Schritten für jedes Küchengerät, Anrichte-Plänen, Wochenplan und gemeinsamer Einkaufsliste.">
+<meta name="theme-color" content="#f4f5f7">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kochatlas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="Kochatlas">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kochatlas">
+<meta property="og:description" content="Unser Familienkochbuch mit über 4500 Rezepten, Kochmodus, Wochenplan und Einkaufsliste.">
+<meta property="og:image" content="https://4gf7f7twmh-max.github.io/I-dont-know/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/scenes.css">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://thumb.wikimedia.org">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=7d04b809">
+<link rel="stylesheet" href="css/scenes.css?v=6be15ae9">
+<script>
+/* Fassung und Dateistände, eingetragen von tools/release.js */
+window.KA_FASSUNG = '83c28f2a'; window.KA_V = {"data/web/index.js":"6b123f57","data/web/suche.js":"84b9bfc4","js/prices.js":"b4bea547","data/web/chunk-00.js":"7c4a0601","data/web/chunk-01.js":"5930f78d","data/web/chunk-02.js":"7304f365","data/web/chunk-03.js":"abdfb4a3","data/web/chunk-04.js":"563faf4e","data/web/chunk-05.js":"1be99d0a","data/web/chunk-06.js":"6fbe9150","data/web/chunk-07.js":"bfc81100","data/web/chunk-08.js":"04940826","data/web/chunk-09.js":"ea605e4d","data/web/chunk-10.js":"e79c22b1","data/web/chunk-11.js":"373ef419","data/web/chunk-12.js":"9c9a4982","data/web/chunk-13.js":"744255eb","data/web/chunk-14.js":"953629cc","data/web/chunk-15.js":"948ad66d","data/web/chunk-16.js":"21c2a7cf","data/web/chunk-17.js":"610d56b4"};
+(function () {
+  var t = null; try { t = JSON.parse(localStorage.getItem('ka_theme')); } catch (e) {}
+  if (t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.className = 'dunkel';
+  /* Fehlt eine Datei oder startet die App nicht, bietet sie einen sauberen Neustart an */
+  function hilfe() {
+    var v = document.getElementById('view'); if (window.KA_BEREIT || !v) return;
+    v.innerHTML = '<div class="leer"><h2>Die App ist nicht vollständig geladen</h2><p>Meist hilft es, sie neu zu laden. Deine Rezepte, Favoriten und Listen bleiben erhalten.</p></div><div class="mitte"><button class="btn primary gross" id="frisch">Neu laden</button></div>';
+    document.getElementById('frisch').onclick = function () {
+      var los = function () { location.reload(); };
+      if (!window.caches) return los();
+      caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }).then(los, los);
+    };
+  }
+  window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') hilfe(); }, true);
+  window.addEventListener('load', function () { setTimeout(hilfe, 6000); });
+})();
+</script>
+<script defer src="config.js"></script>
+<script defer src="js/devices.js?v=68d53121"></script>
+<script defer src="js/icons.js?v=5a918da1"></script>
+<script defer src="js/animations.js?v=17702ab9"></script>
+<script defer src="js/plating.js?v=badb0ce7"></script>
+<script defer src="js/mengen.js?v=a5835d96"></script>
+<script defer src="js/schritte.js?v=5d2c0a30"></script>
+<script defer src="data/01-fruehstueck.js?v=b830b25d"></script>
+<script defer src="data/02-suppen.js?v=d2df23dc"></script>
+<script defer src="data/03-pasta.js?v=79f20c6c"></script>
+<script defer src="data/04-fleisch.js?v=7fd81b8b"></script>
+<script defer src="data/05-fisch.js?v=9fcd1986"></script>
+<script defer src="data/06-veggie.js?v=99348d44"></script>
+<script defer src="data/07-beilagen-salate.js?v=11b0ca54"></script>
+<script defer src="data/08-snacks.js?v=7aedd4f0"></script>
+<script defer src="data/09-kuchen.js?v=e099a171"></script>
+<script defer src="data/10-brot.js?v=b184478f"></script>
+<script defer src="data/11-dessert.js?v=11aca2a1"></script>
+<script defer src="data/12-kreationen.js?v=b55a3bf9"></script>
+<script defer src="data/13-sterne.js?v=6f05ba55"></script>
+<script defer src="data/14-schnell.js?v=59b751ce"></script>
+<script defer src="data/15-kreationen-2.js?v=d0aa2ed8"></script>
+<script defer src="data/16-sterne-2.js?v=eafd48c5"></script>
+<script defer src="data/images.js?v=66d13e2c"></script>
+<script defer src="data/preise.js?v=4d379ef9"></script>
+<script defer src="js/kern.js?v=c432dded"></script>
+<script defer src="js/daten.js?v=9fd46997"></script>
+<script defer src="js/sync.js?v=0f021892"></script>
+<script defer src="js/karten.js?v=6643a8c3"></script>
+<script defer src="js/start.js?v=cc7d06e1"></script>
+<script defer src="js/rezept.js?v=f6f49344"></script>
+<script defer src="js/kochen.js?v=afaf0b3e"></script>
+<script defer src="js/einkauf.js?v=6ab5ee2c"></script>
+<script defer src="js/meine.js?v=2f9032bd"></script>
+<script defer src="js/plan.js?v=f07600ed"></script>
+<script defer src="js/welt.js?v=b34c7ed6"></script>
+<script defer src="js/app.js?v=9080fe07"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <a href="#start" class="logo" id="logo" aria-label="Kochatlas Startseite"></a>
-    <nav class="nav" id="nav" aria-label="Hauptnavigation"></nav>
-    <div class="top-actions">
-      <a class="icon-btn" id="searchbtn" href="#entdecken" aria-label="Suchen"></a>
-      <button class="icon-btn" id="themebtn" data-act="theme" aria-label="Hell/Dunkel umschalten"></button>
-    </div>
-  </div>
-</header>
-<main id="view"></main>
-<div class="cook" id="cook" hidden role="dialog" aria-label="Kochmodus"></div>
-<div class="timers" id="timers" aria-live="polite"></div>
-<div class="toast" id="toast" role="status"></div>
-
-<script src="config.js"></script>
-<script src="js/devices.js"></script>
-<script src="js/icons.js"></script>
-<script src="js/animations.js"></script>
-<script src="js/plating.js"></script>
-<script src="data/01-fruehstueck.js"></script>
-<script src="data/02-suppen.js"></script>
-<script src="data/03-pasta.js"></script>
-<script src="data/04-fleisch.js"></script>
-<script src="data/05-fisch.js"></script>
-<script src="data/06-veggie.js"></script>
-<script src="data/07-beilagen-salate.js"></script>
-<script src="data/08-snacks.js"></script>
-<script src="data/09-kuchen.js"></script>
-<script src="data/10-brot.js"></script>
-<script src="data/11-dessert.js"></script>
-<script src="data/12-kreationen.js"></script>
-<script src="data/13-sterne.js"></script>
-<script src="data/14-schnell.js"></script>
-<script src="data/15-kreationen-2.js"></script>
-<script src="data/16-sterne-2.js"></script>
-<script src="data/images.js"></script>
-<script src="js/sync.js"></script>
-<script src="js/prices.js"></script>
-<script src="js/app.js"></script>
+<header class="oben"><div class="oben-in">
+<a href="#start" class="logo" aria-label="Kochatlas, Startseite"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10v3H7zM7 18V13.5A4.5 4.5 0 0 1 8 5a4.5 4.5 0 0 1 8 0 4.5 4.5 0 0 1 1 8.5V18"/></svg></i>Kochatlas</a>
+<nav class="nav" aria-label="Hauptnavigation">
+  <a href="#start" data-nav="home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
+  <a href="#entdecken" data-nav="explore"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Entdecken</a>
+  <a href="#einkauf" data-nav="shop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>Einkauf<span class="zahl" hidden></span></a>
+  <a href="#favoriten" data-nav="favs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>Favoriten<span class="zahl" hidden></span></a>
+  <a href="#meine" data-nav="mine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>Meine</a>
+</nav>
+<div class="knoepfe"><a class="icon-btn" href="#entdecken" aria-label="Suchen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><button class="icon-btn" id="farbe" data-act="farbe" aria-label="Darstellung wechseln"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+</div></header>
+<div id="neufassung" hidden></div>
+<main id="view" tabindex="-1"><div class="lade"><i></i><i></i><span></span><i></i></div></main>
+<div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Kochmodus" hidden></div>
+<div class="sheet" id="sheet" hidden></div>
+<div class="timers" id="timers"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:16px">Kochatlas braucht JavaScript.</p></noscript>
 </body>
 </html>

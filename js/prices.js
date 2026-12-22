@@ -5,6 +5,14 @@
 (function () {
   'use strict';
   var T = [
+    [/holzkohle|briketts|räucherspäne|alufolie|backpapier|zahnstocher|küchengarn|holzspieß|schaschlikspieß|papierförmchen/, { k: 0, d: 0 }],
+    [/(enten|gänse|wachtel|hühner)ei(er|gelb)?\b/, { s: 0.5, w: 60 }],
+    [/dillgurke|gewürzgurke|essiggurke|salzgurke/, { k: 8, w: 60, d: 20 }],
+    [/vanille(glasur|waffel|kipferl|quark|joghurt|creme|zwieback)/, { k: 8 }],
+    [/entenkeule|gänsekeule/, { k: 13, w: 300 }],
+    [/filoteigbl[aä]tt|teigbl[aä]tt|wan-?tan-?bl[aä]tt|reispapier|frühlingsrollenteig/, { k: 9, w: 12 }],
+    [/hähnchenflügel-mittel/, { k: 7, w: 45 }], [/hähnchenflügel|chicken wings/, { k: 6, w: 90 }],
+    [/kaisergranat|langustine/, { k: 45, w: 80 }],
     // Kostet praktisch nichts
     [/\b(salz|wasser|eiswasser|eiswürfel|meersalz|fleur de sel|salzwasser)\b/, { k: 0, d: 0 }],
     [/brühe|fond\b|bouillon|consommé|\bjus\b|kalbsjus|dashi/, { k: 1.5 }],
@@ -30,6 +38,7 @@
     [/hähnchenbrust|hähnchenfilet|hähnchenbrüste|hühnerbrust|hähnchen-innenfilet/, { k: 11, w: 170 }],
     [/hähnchen(schenkel|keule|unterschenkel|flügel|teile|stücke)|chicken wings|hähnchenflügel/, { k: 6, w: 150 }],
     [/hähnchenhack|hackfleisch|\bhack\b|rinderhack|schweinehack|lammhack|putenhack|gemischtes hack|wurstbrät|brät/, { k: 9, w: 250 }],
+    [/hähnchen(schnitzel|streifen|geschnetzeltes|würfel|fleisch)/, { k: 11, w: 150 }],
     [/hähnchen|huhn|hühnchen|brathähnchen|suppenhuhn|geflügel/, { k: 6.5, w: 1200 }],
     [/schweinefilet/, { k: 14, w: 400 }],
     [/schweinebauch|bauchspeck/, { k: 9, w: 300 }],
@@ -52,6 +61,7 @@
     [/zander|wolfsbarsch|dorade|heilbutt|steinbutt|seezunge|barsch|snapper|petersfisch/, { k: 32, w: 150 }],
     [/forelle|makrele|hering|karpfen|räucherfisch|stockfisch|trockenfisch/, { k: 15, w: 200 }],
     [/fisch/, { k: 18, w: 150 }],
+    [/(kokos|frucht|kürbis|tomaten|melonen)fleisch/, { k: 4, w: 100 }], [/kotelett|schnitzel/, { k: 11, w: 180 }], [/fleisch|meeresfrüchte|braten\b/, { k: 12, w: 200 }],
     // Milch, Eier, Käse
     [/eigelb|eiweiß|eiklar|\bei(er)?\b|wachtelei|\beiern\b/, { s: 0.32, w: 55 }],
     [/buttermilch|kefir|dickmilch/, { k: 1.3 }],
@@ -216,12 +226,24 @@
   ];
   var UNIT = [
     [/^(kg|kilo(gramm)?s?)(?=[\s.,)]|$)/, 1000], [/^(g|gr|gramm)(?=[\s.,)]|$)/, 1], [/^(l|liter)(?=[\s.,)]|$)/, 1000], [/^(ml|milliliter)(?=[\s.,)]|$)/, 1],
-    [/^cl(?=[\s.,)]|$)/, 10], [/^dl(?=[\s.,)]|$)/, 100], [/^(el|esslöffel|eßlöffel)(?=[\s.,)]|$)/, 15], [/^(tl|teelöffel)(?=[\s.,)]|$)/, 5],
+    [/^(cl|zentiliter)(?=[\s.,)]|$)/, 10], [/^cm(?=[\s.,)]|$)/, 8], [/^mm(?=[\s.,)]|$)/, 0.8], [/^dl(?=[\s.,)]|$)/, 100], [/^(el|esslöffel|eßlöffel)(?=[\s.,)]|$)/, 15], [/^(tl|teelöffel)(?=[\s.,)]|$)/, 5],
     [/^tassen?(?=[\s.,)]|$)/, 200], [/^becher(?=[\s.,)]|$)/, 200], [/^gläser|^glas(?=[\s.,)]|$)/, 350], [/^dosen?(?=[\s.,)]|$)/, 400],
     [/^(prisen?|messerspitzen?)(?=[\s.,)]|$)/, 0.5], [/^msp\.?/, 0.2], [/^(spritzer|schuss)(?=[\s.,)]|$)/, 10], [/^tropfen(?=[\s.,)]|$)/, 0.05],
     [/^handvoll(?=[\s.,)]|$)/, 30], [/^mg(?=[\s.,)]|$)/, 0.001], [/^löffel(?=[\s.,)]|$)/, 15], [/^paar(?=[\s.,)]|$)/, 'st'], [/^kugeln?(?=[\s.,)]|$)/, 60], [/^scheiben?(?=[\s.,)]|$)/, 25], [/^(päckchen|tütchen)(?=[\s.,)]|$)/, 'p'], [/^packung(en)?(?=[\s.,)]|$)/, 'pk'],
     [/^bund(?=[\s.,)]|$)/, 'b'], [/^zehen?(?=[\s.,)]|$)/, 8], [/^zweige?(?=[\s.,)]|$)/, 2], [/^blätt?er\b|^blatt(?=[\s.,)]|$)/, 1], [/^stück(?=[\s.,)]|$)/, 'st'], [/^würfel(?=[\s.,)]|$)/, 'w']
   ];
+  /* Zutat ohne Mengenangabe („Hähnchen“, „Tomaten“): übliche Menge in Gramm für 4 Personen. */
+  var TYP = [
+    [/knoblauch|schnittlauch|petersilie|koriander|basilikum|dill|minze|kräuter|kresse|pulver|gewürz|gemahlen|getrocknet|flocken|extrakt|aroma|samen|körner|zum |nach |etwas|saft|schale|abrieb|brühe|soße|paste|öl\b/, null],
+    [/speck|bacon|schinken|salami|chorizo|sardelle|anchovi/, 100],
+    [/fleisch|\brind|schwein|hähnchen|huhn|\bpute|lamm|ziege|kalb|\bente|\bgans|hack|steak|wild|leber|wurst|würst|fisch|lachs|garnele|krabbe|muschel|kabeljau|forelle|hummer|tofu|tempeh|seitan/, 500],
+    [/kartoffel|yams|maniok|taro|kochbanane|spargel/, 700], [/reis|nudel|spaghetti|pasta|makkaroni|penne|couscous|bulgur|hirse|linsen|bohne|kichererbse|mehl|grieß|gnocchi/, 320],
+    [/tomate|paprika|zucchini|aubergine|kohl|brokkoli|spinat|pilz|champignon|möhre|karotte|kürbis|mais|erbse|okra|lauch|fenchel|gemüse/, 250], [/zwiebel|sellerie|gurke|salat/, 120],
+    [/milch|sahne|joghurt|buttermilch/, 200], [/apfel|äpfel|banane|birne|orange|mango|ananas|beere|kirsche|pfirsich|melone|traube|obst|früchte/, 300],
+    [/mozzarella|käse|feta|quark|ricotta|mascarpone/, 125], [/\beier\b/, 160], [/schokolade|nüsse|mandeln/, 80], [/zucker|honig|butter/, 40], [/brot|brötchen|tortilla|baguette/, 250]
+  ];
+  function typical(t) {
+    t = t.replace(/(ge|zer)hackt\S*|gehobelt\S*/g, ''); for (var i = 0; i < TYP.length; i++) if (TYP[i][0].test(t)) return TYP[i][1]; return null; }
   var FR = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
   function num(s) {
     s = s.replace(/(\d)\s*([½¼¾⅓⅔⅛])/, function (_, a, b) { return String(+a + FR[b]); });
@@ -232,28 +254,39 @@
   var QTY = /^\s*(\d+[.,]\d+|\d+\s*[½¼¾⅓⅔⅛]|\d+\/\d+|\d+|[½¼¾⅓⅔⅛])(?:\s*(?:-|–|bis)\s*(\d+[.,]\d+|\d+))?\s*/;
   function find(t) { for (var i = 0; i < T.length; i++) if (T[i][0].test(t)) return T[i][1]; return null; }
   /* Preis einer Zutatenzeile: [Euro, ungefähre Gramm]. */
+  var G = /\((?:[^()]*?[^\d½¼¾.,])?(\d+(?:,\d+)?)(?:\s?–\s?(\d+(?:,\d+)?))? ?(kg|g|ml|l)\b[^()]*\)/;
   function calc(raw) {
     if (!raw || raw[0] === '#') return [0, 0];
-    var s = raw.toLowerCase().replace(/\([^)]*\)/g, ' ');
+    var low = raw.toLowerCase(), gm = low.match(G);
+    var s = low.replace(/\([^)]*\)/g, ' ').replace(/(ohne|mit) (haut und |haut, )?knochen|knochen (entfernt|ausgelöst)|ohne (haut|schale|kerne|rinde)/g, ' ')
+      .replace(/^(\D*[\d½¼¾]+) (baguette|brot|toast)scheiben/, '$1 scheiben $2').replace(/^(\d{1,2}) (\S+)würfel\b/, '$1 würfel $2').replace(/^(etwa|ca\.?|circa|gut|knapp|je)\s+/, '');
     var m = s.match(QTY), q = null, rest = s;
     if (!m && /nach (geschmack|belieben|bedarf)|zum (garnieren|bestreuen|servieren|bestäuben|einfetten|frittieren)|optional/.test(s)) {
-      var e0 = find(s); return e0 ? [Math.min(0.5, (e0.k || 5) * (e0.d != null ? e0.d : 5) / 1000), 5] : [0.1, 5];
+      var e0 = find(s.split(',')[0]) || find(s); return e0 ? [Math.min(0.5, (e0.k || 5) * (e0.d != null ? e0.d : 5) / 1000), 5] : [0.1, 5];
     }
     if (m) { q = num(m[1]); if (m[2]) q = (q + num(m[2])) / 2; rest = s.slice(m[0].length); }
     var unit = null;
     for (var i = 0; i < UNIT.length; i++) { var um = rest.match(UNIT[i][0]); if (um) { unit = UNIT[i][1]; rest = rest.slice(um[0].length); break; } }
-    var e = find(rest) || find(s);
+    var head = rest.split(',')[0], alt = head.split(/ oder | bzw\. /)[0], e = (!/-\s*$/.test(alt) && find(alt)) || find(head) || find(rest) || find(s);
+    if (!unit && q >= 50 && !(m[2] && q < 100)) unit = 1;                  // „100 Butter“: Gramm vergessen
+    if (gm && unit !== 1 && unit !== 1000 && q != null) {                  // „4 Koteletts (680–900 g)“: die Klammer ist genauer
+      var gg = (num(gm[1]) + num(gm[2] || gm[1])) / 2 * (gm[3] === 'kg' || gm[3] === 'l' ? 1000 : 1);
+      if (/(^|[\s(])(je|à|jeweils|pro)\s/.test(gm[0]) || (unit === 400 && q > 1 && gg < 700)) gg *= q;
+      if (gg >= 5 && gg < 20000) { q = gg; unit = 1; }
+    }
     if (!e) {                                   // unbekannte Zutat: vorsichtig schätzen
       if (q == null) return [0.25, 20];
       if (typeof unit === 'number') return [Math.min(6, q * unit * 8 / 1000), q * unit];
       return [Math.min(3, q * 0.5), q * 50];
     }
     var k = e.k != null ? e.k : (e.s && e.w ? e.s / e.w * 1000 : 8);
-    if (q == null) { var dg = e.d != null ? e.d : 10; return [k * dg / 1000 || (e.s ? Math.min(e.s, 0.5) : 0), dg]; }
+    if (q == null) { var dg = (k < 45 && typical(head)) || (e.d != null ? e.d : 10); return [k * dg / 1000 || (e.s ? Math.min(e.s, 0.5) : 0), dg]; }
     if (unit === 400 && e.s) return [q * e.s, q * 400];                 // Dose mit Stückpreis
     if (unit === 400 && k > 15) return [q * 150 * k / 1000, q * 150];   // Fisch- und Fleischdosen sind klein
+    if (unit === 200 && k >= 5 && /salat|spinat|rucola|kresse|petersilie|koriander|basilikum|minze|kräuter|blätter/.test(rest)) return [q * 30 * Math.min(k, 40) / 1000, q * 30];
     if (typeof unit === 'number') return [q * unit * k / 1000, q * unit];
     if (unit === 'b') return [q * (e.b || 1), q * 40];
+    if ((unit === 'pk' || unit === 'p') && k >= 30 && !e.s) return [q * 1.5, q * 15];      // Gewürztütchen
     if (unit === 'p') return [q * (e.s || 0.6), q * 10];
     if (unit === 'pk') return [q * (e.s || (e.k ? e.k * 0.25 : 2)), q * 250];
     if (unit === 'w') return [q * (e.s || 0.2), q * 15];
@@ -264,10 +297,13 @@
   function line(raw) { return calc(raw)[0]; }
   /* Schätzung für ein Rezept: Spanne pro Portion in Euro. */
   function estimate(ing, servings) {
-    var sum = 0, grams = 0, n = 0;
+    var sum = 0, grams = 0, n = 0, skip = false, offen = 0;
     (ing || []).forEach(function (x) {
-      if (!x || x[0] === '#') return;
+      if (!x) return;
+      if (x[0] === '#') { skip = /optional|möglich|nach (wahl|belieben)|alternativ|variante (ii|iii|2|3|b|c)\b|zum garnieren/i.test(x); return; }
+      if (skip) return;
       var c = calc(x); n++;
+      if (c[1] === 500 && !/\d/.test(x) && offen++) c = [c[0] / 5, 100];      // mehrere Sorten Fleisch oder Fisch ohne Menge: zusammen eine Hauptportion
       if (isFinite(c[0]) && c[0] > 0) sum += Math.min(c[0], 30);
       if (isFinite(c[1]) && c[1] > 0) grams += Math.min(c[1], 5000);
     });

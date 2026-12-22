@@ -193,10 +193,10 @@ async function api(req, res, parts) {
 
 /* ---------- Statische Dateien ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
-const BLOCK = /^(server|server-data|tools|node_modules|\.git)(\/|$)|(^|\/)\./;
-async function serveStatic(req, res, urlPath) {
-  let rel = decodeURIComponent(urlPath).replace(/^\/+/, '');
+  '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const BLOCK = /^(server|server-data|tools|tests|node_modules|\.git)(\/|$)|(^|\/)\./;
+async function serveStatic(req, res, url) {
+  let rel; try { rel = decodeURIComponent(url.pathname).replace(/^\/+/, ''); } catch (e) { return send(res, 400, { error: 'ungültige Adresse' }); }
   if (!rel) rel = 'index.html';
   if (BLOCK.test(rel)) return send(res, 404, { error: 'nicht gefunden' });
   const abs = path.join(ROOT, rel);
@@ -209,10 +209,10 @@ async function serveStatic(req, res, urlPath) {
     if (req.headers['if-none-match'] === etag) { res.writeHead(304); return res.end(); }
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size, 'ETag': etag,
-      'Cache-Control': rel === 'index.html' || rel === 'sw.js' || rel === 'config.js' ? 'no-cache' : 'public, max-age=3600'
+      'Cache-Control': url.searchParams.has('v') ? 'public, max-age=31536000, immutable' : rel === 'index.html' || rel === 'sw.js' || rel === 'config.js' ? 'no-cache' : 'public, max-age=3600'
     });
     if (req.method === 'HEAD') return res.end();
-    fs.createReadStream(abs).pipe(res);
+    fs.createReadStream(abs).on('error', () => res.destroy()).pipe(res);
   } catch (e) { send(res, 404, { error: 'nicht gefunden' }); }
 }
 
@@ -220,7 +220,7 @@ async function serveStatic(req, res, urlPath) {
 const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  const url = new URL(req.url, 'http://x');
+  let url; try { url = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, { error: 'ungültige Adresse' }); }
   const parts = url.pathname.split('/').filter(Boolean);
   if (parts[0] === 'api') {
     res.setHeader('Access-Control-Allow-Origin', CORS);
@@ -234,7 +234,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'nicht erlaubt' });
-  serveStatic(req, res, url.pathname);
+  serveStatic(req, res, url);
 });
 server.listen(PORT, HOST, () => console.log('Kochatlas läuft auf http://' + (HOST === '0.0.0.0' ? 'localhost' : HOST) + ':' + PORT + '  (Daten: ' + DATA_DIR + ')'));
 

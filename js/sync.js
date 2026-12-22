@@ -146,6 +146,12 @@
     }).catch(fbErr);
   }
   function fbErr(e) { st.status = 'error'; st.error = (e && e.message) || 'Firebase-Fehler'; emit(); }
+  /* Änderungen gebündelt schreiben, sobald Firebase geladen ist (höchstens 500 je Bündel erlaubt) */
+  function fbPaket(L) {
+    fbInit().then(function (db) {
+      for (var i = 0; i < L.length; i += 400) { var b = db.batch(); L.slice(i, i + 400).forEach(function (f) { f(b); }); b.commit().catch(fbErr); }
+    }).catch(fbErr);
+  }
   function fbItems() { return fb.collection('households').doc(st.family.id).collection('items'); }
 
   /* ---------- Verbinden ---------- */
@@ -233,28 +239,25 @@
     add: function (list) {
       var items = list.map(function (x) { return { id: rid(6), t: String(x.t).slice(0, 200), from: String(x.from || '').slice(0, 120), by: st.me.name || '' }; });
       if (st.mode === 'local') { items.forEach(function (x) { x.done = false; x.ts = Date.now(); st.items.push(x); }); saveLocal(); emit(); return; }
-      if (st.mode === 'server') return enqueue({ k: 'add', items: items });
-      var batch = fb.batch(), now = Date.now();
-      items.forEach(function (x, i) { batch.set(fbItems().doc(x.id), { t: x.t, from: x.from, by: x.by, done: false, ts: now + i }); });
-      batch.commit().catch(fbErr);
+      if (st.mode === 'server') { for (var n = 0; n < items.length; n += 40) enqueue({ k: 'add', items: items.slice(n, n + 40) }); return; }   // der Server nimmt höchstens 16 KB je Anfrage
+      var now = Date.now();
+      fbPaket(items.map(function (x, i) { return function (b) { b.set(fbItems().doc(x.id), { t: x.t, from: x.from, by: x.by, done: false, ts: now + i }); }; }));
     },
     toggle: function (item) {
       var p = { done: !item.done, doneBy: !item.done ? (st.me.name || '') : '' };
       if (st.mode === 'local') { Object.assign(item, p); saveLocal(); emit(); return; }
       if (st.mode === 'server') return enqueue({ k: 'patch', id: item.id, p: p });
-      fbItems().doc(item.id).update(p).catch(fbErr);
+      fbPaket([function (b) { b.update(fbItems().doc(item.id), p); }]);
     },
     remove: function (item) {
       if (st.mode === 'local') { st.items = st.items.filter(function (x) { return x !== item; }); saveLocal(); emit(); return; }
       if (st.mode === 'server') return enqueue({ k: 'del', id: item.id });
-      fbItems().doc(item.id).delete().catch(fbErr);
+      fbPaket([function (b) { b.delete(fbItems().doc(item.id)); }]);
     },
     clear: function (all) {
       if (st.mode === 'local') { st.items = all ? [] : st.items.filter(function (x) { return !x.done; }); saveLocal(); emit(); return; }
       if (st.mode === 'server') return enqueue({ k: 'clear', all: !!all });
-      var batch = fb.batch();
-      st.items.forEach(function (x) { if (all || x.done) batch.delete(fbItems().doc(x.id)); });
-      batch.commit().catch(fbErr);
+      fbPaket(st.items.filter(function (x) { return all || x.done; }).map(function (x) { return function (b) { b.delete(fbItems().doc(x.id)); }; }));
     }
   };
   window.SYNC = SYNC;
