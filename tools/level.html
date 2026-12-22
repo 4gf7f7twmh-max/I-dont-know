@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#222}canvas{width:100%;height:100%;display:block}</style></head><body><canvas id="c"></canvas>
+<script type="module">
+import { Engine, THREE } from '../src/core/engine.js';
+import * as CH from '../src/gfx/character.js';
+import * as CAST from '../src/gfx/cast.js';
+import { Animator, HOLD } from '../src/gfx/anim.js';
+const P = new URLSearchParams(location.search); window.err = null;
+try {
+const E = new Engine(document.getElementById('c')); E.dynEnabled = false; E.setQuality(P.get('q') || 'high'); E.resize(true);
+const name = P.get('l') || 'k1', mod = await import('../src/levels/' + name + '.js'); const t0 = performance.now();
+const game = { engine: E, opt: { gore: 1 } }, L = mod[P.get('f') || 'build' + name.toUpperCase()](game); game.level = L; window.buildMs = performance.now() - t0;
+const v = (s) => s.split(',').map(Number), cam = E.camera; cam.fov = +(P.get('fov') || 60); cam.updateProjectionMatrix(); const c = v(P.get('cam') || '0,1.8,7'), t = v(P.get('at') || '0,1.2,0'); cam.position.set(...c); cam.lookAt(...t);
+const get = (n) => { if (n === 'rico') return CAST.raffke(false, P.get('look') || 'billig'); if (n === 'rica') return CAST.raffke(true, P.get('look') || 'billig'); if (n.startsWith('prakt')) return CAST.praktikant(+n.slice(5)); if (CAST.CAST[n]) return { key: n, ...CAST.CAST[n] }; const m = n.match(/^([a-z]+)(\d+)$/); return CAST.extra(m[1], +m[2]); };
+for (const s of (P.get('a') || '').split(';').filter(Boolean)) { const [n, x, z, yaw, cl, tt, face] = s.split(','); const ch = CH.createCharacter(get(n)); ch.root.position.set(+x, L.world.ground(+x, +z, 3, 0.5), +z); ch.root.rotation.y = +(yaw || 0); L.scene.add(ch.root); const a = new Animator(ch); if (face) a.setFace(face); if (cl) { a.play(cl, { speed: 0.0001 }); a.actions[0].t = 0.5 * a.actions[0].c.dur; a.actions[0].w = 1; } for (let k = 0; k < 10; k++) a.update(0.03); }
+const f = new THREE.Vector3(...(P.get('focus') ? v(P.get('focus')) : [t[0], 0, t[2]]));
+if (P.get('js')) new Function('L', 'THREE', 'E', P.get('js'))(L, THREE, E);
+const N = +(P.get('n') || 20); for (let i = 0; i < N; i++) { L.update(1 / 30); L.light(1 / 30, f); }
+window.shot = () => { E.render(L.scene, cam, 0.016); const t1 = performance.now(); E.render(L.scene, cam, 0.016); return [E.drawCalls, E.tris, Math.round(performance.now() - t1), L.lights.length, L.world.boxes.length]; };
+window.L = L; window.E = E; window.ready = true;
+} catch (e) { window.err = e.stack; }
+</script></body></html>

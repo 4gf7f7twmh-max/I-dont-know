@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#222}canvas{width:100%;height:100%;display:block}</style></head><body><canvas id="c"></canvas>
+<script type="module">
+import { Engine, THREE } from '../src/core/engine.js';
+import * as CH from '../src/gfx/character.js';
+import * as CAST from '../src/gfx/cast.js';
+import { Animator, HOLD, Ragdoll, getClip } from '../src/gfx/anim.js';
+const P = new URLSearchParams(location.search);
+window.err = null;
+try {
+const E = new Engine(document.getElementById('c')); E.dynEnabled = false; E.setQuality(P.get('q') || 'high'); E.resize(true);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x15171f); S.fog = new THREE.Fog(0x15171f, 10, 40);
+S.add(new THREE.HemisphereLight(0x8fa4d0, 0x3a2a20, 1.1));
+const d = new THREE.DirectionalLight(0xffe2b8, 3.0); d.position.set(3, 6, 5); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -7, right: 7, top: 6, bottom: -6, near: 0.1, far: 30 }); d.shadow.bias = -0.0006; d.shadow.normalBias = 0.02; S.add(d);
+const p1 = new THREE.PointLight(0xff3050, 14, 12); p1.position.set(-4, 2.4, -1.5); S.add(p1); const p2 = new THREE.PointLight(0x3080ff, 14, 12); p2.position.set(4, 2.4, -1.5); S.add(p2);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4a4550, roughness: 0.5 })); fl.receiveShadow = true; S.add(fl);
+const get = (n) => { if (n === 'rico') return CAST.raffke(false, P.get('look') || 'business'); if (n === 'rica') return CAST.raffke(true, P.get('look') || 'business'); if (n.startsWith('prakt')) return CAST.praktikant(+n.slice(5)); if (CAST.CAST[n]) return { key: n, ...CAST.CAST[n] }; if (CAST.KUNDEN_LOOK[n]) return { key: 'ku_' + n, ...CAST.KUNDEN_LOOK[n] }; const m = n.match(/^([a-z]+)(\d+)$/); return CAST.extra(m[1], +m[2]); };
+const names = (P.get('c') || 'rico,rica,aas,didi,nadja').split(','); window.chars = [];
+const t0 = performance.now();
+names.forEach((n, i) => { const c = CH.createCharacter(get(n)); c.root.position.x = (i - (names.length - 1) / 2) * (+P.get('gap') || 0.95); c.root.rotation.y = +(P.get('ry') || 0); S.add(c.root); chars.push(c); });
+window.buildMs = performance.now() - t0; window.tris = chars.map((c) => c.type.tris);
+const cam = E.camera; cam.fov = +(P.get('fov') || 32); cam.updateProjectionMatrix(); cam.position.set(+(P.get('cx') || 0), +(P.get('cy') || 1.25), +(P.get('cz') || 7)); cam.lookAt(+(P.get('tx') || P.get('cx') || 0), +(P.get('ty') || 0.95), 0);
+E.setGrade({ floor: { y: 0, k: 0.6, rough: 0.4 }, hatch: +(P.get('hatch') || 0.8), edge: +(P.get('edge') || 1) });
+if (P.get('pose') === 'a') for (const c of chars) { c.bones[CH.B.uaL].rotation.z = 0.28; c.bones[CH.B.uaR].rotation.z = -0.28; c.bones[CH.B.faL].rotation.x = -0.35; c.bones[CH.B.faR].rotation.x = -0.35; c.bones[CH.B.lidL].rotation.x = c.bones[CH.B.lidR].rotation.x = -0.80 + c.cfg.lid * 0.62; }
+if (P.get('clips')) { const L = P.get('clips').split(','); chars.forEach((c, i) => { const [n, t, face, hold, v] = (L[i % L.length] || 'idle').split(':'); const a = c.an = new Animator(c); if (hold) a.hold = HOLD[hold]; if (v) a.vz = +v; if (face) a.setFace(face); a.update(0.4); const q = getClip(n); if (q) { a.play(n, { speed: 0.0001 }); a.actions[0].t = q.dur * (+t || 0.5); a.actions[0].w = 1; } else a.phase = +t || 0.25; for (let k = 0; k < 12; k++) a.update(0.033 * (q ? 1 : 0.0001 + (k < 0))); if (!q) { a.phase = +t || 0.25; a.vz *= 1; a.update(0.0001); } }); }
+if (P.get('rag')) { const world = { pushSphere(p, r) { if (p.y < r) { p.y = r; return true; } return false; } }; chars.forEach((c, i) => { c.an = new Animator(c); c.an.update(0.1); c.rag = new Ragdoll(c, new THREE.Vector3((i % 2 ? 1 : -1) * 0.6, 1, -1.5), 3, 1); for (let k = 0; k < +P.get('rag'); k++) c.rag.update(1 / 60, world); }); }
+if (P.get('blood')) for (const c of chars) { c.u.uBlood.value = +P.get('blood'); c.u.uWound.value[0].set(0.05, 1.3, 0.12, 0.12); }
+window.shot = () => { E.render(S, cam, 0.016); E.render(S, cam, 0.016); return [E.drawCalls, E.tris]; };
+window.E = E; window.S = S; window.CH = CH; window.THREE = THREE; window.ready = true;
+} catch (e) { window.err = e.stack; }
+</script></body></html>

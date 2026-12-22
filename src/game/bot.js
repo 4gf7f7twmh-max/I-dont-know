@@ -1,0 +1,24 @@
+// Computergesteuerte Mitspieler: für die Arena und für automatische Durchspieltests.
+import * as THREE from '../../vendor/three.module.min.js';
+import { clamp, wrapPi, angleDamp } from '../core/util.js';
+import { WEAPONS } from './weapons.js';
+const ST = new THREE.Vector3(), R = Math.random;
+export function makeBot(o = {}) {
+  const S = { t: 0, tgt: null, think: 0, dodge: 0, strafe: R() < 0.5 ? 1 : -1, stuck: 0, lx: 0, lz: 0, wp: 0, atk: 0, use: 0 }, skill = o.skill === undefined ? 0.6 : o.skill;
+  const walk = (p, c, x, z, k = 1) => { const W = p.L.world, dx = x - p.pos.x, dz = z - p.pos.z, d = Math.hypot(dx, dz) || 1; if (d < 1.6 && !W.ray(p.pos.x, p.pos.y + 0.5, p.pos.z, dx / d, 0, dz / d, d, (b) => b.on && b.y1 > p.pos.y + 0.4)) ST.set(dx / d, 0, dz / d); else { const F = W.field('bot' + p.id, x, z, p.L.time); if (!W.steer(F, p.pos.x, p.pos.z, ST) || ST.lengthSq() < 0.01) ST.set(dx / d, 0, dz / d); } ST.normalize(); if (S.stuck > 0.6) { const a = S.stuck * 9; const x0 = ST.x; ST.x = ST.x * Math.cos(a) - ST.z * Math.sin(a); ST.z = x0 * Math.sin(a) + ST.z * Math.cos(a); } c.mx = ST.x * k; c.mz = ST.z * k; return d; };
+  return (p, c, dt = 1 / 60) => {
+    c.mx = c.mz = 0; c.attack = c.fire = c.aim = c.aimEdge = c.roll = c.use = c.finish = c.gier = c.sprint = false; c.weapon = null; c.next = 0; if (p.dead || p.state === 'script') return true; const L = p.L; S.t += dt; S.think -= dt; S.atk -= dt; S.dodge -= dt; S.wp -= dt; S.use -= dt;
+    const mv = Math.hypot(p.pos.x - S.lx, p.pos.z - S.lz); S.lx = p.pos.x; S.lz = p.pos.z; S.stuck = S.want && mv < 0.4 * dt && p.state === 'free' ? S.stuck + dt : Math.max(0, S.stuck - dt * 2); if (S.stuck > 2.5) S.stuck = 0; S.want = false;
+    if (S.think <= 0 || !S.tgt || !S.tgt.alive) { S.think = 0.35 + R() * 0.3; let b = null, bd = 1e9; for (const a of L.actors) { if (!p.hostile(a) || (a.isEnemy && !a.aware && p.distTo(a) > 12 && !o.hunt)) continue; const d = p.distTo(a) + (a.isPlayer ? -1 : 0) + (a.rag ? 3 : 0); if (d < bd) { bd = d; b = a; } } S.tgt = b; }
+    const low = p.hp / p.maxHp; if (low < 0.65 || p.arms.tacker) { let q = null, qd = low < 0.35 ? 20 : 7; for (const i of L.shots.items) { if (!p.canTake(i.type, i)) continue; const d = Math.hypot(i.p.x - p.pos.x, i.p.z - p.pos.z); if (d < qd) { qd = d; q = i; } } if (q && (!S.tgt || p.distTo(S.tgt) > 2.5)) { S.want = true; walk(p, c, q.p.x, q.p.z); c.sprint = true; c.yaw = Math.atan2(c.mx, c.mz); return true; } }
+    const f = p.finishTarget && p.finishTarget(); if (f && p.state === 'free') { c.finish = true; return true; }
+    const t = S.tgt; if (!t) { if (o.goal) return o.goal(p, c, S, walk) !== false; const G = L.goal; if (G) { const d = walk(p, c, G.x, G.z); S.want = d > 0.7; c.sprint = d > 6; c.yaw = Math.atan2(c.mx, c.mz) || p.yaw; if (d < 1.4 && p.nearInteract() && S.use <= 0) { c.use = true; S.use = 0.6; } if (d < 0.5) c.mx = c.mz = 0; } return true; }
+    if (p.gier >= 100 && p.gierT <= 0 && p.distTo(t) < 6) c.gier = true; const dx = t.pos.x - p.pos.x, dz = t.pos.z - p.pos.z, d = Math.hypot(dx, dz), see = L.world.sees(p.pos.x, p.pos.y + 1.4, p.pos.z, t.pos.x, t.pos.y + 1.3, t.pos.z); c.yaw = Math.atan2(dx, dz) + (1 - skill) * Math.sin(S.t * 3) * 0.12; c.pitch = -Math.atan2(t.center.y + 0.15 - p.pos.y - 1.5, d);
+    if (S.wp <= 0) { S.wp = 2 + R() * 3; const A = p.arms, am = p.ammo; let w = null; if (d > 5 && see) w = A.rakete && am.rakete > 0 && d > 8 && R() < 0.3 ? 'rakete' : A.tacker && am.tacker > 5 ? 'tacker' : null; else if (d < 5) w = A.saege && am.saege > 10 && R() < 0.5 ? 'saege' : A.muenz && am.muenz > 0 && R() < 0.5 ? 'muenz' : A.golf ? 'golf' : A.telefon ? 'telefon' : 'faust'; if (w && w !== p.cur) c.weapon = w; }
+    const W = WEAPONS[p.cur]; let danger = false; for (const a of L.actors) if (a !== p && p.hostile(a) && p.distTo(a) < 2.3 && a.state === 'attack' && a.st > 0.18) danger = true; if (danger && S.dodge <= 0) { S.dodge = 0.8 + R(); if (R() < skill) { const a = Math.atan2(dx, dz) + (R() < 0.5 ? 1.7 : -1.7); c.mx = Math.sin(a); c.mz = Math.cos(a); c.roll = true; return true; } }
+    if (W.ranged && p.ammo[p.cur] > 0) { if (see && d < W.range * 0.8) { c.fire = Math.sin(S.t * 2.2) > -0.4 || p.cur === 'muenz'; const k = d < 4 ? -0.8 : d > 10 ? 0.8 : 0; c.mx = dx / d * k - dz / d * S.strafe * 0.6; c.mz = dz / d * k + dx / d * S.strafe * 0.6; if (R() < dt * 0.6) S.strafe *= -1; } else { S.want = true; walk(p, c, t.pos.x, t.pos.z); } return true; }
+    if (W.saw && p.ammo.saege > 0) { c.fire = d < 2.6; if (d > 1) { S.want = d > 1.6; walk(p, c, t.pos.x, t.pos.z); } return true; }
+    if (d > 2.0 || !see) { S.want = true; walk(p, c, t.pos.x, t.pos.z); c.sprint = d > 6; } else { c.mx = dx / d * 0.5; c.mz = dz / d * 0.5; } if (d < 2.7 && S.atk <= 0) { if (R() < 0.16) c.aimEdge = true; else c.attack = true; S.atk = 0.10 + (1 - skill) * 0.4 * R(); } return true;
+  };
+}
+void clamp; void wrapPi; void angleDamp;

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../css/game.css"></head><body><canvas id="c"></canvas><div id="hud"></div><div id="scene"></div>
+<script type="module">
+// Testfeld: Spielfigur gegen Gegner in einem beliebigen Schauplatz, ohne Handlung
+import { Game } from '../src/game/game.js'; import { Save, newRun } from '../src/core/save.js'; import { Enemy } from '../src/game/enemies.js'; import * as THREE from '../vendor/three.module.min.js';
+const P = new URLSearchParams(location.search); window.err = null;
+try {
+  const save = new Save(); save.opt.quality = P.get('q') || 'mid'; save.opt.gore = +(P.get('gore') || 1); const g = new Game(document.getElementById('c'), document.getElementById('hud'), save); g.engine.dynEnabled = false; const name = P.get('l') || 'k1', mod = await import('../src/levels/' + name + '.js'); g.run = newRun(P.has('fem'), 1); const L = mod[P.get('f') || 'build' + name.toUpperCase()](g); g.setLevel(L); g.difficulty();
+  const at = (P.get('at') || '0,1').split(',').map(Number); g.spawnPlayer(at[0], at[1], +(P.get('yaw') || Math.PI)); g.locked = false; g.hud.show(true);
+  window.foe = (t, x, z, o) => { const e = new Enemy(t, Math.random() * 7 | 0, Object.assign({ aware: true }, o)); L.add(e); e.place(x, z, 0); return e; };
+  for (const s of (P.get('e') || '').split(';').filter(Boolean)) { const [t, x, z] = s.split(','); foe(t, +x, +z); }
+  const { makeBot } = await import('../src/game/bot.js'); if (P.has('bot')) g.bot = makeBot({ hunt: true, skill: +(P.get('bot') || 0.7) }); window.g = g; window.L = L; window.THREE = THREE; window.run = (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) g.step(dt); return n; }; window.shot = () => { g.draw(0.016); return [g.engine.drawCalls, g.engine.tris]; }; if (P.has('live')) { g.start(); g.input.capture = true; g.input.wantLock = true; } window.ready = true;
+} catch (e) { window.err = e.stack; }
+</script></body></html>
