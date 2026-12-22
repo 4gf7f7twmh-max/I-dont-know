@@ -368,5 +368,14 @@ F.paare = [
   ['Merken', 'Passen sie nicht, drehen sie sich wieder um und der Nächste ist dran. Merk dir, was wo lag.', () => [
     S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', 110, 80, 84, 98, 0, 2).out(2), bildkarte('kartoffel', 110, 80, 70).out(2), S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#3a78c9" stroke="#fdf3dc" stroke-width="4"/></svg>', 230, 80, 84, 98, 0, 2).out(2), bildkarte('maexchen', 230, 80, 70).out(2), no(170, 80).in(0.8).out(2), ...[110, 230].map(x => S.svg(`<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#22779f" stroke="#fdf3dc" stroke-width="4"/><text x="30" y="47" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="32" fill="#ffd98c">?</text></svg>`, x, 80, 84, 98, 0, 2).in(2.1)), av(8, 170, 176, 46).in(2.4)]],
 ];
+const koffer = (x, y, w) => S.svg(`<svg viewBox="0 0 170 104"><path d="M8 40L18 8Q20 3 26 3H144Q150 3 152 8L162 40Z" fill="#a5562a" ${LN}/><path d="M18 36L26 12H144L152 36Z" fill="#7c2f3e"/><rect x="5" y="38" width="160" height="62" rx="9" fill="#a5562a" ${LN}/><rect x="13" y="45" width="144" height="47" rx="5" fill="#6b2836"/></svg>`, x, y, w || 170, (w || 170) * 104 / 170, 0, 1);
+F.koffer = [
+  ['Etwas einpacken', 'Ich packe meinen Koffer und nehme mit: Wer anfängt, legt etwas hinein.', () => [
+    koffer(170, 120, 200), av('me', 46, 60, 50), note('eine Tuba', 170, 40, 120, 'sheet').to(1.2, 170, 136)]],
+  ['Aufzählen', 'Der Nächste tippt alles in der richtigen Reihenfolge an und packt dann etwas Neues dazu.', () => [
+    koffer(170, 66, 190), av(9, 40, 60, 46), note('Tuba', 126, 82, 66, 'sheet').in(1), note('Kaktus', 200, 82, 76, 'sheet').in(2), note('Kaktus', 80, 172, 92), note('Tuba', 182, 172, 78), note('Toaster', 278, 172, 88), tap(182, 178, 0.6), tap(80, 178, 1.6)]],
+  ['Vergessen?', 'Ein Fehler kostet ein Leben. Danach seht ihr noch einmal alles der Reihe nach.', () => [
+    av('me', 60, 100, 60), note('Toaster', 170, 100, 100), tap(170, 106, 0.6), no(206, 72).in(1.1), S.svg('<svg viewBox="0 0 40 36"><path d="M20 34C2 22 1 10 6 5C12 0 18 4 20 9C22 4 28 0 34 5C39 10 38 22 20 34Z" fill="#e0342b" stroke="#191d2e" stroke-width="3"/></svg>', 256, 100, 42, 38), S.svg('<svg viewBox="0 0 40 36"><path d="M20 34C2 22 1 10 6 5C12 0 18 4 20 9C22 4 28 0 34 5C39 10 38 22 20 34Z" fill="#e0342b" stroke="#191d2e" stroke-width="3"/></svg>', 302, 100, 42, 38).out(1.4)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

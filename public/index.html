@@ -1059,7 +1059,23 @@ button.satz:active{transform:scale(.97)}
 .prk .nix em{animation:hurtx .35s .5s}
 .prk .weg em{opacity:.26;filter:saturate(.4);box-shadow:none}
 .prw{position:absolute;left:50%;top:50%;width:58%;transform:translate(-50%,-50%);animation:pop2 .35s both}.prw .face{width:100%;height:auto}.prw .face svg{width:100%;height:100%;display:block}
-.wide .prk{width:auto;max-width:none;height:100%;grid-template-columns:repeat(var(--m),1fr);grid-template-rows:repeat(var(--n),1fr)}.wide .prk button{height:100%;width:auto}</style>
+.wide .prk{width:auto;max-width:none;height:100%;grid-template-columns:repeat(var(--m),1fr);grid-template-rows:repeat(var(--n),1fr)}.wide .prk button{height:100%;width:auto}
+/* Koffer packen */
+.kof{position:relative;width:100%;max-width:calc(350px*var(--u));filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.kfd{display:block;width:100%;height:calc(66px*var(--u));margin-bottom:calc(-4px*var(--u))}
+.kfi{position:relative;min-height:calc(104px*var(--u));padding:calc(11px*var(--u)) calc(9px*var(--u)) calc(14px*var(--u));display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:calc(6px*var(--u));background:linear-gradient(180deg,#5d2330,#7c2f3e 22%,#6b2836);border:calc(5px*var(--u)) solid #a5562a;border-radius:calc(6px*var(--u)) calc(6px*var(--u)) calc(16px*var(--u)) calc(16px*var(--u));box-shadow:0 0 0 calc(2.5px*var(--u)) var(--ink),inset 0 8px 16px rgba(0,0,0,.45)}
+.kfi p{font-weight:600;font-size:calc(16px*var(--u));color:#f0cdbb;align-self:center}
+.kfi>div{display:flex;align-items:center;gap:.4em;padding:.16em .7em .26em .2em;border-radius:calc(7px*var(--u));background:var(--cream);color:var(--ink);font-weight:700;font-size:calc(15.5px*var(--u));border:calc(2px*var(--u)) solid var(--ink);transform:rotate(var(--r));animation:rein .42s calc(var(--i)*.12s) cubic-bezier(.2,1.4,.4,1) both}
+.kfi.eng>div{font-size:calc(13.5px*var(--u))}
+.kfi b{display:grid;place-items:center;min-width:1.45em;height:1.45em;border-radius:50%;background:#a5562a;color:#fff;font-size:.86em}
+.kfi .fehlt{background:#ffb8a6;box-shadow:0 0 0 calc(3px*var(--u)) #ff5a3c}
+@keyframes rein{0%{transform:translateY(calc(-90px*var(--u))) rotate(20deg) scale(1.3);opacity:0}}
+.kfk{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(8px*var(--u));max-width:calc(362px*var(--u))}
+.kfk button,.kfw button{padding:.5em .8em .6em;border-radius:calc(11px*var(--u));background:linear-gradient(180deg,#fffaf0,var(--cream));color:var(--ink);border:calc(2.5px*var(--u)) solid var(--ink);box-shadow:0 calc(4px*var(--u)) 0 var(--ink);font-weight:700;font-size:calc(17px*var(--u));line-height:1.1;transition:opacity .25s,transform .1s}
+.kfk button:active,.kfw button:active{transform:translateY(calc(4px*var(--u)));box-shadow:none}
+.kfk .weg{opacity:.16;box-shadow:none}.kfk.zu button:not(.weg){opacity:.62;box-shadow:none}
+.kfw{display:flex;flex-direction:column;gap:calc(9px*var(--u));width:100%;max-width:calc(300px*var(--u))}.kfw button{background:linear-gradient(180deg,#ffe08a,var(--gold));font-size:calc(19px*var(--u))}
+.wide #stage:has(.kof){flex-flow:column wrap;align-content:center;column-gap:calc(28px*var(--u))}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -2746,6 +2762,79 @@ for (const x of t.split(' ')) if (x) (x[0] === '~' ? z.push(x.slice(1)) : y.push
 return { n, al: al ? al.split(',').map(s => s.trim()) : [], y, z };
 });
 HZ.content.werbin = { q, f };
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+HZ.content.koffer = HZ.lines(`eine quietschende Ente
+den halben Toaster
+Omas Gebiss
+einen Gartenzwerg
+drei linke Socken
+eine Dose Heringe
+den Duschvorhang
+eine Tuba
+das Meerschweinchen
+einen Kaktus
+die gute Tischdecke
+zwölf Kuckucksuhren
+einen Eimer Senf
+die Fernbedienung
+ein Trampolin
+eine Bratpfanne
+Onkel Horst
+den Weihnachtsbaum
+eine Luftgitarre
+einen Käselaib
+die Taucherflossen
+ein Stück Zaun
+den Nachbarshund
+eine Kiste Bananen
+das Klavier
+einen Schneemann
+die Steuererklärung
+ein Paar Gummistiefel
+eine Discokugel
+den Rasenmäher
+ein Glas Gurken
+eine Perücke
+den Bürostuhl
+eine Kettensäge
+fünf Hüpfbälle
+den Wecker
+ein Nudelholz
+eine Badehose aus Wolle
+das Aquarium
+einen Regenschirm mit Loch
+die Blockflöte
+einen Sack Kartoffeln
+eine Ritterrüstung
+den Fahrradsattel
+ein Fondue-Set
+eine Klobürste
+den Lampenschirm
+ein Fernrohr
+eine Piñata
+die Schwiegermutter
+einen Dudelsack
+das Goldfischglas
+eine Hängematte
+den Mixer
+ein Einrad
+einen Zauberstab
+die Wärmflasche
+ein Känguru
+einen Berg Bügelwäsche
+eine Spieluhr
+den Presslufthammer
+ein Schlauchboot
+eine Knoblauchzehe
+den Hausmeister
+ein Paar Stelzen
+eine Schatzkarte
+einen Wackelpudding
+die Kegelbahn
+ein Megafon
+eine Schneekugel`);
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -7083,6 +7172,103 @@ return { type: 'auf', x: HZ.pick(neu.length ? neu : frei) };
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+class Koffer extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.p.forEach(p => { p.l = [2, 1, 3][this.opts.leben || 0]; });
+this.reihe = HZ.shuffle(this.all());
+this.liste = [];
+this.cur = this.reihe[0];
+this.pos = 0;
+this.kachel = [];
+this.wahl = [];
+this.fehl = -1;
+this.neu();
+}
+lebt(i) { return this.here(i) && this.p[i].l > 0; }
+drin() { return this.reihe.filter(i => this.lebt(i)); }
+ding() { let d; do d = this.draw(HZ.content.koffer, 'koffer'); while (this.liste.includes(d) || this.wahl.includes(d)); return d; }
+neu() {
+this.wahl = [];
+for (let k = 0; k < 3; k++) this.wahl.push(this.ding());
+this.to('neu', { ask: [this.cur], limit: 15000 });
+}
+pack() {
+const n = this.liste.length, fremd = HZ.shuffle(HZ.content.koffer.filter(x => !this.liste.includes(x))).slice(0, n < 3 ? 4 : 3);
+this.pos = 0; this.fehl = -1;
+this.kachel = HZ.shuffle(this.liste.concat(fremd));
+this.to('pack', { ask: [this.cur], limit: 14000 });
+this.ev('dran', { p: this.ids[this.cur] });
+}
+weiter() {
+const l = this.reihe, n = l.length, a = l.indexOf(this.cur);
+for (let k = 1; k <= n; k++) { const i = l[(a + k) % n]; if (this.lebt(i)) { this.cur = i; break; } }
+if (this.liste.length) this.pack(); else this.neu();
+}
+play(i, a) {
+if (i !== this.cur) throw new Error('Du bist nicht dran.');
+const k = Math.floor(+a.x);
+if (this.phase === 'neu' && a.type === 'neu') { if (this.wahl[k]) this.dazu(k); return; }
+if (this.phase === 'pack' && a.type === 'ding') {
+const d = this.kachel[k];
+if (!d || this.liste.slice(0, this.pos).includes(d)) return;
+if (d !== this.liste[this.pos]) { this.falsch(k); return; }
+this.pos++;
+this.ev('rein', { p: this.ids[i], n: this.pos });
+if (this.pos >= this.liste.length) { this.add(i, 1); this.neu(); } else { this.ph++; this.limit = 14000; }
+return;
+}
+throw new Error('Moment noch.');
+}
+dazu(k) {
+this.liste.push(this.wahl[k]);
+this.ev('dazu', { p: this.ids[this.cur], t: this.wahl[k] });
+this.wahl = [];
+this.to('dazu');
+this.wait = 2100;
+}
+falsch(k) {
+this.fehl = k;
+this.p[this.cur].l--;
+this.ev('falsch', { p: this.ids[this.cur], raus: this.p[this.cur].l <= 0, zeit: k < 0 });
+this.to('zeig');
+this.wait = 3200 + Math.min(3000, this.liste.length * 260);
+}
+full() { if (this.phase === 'neu') this.dazu(Math.floor(HZ.random() * 3)); else if (this.phase === 'pack') this.falsch(-1); }
+step() {
+if (this.phase !== 'dazu' && this.phase !== 'zeig') return;
+const l = this.drin();
+if (l.length < 2) { if (l.length) this.add(l[0], 3); this.end(); return; }
+this.weiter();
+}
+left(i) { if (this.drin().length < 2) { if (this.drin().length) this.add(this.drin()[0], 3); this.end(); return; } if (i === this.cur) this.weiter(); }
+see() {
+const z = this.phase === 'zeig' || this.phase === 'dazu';
+return { liste: z ? this.liste : this.liste.slice(0, this.phase === 'pack' ? this.pos : 0), n: this.liste.length, pos: this.pos, kachel: this.phase === 'pack' || this.phase === 'zeig' ? this.kachel : [], wahl: this.wahl, cur: this.cur, l: this.p.map(p => p.l), fehl: this.phase === 'zeig' ? this.fehl : -1 };
+}
+}
+HZ.party({
+id: 'koffer', name: 'Koffer packen', cat: 'grips', min: 2, max: 10, Engine: Koffer, think: [900, 700],
+short: 'Alles in der richtigen Reihenfolge aufzählen und etwas Neues einpacken.',
+options: [{ key: 'leben', name: 'Leben', def: 0, choices: [['Zwei Leben', 'Einmal vergessen ist erlaubt'], ['Ein Leben', 'Wer sich vertut, ist raus'], ['Drei Leben', 'Für längere Runden']] }],
+rules: [
+'Der Erste packt etwas in den Koffer.',
+'Wer dran ist, tippt alles, was schon drin ist, in der richtigen Reihenfolge an. Danach packt er etwas Neues dazu.',
+'Zwischen den richtigen Sachen liegen ein paar, die gar nicht im Koffer sind.',
+'Ein Fehler oder zu langes Überlegen kostet ein Leben. Danach seht ihr noch einmal die richtige Reihenfolge.',
+'Ohne Leben bist du raus. Wer übrig bleibt, gewinnt.',
+],
+bot: (v, g) => {
+if (v.cur !== v.me) return null;
+if (v.phase === 'neu') return { type: 'neu', x: Math.floor(HZ.random() * 3) };
+if (v.phase !== 'pack' || !g) return null;
+const soll = g.kachel.indexOf(g.liste[g.pos]), rest = g.kachel.map((d, k) => k).filter(k => !g.liste.slice(0, g.pos).includes(g.kachel[k]));
+return { type: 'ding', x: HZ.random() < 0.004 * g.liste.length + (g.liste.length > 5 ? 0.012 : 0) ? HZ.pick(rest) : soll };
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 const SEK = 20;
 class Quiz extends HZ.Party {
 constructor(ids, opts) {
@@ -9534,6 +9720,7 @@ stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358
 galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
 werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
 paare:       { felt: '#1c5a7a', felt2: '#0a2636', neon: '#6fe0ff', back: '#22779f', dark: '#0a2836', pop: '#ff8a5a', sky: '#3aa5d0' },
+koffer:      { felt: '#7a4a1c', felt2: '#38200a', neon: '#ffc06a', back: '#a5662a', dark: '#38200a', pop: '#7fe0d0', sky: '#d08b45' },
 bingo:       { felt: '#7a1a56', felt2: '#360925', neon: '#ff5ac0', back: '#a3206f', dark: '#340820', pop: '#5affc8', sky: '#d43c98' },
 kaestchen:   { felt: '#2a5a5a', felt2: '#0f2828', neon: '#7dfff0', back: '#2f7a7a', dark: '#0c2828', pop: '#ff9a5a', sky: '#47a8a8' },
 });
@@ -9747,6 +9934,13 @@ p.at(36, 26, 1, 0.5, () => { p.form('M-9 34 L9 34 L12 86 L-12 86 Z', C.gold, 4.6
 paare(p, t) {
 const karte = (x, r) => p.at(x, 0, 1, r, () => { p.form('M-40 -62 Q-40 -70 -32 -70 L32 -70 Q40 -70 40 -62 L40 62 Q40 70 32 70 L-32 70 Q-40 70 -40 62 Z', C.cream, 5, L); p.form('M-30 -58 L30 -58 L30 58 L-30 58 Z', t.back, 2.6, L); p.at(0, 4, 0.62, 0, () => p.form(Art.SUIT.H, C.gold, 5, L)); });
 karte(-32, -0.2); karte(32, 0.18);
+},
+koffer(p, t) {
+p.form('M-22 -52 L-22 -72 Q-22 -80 -14 -80 L14 -80 Q22 -80 22 -72 L22 -52 L12 -52 L12 -70 L-12 -70 L-12 -52 Z', '#3a3f52', 4, L);
+p.form('M-80 -40 Q-80 -54 -66 -54 L66 -54 Q80 -54 80 -40 L80 58 Q80 72 66 72 L-66 72 Q-80 72 -80 58 Z', '#b5622e', 5.4, L); p.fill('M-74 -36 Q-74 -48 -62 -48 L62 -48 Q74 -48 74 -36 L74 -20 L-74 -20 Z', 'rgba(255,220,170,.28)');
+p.line('M-80 0 L80 0', L, 4.4); for (const x of [-44, 44]) { p.form(`M${x - 8} -54 L${x + 8} -54 L${x + 8} 72 L${x - 8} 72 Z`, C.gold, 4, L); p.form(`M${x - 12} -8 L${x + 12} -8 L${x + 12} 12 L${x - 12} 12 Z`, '#fff1c4', 4, L); }
+p.at(4, 38, 1, -0.25, () => { p.form('M-22 -13 L22 -13 L22 13 L-22 13 Z', '#7fe0d0', 3.6, L); }); p.at(-64, -26, 1, 0.3, () => p.ball(0, 0, 12, C.red, 3.6));
+p.form('M66 -54 C92 -78 98 -62 88 -44 L80 -34 Z', '#e8e2f5', 4, L);
 },
 bingo(p, t) {
 p.at(-14, 8, 1, -0.1, () => { p.form('M-62 -62 L62 -62 L62 70 L-62 70 Z', C.cream, 5, L); p.form('M-62 -62 L62 -62 L62 -34 L-62 -34 Z', C.red, 4, L); p.text('BINGO', 0, -40, '800 27px Grenze', '#fff'); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = -40 + c * 40, y = -14 + r * 33; p.line(`M${x - 18} ${y - 14} L${x + 18} ${y - 14} L${x + 18} ${y + 15} L${x - 18} ${y + 15} Z`, L, 2.4); if (r === c) p.dot(x, y, 12, '#5ac8ff'); p.text(['7', '21', '34', '12', '45', '60', '3', '28', '75'][r * 3 + c], x, y + 8, '800 21px Grenze', L); } });
@@ -13645,6 +13839,15 @@ F.paare = [
 ['Merken', 'Passen sie nicht, drehen sie sich wieder um und der Nächste ist dran. Merk dir, was wo lag.', () => [
 S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#e06a3a" stroke="#fdf3dc" stroke-width="4"/></svg>', 110, 80, 84, 98, 0, 2).out(2), bildkarte('kartoffel', 110, 80, 70).out(2), S.svg('<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#3a78c9" stroke="#fdf3dc" stroke-width="4"/></svg>', 230, 80, 84, 98, 0, 2).out(2), bildkarte('maexchen', 230, 80, 70).out(2), no(170, 80).in(0.8).out(2), ...[110, 230].map(x => S.svg(`<svg viewBox="0 0 60 70"><rect x="3" y="3" width="54" height="64" rx="8" fill="#22779f" stroke="#fdf3dc" stroke-width="4"/><text x="30" y="47" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="32" fill="#ffd98c">?</text></svg>`, x, 80, 84, 98, 0, 2).in(2.1)), av(8, 170, 176, 46).in(2.4)]],
 ];
+const koffer = (x, y, w) => S.svg(`<svg viewBox="0 0 170 104"><path d="M8 40L18 8Q20 3 26 3H144Q150 3 152 8L162 40Z" fill="#a5562a" ${LN}/><path d="M18 36L26 12H144L152 36Z" fill="#7c2f3e"/><rect x="5" y="38" width="160" height="62" rx="9" fill="#a5562a" ${LN}/><rect x="13" y="45" width="144" height="47" rx="5" fill="#6b2836"/></svg>`, x, y, w || 170, (w || 170) * 104 / 170, 0, 1);
+F.koffer = [
+['Etwas einpacken', 'Ich packe meinen Koffer und nehme mit: Wer anfängt, legt etwas hinein.', () => [
+koffer(170, 120, 200), av('me', 46, 60, 50), note('eine Tuba', 170, 40, 120, 'sheet').to(1.2, 170, 136)]],
+['Aufzählen', 'Der Nächste tippt alles in der richtigen Reihenfolge an und packt dann etwas Neues dazu.', () => [
+koffer(170, 66, 190), av(9, 40, 60, 46), note('Tuba', 126, 82, 66, 'sheet').in(1), note('Kaktus', 200, 82, 76, 'sheet').in(2), note('Kaktus', 80, 172, 92), note('Tuba', 182, 172, 78), note('Toaster', 278, 172, 88), tap(182, 178, 0.6), tap(80, 178, 1.6)]],
+['Vergessen?', 'Ein Fehler kostet ein Leben. Danach seht ihr noch einmal alles der Reihe nach.', () => [
+av('me', 60, 100, 60), note('Toaster', 170, 100, 100), tap(170, 106, 0.6), no(206, 72).in(1.1), S.svg('<svg viewBox="0 0 40 36"><path d="M20 34C2 22 1 10 6 5C12 0 18 4 20 9C22 4 28 0 34 5C39 10 38 22 20 34Z" fill="#e0342b" stroke="#191d2e" stroke-width="3"/></svg>', 256, 100, 42, 38), S.svg('<svg viewBox="0 0 40 36"><path d="M20 34C2 22 1 10 6 5C12 0 18 4 20 9C22 4 28 0 34 5C39 10 38 22 20 34Z" fill="#e0342b" stroke="#191d2e" stroke-width="3"/></svg>', 302, 100, 42, 38).out(1.4)]],
+];
 void sign; void hid;
 })(globalThis.HZ);
 (function (HZ) {
@@ -15792,6 +15995,40 @@ paar(e, x) { setTimeout(() => { A.go('turn'); x.pop(e.p, 'Paar!', 'say good'); c
 nix() { setTimeout(() => A.go('no', 0.4), 420); },
 });
 void stamp;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v;
+const dran = (v) => v.cur === v.me && !v.hold && (v.phase === 'pack' || v.phase === 'neu');
+const DECKEL = '<svg class="kfd" viewBox="0 0 340 74" preserveAspectRatio="none"><path d="M12 74L30 14Q34 4 46 4H294Q306 4 310 14L328 74Z" fill="#a5562a" stroke="#191d2e" stroke-width="5" stroke-linejoin="round"/><path d="M30 68L44 20Q46 15 52 15H288Q294 15 296 20L310 68Z" fill="#7c2f3e" stroke="#191d2e" stroke-width="2.500"/><path d="M96 15L84 68M244 15L256 68" stroke="#d9a338" stroke-width="7"/></svg>';
+P.add('koffer', {
+must: () => dran(V()),
+turn: (i) => V().cur === i && V().phase !== 'zeig',
+seat: (s, i) => { const v = V(); return { out: s.gone || v.l[i] <= 0, tg: v.l[i] <= 0 ? 'raus' : '', dots: v.l[i] > 0 ? v.l[i] : -1, done: false }; },
+sub: () => { const n = V().n; return n ? `${n} ${n === 1 ? 'Ding' : 'Dinge'} im Koffer` : ''; },
+hint() {
+const v = V();
+if (v.phase === 'pack') return dran(v) ? (v.pos ? `Weiter mit Nummer ${v.pos + 1}.` : 'Was kam zuerst in den Koffer?') : `${P.at(v.cur)} zählt auf.`;
+if (v.phase === 'neu') return dran(v) ? '' : `${P.at(v.cur)} packt etwas dazu.`;
+return '';
+},
+stage() {
+const v = V(), z = v.phase === 'zeig', ich = dran(v);
+const l = v.liste.map((d, k) => `<div data-k="i${k}" class="${z && k === v.pos ? 'fehlt' : ''}" style="--i:${z ? k : 0};--r:${(k * 37) % 7 - 3}deg"><b>${k + 1}</b>${esc(d)}</div>`).join('');
+const kopf = z ? `<div class="stagehead">${v.fehl < 0 ? 'Zeit um!' : 'Falsch gepackt!'}<small>${v.pos < v.liste.length ? `Nummer ${v.pos + 1} war ${esc(v.liste[v.pos])}` : ''}</small></div>` : '';
+const koffer = `<div class="kof" data-k="kof">${DECKEL}<div class="kfi${v.liste.length > 9 ? ' eng' : ''}">${l || `<p>${v.phase === 'neu' && !v.n ? 'Noch leer' : 'Ich packe meinen Koffer und nehme mit …'}</p>`}</div></div>`;
+if (v.phase === 'neu') return `${koffer}${ich ? `<div class="stagehead small" data-k="wn">Was kommt ${v.n ? 'noch ' : ''}hinein?</div><div class="kfw" data-k="kw">${v.wahl.map((d, k) => `<button data-k="w${k}${esc(d)}" data-do="move" data-x="neu" data-y="${k}">${esc(d)}</button>`).join('')}</div>` : St.wait(0, `${esc(P.at(v.cur))} sucht etwas aus.`)}`;
+if (v.phase === 'pack') { const da = v.liste; return `${koffer}<div class="kfk${ich ? '' : ' zu'}" data-k="kk">${v.kachel.map((d, k) => { const w = da.includes(d); return `<button data-k="k${k}" data-do="move" data-x="ding" data-y="${k}" class="${w ? 'weg' : ''}" ${w || !ich ? 'disabled' : ''}>${esc(d)}</button>`; }).join('')}</div>`; }
+return kopf + koffer;
+},
+}, {
+dran(e) { A.go('whoosh', 0.6); if (P.mine(e.p)) { A.go('turn'); A.haptic([25, 25, 50]); } },
+rein(e) { A.go('slap', 0.8); A.note(330 * Math.pow(2, Math.min(14, e.n) / 12), 0.12); if (P.mine(e.p)) A.haptic(10); },
+dazu(e) { A.go('thud', 0.8); A.go('knock', 0.8, 0.15); G.shake = 3; stamp(`+ ${e.t}`, { ms: 1100, cls: 'soft' }); St.speak(e.t); },
+falsch(e, x) { A.go('lose', 0.7); G.shake = 7; x.pop(e.p, e.raus ? 'Raus!' : 'Ein Leben weg', 'bad'); if (P.mine(e.p)) A.haptic([90, 40, 140]); if (e.raus) A.go('crowd', 1, 0.3); },
+});
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
