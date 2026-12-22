@@ -118,7 +118,15 @@ class Room {
     m.off = on ? 0 : this.env.now();
     if (on) this.sent.delete(id);
     this.v++;
+    this.intros();
     this.flush();
+  }
+
+  // Haben alle die Erklärung gesehen, geht es los
+  intros() {
+    const i = this.intro;
+    if (!i || this.running() || !this.humans().some(x => x.on) || !this.humans().every(x => !x.on || (x.seen && x.seen[i.g]))) return;
+    try { this.start(); } catch (e) { this.intro = null; this.v++; }
   }
 
   inGame(id) { return this.running() && this.game.idx(id) >= 0; }
@@ -137,6 +145,7 @@ class Room {
     }
     if (this.onRemove && !m.bot) this.onRemove(id);
     if (!this.humans().length) { this.close(); return; }
+    this.intros();
     this.flush();
   }
 
@@ -483,7 +492,7 @@ class Room {
         if (!this.intro || this.intro.ok.includes(id)) return;
         this.intro.ok.push(id);
         this.v++;
-        if (this.humans().every(x => !x.on || (x.seen && x.seen[this.intro.g]))) this.start();
+        this.intros();
         break;
       }
       case 'skip':

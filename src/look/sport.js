@@ -32,6 +32,8 @@ function mount(el, id) {
   me.done = (x, wait) => { if (me.sent) return; me.sent = true; best = x; me.after(() => { me.live = false; P.act({ type: 'fertig', x }); }, wait === undefined ? 1100 : wait); };
   me.stop = () => { me.live = false; t.forEach(clearTimeout); };
   GAME[id](me, el);
+  // Kurz vor Schluss abgeben, was da ist, statt leer auszugehen
+  if (me.now) me.after(() => { if (!me.sent) me.done(me.now(), 0); }, D[id].lim - 2600);
 }
 function stop() { if (run) run.stop(); run = null; }
 
@@ -40,6 +42,7 @@ const GAME = {
     el.innerHTML = `<div class="lampe rot"><i></i></div><div class="gross">Warte …</div><div class="klein">Versuch 1 von 3</div>`;
     const lamp = q(el, '.lampe'), big = q(el, '.gross'), small = q(el, '.klein');
     let n = 0, t0 = 0, st = 'rot', top = 9999;
+    m.now = () => top;
     const next = () => { if (n >= 3) { small.textContent = ''; big.textContent = top < 9999 ? `Bester: ${Math.round(top)} ms` : 'Nur Frühstarts'; m.done(top, 1200); return; } n++; st = 'rot'; lamp.className = 'lampe rot'; big.textContent = 'Warte …'; small.textContent = `Versuch ${n} von 3`; const k = n; m.after(() => { if (st !== 'rot' || n !== k) return; lamp.className = 'lampe gruen'; big.textContent = 'Jetzt!'; requestAnimationFrame(() => { t0 = performance.now(); st = 'gruen'; }); }, 1300 + R() * 2700); };
     m.tap(el, (e) => {
       if (st === 'gruen') { const x = Math.max(60, (e.timeStamp > t0 - 5 && e.timeStamp < performance.now() + 5 ? e.timeStamp : performance.now()) - t0); st = 'aus'; top = Math.min(top, x); lamp.className = 'lampe'; big.textContent = `${Math.round(x)} ms`; small.textContent = x < 220 ? 'Blitzartig!' : x < 300 ? 'Sehr flott.' : x < 400 ? 'Geht noch schneller.' : 'Bist du wach?'; A.go('sting'); A.haptic(20); m.after(next, 1300); } else if (st === 'rot') { st = 'aus'; lamp.className = 'lampe'; big.textContent = 'Zu früh!'; small.textContent = 'Der Versuch ist weg.'; A.go('no'); A.haptic([40, 40, 40]); m.after(next, 1400); }
@@ -50,6 +53,7 @@ const GAME = {
     el.innerHTML = `<div class="gross">0</div><div class="klein">Los, tippen!</div><svg class="armd" viewBox="-110 -96 220 150"><path d="M-104 44h208v14h-208Z" fill="#7a4a22" ${S}/><g class="dreh"><path d="M-9 44-24 30-13-22h26l11 52-15 14Z" fill="#f3c79b" ${S}/><path d="M-13-22C-34-40-24-78 0-78s34 38 13 56c-8 8-18 8-26 0Z" fill="#f3c79b" ${S}/><path d="M-12-74v22M0-77v24M12-74v22" ${S} stroke-width="3.500" fill="none"/><path d="M-26 34-19 6h38l7 28-26 12Z" fill="#2a63b0" ${S}/></g></svg><div class="klein dim">Wer drückt am schnellsten?</div>`;
     const big = q(el, '.gross'), arm = q(el, '.dreh'), small = q(el, '.klein');
     let n = 0, t0 = 0, end = false, a = 34;
+    m.now = () => n;
     m.tap(el, () => { if (end) return; if (!t0) t0 = performance.now(); n++; big.textContent = n; big.classList.remove('huepf'); void big.offsetWidth; big.classList.add('huepf'); if (n % 2) A.go('fist', 0.5); A.haptic(6); });
     m.loop((dt) => { if (t0 && !end) { const left = 7 - (performance.now() - t0) / 1000; small.textContent = left > 0 ? `Noch ${Math.ceil(left)} s` : 'Stopp!'; if (left <= 0) { end = true; A.go('sting'); G.shake = 6; m.done(n, 1500); } } const goal = 34 - Math.min(96, n * 1.75); a += (goal - a) * Math.min(1, dt * 9); arm.setAttribute('transform', `rotate(${(a + (t0 && !end ? Math.sin(performance.now() / 28) * 1.6 : 0)).toFixed(1)} 0 44)`); return !(end && Math.abs(goal - a) < 0.2); });
     m.after(() => { if (!n) m.done(0, 0); }, 20000);
@@ -57,6 +61,7 @@ const GAME = {
   nagel(m, el) {
     el.innerHTML = `<div class="gross">0 %</div><svg class="holz" viewBox="-110 -110 220 208"><g class="nagel"><path d="M-3.500-70h7V6l-3.500 10-3.500-10Z" fill="#c3c9d6" ${S} stroke-width="3.500"/><path d="M-13-78h26v9h-26Z" fill="#dfe5ee" ${S} stroke-width="3.500"/></g><path d="M-96 10h192v82h-192Z" fill="#b07a3e" ${S}/><path d="M-82 26h70M-60 46h110M10 30h70M-80 64h60M20 62h64M-50 80h96" stroke="#7a4a22" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-5 10h10v6H-5Z" fill="#3a2110"/><g class="hammer" transform="rotate(48 96 -66)"><path d="M6-72 100-62l2-14L6-86Z" fill="#c9862b" ${S} stroke-width="4"/><path d="M-20-98h36v44h-36Z" fill="#8d95b5" ${S}/></g></svg><div class="skala"><i class="mitte"></i><b></b></div><div class="klein">Triff die Mitte. Schlag 1 von 5</div>`;
     const big = q(el, '.gross'), nail = q(el, '.nagel'), ham = q(el, '.hammer'), zg = q(el, '.skala b'), small = q(el, '.klein:last-child');
+    m.now = () => Math.round(deep * 10) / 10;
     let n = 0, deep = 0, w = R() * 6, x = 0, hold = false, shown = 0, swing = 0, tilt = 0;
     m.tap(el, () => {
       if (hold || n >= 5) return;
@@ -79,28 +84,42 @@ const GAME = {
     el.innerHTML = `<div class="klein oben">Versuch 1 von 3. Wisch den Korken nach oben.</div><div class="gross mitteil"></div>`;
     const L = T.L, U = L.U, msg = q(el, '.klein'), big = q(el, '.gross'), rect = () => el.getBoundingClientRect(), b0 = rect(), far = G.toTable(L.cx, b0.top + 62 * U)[1], home = G.toTable(L.cx, b0.bottom - 54 * U), rad = L.px(23, b0.bottom - 54 * U), cm = (far - home[1]) / 62;
     let c = null, tr = [], drag = null, n = 0, top = 999, st = 'warte', fall = 0;
+    m.now = () => top;
     const neu = () => { if (n >= 3) { big.textContent = top < 999 ? `Bester: ${D.korken.say(top)}` : 'Dreimal drüber!'; msg.textContent = ''; m.done(top, 1300); return; } n++; c = { u: home[0], v: home[1], h: 0, a: R() * 6, w: 0, vu: 0, vv: 0 }; st = 'warte'; big.textContent = ''; msg.textContent = `Versuch ${n} von 3. Wisch den Korken nach oben.`; A.go('chip'); };
     const at = (e) => G.toTable(e.clientX, e.clientY);
-    m.tap(el, (e) => { if (st !== 'warte' || !c) return; const p = at(e); if (Math.hypot(p[0] - c.u, p[1] - c.v) > rad * 3.2) return; drag = e.pointerId; tr = [[performance.now(), p[0], p[1]]]; try { el.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } });
-    el.addEventListener('pointermove', (e) => { if (drag !== e.pointerId || st !== 'warte') return; const p = at(e); tr.push([performance.now(), p[0], p[1]]); if (tr.length > 14) tr.shift(); c.u = p[0]; c.v = Math.min(p[1], home[1] + (far - home[1]) * 0.34); if (p[1] > home[1] + (far - home[1]) * 0.34) los(); });
-    const los = () => { if (st !== 'warte') return; const now = performance.now(), old = tr.find(p => now - p[0] < 90) || tr[0], l = tr[tr.length - 1], dt = Math.max(0.012, (l[0] - old[0]) / 1000); let vu = (l[1] - old[1]) / dt, vv = (l[2] - old[2]) / dt; drag = null; if (vv < 90 * U) { c.u = home[0]; c.v = home[1]; return; } const sp = Math.min(1, 2600 * U / Math.hypot(vu, vv)); c.vu = vu * sp * 0.8; c.vv = vv * sp * 0.8; c.w = c.vu * 0.03 + (R() - 0.5) * 8; st = 'rutscht'; A.go('whoosh', 0.7); msg.textContent = ''; };
-    el.addEventListener('pointerup', (e) => { if (drag === e.pointerId) { tr.push([performance.now(), ...at(e)]); los(); } });
+    m.tap(el, (e) => { if (st !== 'warte' || !c) return; const p = at(e); if (Math.hypot(p[0] - c.u, p[1] - c.v) > rad * 3.2) return; drag = e.pointerId; tr = [[e.timeStamp, p[0], p[1]]]; try { el.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } });
+    el.addEventListener('pointermove', (e) => { if (drag !== e.pointerId || st !== 'warte') return; const p = at(e); tr.push([e.timeStamp, p[0], p[1]]); if (tr.length > 14) tr.shift(); c.u = p[0]; c.v = Math.min(p[1], home[1] + (far - home[1]) * 0.34); if (p[1] > home[1] + (far - home[1]) * 0.34) los(); });
+    const los = () => {
+      if (st !== 'warte') return;
+      // Tempo aus den letzten rund 70 ms, auch wenn das Handy gerade ruckelt
+      const l = tr[tr.length - 1]; let k = tr.length - 1; while (k > 0 && l[0] - tr[k][0] < 70) k--;
+      const old = tr[k], dt = Math.max(0.012, (l[0] - old[0]) / 1000), vu = (l[1] - old[1]) / dt, vv = (l[2] - old[2]) / dt;
+      drag = null;
+      if (vv < 90 * U) { c.u = home[0]; c.v = home[1]; return; }
+      const sp = Math.min(1, 2600 * U / Math.hypot(vu, vv)) * 0.8;
+      c.vu = vu * sp; c.vv = vv * sp; c.w = c.vu * 0.03 + (R() - 0.5) * 8; st = 'rutscht'; A.go('whoosh', 0.7); msg.textContent = '';
+    };
+    el.addEventListener('pointerup', (e) => { if (drag === e.pointerId) { const p = at(e), l = tr[tr.length - 1]; if (Math.hypot(p[0] - l[1], p[1] - l[2]) > 1 || e.timeStamp - l[0] > 60) tr.push([e.timeStamp, ...p]); los(); } });
     el.addEventListener('pointercancel', () => { drag = null; });
     const end = (x) => { st = 'liegt'; if (x === null) { big.textContent = 'Drüber!'; A.go('no'); A.haptic([40, 40, 40]); } else { const v = Math.round(x * 10) / 10; top = Math.min(top, v); big.textContent = D.korken.say(v); A.go(v < 3 ? 'sting' : 'tap'); if (v < 3) P.FX.confetti(30); } m.after(neu, 1500); };
     let t0 = performance.now();
     m.deco = () => {
-      const n2 = performance.now(), dt = Math.min(0.04, (n2 - t0) / 1000), w = L.px(150, b0.top + 62 * U);
+      const n2 = performance.now(), all = Math.min(0.5, (n2 - t0) / 1000), w = L.px(150, b0.top + 62 * U);
       t0 = n2;
       // Kreidelinie
       for (let k = -11; k <= 11; k++) G.decal(L.W / 2 - G.cam.cx + k * w / 11, far, 0.5, w / 17, [1, 0.98, 0.92], 0.8 - 0.1 * ((k * 7) % 3), 3, 0, undefined, 0, 2.6 * U);
       if (!c) return;
-      if (st === 'rutscht') {
-        const v = Math.hypot(c.vu, c.vv), f = 1100 * U * dt;
-        if (v <= f) { c.vu = c.vv = 0; const d = (far - c.v) / cm; end(d < 0 ? null : d); } else { c.vu -= c.vu / v * f; c.vv -= c.vv / v * f; }
-        c.u += c.vu * dt; c.v += c.vv * dt; c.a += c.w * dt; c.w *= Math.exp(-dt * 1.1);
-        if (Math.abs(c.u) > w * 1.5) { c.vu *= -0.6; c.u = Math.sign(c.u) * w * 1.5; A.go('chip', 0.5); }
-        if (c.v > far + rad * 0.4 && st === 'rutscht') { st = 'weg'; end(null); fall = 0.01; }
-      } else if (fall) { fall += dt; c.v += c.vv * dt; c.h = Math.max(-40 * U, c.h - fall * 60 * U); if (fall > 0.7) fall = 0; }
+      // Kleine feste Schritte: gleich weit auf jedem Handy, egal wie flüssig es malt
+      for (let left = all; left > 0; left -= 1 / 120) {
+        const dt = Math.min(left, 1 / 120);
+        if (st === 'rutscht') {
+          const v = Math.hypot(c.vu, c.vv), f = 1100 * U * dt;
+          if (v <= f) { c.vu = c.vv = 0; const d = (far - c.v) / cm; end(d < 0 ? null : d); } else { c.vu -= c.vu / v * f; c.vv -= c.vv / v * f; }
+          c.u += c.vu * dt; c.v += c.vv * dt; c.a += c.w * dt; c.w *= Math.exp(-dt * 1.1);
+          if (Math.abs(c.u) > w * 1.5) { c.vu *= -0.6; c.u = Math.sign(c.u) * w * 1.5; A.go('chip', 0.5); }
+          if (c.v > far + rad * 0.4 && st === 'rutscht') { st = 'weg'; end(null); fall = 0.01; }
+        } else if (fall) { fall += dt; c.v += c.vv * dt; c.h = Math.max(-40 * U, c.h - fall * 60 * U); if (fall > 0.7) fall = 0; }
+      }
       const r = G.rot.y(c.a);
       X.shade(c.u, c.v, rad * 1.3, 2, 0.7);
       X.cap(c.u, c.v, 0.5 + (drag !== null ? 3 * U : 0), rad, r);
@@ -111,6 +130,7 @@ const GAME = {
     el.innerHTML = `<div class="gross uhr">0,0</div><button class="rund">Start</button><div class="klein">Versuch 1 von 2</div>`;
     const big = q(el, '.uhr'), b = q(el, '.rund'), small = q(el, '.klein');
     let t0 = 0, n = 1, top = 60000, st = 'aus', tick = 0;
+    m.now = () => Math.round(top);
     m.tap(b, (e) => {
       const now = Math.min(performance.now(), e.timeStamp > 1 ? e.timeStamp : 1e15);
       if (st === 'aus') { st = 'an'; t0 = now; tick = 0; b.textContent = 'Stopp'; b.classList.add('rot'); A.go('tap'); } else if (st === 'an') {
@@ -125,6 +145,7 @@ const GAME = {
     el.innerHTML = `<div class="klein">Haufen 1 von 3</div><div class="haufen"></div><div class="wahl4"></div>`;
     const small = q(el, '.klein'), box = q(el, '.haufen'), w = q(el, '.wahl4'), C = ['#d3372a', '#2a63b0', '#e3aa3e', '#2f8f4e'];
     let n = 0, err = 0;
+    m.now = () => err + 5 * (4 - n);
     const go = () => {
       if (n >= 3) { small.textContent = D.augen.say(err); w.innerHTML = ''; m.done(err, 900); return; }
       n++; const N = 7 + n * 3 + Math.floor(R() * 7), pts = []; small.textContent = `Haufen ${n} von 3. Augen auf!`; w.innerHTML = '';
@@ -224,7 +245,7 @@ P.add('sport', {
   sport() { A.go('deal'); },
   los() { stamp('Los!', { ms: 650, sound: 'sting' }); },
   fertig(e, x) { if (!P.mine(e.p)) x.pop(e.p, 'Fertig', ''); },
-  wertung(e) { A.go('sting'); for (const id of e.w) { const s = P.spotOf(id); if (s) P.FX.confetti(40, s.x, s.y); } if (e.w.some(P.mine)) { stamp('Gewonnen!', { ms: 1300, color: '#ffd34d' }); A.haptic([30, 30, 80]); } },
+  wertung(e) { A.go('sting'); for (const id of e.w) { const s = P.spotOf(id); if (s) P.FX.confetti(40, s.x, s.y); } if (e.w.some(P.mine)) { stamp('Gewonnen!', { ms: 1300, color: '#ffd34d', y: T.L.barY - 78 * T.L.U }); A.haptic([30, 30, 80]); } },
 });
 HZ.capSvg = cap;
 })(globalThis.HZ);

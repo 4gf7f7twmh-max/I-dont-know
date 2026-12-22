@@ -133,6 +133,7 @@ svg{display:block}
 .hud>button{pointer-events:auto;flex:none}
 #info{flex:1;text-align:center;font-size:calc(12.5px*var(--u));font-weight:600;line-height:1.1;padding-top:calc(2px*var(--u));color:#f1dcb4;text-shadow:0 1px 4px #000,0 0 8px #000;pointer-events:none}
 #info b{margin-right:.55em;font:600 calc(20px*var(--u))/1 var(--goth);color:#fff;text-shadow:0 0 6px var(--neon),0 0 18px var(--neon),0 1px 3px #000}
+#info b{pointer-events:auto;cursor:pointer}#info b i{display:inline-grid;place-items:center;width:1.12em;height:1.12em;margin-left:.36em;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);font:700 .62em/1 var(--ui);font-style:normal;vertical-align:.12em;text-shadow:none}
 #info .bad{color:#ffb08a}
 #bar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:calc(8px*var(--u));pointer-events:none;padding-right:calc(var(--sr) + 10px*var(--u))}
 #bar .hint{flex:1;min-width:0;font-size:calc(15.5px*var(--u));font-weight:600;line-height:1.16;text-shadow:0 1px 4px #000,0 0 12px rgba(0,0,0,.9)}

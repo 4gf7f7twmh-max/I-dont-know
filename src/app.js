@@ -38,6 +38,19 @@ function state(m) {
   if (m.g) {
     if (App.scr !== 'table') { waiting.push(m); show('table'); } else if (waiting.length) waiting.push(m); else game(m);
   } else { waiting.length = 0; show('lobby'); lobby(); }
+  intro();
+}
+// ---------- Erklärrunde: Wer das Spiel nicht kennt, sieht erst den Film ----------
+let film = '';
+function intro() {
+  const r = App.room, i = r && r.intro;
+  if (!i) { if (film) { film = ''; if (['film', 'warte', 'regeln'].includes(UI.open)) UI.close(); } return; }
+  const key = `${r.code}/${r.no}/${i.g}`, me = i.ok.includes(Net.id);
+  if (film !== key) { film = key; if (!me) { if (HZ.Guide.known(i.g)) Net.send({ t: 'ready' }); else HZ.Guide.show(i.g, true); } }
+  if (!me || (UI.open && UI.open !== 'warte')) return;
+  const l = r.members.filter(m => !m.bot && !m.gone), miss = l.filter(m => m.on && !i.ok.includes(m.id));
+  if (!miss.length) return;
+  sheet('Gleich geht’s los', `<p style="text-align:center">${miss.length === 1 ? `${esc(miss[0].name)} schaut sich noch an, wie das Spiel geht.` : `${miss.length} Leute schauen sich noch an, wie das Spiel geht.`}</p><div class="gwait">${l.map(m => `<div class="g${i.ok.includes(m.id) ? ' ok' : ''}"><div class="av">${Art.avatar(m.av)}</div>${esc(m.name)}</div>`).join('')}</div><div class="stack">${App.amHost() ? btn('start', 'Jetzt anfangen', 'big') : ''}</div>`, { id: 'warte', cls: 'warte', fixed: true });
 }
 function game(m) {
   const g = m.g;
@@ -113,7 +126,7 @@ function panel() {
   if (panelSig !== s || !p.querySelector('.blurb')) {
     panelSig = s;
     p.innerHTML = App.joining ? `<div class="blurb"><span>Raum ${esc(App.joining)} wird gesucht …</span></div>${btn('cancel', 'Abbrechen', 'paper mid')}`
-      : `<div class="blurb"></div>${btn('create', 'Mit Freunden spielen', 'big')}<div class="duo">${btn('solo', 'Gegen Computer', 'paper mid', undefined, 'bot')}${btn('rules', 'Regeln', 'paper mid', undefined, 'book')}</div>
+      : `<div class="blurb"></div>${btn('create', 'Mit Freunden spielen', 'big')}<div class="duo">${btn('solo', 'Gegen Computer', 'paper mid', undefined, 'bot')}${btn('rules', 'So geht’s', 'paper mid', undefined, 'book')}</div>
       <form class="code" id="cf"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" inputmode="text" placeholder="Raumcode eintippen" aria-label="Raumcode">${btn('enter', 'Rein', '')}</form>`;
     if (!App.joining) {
       $('cf').onsubmit = (e) => { e.preventDefault(); does.enter(); };
@@ -155,13 +168,15 @@ function enter(code, patient, intro) {
 function begin() {
   const p = App.plan;
   App.plan = null;
+  film = '';
+  Net.send({ t: 'seen', list: HZ.Guide.list() });
   if (!p) return;
   Net.send({ t: 'game', g: p.g });
   Net.send({ t: 'speed', s: Prefs.speed });
   if (!p.solo) return;
   const n = Math.max(1, Math.min(HZ.games[p.g].max - 1, Math.max(HZ.games[p.g].min - 1, Prefs.bots)));
   for (let k = 0; k < n; k++) Net.send({ t: 'bot' });
-  Net.send({ t: 'start' });
+  Net.send({ t: 'start', intro: 1 });
 }
 
 // ---------- Lobby ----------
@@ -182,7 +197,7 @@ function lobby() {
   if (!p.querySelector('.crowd')) { p.innerHTML = '<div class="pills"></div><div class="crowd"></div><div class="foot"></div>'; guests.clear(); }
   const [pills, crowd, foot] = p.children;
   const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
-  set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
+  set(pills, `<button class="pill" data-do="rules">So geht’s</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
   const seen = new Set();
   for (const m of r.members) {
     seen.add(m.id);
@@ -213,7 +228,7 @@ does.speed = () => { const s = [1, 2, 0][App.room.speed]; Prefs.speed = s; HZ.sa
 does.tempo = () => { const o = [30, 15, 0, 60], s = o[(o.indexOf(App.room.tempo) + 1) % 4]; Net.send({ t: 'tempo', s }); };
 does.bot = () => { A.go('clink'); Net.send({ t: 'bot' }); };
 does.guest = (id) => { if (App.isMe(id)) does.who(); else P.talk(id); };
-does.start = () => { $('over').hidden = true; Net.send({ t: 'start' }); };
+does.start = () => { $('over').hidden = true; if (UI.open === 'warte') UI.close(); Net.send({ t: 'start', intro: 1 }); };
 does.lobby = () => { $('over').hidden = true; Net.send({ t: 'lobby' }); };
 does.talk = () => P.talk();
 does.share = async () => {
@@ -233,7 +248,7 @@ function menu() {
   const r = App.room, v = App.scr === 'table' ? P.v : null, run = !!v && !v.over, host = App.amHost();
   menu.run = run;
   menu.speed = r.speed;
-  sheet(run ? 'Pause' : 'Raum', row('rules', 'book', 'Regeln') + (r.code ? row('share', 'share', 'Freunde einladen', `Raum ${r.code}`) + row('qr', 'qr', 'QR-Code zeigen') : row('share', 'share', 'Freunde dazuholen', 'Öffnet einen Raum mit Code'))
+  sheet(run ? 'Pause' : 'Raum', row('rules', 'book', 'So geht’s', 'Film und alle Regeln') + (r.code ? row('share', 'share', 'Freunde einladen', `Raum ${r.code}`) + row('qr', 'qr', 'QR-Code zeigen') : row('share', 'share', 'Freunde dazuholen', 'Öffnet einen Raum mit Code'))
     + (host && r.members.some(m => m.bot) ? row('speed', 'bot', SPEED[r.speed], 'Antippen ändert, wie schnell sie legen') : '') + row('score', 'score', 'Strichliste') + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
     + (run && host ? (v.g === 'poker' || v.g === 'blackjack' ? row('stop', 'close', 'Jetzt abrechnen', 'Wer die meisten Chips hat, gewinnt') : row('stop', 'close', 'Partie abbrechen', 'Ohne Wertung zurück in den Raum')) : '')
     + row('leave', 'door', Net.mode === 'solo' ? 'Zur Startseite' : 'Raum verlassen', run && Net.mode !== 'solo' ? 'Für dich spielt der Computer weiter' : ''), { id: 'menue' });

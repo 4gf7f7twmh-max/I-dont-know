@@ -8,7 +8,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '
 
 // ---------- Einstellungen ----------
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
-const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1 }, load('hz-prefs', {}));
+const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true }, load('hz-prefs', {}));
 if (!Prefs.name) Prefs.name = HZ.cleanName(load('durak-name', '') || '');
 if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * 12);
 if (!HZ.games[Prefs.game]) Prefs.game = 'durak';
@@ -94,13 +94,14 @@ U.close = function () {
 U.does.close = U.close;
 $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet') && !U.fixed) U.close(); });
 
-U.rules = function (id) {
-  const g = HZ.games[id];
-  U.sheet(g.name, `<p>${esc(g.short)} Für ${g.min} bis ${g.max} Leute.</p><ol>${g.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol>`, { id: 'regeln' });
+U.rules = function (id, plain, intro) {
+  if (!plain && HZ.Guide && HZ.Guide.has(id)) { HZ.Guide.show(id); return; }
+  const g = HZ.games[id], film = HZ.Guide && HZ.Guide.has(id);
+  U.sheet(g.name, `<p>${esc(g.short)} Für ${g.min} bis ${g.max} Leute.</p><ol>${g.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol>${film ? `<div style="padding-top:18px">${U.btn(intro ? 'filmintro' : 'film', 'Zurück zum Film', 'paper mid', id)}</div>` : ''}`, { id: 'regeln', fixed: !!intro, after: intro });
 };
 const sw = (key, name, hint) => `<button class="row ${Prefs[key] ? 'on' : ''}" data-do="pref" data-x="${key}" role="switch" aria-checked="${!!Prefs[key]}"><span>${name}${hint ? `<small>${hint}</small>` : ''}</span><i class="sw"></i></button>`;
 U.settings = function () {
-  U.sheet('Einstellungen', sw('sound', 'Geräusche') + sw('music', 'Kneipenmusik', 'Bass, Besen und Klavier') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
+  U.sheet('Einstellungen', sw('sound', 'Geräusche') + sw('music', 'Kneipenmusik', 'Bass, Besen und Klavier') + sw('film', 'Spiele erklären', 'Kurzer Film vor jedem Spiel, das du noch nicht kennst') + (window.speechSynthesis ? sw('speak', 'Vorlesen', 'Der Wirt liest Karten und Regeln vor') : '') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
     + sw('four', 'Vier Farben', 'Karo blau, Kreuz grün, leichter zu unterscheiden') + sw('lite', 'Sparmodus', 'Weniger Effekte, schont den Akku'), { id: 'optionen' });
 };
 U.does.pref = (key, b) => { Prefs[key] = !Prefs[key]; HZ.savePrefs(); b.classList.toggle('on', Prefs[key]); b.setAttribute('aria-checked', Prefs[key]); HZ.App.pref(key); };

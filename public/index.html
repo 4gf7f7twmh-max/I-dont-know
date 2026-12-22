@@ -148,6 +148,7 @@ svg{display:block}
 .hud>button{pointer-events:auto;flex:none}
 #info{flex:1;text-align:center;font-size:calc(12.5px*var(--u));font-weight:600;line-height:1.1;padding-top:calc(2px*var(--u));color:#f1dcb4;text-shadow:0 1px 4px #000,0 0 8px #000;pointer-events:none}
 #info b{margin-right:.55em;font:600 calc(20px*var(--u))/1 var(--goth);color:#fff;text-shadow:0 0 6px var(--neon),0 0 18px var(--neon),0 1px 3px #000}
+#info b{pointer-events:auto;cursor:pointer}#info b i{display:inline-grid;place-items:center;width:1.12em;height:1.12em;margin-left:.36em;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);font:700 .62em/1 var(--ui);font-style:normal;vertical-align:.12em;text-shadow:none}
 #info .bad{color:#ffb08a}
 #bar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:calc(8px*var(--u));pointer-events:none;padding-right:calc(var(--sr) + 10px*var(--u))}
 #bar .hint{flex:1;min-width:0;font-size:calc(15.5px*var(--u));font-weight:600;line-height:1.16;text-shadow:0 1px 4px #000,0 0 12px rgba(0,0,0,.9)}
@@ -707,7 +708,47 @@ button.eo:active{transform:scale(.96)}
 .galerie canvas{width:100%;display:block}.galerie b{display:block;font:700 19px/1.1 var(--goth);margin-top:4px}.galerie small{font-weight:600;opacity:.7}
 .wide #stage:has(.papier){flex-direction:row;flex-wrap:wrap;align-content:center}.wide #stage:has(.papier)>.cliprow,.wide #stage:has(.papier)>.stagehead{width:100%}
 .saidbox.end+.verdict{margin-top:calc(2px*var(--u))}
-.wide .papier{width:calc(330px*var(--u))}</style>
+.wide .papier{width:calc(330px*var(--u))}
+/* So geht's: Trickfilm auf Filz, darunter der Wirt */
+.film .in{padding:4px 16px 16px;display:flex;flex-direction:column;gap:11px;overflow-x:hidden}
+.film h2{padding-bottom:6px}
+.gbox{position:relative;border-radius:16px;border:3px solid var(--ink);padding:7px;background:linear-gradient(180deg,#8a4d24,#5a2d12 40%,#3b1c0a);box-shadow:inset 0 1px 0 rgba(255,220,170,.5),0 4px 0 rgba(0,0,0,.18);touch-action:pan-y}
+.gfilm{position:relative;width:100%;aspect-ratio:340/214;border-radius:9px;overflow:hidden;background:radial-gradient(90% 90% at 50% 22%,color-mix(in srgb,var(--felt) 72%,#fff),var(--felt) 46%,var(--felt2));background-color:var(--felt);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.5),inset 0 5px 22px rgba(0,0,0,.55);--g:1}
+.gfilm::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(56deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),repeating-linear-gradient(-34deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
+.gi{position:absolute;left:0;top:0;will-change:transform,opacity;pointer-events:none}
+.gi>canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 calc(2px*var(--g)) calc(3px*var(--g)) rgba(0,0,0,.5))}
+.gi>canvas.b{opacity:0}.gi.zu>canvas{opacity:0}.gi.zu>canvas.b{opacity:1}
+.gi>svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(2px*var(--g)) calc(2.5px*var(--g)) rgba(0,0,0,.45))}
+.gi>div:not(.gav){position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:max-content;text-align:center}
+.gav{width:100%;height:100%;border-radius:50%;border:calc(2.5px*var(--g)) solid var(--cream);background:var(--ink);box-shadow:0 calc(3px*var(--g)) calc(8px*var(--g)) rgba(0,0,0,.55)}
+.gav.me{border-color:var(--gold);box-shadow:0 0 0 calc(2px*var(--g)) var(--ink),0 0 calc(14px*var(--g)) #ffc648}
+.gnm{position:absolute;left:50%;top:84%;transform:translateX(-50%);padding:0 .55em .06em;border-radius:99px;background:rgba(14,8,7,.92);border:1px solid rgba(253,243,220,.35);color:var(--cream);font-size:calc(12px*var(--g));font-weight:700;line-height:1.35;white-space:nowrap}
+.gsay{background:#fff;color:var(--ink);border:calc(2.5px*var(--g)) solid var(--ink);border-radius:calc(12px*var(--g));padding:.24em .66em .34em;font:700 calc(15px*var(--g))/1.12 var(--ui);box-shadow:0 calc(4px*var(--g)) calc(9px*var(--g)) rgba(0,0,0,.4);max-width:calc(190px*var(--g))}
+.gsay.red{background:var(--red);color:#fff}.gsay.gold{background:var(--gold)}
+.gtag{padding:.12em .6em .2em;border-radius:99px;background:var(--gold);color:var(--ink);border:calc(2px*var(--g)) solid var(--ink);font:700 calc(15px*var(--g))/1.2 var(--ui)}
+.gtag.red{background:var(--red);color:#fff}.gtag.green{background:var(--green);color:#fff}.gtag.paper{background:var(--cream)}.gtag.blue{background:#2a63b0;color:#fff}.gtag.dark{background:rgba(14,8,7,.9);color:var(--cream);border-color:rgba(253,243,220,.35)}
+.gtx{font-family:var(--goth);font-weight:700;color:#fff;line-height:1.02;text-shadow:0 0 calc(5px*var(--g)) var(--neon),0 0 calc(15px*var(--g)) var(--neon),0 calc(2px*var(--g)) 3px #000;white-space:nowrap}
+.gnote{background:radial-gradient(120% 90% at 30% 0,#fffaf0,var(--cream) 60%,#eedcb4);color:var(--ink);border:calc(2.5px*var(--g)) solid var(--ink);border-radius:calc(9px*var(--g));padding:calc(7px*var(--g)) calc(8px*var(--g)) calc(8px*var(--g));font:700 calc(15px*var(--g))/1.15 var(--ui);box-shadow:0 calc(4px*var(--g)) calc(10px*var(--g)) rgba(0,0,0,.45)}
+.gnote b{display:block;font:700 calc(20px*var(--g))/1 var(--goth);margin-bottom:.15em}.gnote small{display:block;font-size:.8em;font-weight:600;opacity:.7}
+.gnote.eng b{font-size:calc(17.5px*var(--g))}.gnote.eng{padding-left:calc(4px*var(--g));padding-right:calc(4px*var(--g))}.gnote.red{background:#d3372a;color:#fff}.gnote.blue{background:#2a63b0;color:#fff}.gnote.night{background:#1d2650;color:#e9eeff}.gnote.dark{background:rgba(14,8,7,.86);color:var(--cream);border-color:rgba(253,243,220,.35)}.gnote.sheet{background:#fffdf4;border-radius:calc(4px*var(--g))}
+.gbtn{padding:.26em .95em .36em;border-radius:.6em;background:var(--gold);color:var(--ink);border:calc(2.5px*var(--g)) solid var(--ink);font:700 calc(17px*var(--g))/1.1 var(--goth);box-shadow:0 calc(3px*var(--g)) 0 #8f5e18,0 calc(4px*var(--g)) 0 calc(2px*var(--g)) var(--ink)}
+.gbtn.paper{background:var(--cream)}.gbtn.red{background:var(--red);color:#fff}.gbtn.blue{background:#2a63b0;color:#fff}
+.gi .w6{overflow:visible}
+.erz{display:flex;align-items:flex-end;gap:12px;min-height:116px}
+.wirt{flex:none;width:104px;margin:0 0 -4px -6px}.wirt svg{width:100%;height:auto;overflow:visible}
+.wirt .lid{opacity:0;animation:lid 4.6s infinite}@keyframes lid{0%,95%{opacity:0}96%,99%{opacity:1}}
+.wirt .mund{transform-origin:65px 94px;transform:scale(1,.32)}.wirt.talk .mund{animation:mund .19s var(--n,12) alternate ease-in-out}@keyframes mund{from{transform:scale(1,.3)}to{transform:scale(1.04,1.15)}}
+.wirt.talk svg{animation:nick .76s 3 ease-in-out}@keyframes nick{50%{transform:rotate(-2.2deg) translateY(-2px)}}
+.blase{position:relative;flex:1;align-self:center;background:#fff;border:2.5px solid var(--ink);border-radius:15px;padding:9px 13px 11px;font-weight:600;font-size:16.5px;line-height:1.28;user-select:text;transform-origin:0 80%}
+.blase b{display:block;font:700 23px/1.05 var(--goth);margin-bottom:3px}
+.blase::before{content:"";position:absolute;left:-13px;bottom:24px;border:solid transparent;border-width:9px 13px 9px 0;border-right-color:var(--ink)}
+.blase::after{content:"";position:absolute;left:-9px;bottom:26.500px;border:solid transparent;border-width:6.500px 10px 6.500px 0;border-right-color:#fff}
+.gnav{display:flex;align-items:center;gap:12px}.gnav .btn:first-child{padding:.38em .7em}.gnav .btn:last-child{min-width:132px;font:700 23px/1 var(--goth)}
+.gdots{flex:1;display:flex;justify-content:center;gap:7px}.gdots i{width:9px;height:9px;border-radius:50%;background:rgba(25,29,46,.24)}.gdots .on{background:var(--red);transform:scale(1.35)}
+.gfoot{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.gfoot button{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14.500px;padding:6px 9px;border-radius:9px;opacity:.78}.gfoot svg{width:19px;height:19px}.gfoot .on{color:#8a2417;opacity:1}
+@media (max-height:700px){.film h2{font-size:28px;padding:13px 50px 4px}.gfilm{max-height:46vh}.erz{min-height:92px}.wirt{width:84px}.blase{font-size:15px;padding:7px 11px 8px}.blase b{font-size:20px}}
+@media (min-aspect-ratio:1/1) and (max-height:640px){#sheet:has(.film){padding-top:calc(var(--st) + 6px);padding-bottom:calc(var(--sb) + 6px)}.film{max-width:760px!important}.film h2{padding:9px 50px 2px;font-size:24px}.film .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px 14px;padding-bottom:10px}.gbox{grid-row:1/4;align-self:center}.erz{min-height:0;align-self:end}.wirt{width:74px}.gfoot button{padding:3px 7px}.gnav .btn:last-child{min-width:104px;font-size:20px}}
+.gwait{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 4px}.gwait .g{width:64px;text-align:center;font-weight:600;font-size:13px;line-height:1.1;position:relative}.gwait .av svg{width:52px;height:52px;margin:0 auto 3px}.gwait .g:not(.ok) .av{filter:grayscale(.85) opacity(.55)}.gwait .ok::after{content:"";position:absolute;right:4px;top:-3px;width:21px;height:21px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.500 3.500L15 6.500' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat;border:2px solid var(--ink)}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -6314,7 +6355,13 @@ m.on = on;
 m.off = on ? 0 : this.env.now();
 if (on) this.sent.delete(id);
 this.v++;
+this.intros();
 this.flush();
+}
+intros() {
+const i = this.intro;
+if (!i || this.running() || !this.humans().some(x => x.on) || !this.humans().every(x => !x.on || (x.seen && x.seen[i.g]))) return;
+try { this.start(); } catch (e) { this.intro = null; this.v++; }
 }
 inGame(id) { return this.running() && this.game.idx(id) >= 0; }
 drop(id) {
@@ -6330,6 +6377,7 @@ this.host = nx ? nx.id : null;
 }
 if (this.onRemove && !m.bot) this.onRemove(id);
 if (!this.humans().length) { this.close(); return; }
+this.intros();
 this.flush();
 }
 close() {
@@ -6648,7 +6696,7 @@ if (this.intro) m.seen[this.intro.g] = 1;
 if (!this.intro || this.intro.ok.includes(id)) return;
 this.intro.ok.push(id);
 this.v++;
-if (this.humans().every(x => !x.on || (x.seen && x.seen[this.intro.g]))) this.start();
+this.intros();
 break;
 }
 case 'skip':
@@ -8151,6 +8199,16 @@ Art.avatar = function (k) {
 k = ((k % FIG.length) + FIG.length) % FIG.length;
 return `<svg viewBox="0 0 100 100" ${JOIN} aria-hidden="true" style="border-radius:50%;overflow:hidden"><g><circle cx="50" cy="50" r="50" fill="${BG[k]}"/><path d="M50 60 L-20 -30 L20 -40 Z M50 60 L50 -40 L90 -30 Z M50 60 L120 10 L130 50 Z M50 60 L-30 40 L-30 80 Z" fill="#fff" opacity=".1"/><g transform="translate(6 9) scale(.88)">${FIG[k]}</g></g></svg>`;
 };
+Art.WIRT = `<svg viewBox="0 0 130 140" ${JOIN} aria-hidden="true">${P('M10 140 C8 108 28 92 65 92 C102 92 122 108 120 140 Z', '#7d5f52', 3.4)}${P('M36 140 L40 100 C52 108 78 108 90 100 L94 140 Z', '#fffaf0', 3)}${P('M42 140 L46 116 L84 116 L88 140 Z', '#1f6b45', 3)}${L('M46 118 L40 101 M84 118 L90 101', 4.4, '#1f6b45')}${L('M44.500 118 L38 101 M85.500 118 L92 101', 1.6)}
+${P('M65 26 C94 26 108 44 107 66 C106 90 90 104 65 104 C40 104 24 90 23 66 C22 44 36 26 65 26 Z', '#94735f', 3.4)}${F('M34 52 C40 38 52 31 65 31 C50 38 42 48 38 62 Z', 'rgba(255,255,255,.13)')}
+<g class="mund">${O(65, 96, 9, 6.5, '#5a1f23', 2.8)}${F('M59 99 C62 95 68 95 71 99 C69 102 61 102 59 99 Z', '#e9707a')}</g>
+${P('M47 84 L43 113 C46 117 51 115 52 111 L56 88 Z', '#fff9e8', 2.8)}${P('M83 84 L87 113 C84 117 79 115 78 111 L74 88 Z', '#fff9e8', 2.8)}
+${O(47, 78, 21, 16.5, '#e0bd98', 3.2)}${O(83, 78, 21, 16.5, '#e0bd98', 3.2)}${F('M55 66 H75 V84 H55 Z', '#e0bd98')}${L('M65 74 L65 84 M65 84 C62 90 56 92 52 91 M65 84 C68 90 74 92 78 91', 2.8)}
+${P('M53 62 C56 56 74 56 77 62 C78 70 70 74 65 74 C60 74 52 70 53 62 Z', '#3a2a26', 2.6)}${O(60, 62, 3.6, 2, '#8a7a76')}
+${[[36, 76], [42, 83], [47, 74], [94, 76], [88, 83], [83, 74]].map(([x, y]) => O(x, y, 1.7, 1.7, K)).join('')}${L('M33 74 L10 68 M33 79 L8 80 M35 84 L13 92 M97 74 L120 68 M97 79 L122 80 M95 84 L117 92', 1.9, '#f6ead2')}
+${O(45, 53, 6.4, 7, '#fff', 2.6)}${O(85, 53, 6.4, 7, '#fff', 2.6)}${eye(46.5, 54, 4)}${eye(83.500, 54, 4)}<g class="lid">${P('M37.500 53 C38 44 52 44 52.500 53 Z', '#7d5f52', 2.6)}${P('M77.500 53 C78 44 92 44 92.500 53 Z', '#7d5f52', 2.6)}</g>${L('M34 43 C39 37 47 37 52 42 M96 43 C91 37 83 37 78 42', 4.6, '#3a2a26')}
+${P('M33 30 C32 6 48 1 65 1 C82 1 98 6 97 30 Z', '#262a4a', 3.4)}${F('M34 20 C52 27 78 27 96 20 L97 30 C78 36 52 36 33 30 Z', '#e3aa3e')}${P('M16 30 C36 40 94 40 114 30 C116 24 108 21 100 24 C82 32 48 32 30 24 C22 21 14 24 16 30 Z', '#262a4a', 3.4)}${F('M44 9 C50 5 58 4 64 4 C56 8 50 12 47 18 C44 16 43 12 44 9 Z', 'rgba(255,255,255,.2)')}
+${P('M65 110 L48 102 L48 120 Z M65 110 L82 102 L82 120 Z', '#c8392e', 3)}${O(65, 111, 5, 5, '#f2c14e', 2.6)}</svg>`;
 Art.HAT = {
 narr: `<svg viewBox="0 0 160 110" ${JOIN} aria-hidden="true">${P('M44 100 C40 66 30 44 8 50 C2 26 34 14 58 44 C62 24 70 12 80 4 C90 12 98 24 102 44 C126 14 158 26 152 50 C130 44 120 66 116 100 Z', '#c3202a', 5)}${F('M80 7 C90 14 97 26 101 45 C92 60 88 78 88 98 L72 98 C72 78 68 60 59 45 C63 26 70 14 80 7 Z', '#1f5fa8')}${L('M59 45 C68 60 72 78 72 98 M101 45 C92 60 88 78 88 98', 4)}${P('M38 92 C60 82 100 82 122 92 L120 108 C98 98 62 98 40 108 Z', '#f2b84b', 5)}${[[8, 54], [80, 6], [152, 54]].map(([x, y]) => O(x, y, 8, 8, '#f2b84b', 4) + L(`M${x - 4} ${y + 2} h8`, 2.6)).join('')}</svg>`,
 krone: `<svg viewBox="0 0 160 110" ${JOIN} aria-hidden="true">${P('M36 102 L24 36 L54 62 L80 14 L106 62 L136 36 L124 102 C98 92 62 92 36 102 Z', '#f2b84b', 5)}${F('M42 88 C66 80 94 80 118 88 L116 97 C94 90 66 90 44 97 Z', '#c8841f')}${[[24, 34, '#d8322c'], [80, 13, '#2566b8'], [136, 34, '#d8322c']].map(([x, y, c]) => O(x, y, 7, 7, c, 4)).join('')}${O(80, 72, 7, 9, '#d8322c', 3.5)}</svg>`,
@@ -10246,7 +10304,7 @@ const Art = HZ.Art, I = Art.ICON;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
-const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1 }, load('hz-prefs', {}));
+const Prefs = HZ.Prefs = Object.assign({ name: '', av: -1, sound: true, music: false, vib: true, four: false, lite: false, game: 'durak', bots: 3, speed: 1, speak: false, film: true }, load('hz-prefs', {}));
 if (!Prefs.name) Prefs.name = HZ.cleanName(load('durak-name', '') || '');
 if (!(Prefs.av >= 0)) Prefs.av = Math.floor(Math.random() * 12);
 if (!HZ.games[Prefs.game]) Prefs.game = 'durak';
@@ -10320,13 +10378,14 @@ if (f) f();
 };
 U.does.close = U.close;
 $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet') && !U.fixed) U.close(); });
-U.rules = function (id) {
-const g = HZ.games[id];
-U.sheet(g.name, `<p>${esc(g.short)} Für ${g.min} bis ${g.max} Leute.</p><ol>${g.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol>`, { id: 'regeln' });
+U.rules = function (id, plain, intro) {
+if (!plain && HZ.Guide && HZ.Guide.has(id)) { HZ.Guide.show(id); return; }
+const g = HZ.games[id], film = HZ.Guide && HZ.Guide.has(id);
+U.sheet(g.name, `<p>${esc(g.short)} Für ${g.min} bis ${g.max} Leute.</p><ol>${g.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol>${film ? `<div style="padding-top:18px">${U.btn(intro ? 'filmintro' : 'film', 'Zurück zum Film', 'paper mid', id)}</div>` : ''}`, { id: 'regeln', fixed: !!intro, after: intro });
 };
 const sw = (key, name, hint) => `<button class="row ${Prefs[key] ? 'on' : ''}" data-do="pref" data-x="${key}" role="switch" aria-checked="${!!Prefs[key]}"><span>${name}${hint ? `<small>${hint}</small>` : ''}</span><i class="sw"></i></button>`;
 U.settings = function () {
-U.sheet('Einstellungen', sw('sound', 'Geräusche') + sw('music', 'Kneipenmusik', 'Bass, Besen und Klavier') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
+U.sheet('Einstellungen', sw('sound', 'Geräusche') + sw('music', 'Kneipenmusik', 'Bass, Besen und Klavier') + sw('film', 'Spiele erklären', 'Kurzer Film vor jedem Spiel, das du noch nicht kennst') + (window.speechSynthesis ? sw('speak', 'Vorlesen', 'Der Wirt liest Karten und Regeln vor') : '') + (navigator.vibrate ? sw('vib', 'Vibration') : '')
 + sw('four', 'Vier Farben', 'Karo blau, Kreuz grün, leichter zu unterscheiden') + sw('lite', 'Sparmodus', 'Weniger Effekte, schont den Akku'), { id: 'optionen' });
 };
 U.does.pref = (key, b) => { Prefs[key] = !Prefs[key]; HZ.savePrefs(); b.classList.toggle('on', Prefs[key]); b.setAttribute('aria-checked', Prefs[key]); HZ.App.pref(key); };
@@ -10816,7 +10875,7 @@ if (rest < 5200 && rest > 300 && GAME[v.g].must() && performance.now() - warned 
 function head() {
 const g = HZ.games[v.g], l = Net.link, sub = { durak: () => `Trumpf ${HZ.SUIT_NAME[v.trump]}`, maumau: () => (v.dir < 0 ? 'andersrum' : ''), poker: () => `Hand ${v.handNo}, Blinds ${v.sb} und ${v.bb}`, blackjack: () => `Runde ${v.round} von ${v.rounds}`, schwimmen: () => `Runde ${v.round}` }[v.g] || GAME[v.g].sub || (g.party && v.rounds ? () => `Runde ${Math.max(1, v.round)} von ${v.rounds}` : null);
 const code = HZ.App.room && HZ.App.room.code;
-const html = `<b>${esc(g.name)}</b>${l.ok ? esc([sub ? sub() : '', code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
+const html = `<b data-do="rules">${esc(g.name)}<i>?</i></b>${l.ok ? esc([sub ? sub() : '', code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
 const e = $('info');
 if (e._h !== html) { e._h = html; e.innerHTML = html; }
 }
@@ -11166,6 +11225,430 @@ if (b.textContent !== String(r)) { b.textContent = r; if (r <= 3 && r > 0) A.go(
 }, 200);
 does.vote = (id) => { P.party('vote', id); };
 void Net; void stamp; void toast; void $;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const UI = HZ.UI, { $, esc, does, btn, sheet } = UI;
+const Art = HZ.Art, A = HZ.Audio, St = HZ.Stage, Prefs = HZ.Prefs, Net = HZ.Net;
+const W = 340, H = 214;                      // Bildmaß, darauf beziehen sich alle Orte
+const Gd = HZ.Guide = { of: {}, W, H };
+const OUT = 'cubic-bezier(.2,.9,.3,1)', POP = 'cubic-bezier(.3,1.7,.5,1)', SOFT = 'ease-in-out';
+class It {
+constructor(html, x, y, w, h, r, z) { this.html = html; this.w = w; this.h = h; this.z = z || 0; this.f = [{ t: 0, x, y, r: r || 0, s: 1, k: 1, o: 1 }]; }
+get l() { return this.f[this.f.length - 1]; }
+hold(t) { const l = this.l; if (t > l.t + 0.001) this.f.push(Object.assign({}, l, { t, e: undefined })); return this; }
+go(t, d, ch, e) { this.hold(t); this.l.e = e || OUT; this.f.push(Object.assign({}, this.l, ch, { t: this.l.t + d, e: undefined })); return this; }
+in(t, x, y, d) {
+const l = Object.assign({}, this.f[0]);
+this.f = x === undefined ? [Object.assign({}, l, { t: 0, o: 0, s: l.s * 0.3 }), Object.assign({}, l, { t: t + 0.001, o: 0, s: l.s * 0.3, e: POP }), Object.assign({}, l, { t: t + 0.32 })]
+: [Object.assign({}, l, { t: 0, x, y, o: 0 }), Object.assign({}, l, { t: t + 0.001, x, y, o: 0 }), Object.assign({}, l, { t: t + 0.03, x, y, o: 1, e: OUT }), Object.assign({}, l, { t: t + (d || 0.48) })];
+return this;
+}
+to(t, x, y, r, s, d) { const l = this.l; return this.go(t, d || 0.46, { x, y, r: r === undefined ? l.r : r, s: s === undefined ? l.s : s }); }
+out(t) { return this.go(t, 0.24, { o: 0, s: this.l.s * 0.6 }, 'ease-in'); }
+big(t, s) { const b = this.l.s; return this.go(t, 0.15, { s: b * (s || 1.25) }).go(t + 0.15, 0.25, { s: b }, SOFT); }
+wob(t) { this.hold(t); const b = Object.assign({}, this.l); [9, -8, 6, -3, 0].forEach((a, k) => this.f.push(Object.assign({}, b, { t: t + 0.075 * (k + 1), r: b.r + a }))); return this; }
+flip(t) { this.turn = t + 0.15; return this.go(t, 0.15, { k: 0.02 }, 'ease-in').go(t + 0.15, 0.17, { k: 1 }); }
+}
+const it = (html, x, y, w, h, r, z) => new It(html, x, y, w, h, r, z);
+const u = (n) => `calc(${n}px*var(--g))`;
+let id = 'durak';                             // Spiel, dessen Rückseite gerade gebraucht wird
+const S = Gd.S = {
+card: (c, x, y, r, s) => { const w = 50 * (s || 1); return it(`<canvas data-c="${c}"></canvas>`, x, y, w, w * 1.42, r, 2); },
+back: (x, y, r, s) => { const w = 50 * (s || 1); return it('<canvas data-c="?"></canvas>', x, y, w, w * 1.42, r, 2); },
+hid: (c, x, y, r, s) => { const w = 50 * (s || 1); return it(`<canvas data-c="?"></canvas><canvas class="b" data-c="${c}"></canvas>`, x, y, w, w * 1.42, r, 2); },
+av: (k, x, y, s, name) => { if (k === Prefs.av) k = 10; const w = s || 46; return it(`<div class="gav${k === 'me' ? ' me' : ''}">${Art.avatar(k === 'me' ? Prefs.av : k)}</div>${name || k === 'me' ? `<b class="gnm">${name || 'Du'}</b>` : ''}`, x, y, w, w, 0, 1); },
+say: (t, x, y, c) => it(`<div class="gsay ${c || ''}">${t}</div>`, x, y, 0, 0, 0, 6),
+tag: (t, x, y, c) => it(`<div class="gtag ${c || ''}">${t}</div>`, x, y, 0, 0, 0, 7),
+text: (t, x, y, s, c) => it(`<div class="gtx" style="font-size:${u(s || 24)}${c ? `;color:${c}` : ''}">${t}</div>`, x, y, 0, 0, 0, 5),
+note: (t, x, y, w, c) => it(`<div class="gnote ${c || ''}" style="width:${u(w)}">${t}</div>`, x, y, 0, 0, 0, 3),
+btn: (t, x, y, c) => it(`<div class="gbtn ${c || ''}">${t}</div>`, x, y, 0, 0, 0, 4),
+die: (n, x, y, s, r) => it(St.die(n), x, y, s || 40, s || 40, r, 3),
+sign: (g, x, y, s) => it(`<canvas data-e="${g}"></canvas>`, x, y, s || 70, s || 70, 0, 3),
+svg: (s, x, y, w, h, r, z) => it(s, x, y, w, h || w, r, z === undefined ? 3 : z),
+ok: (x, y, s) => it('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#2f8f4e" stroke="#101833" stroke-width="3"/><path d="M11 21l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>', x, y, s || 34, s || 34, 0, 8),
+no: (x, y, s) => it('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#d3372a" stroke="#101833" stroke-width="3"/><path d="M13 13l14 14M27 13 13 27" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>', x, y, s || 34, s || 34, 0, 8),
+arrow: (x1, y1, x2, y2, b, c) => {
+const x0 = Math.min(x1, x2) - 40, y0 = Math.min(y1, y2) - 40, w = Math.abs(x2 - x1) + 80, h = Math.abs(y2 - y1) + 80, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1, mx = (x1 + x2) / 2 - dy / l * (b || 0), my = (y1 + y2) / 2 + dx / l * (b || 0), a = Math.atan2(y2 - my, x2 - mx), q = (d) => `${(x2 - Math.cos(a + d) * 13 - x0).toFixed(1)} ${(y2 - Math.sin(a + d) * 13 - y0).toFixed(1)}`;
+const d = `M${x1 - x0} ${y1 - y0}Q${(mx - x0).toFixed(1)} ${(my - y0).toFixed(1)} ${x2 - x0} ${y2 - y0}M${q(0.55)}L${x2 - x0} ${y2 - y0}L${q(-0.55)}`;
+return it(`<svg viewBox="0 0 ${w} ${h}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#101833" stroke-width="9"/><path d="${d}" stroke="${c || '#ffd34d'}" stroke-width="4.500"/></svg>`, x0 + w / 2, y0 + h / 2, w, h, 0, 5);
+},
+tap: (t, x, y) => it('<svg viewBox="0 0 60 70"><path d="M20 6c5 0 8 3 8 8v20l3-1c3-2 7-1 8 2 4-1 7 0 8 4 5-1 8 2 8 7v9c0 9-6 14-15 14h-8c-7 0-10-3-14-9L6 45c-3-5 3-10 8-6V14c0-5 2-8 6-8Z" fill="#f3c79b" stroke="#101833" stroke-width="3.500" stroke-linejoin="round"/><path d="M31 33v11M39 35v9M47 39v6" fill="none" stroke="#101833" stroke-width="2.500" stroke-linecap="round"/></svg>', x + 14, y + 27, 42, 49, 0, 9).in(Math.max(0.05, t - 0.6), x + 60, y + 90, 0.5).go(t, 0.1, { s: 0.82 }, SOFT).go(t + 0.1, 0.16, { s: 1 }, SOFT).out(t + 0.55),
+};
+const pics = new Map();
+function picture(c, k, px) {
+const key = `${k}|${px}|${k === '?' ? id : ''}|${Prefs.four}`;
+let p = pics.get(key);
+if (!p) {
+p = document.createElement('canvas');
+const g = p.getContext('2d');
+if (k[0] === '!') { p.width = p.height = px; g.scale(px / 220, px / 220); g.translate(110, 110); Art.emblem(new Art.Pen(g, null), k.slice(1), 0, 0, 1); } else {
+p.width = px; p.height = Math.round(px * Art.CARD_H / Art.CARD_W);
+g.beginPath(); if (g.roundRect) g.roundRect(0, 0, p.width, p.height, px * 0.075); else g.rect(0, 0, p.width, p.height); g.clip();
+g.scale(px / Art.CARD_W, px / Art.CARD_W);
+if (k === '?') Art.back(g, null, id); else Art.face(g, null, k + '0', Prefs.four);
+}
+if (pics.size > 90) pics.clear();
+pics.set(key, p);
+}
+c.width = p.width; c.height = p.height;
+c.getContext('2d').drawImage(p, 0, 0);
+}
+let anims = [];
+function play(box, items, at, gid) {
+if (at === undefined) for (const a of anims) a.cancel();
+if (gid) id = gid;
+const anims0 = anims, still = at !== undefined;
+anims = [];
+const g = box.clientWidth / W, dpr = Math.min(3, devicePixelRatio || 1);
+box.style.setProperty('--g', g);
+const end = Math.max(2.5, ...items.map(i => i.l.t)) + 2.4, els = [];
+box.innerHTML = items.map((i, k) => `<div class="gi" data-i="${k}" style="z-index:${i.z};width:${(i.w * g).toFixed(2)}px;height:${(i.h * g).toFixed(2)}px;margin:${(-i.h * g / 2).toFixed(2)}px 0 0 ${(-i.w * g / 2).toFixed(2)}px">${i.html}</div>`).join('');
+for (const c of box.querySelectorAll('canvas')) picture(c, c.dataset.e ? '!' + c.dataset.e : c.dataset.c, Math.round((c.dataset.e ? c.parentNode.clientWidth : 50 * g) * dpr));
+items.forEach((i, k) => {
+const e = box.querySelector(`[data-i="${k}"]`), css = (f) => ({ transform: `translate(${(f.x * g).toFixed(2)}px,${(f.y * g).toFixed(2)}px) rotate(${f.r}deg) scale(${(f.s * f.k).toFixed(3)},${f.s.toFixed(3)})`, opacity: f.o });
+const last = css(i.l);
+els.push(e);
+if (!e.animate || i.f.length < 2) { Object.assign(e.style, last); if (i.turn) e.classList.add('zu'); return; }
+const fr = i.f.map(f => Object.assign(css(f), { offset: Math.min(1, f.t / end), easing: f.e || 'linear' }));
+fr.push(Object.assign({}, last, { offset: 1 }));
+anims.push(e.animate(fr, { duration: end * 1000, iterations: Infinity }));
+if (i.turn) for (const [q, o] of [['canvas:not(.b),.va', [1, 0]], ['.b', [0, 1]]]) for (const x of e.querySelectorAll(q)) anims.push(x.animate([{ opacity: o[0], offset: 0 }, { opacity: o[0], offset: i.turn / end }, { opacity: o[1], offset: i.turn / end }, { opacity: o[1], offset: 1 }], { duration: end * 1000, iterations: Infinity }));
+});
+for (const p of box.querySelectorAll('[data-d]')) { if (!p.animate) continue; const [a, b] = p.dataset.d.split(',').map(Number); anims.push(p.animate([{ strokeDashoffset: 1.02, offset: 0 }, { strokeDashoffset: 1.02, offset: Math.min(1, a / end) }, { strokeDashoffset: 0, offset: Math.min(1, b / end) }, { strokeDashoffset: 0, offset: 1 }], { duration: end * 1000, iterations: Infinity })); }
+const now = document.timeline && document.timeline.currentTime;
+if (still) { for (const a of anims) { a.pause(); a.currentTime = at * end * 1000; } anims = anims0; } else if (now) for (const a of anims) a.startTime = now;
+}
+Gd.play = play;
+let on = null;                                // { g, k, n, intro }
+const slides = (g) => Gd.of[g] || [];
+Gd.has = (g) => slides(g).length > 0;
+function draw(dir) {
+const box = document.querySelector('.gfilm');
+if (!on || !box) return;
+const [title, text, make] = slides(on.g)[on.k], T = Art.THEME[on.g];
+id = on.g;
+box.parentNode.style.cssText = `--felt:${T.felt};--felt2:${T.felt2};--neon:${T.neon}`;
+play(box, make(S));
+if (dir && box.animate) box.animate([{ transform: `translateX(${dir * 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: OUT });
+const b = document.querySelector('.blase'), wirt = document.querySelector('.wirt');
+b.innerHTML = `<b>${title}</b>${text}`;
+if (b.animate) b.animate([{ transform: 'scale(.94)', opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: POP });
+wirt.classList.remove('talk'); void wirt.offsetWidth; wirt.classList.add('talk');
+wirt.style.setProperty('--n', Math.min(22, Math.round(text.length / 7)));
+document.querySelector('.gdots').innerHTML = slides(on.g).map((s, k) => `<i class="${k === on.k ? 'on' : ''}"></i>`).join('');
+const last = on.k === slides(on.g).length - 1, B = document.querySelector('.gnav');
+B.firstElementChild.disabled = !on.k;
+B.lastElementChild.innerHTML = last ? (on.intro ? 'Bereit!' : 'Alles klar') : 'Weiter';
+B.lastElementChild.classList.toggle('glow', last && !!on.intro);
+if (Prefs.speak) St.speak(`${title}. ${text.replace(/&[a-z]+;/g, ' ')}`, { force: true });
+}
+const learnt = () => (Prefs.known = Prefs.known || {});
+Gd.known = (g) => Prefs.film === false || !!learnt()[g] || !Gd.has(g);
+Gd.list = () => HZ.order.filter(Gd.known);
+Gd.learn = (g) => { if (learnt()[g]) return; learnt()[g] = 1; HZ.savePrefs(); };
+let hop = false;
+function gone(intro) { if (intro && !hop) Net.send({ t: 'ready' }); hop = false; }
+Gd.show = function (g, intro) {
+const G = HZ.games[g];
+if (!Gd.has(g)) { UI.rules(g, true); return; }
+on = { g, k: 0, intro };
+sheet(G.name, `<div class="gbox" data-swipe="1"><div class="gfilm"></div></div><div class="erz"><div class="wirt">${Art.WIRT}</div><div class="blase"></div></div>
+<div class="gnav"><button class="btn paper" data-do="gback" aria-label="Zurück">${Art.ICON.back}</button><div class="gdots"></div><button class="btn" data-do="gnext"></button></div>
+<div class="gfoot">${St.canSpeak ? `<button data-do="gsay" class="${Prefs.speak ? 'on' : ''}">${Art.ICON[Prefs.speak ? 'sound' : 'mute']}Vorlesen</button>` : ''}<button data-do="allrules" data-x="${g}">${Art.ICON.book}Alle Regeln</button>${intro ? `<button data-do="gskip">${Art.ICON.close}Kenne ich</button>` : ''}</div>`,
+{ id: 'film', cls: 'film', fixed: !!intro, after: () => { for (const a of anims) a.cancel(); anims = []; on = null; St.hush(); gone(intro); } });
+requestAnimationFrame(() => draw());
+};
+does.gnext = () => { if (!on) return; if (on.k < slides(on.g).length - 1) { on.k++; A.go('deal', 0.7); draw(1); } else finish(); };
+does.gback = () => { if (on && on.k) { on.k--; A.go('deal', 0.7); draw(-1); } };
+does.gsay = (x, b) => { Prefs.speak = !Prefs.speak; HZ.savePrefs(); b.classList.toggle('on', Prefs.speak); b.innerHTML = Art.ICON[Prefs.speak ? 'sound' : 'mute'] + 'Vorlesen'; if (Prefs.speak) draw(); else St.hush(); };
+does.gskip = () => finish();
+does.allrules = (g) => { const intro = on && on.intro; hop = true; UI.rules(g, true, intro ? () => gone(true) : null); hop = false; };
+does.film = (g) => Gd.show(g);
+does.filmintro = (g) => { hop = true; Gd.show(g, true); hop = false; };
+function finish() { if (on) Gd.learn(on.g); UI.close(); }
+let sx = null;
+document.addEventListener('pointerdown', (e) => { sx = e.target.closest && e.target.closest('[data-swipe]') ? [e.clientX, e.clientY] : null; });
+document.addEventListener('pointerup', (e) => { if (!sx || !on) return; const dx = e.clientX - sx[0], dy = e.clientY - sx[1]; sx = null; if (Math.abs(dx) < 34 || Math.abs(dx) < Math.abs(dy) * 1.3) return; if (dx < 0) { if (on.k < slides(on.g).length - 1) does.gnext(); } else does.gback(); });
+window.addEventListener('resize', () => { if (on) requestAnimationFrame(() => draw()); });
+void $; void esc; void btn;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const F = HZ.Guide.of, Art = HZ.Art, S = HZ.Guide.S, Ink = HZ.Ink;
+const K = '#101833', LN = `stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const COL = ['#16182a', '#e0332a', '#f5862b', '#f2bd14', '#35a24a', '#2b6fd6', '#8240b8', '#7b4a24', '#ef7fb0', '#8b93a5'];
+const suit = { S: 'M20 4C26 13 36 18 36 26C36 32 28 35 23 30C23 34 25 36 27 38H13C15 36 17 34 17 30C12 35 4 32 4 26C4 18 14 13 20 4Z', H: 'M20 37C-2 21 3 5 12 5C17 5 20 9 20 12C20 9 23 5 28 5C37 5 42 21 20 37Z', D: 'M20 3L35 20L20 37L5 20Z', C: 'M20 4A8 8 0 0127 16A8 8 0 1123 29C23 33 25 36 27 38H13C15 36 17 33 17 29A8 8 0 1113 16A8 8 0 0120 4Z' };
+const farb = (s, x, y, w) => S.svg(`<svg viewBox="0 0 40 40"><rect x="-4" y="-4" width="48" height="48" rx="9" fill="#fffaf0" ${LN}/><path d="${suit[s]}" fill="${s === 'H' || s === 'D' ? '#d3372a' : K}"/></svg>`, x, y, w || 32);
+const herz = (x, y, w, c) => S.svg(`<svg viewBox="-50 -50 100 100"><path d="M0 40C-60 0-46-42-20-40-8-39 0-28 0-20 0-28 8-39 20-40 46-42 60 0 0 40Z" fill="${c || '#ff4b3a'}" stroke="${K}" stroke-width="7"/></svg>`, x, y, w || 22);
+const krone = (x, y, w, h) => S.svg(Art.HAT[h || 'krone'], x, y, w || 50, (w || 50) * 0.69, 0, 7);
+const becher = (x, y, w) => S.svg(`<svg viewBox="0 0 80 90"><path d="M14 6H66L74 84H6Z" fill="#7a3f1c" ${LN}/><path d="M12 22H68M9 66H71" stroke="#e3aa3e" stroke-width="4"/><path d="M20 12L16 78" stroke="rgba(255,255,255,.25)" stroke-width="6" stroke-linecap="round"/></svg>`, x, y, w || 74, (w || 74) * 1.12, 0, 5);
+const deckel = (x, y, w, c) => S.svg(`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${c || '#f6e8c8'}" ${LN}/><circle cx="30" cy="30" r="20" fill="none" stroke="#d3372a" stroke-width="3.500"/></svg>`, x, y, w || 30);
+const flasche = (x, y, w, r) => S.svg(`<svg viewBox="0 0 40 130"><path d="M15 4H25V34C25 46 34 50 34 64V118C34 126 6 126 6 118V64C6 50 15 46 15 34Z" fill="#2f7d46" ${LN}/><path d="M7 72H33V104H7Z" fill="#fdf3dc" ${LN}/><path d="M13 3H27V12H13Z" fill="#e3aa3e" ${LN}/><path d="M12 62V114" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round"/></svg>`, x, y, w || 32, (w || 32) * 3.25, r || 0);
+const kartoffel = (x, y, w) => S.svg(`<svg viewBox="0 0 80 70"><path d="M22 10C40-2 66 8 72 26 80 46 62 66 40 64 16 66 2 50 8 32 10 22 14 14 22 10Z" fill="#c98f3e" ${LN}/><path d="M22 10C40-2 66 8 72 26 60 16 40 14 22 26Z" fill="rgba(255,240,190,.45)"/><path d="M24 34c4 2 6 1 8-1M50 26c3 3 6 3 9 1M42 48c4 2 7 1 9-1" fill="none" stroke="#7b4a24" stroke-width="3.500" stroke-linecap="round"/><path d="M34 2c-6-6 2-8-2-14M46 0c-6-6 2-8-2-14" fill="none" stroke="#ffcf6a" stroke-width="4" stroke-linecap="round"/></svg>`, x, y, w || 46, (w || 46) * 0.88, 0, 6);
+const peng = (x, y, w) => S.svg(`<svg viewBox="-60 -60 120 120"><path d="${Array.from({ length: 24 }, (_, k) => { const a = k / 24 * 6.283, r = k % 2 ? 32 : 56 - (k % 3) * 6; return `${k ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join('')}Z" fill="#ff7a2b" ${LN}/><path d="${Array.from({ length: 20 }, (_, k) => { const a = k / 20 * 6.283 + 0.1, r = k % 2 ? 16 : 32; return `${k ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join('')}Z" fill="#ffe27a"/></svg>`, x, y, w || 90, w || 90, 0, 8);
+const mond = (x, y, w) => S.svg(`<svg viewBox="0 0 60 60"><path d="M38 6A26 26 0 1054 40 21 21 0 0138 6Z" fill="#ffe9a8" ${LN}/></svg>`, x, y, w || 40);
+const sonne = (x, y, w) => S.svg(`<svg viewBox="-34 -34 68 68"><path d="${Array.from({ length: 24 }, (_, k) => { const a = k / 24 * 6.283, r = k % 2 ? 19 : 31; return `${k ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join('')}Z" fill="#ffcf3f" ${LN}/><circle r="15" fill="#ffe27a"/></svg>`, x, y, w || 44);
+const chip = (x, y, c, w) => S.svg(`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="${c || '#c8322b'}" ${LN}/><circle cx="22" cy="22" r="16" fill="none" stroke="#fbf3e0" stroke-width="5" stroke-dasharray="7 9.800"/><circle cx="22" cy="22" r="9.500" fill="none" stroke="#fbf3e0" stroke-width="1.500"/></svg>`, x, y, w || 28);
+const HAND = { stein: '<path d="M14 24C14 10 30 6 40 10 52 8 66 14 66 30V44C66 60 54 68 40 68 22 68 12 58 12 44Z" fill="#f3c79b" LN/><path d="M28 12V30M41 11V30M54 14V31M14 34C24 30 36 34 38 42" fill="none" LN/>', schere: '<path d="M24 40L12 8C11 2 20 0 23 6L36 32 44 6C47-1 56 1 55 8L50 40C56 42 60 50 56 58 50 68 40 72 32 68 18 64 12 50 24 40Z" fill="#f3c79b" LN/><path d="M34 46C42 42 52 44 54 50M30 56C38 52 48 54 50 59" fill="none" LN/>', papier: '<path d="M12 40C4 34 8 26 16 30L22 34 17 9C16 3 24 1 26 7L31 28 32 4C32-2 41-2 41 4L42 28 48 7C50 1 58 3 57 9L52 32 60 20C64 15 71 19 68 25L56 54C52 66 42 72 32 68 22 66 18 52 12 40Z" fill="#f3c79b" LN/>' };
+const hand = (n, x, y, w) => S.svg(`<svg viewBox="0 0 80 74">${HAND[n].replace(/LN/g, LN)}</svg>`, x, y, w || 54, (w || 54) * 0.92, 0, 4);
+const uhr = (n, x, y, w) => S.svg(`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#1b130f" ${LN}/><circle cx="30" cy="30" r="22" fill="none" stroke="#e3aa3e" stroke-width="5" stroke-dasharray="104 40" transform="rotate(-90 30 30)"/><text x="30" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#fdf3dc">${n}</text></svg>`, x, y, w || 46);
+const kritzel = (w, x, y, b, t0, t1) => {
+const d = HZ.content.kritzel.find(q => q.w === w) || HZ.content.kritzel[0], l = Ink.join(Ink.doodle(d, 7)), n = l.reduce((a, s) => a + s.p.length, 0);
+let at = 0;
+return S.svg(`<svg viewBox="0 0 512 460"><rect x="4" y="4" width="504" height="452" rx="14" fill="#fffdf4" stroke="${K}" stroke-width="12"/>${l.map(s => { const a = at / n; at += s.p.length; let p = ''; for (let k = 0; k < s.p.length; k += 2) p += `${k ? 'L' : 'M'}${s.p[k].toFixed(0)} ${s.p[k + 1].toFixed(0)}`; return `<path d="${p}" fill="none" stroke="${COL[s.c] || K}" stroke-width="${[7, 12, 24, 46][s.w]}" stroke-linecap="round" stroke-linejoin="round"${t1 ? ` pathLength="1" stroke-dasharray="1.02" data-d="${(t0 + (t1 - t0) * a).toFixed(2)},${(t0 + (t1 - t0) * at / n).toFixed(2)}"` : ''}/>`; }).join('')}</svg>`, x, y, b, b * 0.9);
+};
+const kreis = (n, r, cx, cy, a0) => Array.from({ length: n }, (_, k) => { const a = (a0 === undefined ? -Math.PI / 2 : a0) + k / n * 2 * Math.PI; return [cx + Math.cos(a) * r[0], cy + Math.sin(a) * r[1]]; });
+const { card, back, hid, av, say, tag, text, note, btn, die, sign, ok, no, arrow, tap, svg } = S;
+F.durak = [
+['Trumpf', 'Jeder bekommt sechs Karten. Die Farbe der Karte unter dem Stapel ist Trumpf und schlägt jede andere.', () => [
+card('H7', 104, 62, 90), back(66, 62), back(68, 60), back(70, 58), tag('Herz ist Trumpf', 226, 44).in(3.2).big(4.2),
+...['S9', 'CK', 'D8', 'H6', 'SJ', 'DA'].map((c, k) => hid(c, 85 + k * 34, 158 + Math.abs(k - 2.5) * 3, (k - 2.5) * 6).in(0.3 + k * 0.28, 70, 58).flip(2.2 + k * 0.07))]],
+['Schlagen', 'Wird eine Karte gegen dich gelegt, schlägst du sie: höher in derselben Farbe oder mit Trumpf.', () => [
+av(5, 60, 38), av('me', 170, 182), card('S8', 122, 88).in(0.5, 60, 38), card('D9', 226, 88).in(2.5, 60, 38), card('SJ', 138, 98, 13).in(1.5, 170, 230), ok(158, 58).in(2), card('H6', 242, 98, 13).in(3.6, 170, 230), ok(262, 58).in(4.1), tag('höher', 122, 152, 'paper').in(2.1), tag('Trumpf', 240, 152).in(4.2)]],
+['Dazulegen', 'Alle anderen dürfen Karten dazulegen, deren Wert schon auf dem Tisch liegt. Höchstens sechs pro Runde.', () => [
+av(0, 40, 48), av(8, 300, 48), av('me', 170, 184), card('S8', 80, 100), card('SJ', 94, 108, 12), card('C8', 162, 100).in(1, 40, 48), say('Noch eine Acht!', 98, 26).in(1.1), card('DJ', 246, 100).in(2.8, 300, 48), say('Und ein Bube!', 236, 26).in(2.9)]],
+['Geschafft?', 'Alles geschlagen: Die Karten kommen weg und du greifst an. Sonst nimmst du alles auf und setzt aus.', () => [
+svg('<svg viewBox="0 0 4 190"><path d="M2 4V186" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="8 8"/></svg>', 170, 107, 4, 190),
+card('S8', 60, 78).to(1.6, -60, 60, -60), card('SJ', 74, 86, 12).to(1.6, -70, 70, -40), ok(120, 60).in(0.7), tag('Du greifst an', 86, 168, 'green').in(2.2),
+card('D9', 232, 78).to(3.4, 252, 300, 20), card('C8', 288, 78).to(3.5, 268, 300, -20), card('S9', 246, 86, 12).to(3.4, 260, 300, 40), no(214, 40).in(2.7), tag('Alles aufnehmen', 254, 168, 'red').in(3.9)]],
+['Der Durak', 'Ist der Stapel leer, zieht keiner mehr nach. Wer als Letzter noch Karten hat, ist der Durak.', () => [
+av(1, 60, 62), av(2, 125, 44), av(9, 215, 44), ok(86, 40, 26).in(0.6), ok(150, 24, 26).in(1), ok(240, 24, 26).in(1.4), av(6, 170, 140, 66), krone(170, 100, 74, 'narr').in(2.6, 170, -40), back(232, 150, 12).in(1.8), back(248, 154, 24).in(1.9), text('Durak!', 72, 150, 32).in(3.2)]],
+];
+F.maumau = [
+['Was passt?', 'Leg eine Karte, die in Farbe oder Wert zur obersten passt. Hast du nichts Passendes, ziehst du eine.', () => [
+back(108, 62), back(110, 60), card('H9', 186, 62), card('H4', 120, 160, -8).to(1.6, 188, 63, 5), card('S9', 170, 156).to(3.6, 186, 61, -4), card('C7', 220, 160, 8), tap(1.4, 120, 160), tap(3.4, 170, 156), tag('gleiche Farbe', 276, 46, 'paper').in(2).out(3.4), tag('gleicher Wert', 276, 46).in(4)]],
+['Sieben und Acht', 'Bei einer Sieben zieht der Nächste zwei Karten, außer er legt selbst eine Sieben. Bei einer Acht setzt er aus.', () => [
+av('me', 60, 172), av(7, 280, 52), card('S7', 150, 100).in(0.5, 60, 172), back(280, 110, -8).in(1.5, 170, -40), back(296, 112, 8).in(1.7, 170, -40), tag('+2', 316, 74, 'red').in(1.9), card('S8', 156, 102, 6).in(3.4, 60, 172), say('Ich setze aus', 236, 170).in(4)]],
+['Bube', 'Ein Bube passt immer. Danach wünschst du dir eine Farbe. Bube auf Bube geht nicht.', () => [
+card('D8', 90, 90), card('CJ', 96, 92, 7).in(0.6, 90, 240), farb('S', 180, 90).in(1.2), farb('H', 222, 90).in(1.3).big(2.5, 1.35), farb('D', 264, 90).in(1.4), farb('C', 306, 90).in(1.5), tap(2.4, 222, 92), say('Ich wünsche mir Herz!', 224, 158).in(3)]],
+['Mau!', 'Bei der vorletzten Karte tippst du auf Mau. Vergisst du es und jemand erwischt dich, ziehst du zwei.', () => [
+card('H9', 170, 58), card('HK', 96, 158, -6).to(2.6, 172, 60, 5), card('S3', 146, 156, 6), btn('Mau', 250, 160).in(0.4).big(1.7, 0.9), tap(1.6, 250, 160), say('Mau!', 60, 104, 'gold').in(1.9), av('me', 40, 172)]],
+];
+F.praesident = [
+['Höher legen', 'Einer legt gleiche Karten. Die anderen müssen genauso viele mit höherem Wert legen. Farben sind egal.', () => [
+av(1, 50, 46), av(4, 290, 46), av('me', 170, 184), card('S8', 150, 96, -6).in(0.5, 50, 46), card('D8', 176, 96, 6).in(0.6, 50, 46), card('HT', 156, 100, -3).in(2, 290, 46), card('CT', 182, 100, 9).in(2.1, 290, 46), card('SK', 152, 104, -8).in(3.5, 170, 240), card('DK', 178, 104, 4).in(3.6, 170, 240), tag('zwei Könige', 262, 130).in(4)]],
+['Passen', 'Kommst du nicht drüber, passt du und bist für diesen Stich raus. Wer zuletzt liegt, spielt neu aus.', () => [
+card('SA', 170, 92), av(0, 50, 60), av(3, 290, 60), av('me', 170, 180), say('Ich passe', 74, 112).in(0.8), say('Ich auch', 268, 112).in(1.7), tag('Du spielst neu aus', 170, 32, 'green').in(2.8), card('SA', 170, 92).to(3.6, 170, -60), card('C7', 170, 96).in(4.2, 170, 240)]],
+['Oben und unten', 'Wer zuerst fertig ist, ist Präsident, der Letzte das Arschloch. In der nächsten Runde gibt er seine zwei besten Karten ab.', () => [
+av(2, 80, 110, 62), krone(80, 70, 60).in(0.4, 80, -30), tag('Präsident', 80, 162), av(5, 262, 118, 54), tag('Letzter', 262, 162, 'red'), card('SA', 262, 74, -8, 0.8).in(1).to(1.8, 140, 84, 8), card('DK', 276, 76, 8, 0.8).in(1.1).to(2, 158, 88, 14), card('C7', 120, 128, 0, 0.8).in(3).to(3.6, 214, 100, -6), card('H8', 128, 130, 8, 0.8).in(3.1).to(3.8, 232, 104, 6)]],
+];
+F.schwimmen = [
+['31 ist das Ziel', 'Du hast drei Karten. Nur Karten einer Farbe zählen zusammen: Ass elf, Bilder zehn, der Rest wie aufgedruckt.', () => [
+card('HA', 96, 88, -6, 1.3).in(0.3), card('HK', 170, 84, 0, 1.3).in(0.9), card('HT', 244, 88, 6, 1.3).in(1.5), tag('11', 96, 152).in(0.7), tag('10', 170, 152).in(1.3), tag('10', 244, 152).in(1.9), text('31 Punkte!', 170, 190, 28).in(2.6)]],
+['Tauschen', 'In der Mitte liegen drei Karten offen. Tausch eine, tausch alle drei oder schieb weiter.', () => [
+card('S7', 110, 58), card('DQ', 170, 58), card('H9', 230, 58).to(2.4, 230, 158), card('HA', 110, 158), card('HT', 170, 158), card('C8', 230, 158).to(2.4, 230, 58), tap(1.2, 230, 160), tap(2.2, 230, 60), tag('30 Punkte', 292, 158).in(3.1)]],
+['Klopfen', 'Reicht dir dein Blatt, klopfst du. Dann hat jeder andere noch genau einen Zug und es wird aufgedeckt.', () => [
+btn('Klopfen', 170, 150).big(1.2, 0.88), tap(1.1, 170, 150), text('Klopf, klopf!', 170, 104, 23).in(1.4).wob(1.8), av(0, 60, 52), av(6, 170, 40), av(10, 280, 52), tag('noch ein Zug', 60, 98, 'paper').in(2.3), tag('noch ein Zug', 280, 98, 'paper').in(2.6)]],
+['Drei Leben', 'Wer am wenigsten Punkte hat, verliert ein Leben. Ohne Leben schwimmst du. Noch einmal verloren, und du gehst unter.', () => [
+av('me', 80, 96, 62), herz(54, 40), herz(80, 34).out(1.8), herz(106, 40).out(1), svg('<svg viewBox="0 0 160 60"><path d="M0 18C20 2 40 2 60 18S100 34 120 18 150 6 160 12V60H0Z" fill="#1597a5" stroke="#101833" stroke-width="3"/><path d="M0 34C20 18 40 18 60 34S100 50 120 34 150 22 160 28" fill="none" stroke="#9ff3f5" stroke-width="3"/></svg>', 80, 140, 160, 60).in(3.2, 80, 260), herz(54, 40).out(2.6), tag('Du schwimmst', 80, 178, 'blue').in(3.7), text('Feuer!', 252, 40, 30), card('SA', 218, 104, -10), card('HA', 252, 100), card('DA', 286, 104, 10), note('Drei Asse schlagen alles. Alle anderen verlieren ein Leben.', 252, 176, 150, 'dark')]],
+];
+F.luegen = [
+['Verdeckt ablegen', 'Leg ein bis drei Karten verdeckt ab und sag, was es ist. Stimmen muss das nicht.', () => [
+av('me', 60, 168), card('HQ', 140, 158, -5).out(1.5), card('S4', 182, 158, 5).out(1.6), back(160, 74, -4).in(1.5, 140, 158), back(176, 76, 6).in(1.6, 182, 158), say('Zwei Damen!', 70, 112, 'gold').in(2.2), tag('gelogen', 272, 158, 'red').in(3.2)]],
+['Lüge!', 'Der Nächste legt dazu und behauptet dasselbe. Oder er ruft „Lüge!“ und es wird aufgedeckt.', () => [
+av('me', 52, 160), av(7, 288, 54), hid('HQ', 150, 100, -5).flip(2.2), hid('S4', 188, 102, 6).flip(2.4), btn('Lüge!', 288, 106, 'red').in(0.7).big(1.4, 0.88), tap(1.3, 288, 108), text('Lüge!', 172, 34, 34).in(1.7), no(214, 74, 30).in(3)]],
+['Wer nimmt den Stapel?', 'War es gelogen, nimmt ihn der Lügner. War es ehrlich, nimmt ihn der Zweifler.', () => [
+av(1, 66, 62), av(4, 274, 62), tag('Lügner', 66, 104, 'red').in(0.4), ...[0, 1, 2, 3].map(k => back(160 + k * 7, 104 - k * 2, k * 7 - 10).to(1.5 + k * 0.08, 60 + k * 10, 150, k * 9 - 12)), tag('Stapel für dich', 80, 190, 'paper').in(2.3), say('Erwischt!', 266, 112).in(1.9)]],
+['Karten loswerden', 'Asse darfst du nie ansagen. Vier Gleiche fliegen von selbst raus. Wer keine Karten mehr hat, gewinnt.', () => [
+card('SA', 66, 70, -5), no(92, 40, 30).in(0.7), tag('nicht ansagen', 66, 128, 'red').in(1), ...['S9', 'H9', 'D9', 'C9'].map((c, k) => card(c, 170 + k * 38, 70, (k - 1.5) * 5).to(2.4 + k * 0.1, 200 + k * 30, -60, 40)), tag('Vier Gleiche: weg', 228, 128, 'green').in(1.9), av('me', 106, 172), krone(106, 140, 44).in(3.6, 106, -30)]],
+];
+F.poker = [
+['Zwei plus fünf', 'Du bekommst zwei verdeckte Karten. In die Mitte kommen nach und nach fünf offene, die alle nutzen.', () => [
+...['HK', 'S9', 'DK', 'C4', 'HA'].map((c, k) => hid(c, 66 + k * 52, 64).in(1 + [0, 0.1, 0.2, 1.4, 2.5][k], 170, -50).flip(1.5 + [0, 0.1, 0.2, 1.4, 2.5][k])), card('SK', 148, 162, -6).in(0.2, 170, -50), card('CA', 192, 162, 6).in(0.4, 170, -50), tag('nur für dich', 276, 166, 'paper').in(0.8)]],
+['Setzen', 'Vor jeder neuen Karte wird gesetzt: aussteigen, mitgehen oder erhöhen. Steigen alle aus, gewinnst du ohne zu zeigen.', () => [
+btn('Aussteigen', 66, 172, 'paper'), btn('Mitgehen', 172, 172), btn('Erhöhen', 276, 172, 'red'), tap(1.3, 172, 172), chip(150, 74, '#c8322b').in(0.3), chip(164, 66, '#2566b8').in(0.4), chip(176, 80, '#17784f').in(0.5), chip(192, 70, '#c8322b').in(1.7, 172, 172), chip(184, 58, '#2a2d3a').in(1.8, 172, 172), tag('Topf 250', 262, 66).in(2.1), av(3, 60, 62), av(8, 60, 116, 36)]],
+['Was ist besser?', 'Es zählt das beste Blatt aus fünf der sieben Karten. Von oben nach unten wird es stärker.', () => [
+...[['Paar', ['SK', 'HK']], ['Zwei Paare', ['S9', 'D9', 'S4', 'C4']], ['Drilling', ['SQ', 'HQ', 'DQ']], ['Straße', ['S5', 'H6', 'D7', 'C8', 'S9']]].flatMap(([n, c], r) => [tag(n, 52, 28 + r * 52, 'paper').in(0.2 + r * 0.35), ...c.map((q, k) => card(q, 114 + k * 20, 28 + r * 52, 0, 0.66).in(0.25 + r * 0.35 + k * 0.05))]),
+...[['Flush', ['H2', 'H6', 'H9', 'HJ', 'HK']], ['Full House', ['SA', 'HA', 'DA', 'S8', 'H8']], ['Vierling', ['S7', 'H7', 'D7', 'C7']]].flatMap(([n, c], r) => [tag(n, 282, 18 + r * 67).in(1.7 + r * 0.4), ...c.map((q, k) => card(q, 244 + k * 19, 50 + r * 67, 0, 0.6).in(1.75 + r * 0.4 + k * 0.05))])]],
+['Chips', 'Jeder startet mit 1500 Spielchips ohne Geldwert. Die Pflichteinsätze steigen. Wer keine Chips mehr hat, ist raus.', () => [
+av('me', 80, 84, 58), av(6, 260, 84, 58), ...[0, 1, 2, 3, 4].map(k => chip(80 + (k % 2) * 4, 188 - k * 6, ['#c8322b', '#2566b8', '#17784f'][k % 3], 32)), ...[0, 1, 2].map(k => chip(260, 188 - k * 6, ['#2566b8', '#c8322b', '#17784f'][k], 32).to(1.6 + k * 0.2, 82, 158 - k * 6)), tag('raus', 260, 38, 'red').in(2.6), krone(80, 40, 54).in(3, 80, -30)]],
+];
+F.blackjack = [
+['Näher an 21', 'Alle spielen gegen die Bank. Du willst näher an 21 kommen als sie, ohne drüber zu gehen. Bilder zählen zehn, das Ass elf oder eins.', () => [
+tag('Bank 18', 60, 56, 'dark'), card('CT', 142, 54, -4).in(0.2, 170, -50), card('S8', 176, 54, 4).in(0.4, 170, -50), tag('Du 20', 60, 158), card('HK', 142, 156, -4).in(0.6, 170, -50), card('DQ', 176, 156, 4).in(0.8, 170, -50), text('Gewonnen!', 266, 108, 27).in(1.8)]],
+['Zu viel', 'Du nimmst so viele Karten, wie du willst. Kommst du über 21, ist dein Einsatz weg.', () => [
+card('CT', 110, 100, -6), card('S6', 146, 98), tag('16', 128, 40, 'paper').out(2.3), btn('Karte', 270, 160), tap(1.2, 270, 160), card('D9', 184, 100, 6).in(1.7, 270, -50), tag('25', 128, 40, 'red').in(2.5), text('Drüber!', 264, 86, 30).in(2.8).wob(3.1)]],
+['Deine Knöpfe', 'Doppeln: Einsatz mal zwei und genau eine Karte. Teilen geht bei zwei Gleichen, dann spielst du zwei Hände.', () => [
+btn('Doppeln', 80, 40), chip(56, 92, '#c8322b', 34), chip(82, 92, '#c8322b', 34).in(0.9), card('H5', 60, 158, -6), card('S6', 88, 158), card('DT', 122, 160, 10).in(1.4, 170, -50), btn('Teilen', 256, 40, 'blue'), card('S8', 246, 112, -4).to(2.6, 216, 132, -5), card('H8', 268, 112, 4).to(2.6, 292, 132, 5), card('DT', 234, 140, 6).in(3.2, 170, -50), card('CA', 312, 140, 10).in(3.5, 170, -50)]],
+['Auszahlung', 'Die Bank zieht bis 17. Gewinnst du, kommt dein Einsatz doppelt zurück. Ass und Zehner sofort zahlt anderthalbfach.', () => [
+card('SA', 92, 92, -8, 1.25).in(0.3), card('HK', 142, 90, 6, 1.25).in(0.6), text('Blackjack!', 116, 164, 28).in(1.1), chip(236, 126, '#c8322b', 38), chip(236, 118, '#c8322b', 38).in(1.8, 236, -30), chip(276, 126, '#e3aa3e', 38).in(2.1, 276, -30), tag('Einsatz + 1½', 256, 168).in(2.5)]],
+];
+F.wop = [
+['Flasche drehen', 'Wer dran ist, wischt die Flasche an. Auf wen sie zeigt, den trifft es.', () => {
+const p = kreis(6, [128, 74], 170, 104);
+return [...p.map((q, k) => (k === 2 ? av(k, q[0], q[1], 42).big(3.1, 1.4) : av(k, q[0], q[1], 42))), flasche(170, 104, 25, 0).go(0.5, 2.5, { r: 1202 }, 'cubic-bezier(.12,.75,.25,1)')];
+}],
+['Du wählst', 'Wahrheit heißt ehrlich antworten, Pflicht heißt eine Aufgabe erledigen.', () => [
+note('<b>Wahrheit</b>Worüber hast du zuletzt laut gelacht?', 92, 92, 134, 'blue').in(0.3, -90, 92), note('<b>Pflicht</b>Rede zwei Runden lang wie ein Pirat.', 248, 92, 134, 'red').in(0.6, 430, 92).big(2.3, 1.12), tap(2.1, 248, 120), say('Arrr!', 250, 178, 'gold').in(2.9)]],
+['Gilt das?', 'Die anderen stimmen ab. Eine Wahrheit bringt einen Punkt, eine Pflicht zwei.', () => [
+av('me', 170, 74, 62), ...[[0, 46], [4, 118], [8, 222], [11, 294]].flatMap(([k, x], n) => [av(k, x, 168, 42), (n === 3 ? no : ok)(x + 20, 144, 26).in(0.8 + n * 0.4)]), tag('+2', 214, 46).in(2.8).big(3.3, 1.4)]],
+['Kein Zwang', 'Zweimal darfst du die Karte tauschen. Und kneifen geht immer, das kostet nur die Punkte.', () => [
+note('<b>Pflicht</b>Ruf deine Oma an.', 110, 92, 120, 'red').to(1.7, -90, 92, -20), note('<b>Pflicht</b>Zehn Kniebeugen.', 110, 92, 120, 'red').in(2, 110, -80), btn('Tauschen', 262, 74, 'paper'), tap(1.3, 262, 76), btn('Kneifen', 262, 142, 'paper').in(3)]],
+];
+F.nie = [
+['Noch nie?', 'Auf der Karte steht ein Satz. Du tippst verdeckt an, ob du das schon gemacht hast. Ehrlich!', () => [
+note('<small>Ich hab noch nie</small>im Kino geschlafen.', 170, 66, 210).in(0.2, 170, -70), btn('Noch nie', 98, 164, 'blue'), btn('Hab ich schon', 238, 164, 'red').big(1.9, 0.9), tap(1.8, 238, 166)]],
+['Einschätzen', 'Dann rätst du, wie viele aus der Runde es schon getan haben.', () => [
+...[0, 2, 5, 9].map((k, n) => av(k, 62 + n * 72, 58, 48)), text('Wie viele waren es?', 170, 112, 24).in(0.4), ...[0, 1, 2, 3, 4, 5].map(n => note(`${n}`, 60 + n * 44, 164, 32)).map((q, n) => (n === 3 ? q.big(2, 1.35) : q)), tap(1.9, 192, 166)]],
+['Aufdecken', 'Genau getroffen bringt zwei Punkte, um einen daneben einen Punkt. Wer mag, erzählt die Geschichte dazu.', () => [
+...[0, 2, 5, 9].flatMap((k, n) => [av(k, 62 + n * 72, 78, 50), (n === 1 ? no : ok)(86 + n * 72, 52, 26).in(0.6 + n * 0.5)]), say('Das war im dritten Teil …', 214, 134).in(3), text('Drei haben es getan', 170, 178, 25).in(2.4)]],
+];
+F.eher = [
+['Wer passt am besten?', 'Auf der Karte steht eine Frage. Alle tippen verdeckt die Person an, auf die sie am besten passt.', () => [
+note('<small>Wer würde eher</small>den Schlüssel im Kühlschrank vergessen?', 170, 62, 230).in(0.2, 170, -70), ...[1, 4, 6, 11].map((k, n) => { const q = av(k, 62 + n * 72, 158, 50); return n === 2 ? q.big(1.9, 1.25) : q; }), tap(1.8, 206, 160)]],
+['Die Finger fallen', 'Haben alle gewählt, siehst du, wer auf wen gezeigt hat.', () => [
+av(1, 50, 54), av(4, 50, 160), av(11, 290, 54), av('me', 290, 156), av(6, 170, 106, 62), arrow(80, 62, 134, 90, 8).in(0.8), arrow(80, 152, 134, 124, -8).in(1.1), arrow(262, 148, 206, 122, 8).in(1.4), arrow(280, 82, 288, 126, -10, '#fdf3dc').in(1.7), tag('3 Finger', 170, 158, 'red').in(2.3).big(2.8)]],
+['Punkte', 'Wer mit der Mehrheit gestimmt hat, bekommt einen Punkt. Verteidigen ist erlaubt, hilft aber selten.', () => [
+av(6, 170, 70, 66), say('Das war ein einziges Mal!', 170, 126, 'red').in(0.8).wob(1.3), ...[1, 4, 'me'].map((k, n) => av(k, 80 + n * 90, 176, 42)), ...[0, 1, 2].map(n => tag('+1', 106 + n * 90, 154).in(2 + n * 0.25))]],
+];
+F.kartoffel = [
+['Kategorie', 'Wer die Kartoffel hat, sagt etwas Passendes und tippt auf Weiter. Dann fliegt sie zum Nächsten.', () => {
+const p = kreis(5, [122, 66], 170, 116);
+return [note('Käsesorten', 170, 100, 120), ...p.map((q, k) => av(k === 3 ? 'me' : [0, 2, 7, 0, 10][k], q[0], q[1] - 6, 40)), kartoffel(p[3][0] + 26, p[3][1] - 14, 34).to(1.7, p[4][0] + 24, p[4][1] - 14).to(3.2, p[0][0] + 24, p[0][1] - 14), say('Gouda!', p[3][0] - 14, p[3][1] - 46).in(0.6).out(1.9), say('Feta!', p[4][0] + 6, p[4][1] - 44).in(2.3).out(3.4), say('Brie!', p[0][0] + 74, p[0][1] - 14).in(3.8)];
+}],
+['Sie wird heiß', 'Niemand weiß, wann sie platzt. Je heller sie glüht, desto länger ist sie schon unterwegs.', () => [
+kartoffel(170, 100, 96).wob(0.6).wob(1.4).wob(2).wob(2.5).wob(2.9), peng(170, 100, 190).in(3.4), svg('<svg viewBox="0 0 180 60"><text x="90" y="46" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="54" fill="#fff" stroke="#101833" stroke-width="9" paint-order="stroke" stroke-linejoin="round">Peng!</text></svg>', 170, 102, 180, 60, 0, 9).in(3.5)]],
+['Striche', 'Bei wem sie platzt, der bekommt einen Strich. Am Ende gewinnt, wer die wenigsten hat. Doppelt sagen gilt nicht.', () => [
+av(7, 84, 84, 60), text('Peng!', 84, 34, 24).in(0.5), tag('+1 Strich', 84, 142, 'red').in(0.9), av('me', 252, 84, 60), tag('0 Striche', 252, 142, 'green').in(1.6), krone(252, 44, 54).in(2.2, 252, -40)]],
+];
+F.fuffziger = [
+['Das geheime Wort', 'Alle bekommen dasselbe Wort. Nur einer nicht: Der Falsche Fuffziger kennt bloß das Thema.', () => [
+...[0, 3, 5, 9].flatMap((k, n) => [av(k, 56 + n * 76, 62, 46), (n === 2 ? note('<small>Essen</small>?', 56 + n * 76, 136, 64, 'red') : note('Pizza', 56 + n * 76, 136, 64)).in(0.6 + n * 0.3)]), tag('Falscher Fuffziger', 208, 186, 'red').in(2.6)]],
+['Hinweise', 'Reihum sagt jeder ein Wort dazu. Zu deutlich verrät es dem Fuffziger, zu vage macht dich verdächtig.', () => [
+...[0, 3, 5, 9].map((k, n) => av(k, 56 + n * 76, 150, 46)), say('Rund', 56, 98).in(0.5), say('Ofen', 132, 80).in(1.4), say('Lecker?', 208, 98, 'gold').in(2.3).wob(2.8), say('Käse', 284, 80).in(3.2), text('Wer blufft?', 170, 34, 27).in(3.9)]],
+['Abstimmen', 'Dann diskutiert ihr und jeder wählt heimlich. Hat der Fuffziger allein die meisten Stimmen, ist er ertappt.', () => [
+av(0, 56, 60), av(3, 56, 156), av(9, 284, 60), av(5, 176, 106, 62), arrow(84, 66, 140, 92, 8).in(0.7), arrow(84, 150, 140, 124, -8).in(1), arrow(256, 66, 212, 90, -8).in(1.3), text('Ertappt!', 176, 170, 32).in(2.1).wob(2.5)]],
+['Letzte Chance', 'Ertappt? Dann darf er noch das Wort raten. Richtig: zwei Punkte für ihn. Kommt er davon, sind es drei.', () => [
+av(5, 80, 96, 62), say('War es Pizza?', 184, 60, 'gold').in(0.6), ok(262, 60).in(1.5), tag('+2', 80, 150).in(1.9), text('Mist!', 240, 128, 26).in(2.3), av(0, 210, 172, 40), av(9, 270, 172, 40)]],
+];
+F.werwolf = [
+['Deine Rolle', 'Jeder bekommt heimlich eine Rolle. Das Handy ist der Spielleiter, deshalb können alle mitspielen.', () => [
+...[['Dorf', '#35507d', 11], ['Werwolf', '#7c150f', 1], ['Seherin', '#6b4fa8', 2], ['Wächter', '#8a5a16', 4]].flatMap(([n, c, k], i) => [svg(`<svg viewBox="0 0 70 100"><rect x="3" y="3" width="64" height="94" rx="9" fill="${c}" ${LN}/><rect x="9" y="9" width="52" height="82" rx="6" fill="none" stroke="#e3aa3e" stroke-width="2"/></svg>`, 56 + i * 76, 92, 64, 92, 0, 1).in(0.3 + i * 0.35, 170, 260), av(k, 56 + i * 76, 82, 42).in(0.6 + i * 0.35), tag(n, 56 + i * 76, 122, i === 1 ? 'red' : 'paper').in(0.7 + i * 0.35)]), text('Psst, geheim!', 170, 180, 25).in(2.4)]],
+['Nacht', 'Nachts tippt jeder jemanden an, damit sich keiner verrät. Die Wölfe suchen ein Opfer, die Seherin prüft eine Person.', () => [
+svg('<svg viewBox="0 0 340 214"><path d="M0 0H340V214H0Z" fill="#070b22" opacity=".62"/><path d="M40 30h.1M96 62h.1M214 24h.1M250 76h.1M160 70h.1M24 88h.1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>', 170, 107, 340, 214, 0, 0), mond(302, 38, 44), ...[0, 7, 9, 3].map((k, n) => av(k, 62 + n * 64, 132, 46)), text('Alle tippen', 130, 40, 27), tap(1.2, 62, 134), tap(1.7, 190, 134), tap(2.2, 254, 134), tag('Wolf?', 126, 88, 'blue').in(2.8), no(190, 92, 30).in(3.4)]],
+['Tag', 'Am Tag wird geredet und gezeigt. Wer allein die meisten Stimmen hat, fliegt raus. Bei Gleichstand passiert nichts.', () => [
+sonne(302, 38, 52), av(0, 62, 90), av(7, 140, 66), av(3, 62, 166), av(8, 250, 142, 58), say('Du warst das!', 108, 26).in(0.6), arrow(92, 96, 212, 130, 10).in(1.3), arrow(162, 84, 224, 116, 6).in(1.7), arrow(92, 164, 210, 150, -8).in(2.1), text('Raus!', 250, 92, 28).in(2.8)]],
+['Wer gewinnt?', 'Das Dorf gewinnt, wenn alle Wölfe raus sind. Die Wölfe gewinnen, sobald sie die Hälfte der Lebenden sind.', () => [
+note('<b>Dorf</b>Kein Wolf mehr da', 92, 92, 132, 'blue').in(0.4), note('<b>Wölfe</b>So viele Wölfe wie Dorfleute', 248, 92, 132, 'red').in(1.4), av(0, 60, 168, 40).in(0.8), av(11, 104, 168, 40).in(0.9), av(1, 226, 168, 40).in(1.8), av(5, 270, 168, 40).in(1.9)]],
+];
+F.scharade = [
+['Nur du siehst es', 'Reihum steht einer auf und hat 60 Sekunden. Der Begriff steht nur auf seinem Handy.', () => [
+av('me', 78, 108, 64), svg(`<svg viewBox="0 0 90 150"><rect x="4" y="4" width="82" height="142" rx="14" fill="#1b1a26" ${LN}/><rect x="11" y="16" width="68" height="112" rx="5" fill="#fdf3dc"/><circle cx="45" cy="138" r="4" fill="#8d8a94"/></svg>`, 192, 106, 98, 163).in(0.3), text('<span style="color:#101833;text-shadow:none">Pinguin</span>', 192, 92, 23).in(0.8), uhr(60, 290, 60, 54).in(1.2), tag('geheim', 192, 128, 'red').in(1.6)]],
+['Drei Arten', 'Vormachen geht ohne Worte. Erklären geht ohne die Tabuwörter. Beim Summen gibt es nur die Melodie.', () => [
+note('<b>Vormachen</b>watscheln und frieren', 60, 92, 102, 'eng').in(0.3), note('<b>Erklären</b>ohne Eis, Frack, Vogel, Südpol', 170, 92, 102, 'eng').in(1), note('<b>Summen</b>hm hm hmmm', 280, 92, 102, 'eng').in(1.7), text('ohne Worte', 60, 172, 18).in(0.6), text('ohne Tabu', 170, 172, 18).in(1.3), text('ohne Text', 280, 172, 18).in(2)]],
+['Erraten!', 'Alle rufen durcheinander. Hat es jemand, tippst du auf sein Gesicht. Beide bekommen einen Punkt.', () => [
+av(4, 66, 100), av(8, 170, 100), av(11, 274, 100), say('Ente!', 66, 48).in(0.4), say('Frack?', 170, 48).in(0.9), say('Pinguin!', 274, 48, 'gold').in(1.5), tap(2.4, 274, 104), tag('+1', 304, 74).in(2.9), tag('+1 für dich', 170, 176, 'green').in(3.1)]],
+];
+F.schnick = [
+['Was schlägt was?', 'Stein macht die Schere stumpf, Schere schneidet Papier, Papier wickelt den Stein ein.', () => [
+hand('stein', 170, 44, 62), hand('schere', 274, 156, 62), hand('papier', 66, 156, 62), arrow(208, 58, 262, 116, -14).in(0.6), arrow(234, 166, 108, 166, -10).in(1.4), arrow(76, 116, 134, 58, -14).in(2.2)]],
+['Duell', 'Ihr werdet zu Paaren ausgelost und spielt gleichzeitig. Bei Gleichstand gleich noch einmal.', () => [
+av('me', 60, 60), av(4, 280, 60), text('Schnick', 170, 42, 24).in(0.3).out(0.9), text('Schnack', 170, 42, 24).in(1).out(1.6), text('Schnuck!', 170, 42, 30).in(1.7), hand('papier', 98, 142, 74).in(1.9, 98, 260), hand('stein', 242, 142, 74).in(1.9, 242, 260), ok(140, 112).in(2.7), tag('gewonnen', 98, 192, 'green').in(3)]],
+['Fans', 'Wer verliert, wird Fan des Siegers und feuert ihn an. Seine eigenen Fans kommen mit. So geht es bis zum Finale.', () => [
+av('me', 104, 74, 60), av(4, 268, 90, 44).to(1, 58, 150), av(2, 300, 140, 34).to(1.3, 104, 162), av(9, 246, 144, 34).to(1.5, 146, 150), say('Los, los, los!', 214, 60, 'gold').in(2.3).wob(2.7), text('Drei Fans!', 240, 150, 27).in(2.6)]],
+];
+F.entweder = [
+['Zwei Möglichkeiten', 'Reihum ist einer die Hauptperson und wählt heimlich, was er nehmen würde.', () => [
+note('<b>Berge</b>', 92, 74, 110, 'blue').in(0.3), text('oder', 170, 74, 22), note('<b>Meer</b>', 248, 74, 110, 'red').in(0.5).big(2, 1.15), av(2, 170, 154, 56), krone(170, 118, 44).in(0.8), tap(1.9, 248, 84)]],
+['Tippen', 'Alle anderen tippen, was er wohl genommen hat. Richtig bringt einen Punkt.', () => [
+note('<b>Berge</b>', 92, 48, 110, 'blue'), note('<b>Meer</b>', 248, 48, 110, 'red'), av(0, 70, 170, 42).to(0.8, 66, 108), av(5, 130, 170, 42).to(1.2, 224, 108), av('me', 200, 170, 42).to(1.6, 278, 108), ok(302, 86, 26).in(2.7), ok(246, 86, 26).in(2.7), no(90, 86, 26).in(2.7), tag('+1', 250, 164).in(3.2)]],
+['Mehrheit', 'Mit der Einstellung „Mehrheit“ wählen alle für sich. Wer in der größeren Gruppe landet, bekommt den Punkt.', () => [
+note('<b>Pizza</b>', 92, 46, 110), note('<b>Pasta</b>', 248, 46, 110), ...[0, 3, 7].map((k, n) => av(k, 54 + n * 38, 108, 40).in(0.4 + n * 0.3)), ...[10].map((k) => av(k, 248, 108, 40).in(1.4)), tag('3 zu 1', 170, 164).in(2).big(2.5), text('+1', 92, 164, 30).in(2.8)]],
+];
+F.maexchen = [
+['Unter dem Becher', 'Du würfelst verdeckt mit zwei Würfeln. Der höhere zählt als Zehner: Fünf und Drei sind 53.', () => [
+die(5, 98, 116, 44), die(3, 148, 116, 44), becher(122, 104, 116).wob(0.4).wob(1).to(2, 122, -80), text('53', 252, 104, 60).in(2.6)]],
+['Rangfolge', 'Über den normalen Zahlen stehen die Päsche von 11 bis 66. Ganz oben steht das Mäxchen: 2 und 1.', () => [
+...[['31 bis 65', [6, 5], 'normale Zahlen'], ['11 bis 66', [4, 4], 'Päsche'], ['Mäxchen', [2, 1], 'schlägt alles']].flatMap(([a, d, c], r) => [die(d[0], 68, 178 - r * 66, 38).in(0.3 + r * 0.8), die(d[1], 112, 178 - r * 66, 38).in(0.4 + r * 0.8), text(a, 208, 166 - r * 66, 26).in(0.5 + r * 0.8), tag(c, 208, 193 - r * 66, r === 2 ? '' : 'paper').in(0.6 + r * 0.8)])]],
+['Ansagen oder lügen', 'Sag etwas Höheres an als dein Vorgänger, ob es stimmt oder nicht. Der Nächste glaubt dir oder deckt auf.', () => [
+av('me', 60, 70), av(7, 284, 70), becher(60, 152, 62), say('62!', 122, 44, 'gold').in(0.5), say('Hm …', 226, 44).in(1.3), btn('Glaub ich', 214, 130).in(1.8), btn('Aufdecken', 260, 176, 'red').in(2.1), tap(3.2, 260, 178)]],
+['Bierdeckel', 'Aufgedeckt verliert der Lügner einen Deckel, sonst der Zweifler. Beim Mäxchen sind es zwei. Ohne Deckel bist du raus.', () => [
+av('me', 90, 70, 58), ...[0, 1, 2].map(k => (k === 2 ? deckel(54 + k * 36, 142, 34).to(1.6, 54 + k * 36, 260) : deckel(54 + k * 36, 142, 34))), text('Gelogen!', 90, 28, 24).in(0.8), av(7, 250, 70, 58), ...[0, 1, 2].map(k => deckel(214 + k * 36, 142, 34)), say('Wusste ich es doch', 250, 186).in(2.2)]],
+];
+F.zehntausend = [
+['Was zählt?', 'Eine Eins zählt 100, eine Fünf 50. Drei Gleiche zählen das Hundertfache ihrer Augen, drei Einser 1000.', () => [
+die(1, 60, 44, 44).in(0.2), text('100', 124, 44, 28).in(0.4), die(5, 208, 44, 44).in(0.8), text('50', 268, 44, 28).in(1), ...[0, 1, 2].map(k => die(4, 60 + k * 50, 110, 44).in(1.5 + k * 0.12)), text('400', 246, 110, 28).in(2), ...[0, 1, 2].map(k => die(1, 60 + k * 50, 172, 44).in(2.6 + k * 0.12)), text('1000', 250, 172, 32).in(3.1)]],
+['Rauslegen', 'Du würfelst mit sechs Würfeln und legst mindestens einen raus, der zählt.', () => [
+die(1, 60, 146, 42).to(1.6, 120, 52), die(3, 104, 154, 42, 8), die(5, 150, 144, 42).to(2.8, 172, 52), die(6, 196, 156, 42, -10), die(2, 240, 146, 42, 6), die(4, 284, 154, 42, -5), tap(1.4, 60, 148), tap(2.6, 150, 146), text('150', 246, 52, 32).in(3.3)]],
+['Weiter oder sichern?', 'Mit den restlichen Würfeln darfst du weitermachen. Zählt im nächsten Wurf nichts, ist alles aus diesem Zug weg.', () => [
+btn('Weiter würfeln', 100, 172), btn('Sichern', 262, 172, 'paper'), text('450', 170, 34, 34).out(2.6), tap(1, 100, 174), die(2, 100, 98, 42, -9).in(1.6, 100, 260), die(3, 152, 104, 42, 7).in(1.65, 100, 260), die(6, 204, 96, 42, 14).in(1.7, 100, 260), die(4, 254, 102, 42, -6).in(1.75, 100, 260), text('Alles weg!', 170, 34, 32).in(2.8).wob(3.1)]],
+['Einstieg und Ziel', 'Für den Einstieg brauchst du 350 Punkte in einem Zug. Hast du alle sechs Würfel raus, darfst du mit allen neu würfeln.', () => [
+tag('Einstieg: 350', 92, 48, 'paper').in(0.3), ...[1, 1, 5, 4, 4, 4].map((n, k) => die(n, 52 + k * 47, 108, 40).in(0.8 + k * 0.12)), text('Alle sechs! Noch mal!', 170, 168, 27).in(2.2).big(2.8, 1.12), tag('Ziel erreicht: letzte Runde', 232, 48).in(3)]],
+];
+F.dudo = [
+['Dein Becher', 'Alle würfeln gleichzeitig. Du siehst nur deine eigenen Würfel.', () => [
+becher(66, 64, 58), becher(170, 48, 58), becher(274, 64, 58), av('me', 40, 168, 44), ...[5, 5, 1, 3, 2].map((n, k) => die(n, 102 + k * 44, 164, 38).in(0.8 + k * 0.1)), text('?', 66, 64, 34), text('?', 170, 50, 34), text('?', 274, 64, 34)]],
+['Bieten', 'Sag, wie viele Würfel mit einer Zahl alle zusammen haben. Der Nächste muss höher bieten: mehr Würfel oder mehr Augen.', () => [
+av(0, 56, 70), av(6, 170, 70), av('me', 284, 70), say('Drei Vierer', 62, 22).in(0.4), say('Drei Fünfer', 170, 22).in(1.5), say('Vier Fünfer!', 272, 22, 'gold').in(2.6), ...[0, 1, 2].map(k => die(4, 26 + k * 30, 136, 27).in(0.7)), ...[0, 1, 2].map(k => die(5, 140 + k * 30, 136, 27).in(1.8)), ...[0, 1, 2, 3].map(k => die(5, 234 + k * 29, 136, 26).in(2.9)), tag('mehr Augen', 170, 180, 'paper').in(2), tag('mehr Würfel', 284, 180, 'paper').in(3.1)]],
+['Lüge!', 'Glaubst du es nicht, ruf „Lüge!“. Alle Becher gehen hoch und es wird gezählt. Einser sind Joker und zählen immer mit.', () => [
+...[[5, 2], [1, 3], [5, 6]].flatMap((d, k) => [die(d[0], 50 + k * 110, 104, 38), die(d[1], 92 + k * 110, 104, 38), becher(71 + k * 110, 92, 96).to(1.6 + k * 0.2, 71 + k * 110, -90)]), text('Lüge!', 170, 34, 34).in(0.6).out(1.7), ok(50, 142, 28).in(2.7), ok(160, 142, 28).in(3.1), ok(270, 142, 28).in(3.5), text('Drei Fünfer', 170, 186, 27).in(4)]],
+['Würfel weg', 'Wer falsch lag, verliert Würfel. Ohne Würfel bist du raus. Bei „Genau!“ muss die Zahl exakt stimmen, dann bekommst du einen zurück.', () => [
+av(6, 78, 58, 54), ...[2, 3, 6].map((n, k) => (k === 2 ? die(n, 40 + k * 40, 124, 34).to(1.2, 40 + k * 40, 260) : die(n, 40 + k * 40, 124, 34))), tag('minus eins', 78, 172, 'red').in(1.8), av('me', 256, 58, 54), ...[4, 5].map((n, k) => die(n, 218 + k * 40, 124, 34)), die(1, 298, 124, 34).in(3, 298, -40), say('Genau!', 256, 172, 'gold').in(2.3)]],
+];
+F.sport = [
+['Zehn Prüfungen', 'Alle machen gleichzeitig dieselbe Aufgabe, jeder auf seinem Handy. Was zu tun ist, steht vorher auf der Karte.', () => ['Blitzmerker', 'Armdrücken', 'Nageln', 'Korken schnippen', 'Zehn Sekunden', 'Augenmaß', 'Farbenrausch', 'Deckel merken', 'Zeche rechnen', 'Deckel fangen'].map((n, k) => tag(n, k % 2 ? 252 : 88, 28 + Math.floor(k / 2) * 40, k % 3 === 0 ? '' : k % 3 === 1 ? 'paper' : 'dark').in(0.2 + k * 0.22))],
+['Ein Beispiel', 'Beim Nageln schlägst du zu, wenn der Zeiger in der Mitte steht.', () => [
+svg(`<svg viewBox="0 0 200 26"><rect x="2" y="2" width="196" height="22" rx="11" fill="#1b130f" ${LN}/><rect x="80" y="4" width="40" height="18" fill="#2f8f4e"/></svg>`, 170, 172, 200, 26), svg(`<svg viewBox="0 0 10 36"><rect x="1" y="1" width="8" height="34" rx="4" fill="#ff5638" ${LN}/></svg>`, 80, 172, 10, 36, 0, 5).to(0.3, 260, 172, 0, 1, 0.9).to(1.2, 80, 172, 0, 1, 0.9).to(2.1, 170, 172, 0, 1, 0.45), tap(2.5, 170, 174), text('Volltreffer!', 170, 122, 27).in(2.8), sign('sport', 170, 58, 92)]],
+['Punkte', 'Der Beste bekommt fünf Punkte, der Zweite drei, der Dritte zwei, alle anderen einen.', () => [
+...[[4, 5], [1, 3], [9, 2], [0, 1]].flatMap(([k, n], r) => [av(k, 60, 34 + r * 49, 38).in(0.3 + r * 0.3), svg(`<svg viewBox="0 0 160 26"><rect x="2" y="2" width="${40 + n * 23}" height="22" rx="8" fill="#e3aa3e" ${LN}/></svg>`, 176, 34 + r * 49, 160, 26).in(0.5 + r * 0.3), text(`+${n}`, 292, 34 + r * 49, 27).in(0.6 + r * 0.3)])]],
+];
+F.quiz = [
+['Schnell und richtig', 'Alle sehen dieselbe Frage. Eine von vier Antworten stimmt. Je schneller, desto mehr Punkte: zehn bis drei.', () => [
+note('Wie viele Beine hat eine Spinne?', 150, 40, 220), uhr(20, 300, 42, 48), ...['Sechs', 'Acht', 'Zehn', 'Zwölf'].map((t, k) => { const q = btn(t, k % 2 ? 250 : 90, k < 2 ? 112 : 168, k === 1 ? '' : 'paper'); return k === 1 ? q.big(1.4, 0.9) : q; }), tap(1.3, 250, 114), tag('+9', 302, 88, 'green').in(2)]],
+['Zwei Joker', '„Halbieren“ streicht zwei falsche Antworten. „Doppelt“ zählt die Punkte zweimal. Jeder geht nur einmal.', () => [
+...['Sechs', 'Acht', 'Zehn', 'Zwölf'].map((t, k) => { const q = btn(t, k % 2 ? 250 : 90, k < 2 ? 40 : 96, 'paper'); return k === 0 || k === 3 ? q.out(1.6) : q; }), btn('Halbieren', 96, 170, 'blue').big(1.2, 0.9), tap(1.1, 96, 172), btn('Doppelt', 246, 170, 'red').in(2.4).big(3, 1.15)]],
+['Finale', 'Vor der letzten Frage setzt du nichts, die Hälfte oder alles. Richtig heißt Einsatz dazu, falsch heißt weg.', () => [
+text('Einsatz?', 170, 34, 30), btn('Nichts', 62, 96, 'paper'), btn('Die Hälfte', 170, 96), btn('Alles', 280, 96, 'red'), tap(1.2, 280, 98), av('me', 170, 166, 50), text('48', 104, 168, 34).in(0.4).out(2.2), text('96', 104, 168, 40).in(2.5), text('Mutig!', 250, 168, 26).in(2.8)]],
+];
+F.schaetzen = [
+['Eine Zahl', 'Jede Antwort ist eine Zahl. Alle schätzen gleichzeitig und verdeckt.', () => [
+note('Wie viele Zähne hat ein Erwachsener, wenn alle da sind?', 170, 58, 230).in(0.2, 170, -70), svg(`<svg viewBox="0 0 150 46"><rect x="2" y="2" width="146" height="42" rx="11" fill="#fff" ${LN}/></svg>`, 128, 158, 150, 46), text('<span style="color:#101833;text-shadow:none">30</span>', 128, 158, 28).in(1.2), btn('Ab damit', 266, 158).big(2.2, 0.9), tap(2.1, 266, 160)]],
+['Wer ist am nächsten?', 'Am nächsten dran gibt drei Punkte, dann zwei, dann einen. Genau getroffen gibt zwei extra.', () => [
+svg('<svg viewBox="0 0 300 20"><path d="M4 10H296" stroke="#fdf3dc" stroke-width="5" stroke-linecap="round"/></svg>', 170, 122, 300, 20), av(0, 60, 96, 38).in(0.4, 60, -40), av('me', 180, 96, 38).in(0.7, 180, -40), av(7, 290, 96, 38).in(1, 290, -40), text('20', 60, 146, 20), text('30', 180, 158, 20), text('48', 290, 146, 20), tag('32', 206, 132, 'green').in(1.8).big(2.3, 1.5), tag('+3', 180, 58).in(2.8), tag('+2', 60, 58, 'paper').in(3.1), tag('+1', 290, 58, 'paper').in(3.4)]],
+];
+F.lexikon = [
+['Ein seltsames Wort', 'Das Wort gibt es wirklich, aber kaum jemand kennt es. Denk dir eine Erklärung aus, die echt klingt.', () => [
+note('<b>Nunatak</b>Was könnte das sein?', 170, 60, 220).in(0.2, 170, -70), av('me', 48, 146, 48), note('Mantel aus Robbenfell', 196, 146, 200, 'sheet').in(1.6)]],
+['Welche stimmt?', 'Alle Erklärungen werden gemischt. Tipp an, welche du für die richtige hältst.', () => [
+...['Mantel aus Robbenfell', 'Gipfel, der aus dem Gletscher ragt', 'Suppe aus getrocknetem Fisch'].map((t, k) => { const q = note(t, 170, 42 + k * 62, 250).in(0.3 + k * 0.35); return k === 1 ? q.big(2.2, 1.1) : q; }), tap(2.1, 250, 108)]],
+['Punkte', 'Die richtige gefunden: zwei Punkte. Für jeden, der auf deine Erklärung hereinfällt, bekommst du einen.', () => [
+note('Mantel aus Robbenfell', 170, 54, 210), tag('von dir', 170, 90, 'dark').in(0.4), av(4, 90, 146, 46).in(0.9, 90, 260), av(8, 170, 146, 46).in(1.2, 170, 260), av(3, 250, 146, 46).in(1.5, 250, 260), text('Dreimal reingefallen: +3', 170, 192, 23).in(2.3)]],
+];
+F.gedanke = [
+['Eine Aufgabe', 'Alle bekommen dieselbe Aufgabe und schreiben eine Antwort auf. Absprechen gilt nicht.', () => [
+note('Etwas Gelbes', 170, 42, 170).in(0.2, 170, -60), ...[1, 4, 'me', 8].map((k, n) => av(k, 56 + n * 76, 164, 46)), ...['Banane', 'Sonne', 'Banane', 'Taxi'].map((t, n) => hidden(t, 56 + n * 76, 110, 0.8 + n * 0.3))]],
+['Gleiche Gedanken', 'Steht deine Antwort auch bei jemand anderem, gibt es Punkte: zu zweit drei, zu dritt zwei, ab vier einen.', () => [
+av(1, 56, 164, 46), av(4, 132, 164, 46), av('me', 208, 164, 46), av(8, 284, 164, 46), note('Banane', 56, 108, 66).to(1.2, 132, 48), note('Banane', 208, 108, 66).to(1.2, 204, 48), note('Sonne', 132, 108, 66).out(2.2), note('Taxi', 284, 108, 66).out(2.4), tag('+3', 56, 112).in(2.9), tag('+3', 208, 112).in(3), tag('0', 132, 112, 'dark').in(3.1), tag('0', 284, 112, 'dark').in(3.2)]],
+];
+function hidden(t, x, y, at) { return note(t, x, y, 66).in(at); }
+F.slf = [
+['Stopp!', 'Das Alphabet läuft durch, einer ruft „Stopp!“. Mit diesem Buchstaben fängt alles an.', () => [
+...['A', 'K', 'R', 'E'].map((c, k) => text(c, 170, 84, 80).in(0.2 + k * 0.42).out(0.45 + k * 0.42)), text('B', 170, 84, 104).in(2.1).big(2.6, 1.15), btn('Stopp!', 170, 172, 'red').big(1.9, 0.88), tap(1.8, 170, 174)]],
+['Ausfüllen', 'Schreib in jede Zeile ein Wort. Wer zuerst fertig ist, drückt „Fertig“. Dann bleiben den anderen zehn Sekunden.', () => [
+...[['Stadt', 'Berlin'], ['Land', 'Belgien'], ['Fluss', 'Bode'], ['Tier', 'Biber']].flatMap(([a, b], r) => [tag(a, 62, 32 + r * 40, 'paper'), note(b, 178, 32 + r * 40, 130, 'sheet').in(0.6 + r * 0.6)]), btn('Fertig', 284, 184).in(2.8).big(3.4, 0.9), tap(3.3, 284, 186), uhr(10, 294, 60, 52).in(3.8)]],
+['Vergleichen', 'Sonst keiner hat es: zehn Punkte. Mehrere: fünf. Nur du hast etwas: zwanzig. Zweifelhaftes tippst du an.', () => [
+av(0, 46, 44, 38), note('Bremen', 140, 44, 120, 'sheet'), text('5', 250, 44, 28).in(0.9), av('me', 46, 104, 38), note('Bremen', 140, 104, 120, 'sheet'), text('5', 250, 104, 28).in(1.1), av(9, 46, 166, 38), note('Bibbelstadt', 140, 166, 120, 'sheet').wob(2.2), tap(2, 170, 168), text('0', 250, 166, 28).in(2.9), no(290, 166, 30).in(2.9)]],
+];
+F.malen = [
+['Such dir ein Wort aus', 'Reihum malt einer. Drei Wörter stehen zur Wahl, schwere bringen mehr Punkte.', () => [
+...[['Leicht', 'Fisch'], ['Mittel', 'Leuchtturm'], ['Schwer', 'Heimweh']].map(([a, b], k) => { const q = note(`<small>${a}</small>${b}`, 170, 42 + k * 64, 170).in(0.3 + k * 0.3); return k === 0 ? q.big(2, 1.1) : q; }), tap(1.9, 230, 48)]],
+['Malen und raten', 'Du hast 80 Sekunden. Alle sehen jeden Strich sofort und tippen, was es sein könnte. Buchstaben malen gilt nicht.', () => [
+kritzel('Fisch', 122, 108, 190, 0.4, 3.4), av(7, 276, 64, 42), av(2, 276, 158, 42), say('Ballon?', 276, 26).in(1.3), say('Fisch!', 276, 114, 'gold').in(3.1), ok(306, 140, 28).in(3.6)]],
+['Punkte', 'Wer es zuerst errät, bekommt fünf Punkte, dann vier, drei und zwei. Wer malt, bekommt einen für jeden, der es errät.', () => [
+av('me', 80, 84, 62), tag('gemalt', 80, 34, 'paper'), tag('+3', 80, 142).in(2), ...[[7, 5], [2, 4], [4, 3]].flatMap(([k, n], r) => [av(k, 200, 38 + r * 62, 44).in(0.4 + r * 0.4), text(`+${n}`, 270, 38 + r * 62, 30).in(0.6 + r * 0.4)])]],
+];
+F.post = [
+['Ein Satz', 'Alle schreiben gleichzeitig einen verrückten Satz. Dann wandert er zum Nächsten.', () => [
+av('me', 60, 104, 52), note('Ein Fisch fährt Fahrrad', 186, 104, 170, 'sheet').in(0.5).to(2.8, 480, 104), arrow(120, 172, 300, 172, -8).in(2)]],
+['Malen', 'Der Nächste malt, was da steht, ohne Buchstaben und Zahlen. Danach geht nur das Bild weiter.', () => [
+say('Ein Fisch fährt Fahrrad', 170, 24), kritzel('Fisch', 170, 124, 176, 0.4, 3.2), av(4, 44, 124, 46), arrow(272, 124, 322, 124, 0).in(3.4)]],
+['Beschreiben', 'Wer das Bild bekommt, kennt den Satz nicht. Er schreibt auf, was er sieht. Und so weiter.', () => [
+kritzel('Fisch', 100, 100, 160), av(8, 240, 56, 48), note('Ein Goldfisch im Urlaub', 246, 130, 150, 'sheet').in(1.2), text('Aha.', 246, 186, 24).in(2.4)]],
+['Das Album', 'Am Ende blättert ihr alles zusammen durch. Für jedes Herz bekommt der Künstler einen Punkt.', () => [
+note('Ein Fisch fährt Fahrrad', 76, 40, 128, 'sheet').in(0.3), arrow(76, 66, 104, 92, 6).in(0.8), kritzel('Fisch', 170, 112, 116).in(1), arrow(238, 128, 262, 150, -6).in(1.8), note('Ein Goldfisch im Urlaub', 260, 180, 132, 'sheet').in(2), herz(232, 62, 34).in(2.8).big(3.3, 1.4), herz(262, 80, 26).in(3.1), tag('+2', 296, 58).in(3.5)]],
+];
+void sign; void hid;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -12248,6 +12731,7 @@ me.tap = (e, f) => e.addEventListener('pointerdown', (x) => { x.preventDefault()
 me.done = (x, wait) => { if (me.sent) return; me.sent = true; best = x; me.after(() => { me.live = false; P.act({ type: 'fertig', x }); }, wait === undefined ? 1100 : wait); };
 me.stop = () => { me.live = false; t.forEach(clearTimeout); };
 GAME[id](me, el);
+if (me.now) me.after(() => { if (!me.sent) me.done(me.now(), 0); }, D[id].lim - 2600);
 }
 function stop() { if (run) run.stop(); run = null; }
 const GAME = {
@@ -12255,6 +12739,7 @@ blitz(m, el) {
 el.innerHTML = `<div class="lampe rot"><i></i></div><div class="gross">Warte …</div><div class="klein">Versuch 1 von 3</div>`;
 const lamp = q(el, '.lampe'), big = q(el, '.gross'), small = q(el, '.klein');
 let n = 0, t0 = 0, st = 'rot', top = 9999;
+m.now = () => top;
 const next = () => { if (n >= 3) { small.textContent = ''; big.textContent = top < 9999 ? `Bester: ${Math.round(top)} ms` : 'Nur Frühstarts'; m.done(top, 1200); return; } n++; st = 'rot'; lamp.className = 'lampe rot'; big.textContent = 'Warte …'; small.textContent = `Versuch ${n} von 3`; const k = n; m.after(() => { if (st !== 'rot' || n !== k) return; lamp.className = 'lampe gruen'; big.textContent = 'Jetzt!'; requestAnimationFrame(() => { t0 = performance.now(); st = 'gruen'; }); }, 1300 + R() * 2700); };
 m.tap(el, (e) => {
 if (st === 'gruen') { const x = Math.max(60, (e.timeStamp > t0 - 5 && e.timeStamp < performance.now() + 5 ? e.timeStamp : performance.now()) - t0); st = 'aus'; top = Math.min(top, x); lamp.className = 'lampe'; big.textContent = `${Math.round(x)} ms`; small.textContent = x < 220 ? 'Blitzartig!' : x < 300 ? 'Sehr flott.' : x < 400 ? 'Geht noch schneller.' : 'Bist du wach?'; A.go('sting'); A.haptic(20); m.after(next, 1300); } else if (st === 'rot') { st = 'aus'; lamp.className = 'lampe'; big.textContent = 'Zu früh!'; small.textContent = 'Der Versuch ist weg.'; A.go('no'); A.haptic([40, 40, 40]); m.after(next, 1400); }
@@ -12265,6 +12750,7 @@ arm(m, el) {
 el.innerHTML = `<div class="gross">0</div><div class="klein">Los, tippen!</div><svg class="armd" viewBox="-110 -96 220 150"><path d="M-104 44h208v14h-208Z" fill="#7a4a22" ${S}/><g class="dreh"><path d="M-9 44-24 30-13-22h26l11 52-15 14Z" fill="#f3c79b" ${S}/><path d="M-13-22C-34-40-24-78 0-78s34 38 13 56c-8 8-18 8-26 0Z" fill="#f3c79b" ${S}/><path d="M-12-74v22M0-77v24M12-74v22" ${S} stroke-width="3.500" fill="none"/><path d="M-26 34-19 6h38l7 28-26 12Z" fill="#2a63b0" ${S}/></g></svg><div class="klein dim">Wer drückt am schnellsten?</div>`;
 const big = q(el, '.gross'), arm = q(el, '.dreh'), small = q(el, '.klein');
 let n = 0, t0 = 0, end = false, a = 34;
+m.now = () => n;
 m.tap(el, () => { if (end) return; if (!t0) t0 = performance.now(); n++; big.textContent = n; big.classList.remove('huepf'); void big.offsetWidth; big.classList.add('huepf'); if (n % 2) A.go('fist', 0.5); A.haptic(6); });
 m.loop((dt) => { if (t0 && !end) { const left = 7 - (performance.now() - t0) / 1000; small.textContent = left > 0 ? `Noch ${Math.ceil(left)} s` : 'Stopp!'; if (left <= 0) { end = true; A.go('sting'); G.shake = 6; m.done(n, 1500); } } const goal = 34 - Math.min(96, n * 1.75); a += (goal - a) * Math.min(1, dt * 9); arm.setAttribute('transform', `rotate(${(a + (t0 && !end ? Math.sin(performance.now() / 28) * 1.6 : 0)).toFixed(1)} 0 44)`); return !(end && Math.abs(goal - a) < 0.2); });
 m.after(() => { if (!n) m.done(0, 0); }, 20000);
@@ -12272,6 +12758,7 @@ m.after(() => { if (!n) m.done(0, 0); }, 20000);
 nagel(m, el) {
 el.innerHTML = `<div class="gross">0 %</div><svg class="holz" viewBox="-110 -110 220 208"><g class="nagel"><path d="M-3.500-70h7V6l-3.500 10-3.500-10Z" fill="#c3c9d6" ${S} stroke-width="3.500"/><path d="M-13-78h26v9h-26Z" fill="#dfe5ee" ${S} stroke-width="3.500"/></g><path d="M-96 10h192v82h-192Z" fill="#b07a3e" ${S}/><path d="M-82 26h70M-60 46h110M10 30h70M-80 64h60M20 62h64M-50 80h96" stroke="#7a4a22" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-5 10h10v6H-5Z" fill="#3a2110"/><g class="hammer" transform="rotate(48 96 -66)"><path d="M6-72 100-62l2-14L6-86Z" fill="#c9862b" ${S} stroke-width="4"/><path d="M-20-98h36v44h-36Z" fill="#8d95b5" ${S}/></g></svg><div class="skala"><i class="mitte"></i><b></b></div><div class="klein">Triff die Mitte. Schlag 1 von 5</div>`;
 const big = q(el, '.gross'), nail = q(el, '.nagel'), ham = q(el, '.hammer'), zg = q(el, '.skala b'), small = q(el, '.klein:last-child');
+m.now = () => Math.round(deep * 10) / 10;
 let n = 0, deep = 0, w = R() * 6, x = 0, hold = false, shown = 0, swing = 0, tilt = 0;
 m.tap(el, () => {
 if (hold || n >= 5) return;
@@ -12294,20 +12781,31 @@ korken(m, el) {
 el.innerHTML = `<div class="klein oben">Versuch 1 von 3. Wisch den Korken nach oben.</div><div class="gross mitteil"></div>`;
 const L = T.L, U = L.U, msg = q(el, '.klein'), big = q(el, '.gross'), rect = () => el.getBoundingClientRect(), b0 = rect(), far = G.toTable(L.cx, b0.top + 62 * U)[1], home = G.toTable(L.cx, b0.bottom - 54 * U), rad = L.px(23, b0.bottom - 54 * U), cm = (far - home[1]) / 62;
 let c = null, tr = [], drag = null, n = 0, top = 999, st = 'warte', fall = 0;
+m.now = () => top;
 const neu = () => { if (n >= 3) { big.textContent = top < 999 ? `Bester: ${D.korken.say(top)}` : 'Dreimal drüber!'; msg.textContent = ''; m.done(top, 1300); return; } n++; c = { u: home[0], v: home[1], h: 0, a: R() * 6, w: 0, vu: 0, vv: 0 }; st = 'warte'; big.textContent = ''; msg.textContent = `Versuch ${n} von 3. Wisch den Korken nach oben.`; A.go('chip'); };
 const at = (e) => G.toTable(e.clientX, e.clientY);
-m.tap(el, (e) => { if (st !== 'warte' || !c) return; const p = at(e); if (Math.hypot(p[0] - c.u, p[1] - c.v) > rad * 3.2) return; drag = e.pointerId; tr = [[performance.now(), p[0], p[1]]]; try { el.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } });
-el.addEventListener('pointermove', (e) => { if (drag !== e.pointerId || st !== 'warte') return; const p = at(e); tr.push([performance.now(), p[0], p[1]]); if (tr.length > 14) tr.shift(); c.u = p[0]; c.v = Math.min(p[1], home[1] + (far - home[1]) * 0.34); if (p[1] > home[1] + (far - home[1]) * 0.34) los(); });
-const los = () => { if (st !== 'warte') return; const now = performance.now(), old = tr.find(p => now - p[0] < 90) || tr[0], l = tr[tr.length - 1], dt = Math.max(0.012, (l[0] - old[0]) / 1000); let vu = (l[1] - old[1]) / dt, vv = (l[2] - old[2]) / dt; drag = null; if (vv < 90 * U) { c.u = home[0]; c.v = home[1]; return; } const sp = Math.min(1, 2600 * U / Math.hypot(vu, vv)); c.vu = vu * sp * 0.8; c.vv = vv * sp * 0.8; c.w = c.vu * 0.03 + (R() - 0.5) * 8; st = 'rutscht'; A.go('whoosh', 0.7); msg.textContent = ''; };
-el.addEventListener('pointerup', (e) => { if (drag === e.pointerId) { tr.push([performance.now(), ...at(e)]); los(); } });
+m.tap(el, (e) => { if (st !== 'warte' || !c) return; const p = at(e); if (Math.hypot(p[0] - c.u, p[1] - c.v) > rad * 3.2) return; drag = e.pointerId; tr = [[e.timeStamp, p[0], p[1]]]; try { el.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } });
+el.addEventListener('pointermove', (e) => { if (drag !== e.pointerId || st !== 'warte') return; const p = at(e); tr.push([e.timeStamp, p[0], p[1]]); if (tr.length > 14) tr.shift(); c.u = p[0]; c.v = Math.min(p[1], home[1] + (far - home[1]) * 0.34); if (p[1] > home[1] + (far - home[1]) * 0.34) los(); });
+const los = () => {
+if (st !== 'warte') return;
+const l = tr[tr.length - 1]; let k = tr.length - 1; while (k > 0 && l[0] - tr[k][0] < 70) k--;
+const old = tr[k], dt = Math.max(0.012, (l[0] - old[0]) / 1000), vu = (l[1] - old[1]) / dt, vv = (l[2] - old[2]) / dt;
+drag = null;
+if (vv < 90 * U) { c.u = home[0]; c.v = home[1]; return; }
+const sp = Math.min(1, 2600 * U / Math.hypot(vu, vv)) * 0.8;
+c.vu = vu * sp; c.vv = vv * sp; c.w = c.vu * 0.03 + (R() - 0.5) * 8; st = 'rutscht'; A.go('whoosh', 0.7); msg.textContent = '';
+};
+el.addEventListener('pointerup', (e) => { if (drag === e.pointerId) { const p = at(e), l = tr[tr.length - 1]; if (Math.hypot(p[0] - l[1], p[1] - l[2]) > 1 || e.timeStamp - l[0] > 60) tr.push([e.timeStamp, ...p]); los(); } });
 el.addEventListener('pointercancel', () => { drag = null; });
 const end = (x) => { st = 'liegt'; if (x === null) { big.textContent = 'Drüber!'; A.go('no'); A.haptic([40, 40, 40]); } else { const v = Math.round(x * 10) / 10; top = Math.min(top, v); big.textContent = D.korken.say(v); A.go(v < 3 ? 'sting' : 'tap'); if (v < 3) P.FX.confetti(30); } m.after(neu, 1500); };
 let t0 = performance.now();
 m.deco = () => {
-const n2 = performance.now(), dt = Math.min(0.04, (n2 - t0) / 1000), w = L.px(150, b0.top + 62 * U);
+const n2 = performance.now(), all = Math.min(0.5, (n2 - t0) / 1000), w = L.px(150, b0.top + 62 * U);
 t0 = n2;
 for (let k = -11; k <= 11; k++) G.decal(L.W / 2 - G.cam.cx + k * w / 11, far, 0.5, w / 17, [1, 0.98, 0.92], 0.8 - 0.1 * ((k * 7) % 3), 3, 0, undefined, 0, 2.6 * U);
 if (!c) return;
+for (let left = all; left > 0; left -= 1 / 120) {
+const dt = Math.min(left, 1 / 120);
 if (st === 'rutscht') {
 const v = Math.hypot(c.vu, c.vv), f = 1100 * U * dt;
 if (v <= f) { c.vu = c.vv = 0; const d = (far - c.v) / cm; end(d < 0 ? null : d); } else { c.vu -= c.vu / v * f; c.vv -= c.vv / v * f; }
@@ -12315,6 +12813,7 @@ c.u += c.vu * dt; c.v += c.vv * dt; c.a += c.w * dt; c.w *= Math.exp(-dt * 1.1);
 if (Math.abs(c.u) > w * 1.5) { c.vu *= -0.6; c.u = Math.sign(c.u) * w * 1.5; A.go('chip', 0.5); }
 if (c.v > far + rad * 0.4 && st === 'rutscht') { st = 'weg'; end(null); fall = 0.01; }
 } else if (fall) { fall += dt; c.v += c.vv * dt; c.h = Math.max(-40 * U, c.h - fall * 60 * U); if (fall > 0.7) fall = 0; }
+}
 const r = G.rot.y(c.a);
 X.shade(c.u, c.v, rad * 1.3, 2, 0.7);
 X.cap(c.u, c.v, 0.5 + (drag !== null ? 3 * U : 0), rad, r);
@@ -12325,6 +12824,7 @@ zehn(m, el) {
 el.innerHTML = `<div class="gross uhr">0,0</div><button class="rund">Start</button><div class="klein">Versuch 1 von 2</div>`;
 const big = q(el, '.uhr'), b = q(el, '.rund'), small = q(el, '.klein');
 let t0 = 0, n = 1, top = 60000, st = 'aus', tick = 0;
+m.now = () => Math.round(top);
 m.tap(b, (e) => {
 const now = Math.min(performance.now(), e.timeStamp > 1 ? e.timeStamp : 1e15);
 if (st === 'aus') { st = 'an'; t0 = now; tick = 0; b.textContent = 'Stopp'; b.classList.add('rot'); A.go('tap'); } else if (st === 'an') {
@@ -12339,6 +12839,7 @@ augen(m, el) {
 el.innerHTML = `<div class="klein">Haufen 1 von 3</div><div class="haufen"></div><div class="wahl4"></div>`;
 const small = q(el, '.klein'), box = q(el, '.haufen'), w = q(el, '.wahl4'), C = ['#d3372a', '#2a63b0', '#e3aa3e', '#2f8f4e'];
 let n = 0, err = 0;
+m.now = () => err + 5 * (4 - n);
 const go = () => {
 if (n >= 3) { small.textContent = D.augen.say(err); w.innerHTML = ''; m.done(err, 900); return; }
 n++; const N = 7 + n * 3 + Math.floor(R() * 7), pts = []; small.textContent = `Haufen ${n} von 3. Augen auf!`; w.innerHTML = '';
@@ -12437,7 +12938,7 @@ leave() { stop(); best = null; },
 sport() { A.go('deal'); },
 los() { stamp('Los!', { ms: 650, sound: 'sting' }); },
 fertig(e, x) { if (!P.mine(e.p)) x.pop(e.p, 'Fertig', ''); },
-wertung(e) { A.go('sting'); for (const id of e.w) { const s = P.spotOf(id); if (s) P.FX.confetti(40, s.x, s.y); } if (e.w.some(P.mine)) { stamp('Gewonnen!', { ms: 1300, color: '#ffd34d' }); A.haptic([30, 30, 80]); } },
+wertung(e) { A.go('sting'); for (const id of e.w) { const s = P.spotOf(id); if (s) P.FX.confetti(40, s.x, s.y); } if (e.w.some(P.mine)) { stamp('Gewonnen!', { ms: 1300, color: '#ffd34d', y: T.L.barY - 78 * T.L.U }); A.haptic([30, 30, 80]); } },
 });
 HZ.capSvg = cap;
 })(globalThis.HZ);
@@ -12902,6 +13403,18 @@ if (!App.room) return;
 if (m.g) {
 if (App.scr !== 'table') { waiting.push(m); show('table'); } else if (waiting.length) waiting.push(m); else game(m);
 } else { waiting.length = 0; show('lobby'); lobby(); }
+intro();
+}
+let film = '';
+function intro() {
+const r = App.room, i = r && r.intro;
+if (!i) { if (film) { film = ''; if (['film', 'warte', 'regeln'].includes(UI.open)) UI.close(); } return; }
+const key = `${r.code}/${r.no}/${i.g}`, me = i.ok.includes(Net.id);
+if (film !== key) { film = key; if (!me) { if (HZ.Guide.known(i.g)) Net.send({ t: 'ready' }); else HZ.Guide.show(i.g, true); } }
+if (!me || (UI.open && UI.open !== 'warte')) return;
+const l = r.members.filter(m => !m.bot && !m.gone), miss = l.filter(m => m.on && !i.ok.includes(m.id));
+if (!miss.length) return;
+sheet('Gleich geht’s los', `<p style="text-align:center">${miss.length === 1 ? `${esc(miss[0].name)} schaut sich noch an, wie das Spiel geht.` : `${miss.length} Leute schauen sich noch an, wie das Spiel geht.`}</p><div class="gwait">${l.map(m => `<div class="g${i.ok.includes(m.id) ? ' ok' : ''}"><div class="av">${Art.avatar(m.av)}</div>${esc(m.name)}</div>`).join('')}</div><div class="stack">${App.amHost() ? btn('start', 'Jetzt anfangen', 'big') : ''}</div>`, { id: 'warte', cls: 'warte', fixed: true });
 }
 function game(m) {
 const g = m.g;
@@ -12973,7 +13486,7 @@ const g = HZ.games[M.game], s = App.joining || 'frei';
 if (panelSig !== s || !p.querySelector('.blurb')) {
 panelSig = s;
 p.innerHTML = App.joining ? `<div class="blurb"><span>Raum ${esc(App.joining)} wird gesucht …</span></div>${btn('cancel', 'Abbrechen', 'paper mid')}`
-: `<div class="blurb"></div>${btn('create', 'Mit Freunden spielen', 'big')}<div class="duo">${btn('solo', 'Gegen Computer', 'paper mid', undefined, 'bot')}${btn('rules', 'Regeln', 'paper mid', undefined, 'book')}</div>
+: `<div class="blurb"></div>${btn('create', 'Mit Freunden spielen', 'big')}<div class="duo">${btn('solo', 'Gegen Computer', 'paper mid', undefined, 'bot')}${btn('rules', 'So geht’s', 'paper mid', undefined, 'book')}</div>
 <form class="code" id="cf"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" inputmode="text" placeholder="Raumcode eintippen" aria-label="Raumcode">${btn('enter', 'Rein', '')}</form>`;
 if (!App.joining) {
 $('cf').onsubmit = (e) => { e.preventDefault(); does.enter(); };
@@ -13013,13 +13526,15 @@ named(intro ? 'Komm rein' : 'Wer bist du?', 'Reinkommen', async () => { App.join
 function begin() {
 const p = App.plan;
 App.plan = null;
+film = '';
+Net.send({ t: 'seen', list: HZ.Guide.list() });
 if (!p) return;
 Net.send({ t: 'game', g: p.g });
 Net.send({ t: 'speed', s: Prefs.speed });
 if (!p.solo) return;
 const n = Math.max(1, Math.min(HZ.games[p.g].max - 1, Math.max(HZ.games[p.g].min - 1, Prefs.bots)));
 for (let k = 0; k < n; k++) Net.send({ t: 'bot' });
-Net.send({ t: 'start' });
+Net.send({ t: 'start', intro: 1 });
 }
 const TEMPO = { 0: 'Ohne Zeitlimit', 60: '60 s je Zug', 30: '30 s je Zug', 15: '15 s je Zug' };
 const ZEIT = { 0: 'Ohne Uhr', 60: 'Viel Zeit', 30: 'Normale Zeit', 15: 'Wenig Zeit' };
@@ -13038,7 +13553,7 @@ $('prev').hidden = $('next').hidden = !host;
 if (!p.querySelector('.crowd')) { p.innerHTML = '<div class="pills"></div><div class="crowd"></div><div class="foot"></div>'; guests.clear(); }
 const [pills, crowd, foot] = p.children;
 const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
-set(pills, `<button class="pill" data-do="rules">Regeln</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
+set(pills, `<button class="pill" data-do="rules">So geht’s</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
 const seen = new Set();
 for (const m of r.members) {
 seen.add(m.id);
@@ -13069,7 +13584,7 @@ does.speed = () => { const s = [1, 2, 0][App.room.speed]; Prefs.speed = s; HZ.sa
 does.tempo = () => { const o = [30, 15, 0, 60], s = o[(o.indexOf(App.room.tempo) + 1) % 4]; Net.send({ t: 'tempo', s }); };
 does.bot = () => { A.go('clink'); Net.send({ t: 'bot' }); };
 does.guest = (id) => { if (App.isMe(id)) does.who(); else P.talk(id); };
-does.start = () => { $('over').hidden = true; Net.send({ t: 'start' }); };
+does.start = () => { $('over').hidden = true; if (UI.open === 'warte') UI.close(); Net.send({ t: 'start', intro: 1 }); };
 does.lobby = () => { $('over').hidden = true; Net.send({ t: 'lobby' }); };
 does.talk = () => P.talk();
 does.share = async () => {
@@ -13087,7 +13602,7 @@ function menu() {
 const r = App.room, v = App.scr === 'table' ? P.v : null, run = !!v && !v.over, host = App.amHost();
 menu.run = run;
 menu.speed = r.speed;
-sheet(run ? 'Pause' : 'Raum', row('rules', 'book', 'Regeln') + (r.code ? row('share', 'share', 'Freunde einladen', `Raum ${r.code}`) + row('qr', 'qr', 'QR-Code zeigen') : row('share', 'share', 'Freunde dazuholen', 'Öffnet einen Raum mit Code'))
+sheet(run ? 'Pause' : 'Raum', row('rules', 'book', 'So geht’s', 'Film und alle Regeln') + (r.code ? row('share', 'share', 'Freunde einladen', `Raum ${r.code}`) + row('qr', 'qr', 'QR-Code zeigen') : row('share', 'share', 'Freunde dazuholen', 'Öffnet einen Raum mit Code'))
 + (host && r.members.some(m => m.bot) ? row('speed', 'bot', SPEED[r.speed], 'Antippen ändert, wie schnell sie legen') : '') + row('score', 'score', 'Strichliste') + row('settings', 'gear', 'Einstellungen') + (!run && host && r.members.length > 2 ? row('mix', 'mix', 'Plätze neu mischen') : '')
 + (run && host ? (v.g === 'poker' || v.g === 'blackjack' ? row('stop', 'close', 'Jetzt abrechnen', 'Wer die meisten Chips hat, gewinnt') : row('stop', 'close', 'Partie abbrechen', 'Ohne Wertung zurück in den Raum')) : '')
 + row('leave', 'door', Net.mode === 'solo' ? 'Zur Startseite' : 'Raum verlassen', run && Net.mode !== 'solo' ? 'Für dich spielt der Computer weiter' : ''), { id: 'menue' });

@@ -493,7 +493,7 @@ P.tick = function () { // zweimal je Sekunde: letzte Sekunden anmahnen
 function head() {
   const g = HZ.games[v.g], l = Net.link, sub = { durak: () => `Trumpf ${HZ.SUIT_NAME[v.trump]}`, maumau: () => (v.dir < 0 ? 'andersrum' : ''), poker: () => `Hand ${v.handNo}, Blinds ${v.sb} und ${v.bb}`, blackjack: () => `Runde ${v.round} von ${v.rounds}`, schwimmen: () => `Runde ${v.round}` }[v.g] || GAME[v.g].sub || (g.party && v.rounds ? () => `Runde ${Math.max(1, v.round)} von ${v.rounds}` : null);
   const code = HZ.App.room && HZ.App.room.code;
-  const html = `<b>${esc(g.name)}</b>${l.ok ? esc([sub ? sub() : '', code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
+  const html = `<b data-do="rules">${esc(g.name)}<i>?</i></b>${l.ok ? esc([sub ? sub() : '', code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
   const e = $('info');
   if (e._h !== html) { e._h = html; e.innerHTML = html; }
 }
