@@ -387,5 +387,14 @@ F.stiche = [
   ['Genau treffen', 'Genau so viele Stiche wie angesagt: zehn Punkte und einen je Stich. Sonst gibt es nichts.', () => [
     av('me', 80, 74, 54), tag('2 angesagt, 2 gemacht', 194, 66), text('+12', 306, 68, 30).in(0.9), av(9, 80, 158, 48), tag('1 angesagt, 3 gemacht', 194, 156), text('0', 306, 158, 30).in(1.5)]],
 ];
+const rot1 = (x, y, w) => S.svg(`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#e0332a" ${LN}/><path d="M12 15C14 11 17 9 21 9" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round"/></svg>`, x, y, w || 30, w || 30, 0, 3);
+F.huetchen = [
+  ['Gut hinschauen', 'Der Wirt legt die rote Kugel unter einen Becher. Merk dir, unter welchen.', () => [
+    rot1(170, 142, 30), becher(66, 118, 74), becher(170, 58, 74).to(1.7, 170, 118), becher(274, 118, 74), arrow(170, 204, 170, 172).out(1.7)]],
+  ['Er schiebt', 'Dann tauscht er die Becher, immer schneller. Lass deinen nicht aus den Augen.', () => [
+    becher(66, 118, 74).to(1.6, 170, 118), becher(170, 118, 74).to(0.4, 274, 118).to(2.6, 66, 118), becher(274, 118, 74).to(0.4, 170, 118).to(1.6, 66, 118).to(2.6, 274, 118), tag('Nicht blinzeln', 170, 36)]],
+  ['Alle tippen', 'Stehen die Becher still, tippt jeder gleichzeitig. Richtig bringt zwei Punkte, der Schnellste bekommt einen dazu.', () => [
+    rot1(66, 142, 30).in(2, 66, 142), becher(66, 118, 74).to(2, 66, 50), becher(170, 118, 74), becher(274, 118, 74), tap(1, 66, 122), av('me', 66, 190, 40).in(1.3), av(6, 274, 190, 40).in(1.6), ok(92, 176, 26).in(2.4), no(300, 176, 26).in(2.6), text('+3', 124, 60, 30).in(2.6)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

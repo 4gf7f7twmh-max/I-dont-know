@@ -1090,7 +1090,19 @@ button.satz:active{transform:scale(.97)}
 .kfk .weg{opacity:.16;box-shadow:none}.kfk.zu button:not(.weg){opacity:.62;box-shadow:none}
 .kfw{display:flex;flex-direction:column;gap:calc(9px*var(--u));width:100%;max-width:calc(300px*var(--u))}.kfw button{background:linear-gradient(180deg,#ffe08a,var(--gold));font-size:calc(19px*var(--u))}
 .wide #stage:has(.kof){flex-flow:column wrap;align-content:center;column-gap:calc(28px*var(--u))}
-.seat .tg.gut{padding:.02em .6em .1em;border-radius:99px;background:#2f8f4e;color:#fff;text-shadow:none}</style>
+.seat .tg.gut{padding:.02em .6em .1em;border-radius:99px;background:#2f8f4e;color:#fff;text-shadow:none}
+/* Hütchenspiel */
+.hutfuss{position:absolute;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(3px*var(--u));pointer-events:none;animation:hutf .3s .95s both}
+@keyframes hutf{from{opacity:0;transform:translate(-50%,10px)}}
+.hutfuss>*{width:calc(30px*var(--u));height:calc(30px*var(--u))}
+.hutfuss b{width:auto;height:auto;font-size:calc(14px*var(--u));color:var(--cream)}
+.wirtda{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(12px*var(--u));pointer-events:none;width:max-content;max-width:94vw}
+.wirtda .kopf{width:calc(92px*var(--u));flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}.wirtda .kopf svg{display:block;width:100%;height:auto}
+.wirtda.misch .kopf{animation:wirtwackel .62s ease-in-out infinite alternate}
+@keyframes wirtwackel{from{transform:rotate(-5deg) translateX(-3px)}to{transform:rotate(5deg) translateX(3px)}}
+.wirtda p{position:relative;margin:0;max-width:calc(190px*var(--u));padding:calc(8px*var(--u)) calc(13px*var(--u)) calc(9px*var(--u));border:calc(2.5px*var(--u)) solid var(--ink);border-radius:calc(14px*var(--u));background:#fff;color:var(--ink);font-weight:600;font-size:calc(15px*var(--u));line-height:1.22;animation:sprich .25s both;transform-origin:left center}
+@keyframes sprich{from{opacity:0;transform:scale(.7)}}
+.wirtda.neben{flex-direction:column-reverse;gap:calc(6px*var(--u));max-width:calc(150px*var(--u))}.wirtda.neben .kopf{width:calc(74px*var(--u))}.wirtda.neben p{font-size:calc(13px*var(--u));max-width:calc(140px*var(--u));transform-origin:center bottom}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -5506,6 +5518,87 @@ return free.length ? { type: 'sitz', x: HZ.pick(free), y: 1200 } : null;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+const platz = (pos, sw) => sw.reduce((p, [a, b]) => (p === a ? b : p === b ? a : p), pos);
+class Huetchen extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [6, 10][this.opts.len || 0];
+this.zeig();
+}
+zeig() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+const r = this.round + (this.opts.schwer ? 3 : 0);
+this.n = r < 4 ? 3 : r < 8 ? 4 : 5;
+this.pos = HZ.rnd(this.n);
+this.ms = Math.max(190, Math.round(620 * Math.pow(0.86, r - 1)));
+this.sw = [];
+let alt = '';
+for (let k = 0, m = 4 + r + HZ.rnd(3); k < m; k++) {
+let a, b, s;
+const wo = platz(this.pos, this.sw), mit = HZ.random() < 0.62;
+do { a = mit ? wo : HZ.rnd(this.n); b = HZ.rnd(this.n); s = Math.min(a, b) + '-' + Math.max(a, b); } while (a === b || s === alt);
+alt = s;
+this.sw.push([a, b, HZ.rnd(2)]);
+}
+this.gut = [];
+this.schnell = -1;
+this.to('zeig');
+this.wait = this.round === 1 ? 2600 : 2100;
+this.ev('zeig', { n: this.n });
+}
+play(i, a) {
+if (this.phase !== 'tipp' || a.type !== 'tipp') throw new Error('Moment noch.');
+const x = Math.floor(+a.x);
+if (!(x >= 0 && x < this.n)) throw new Error('Tipp auf einen Becher.');
+this.put(i, { x, ms: Math.max(0, Math.min(99999, Math.floor(+a.y) || 99999)) });
+}
+step() {
+if (this.phase === 'zeig') { this.to('misch'); this.wait = this.sw.length * this.ms + 700; this.ev('misch', {}); return; }
+if (this.phase === 'misch') { this.to('tipp', { ask: this.all(), limit: 9000 }); this.ev('tipp', {}); return; }
+if (this.phase === 'auf') this.zeig();
+}
+full() {
+if (this.phase !== 'tipp') return;
+const wo = platz(this.pos, this.sw);
+this.gut = this.all().filter(i => this.in[i] && this.in[i].x === wo);
+this.schnell = this.gut.length > 1 ? this.gut.slice().sort((a, b) => this.in[a].ms - this.in[b].ms)[0] : -1;
+this.wahl = this.all().map(i => [i, this.in[i] ? this.in[i].x : -1]);
+for (const i of this.gut) this.add(i, i === this.schnell ? 3 : 2);
+this.to('auf');
+this.wait = 3900;
+this.ev('auf', { ok: this.gut.map(i => this.ids[i]), s: this.schnell < 0 ? '' : this.ids[this.schnell] });
+}
+see(i, full) {
+const auf = this.phase === 'auf';
+return { n: this.n, pos: this.pos, sw: this.sw, ms: this.ms, wahl: auf ? this.wahl : null, gut: auf ? this.gut : [], schnell: auf ? this.schnell : -1, mein: i >= 0 && this.in[i] ? this.in[i].x : -1, full: !!full };
+}
+}
+HZ.party({
+id: 'huetchen', name: 'Hütchenspiel', cat: 'party', min: 1, max: 20, Engine: Huetchen, think: [500, 2400],
+short: 'Unter einem Becher liegt die Kugel. Der Wirt schiebt, ihr passt auf.',
+options: [
+{ key: 'len', name: 'Länge', def: 0, choices: [['6 Runden', 'Rund drei Minuten'], ['10 Runden', 'Rund fünf Minuten']] },
+{ key: 'schwer', name: 'Der Wirt', def: 0, choices: [['Wirt fängt langsam an', 'Drei Becher, gemütliches Tempo'], ['Wirt ist gleich flink', 'Sofort vier Becher und schnelle Hände']] },
+],
+rules: [
+'Der Wirt legt eine rote Kugel unter einen Becher. Merk dir, unter welchen.',
+'Dann schiebt er die Becher durcheinander. Lass die Kugel nicht aus den Augen.',
+'Stehen die Becher still, tippt jeder auf den Becher, unter dem die Kugel liegt. Alle tippen gleichzeitig.',
+'Richtig getippt bringt zwei Punkte. Der Schnellste mit der richtigen Antwort bekommt einen dazu.',
+'Mit jeder Runde schiebt der Wirt schneller. Später kommen ein vierter und ein fünfter Becher dazu.',
+],
+soft: () => true,
+bot: (v) => {
+if (v.phase !== 'tipp' || !v.seats[v.me].ask || v.seats[v.me].done) return null;
+const wo = platz(v.pos, v.sw);
+return { type: 'tipp', x: HZ.random() < Math.max(0.42, 0.96 - v.round * 0.06) ? wo : HZ.rnd(v.n), y: 600 + HZ.rnd(2200) };
+},
+});
+HZ.games.huetchen.platz = platz;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 class Wahr extends HZ.Party {
 constructor(ids, opts) {
 super(ids, opts);
@@ -9869,6 +9962,7 @@ wahr:        { felt: '#0f5a4a', felt2: '#05261f', neon: '#6affc4', back: '#14735
 werbin:      { felt: '#1b466b', felt2: '#081c2e', neon: '#ffe14d', back: '#1f5f94', dark: '#071b2c', pop: '#ffe14d', sky: '#3f8fd0' },
 stuhl:       { felt: '#5e1f52', felt2: '#290a24', neon: '#ffb35a', back: '#83286f', dark: '#270820', pop: '#ffd34d', sky: '#bb4399' },
 busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
+huetchen:    { felt: '#7a2430', felt2: '#33090f', neon: '#ffcf5a', back: '#8e2b38', dark: '#2c0a10', pop: '#ffd34d', sky: '#d0503f' },
 stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
 galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
 werwars:     { felt: '#5a2f6e', felt2: '#251030', neon: '#d99bff', back: '#7a3f96', dark: '#261033', pop: '#ffe14d', sky: '#a765c9' },
@@ -10069,6 +10163,13 @@ p.form('M-46 -76 L46 -76 L46 -56 L-46 -56 Z', L, 3, L); p.text('ENDSTATION', 0, 
 p.form('M-56 -46 L56 -46 L58 10 L-58 10 Z', '#9fd8f0', 4.6, L); p.fill('M-48 -40 L-14 -40 L-34 4 L-52 4 Z', 'rgba(255,255,255,.5)');
 p.ball(14, -14, 16, C.skin, 4); p.form('M-4 -22 C0 -36 28 -36 32 -22 Z', '#26406e', 3.8, L); p.line('M-8 -21 L36 -21', L, 5); p.dot(9, -13, 2.6, L); p.dot(20, -13, 2.6, L); p.line('M8 -5 C12 -8 18 -8 21 -5', L, 3); p.both((g, k) => { g.beginPath(); g.ellipse(14, 9, 22, 7, 0, Math.PI, 0); g.lineWidth = 5; g.strokeStyle = k ? '#000' : L; g.stroke(); });
 p.form('M-72 26 L72 26 L72 40 L-72 40 Z', C.red, 4, L); p.mirror(() => { p.ball(-50, 54, 9, '#fff', 4); }); p.form('M-26 48 L26 48 L26 62 L-26 62 Z', '#3a3f52', 3.6, L);
+},
+huetchen(p, t) {
+const b = (x, y, s, r, f) => p.at(x, y, s, r, () => { p.form('M-30 -52 L30 -52 L44 44 C30 56 -30 56 -44 44 Z', f, 5.2, L); p.line('M-33 -32 C-14 -25 14 -25 33 -32 M-42 26 C-20 34 20 34 42 26', C.gold, 4.4); p.fill('M-24 -46 L-13 -48 L-22 34 L-35 31 Z', 'rgba(255,255,255,.24)'); });
+b(-62, 34, 0.84, 0, '#8a4a20'); b(62, 34, 0.84, 0, '#8a4a20');
+p.ball(0, 62, 19, '#e0332a', 4.6);
+b(8, -30, 0.94, 0.34, '#a5562a');
+p.line('M-70 -40 A78 60 0 0 1 -34 -74', t.pop, 8); p.form('M-40 -88 L-14 -78 L-34 -58 Z', t.pop, 3.6, L);
 },
 stiche(p, t) {
 for (const [a, s, c] of [[-0.42, 'D', C.red], [0, 'S', L], [0.42, 'H', C.red]]) p.at(0, 70, 1, a, () => { p.form('M-34 -148 Q-34 -156 -26 -156 L26 -156 Q34 -156 34 -148 L34 -52 Q34 -44 26 -44 L-26 -44 Q-34 -44 -34 -52 Z', C.cream, 4.6, L); p.at(0, -104, 0.5, 0, () => p.fill(Art.SUIT[s], c)); });
@@ -14170,6 +14271,15 @@ card('S6', 84, 96), card('SK', 170, 96), card('H2', 256, 96).in(0.8).big(1.4), t
 ['Genau treffen', 'Genau so viele Stiche wie angesagt: zehn Punkte und einen je Stich. Sonst gibt es nichts.', () => [
 av('me', 80, 74, 54), tag('2 angesagt, 2 gemacht', 194, 66), text('+12', 306, 68, 30).in(0.9), av(9, 80, 158, 48), tag('1 angesagt, 3 gemacht', 194, 156), text('0', 306, 158, 30).in(1.5)]],
 ];
+const rot1 = (x, y, w) => S.svg(`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#e0332a" ${LN}/><path d="M12 15C14 11 17 9 21 9" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round"/></svg>`, x, y, w || 30, w || 30, 0, 3);
+F.huetchen = [
+['Gut hinschauen', 'Der Wirt legt die rote Kugel unter einen Becher. Merk dir, unter welchen.', () => [
+rot1(170, 142, 30), becher(66, 118, 74), becher(170, 58, 74).to(1.7, 170, 118), becher(274, 118, 74), arrow(170, 204, 170, 172).out(1.7)]],
+['Er schiebt', 'Dann tauscht er die Becher, immer schneller. Lass deinen nicht aus den Augen.', () => [
+becher(66, 118, 74).to(1.6, 170, 118), becher(170, 118, 74).to(0.4, 274, 118).to(2.6, 66, 118), becher(274, 118, 74).to(0.4, 170, 118).to(1.6, 66, 118).to(2.6, 274, 118), tag('Nicht blinzeln', 170, 36)]],
+['Alle tippen', 'Stehen die Becher still, tippt jeder gleichzeitig. Richtig bringt zwei Punkte, der Schnellste bekommt einen dazu.', () => [
+rot1(66, 142, 30).in(2, 66, 142), becher(66, 118, 74).to(2, 66, 50), becher(170, 118, 74), becher(274, 118, 74), tap(1, 66, 122), av('me', 66, 190, 40).in(1.3), av(6, 274, 190, 40).in(1.6), ok(92, 176, 26).in(2.4), no(300, 176, 26).in(2.6), text('+3', 124, 60, 30).in(2.6)]],
+];
 void sign; void hid;
 })(globalThis.HZ);
 (function (HZ) {
@@ -15016,6 +15126,126 @@ for (const id of e.p) x.pop(id, 'Raus', 'bad');
 },
 sieg(e) { music(false); if (!e.p) return; stamp(P.mine(e.p) ? 'Gewonnen!' : `${P.nm(e.p)}\ngewinnt!`, { ms: 1600, sound: 'win' }); P.FX.confetti(130); if (P.mine(e.p)) A.haptic([40, 40, 40, 40, 160]); },
 });
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { $, esc, stamp } = HZ.UI;
+const P = HZ.Play, T = HZ.Table, A = HZ.Audio, G = HZ.Gfx, D = HZ.Dice, X = G.Thing, St = HZ.Stage;
+const V = () => P.v, platz = HZ.games.huetchen.platz;
+let start = 0, los = 0, auf = 0, letzt = 0, klack = -1, ver = null;
+const glatt = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+function geo(L, n) {
+const U = L.U, wide = !L.port, g = Math.min((wide ? 132 : [0, 0, 0, 118, 92, 74][n]) * U, ((wide ? G.W * 0.72 : G.W - 8 * U) / n)), s = Math.min(g * (n > 4 ? 0.98 : 0.92), (wide ? 92 : 112) * U), y = L.cy + (wide ? 34 : 40) * U;
+return { s, y, at: (k) => G.toTable(L.cx + (k - (n - 1) / 2) * g, y), sx: (k) => L.cx + (k - (n - 1) / 2) * g };
+}
+const SPRUCH = {
+zeig: ['Hier liegt sie. Seht ihr?', 'Schaut genau hin.', 'Da ist die Kleine.', 'Merkt euch den Becher.'],
+misch: ['Links, rechts, wieder links …', 'Und rum und rum …', 'Nicht einschlafen!', 'Jetzt wird es flott.', 'Alles sauber, keine Tricks.'],
+tipp: ['Na, wo ist sie?', 'Wer traut sich?', 'Ich verrate nichts.', 'Schnell, der Laden macht gleich zu.'],
+gut: ['Verflixt, gute Augen!', 'Das war zu leicht.', 'Na wartet, nächstes Mal!', 'Ihr habt geübt.'],
+schlecht: ['Ha! Wieder nichts!', 'So verdient man Geld.', 'Hinschauen, Leute!'],
+};
+const sagt = (v) => { const k = v.phase === 'auf' ? (v.gut.length * 2 >= v.wahl.length ? 'gut' : 'schlecht') : v.phase, l = SPRUCH[k]; return l ? l[(v.round * 3 + v.pos) % l.length] : ''; };
+const legen = () => { start = los = auf = letzt = 0; klack = -1; ver = null; };
+P.add('huetchen', {
+frei: true,
+must: () => { const v = V(); return v.phase === 'tipp' && v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done; },
+turn: () => false,
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: `${s.pts} P.`, done: v.phase === 'tipp' && s.done, mark: v.phase === 'auf' && v.schnell === i ? 'star' : '' }; },
+sub: () => `Runde ${V().round} von ${V().rounds}`,
+hint() {
+const v = V(), m = v.me >= 0 ? v.seats[v.me] : null;
+if (v.phase === 'zeig') return 'Merk dir den Becher.';
+if (v.phase === 'misch') return 'Nicht blinzeln.';
+if (v.phase === 'tipp') return m && m.done ? 'Mal sehen …' : 'Wo liegt die Kugel?';
+return '';
+},
+btns: () => [],
+stage() {
+const v = V();
+let h = `<div class="wirtda ${v.phase}" data-k="wirt"><div class="kopf">${HZ.Art.WIRT}</div><p data-k="sp${v.phase}${v.round}">${sagt(v)}</p></div>`;
+h += '<div class="fang huet" data-grab="becher" data-k="fang"></div>';
+if (v.phase === 'auf') for (let k = 0; k < v.n; k++) { const l = v.wahl.filter(x => x[1] === k).map(x => v.seats[x[0]].id); if (l.length) h += `<div class="hutfuss" data-k="f${k}" data-slot="${k}">${l.slice(0, 6).map(id => St.face(id)).join('')}${l.length > 6 ? `<b>+${l.length - 6}</b>` : ''}</div>`; }
+return h;
+},
+after(el) {
+const v = V(), g = geo(T.L, v.n), r = el.getBoundingClientRect();
+const w = el.querySelector('.wirtda');
+if (w) { w.style.left = T.L.cx - r.left + 'px'; w.style.top = (T.L.port ? T.L.y0 + 74 * T.L.U : g.y - g.s * 1.0) - r.top + 'px'; w.classList.toggle('neben', !T.L.port); if (!T.L.port) { w.style.left = T.L.cx - G.W * 0.40 - r.left + 'px'; } }
+for (const f of el.querySelectorAll('.hutfuss')) { f.style.left = g.sx(+f.dataset.slot) - r.left + 'px'; f.style.top = g.y + g.s * 0.34 - r.top + 'px'; f.style.width = g.s * 0.98 + 'px'; }
+},
+deco(v, L, t) {
+const U = L.U, g = geo(L, v.n), n = v.n, now = performance.now(), R = G.rot;
+if (!start) { start = now; if (v.phase === 'misch') los = now + 200; }
+const slot = Array.from({ length: n }, (_, k) => k), pos = Array.from({ length: n }, (_, k) => { const [u, w] = g.at(k); return { u, v: w, h: 0, tilt: 0, roll: 0, turn: k * 0.7 }; });
+let zuk = v.pos;                                   // Welcher Becher (Startplatz) trägt die Kugel
+if (v.phase === 'misch' && los) {
+const s = (now - los) / v.ms, k0 = Math.floor(s);
+for (let k = 0; k < Math.min(v.sw.length, Math.max(0, k0)); k++) { const [a, b] = v.sw[k], i = slot.indexOf(a), j = slot.indexOf(b); slot[i] = b; slot[j] = a; }
+for (let i = 0; i < n; i++) { const [u, w] = g.at(slot[i]); pos[i].u = u; pos[i].v = w; }
+if (k0 >= 0 && k0 < v.sw.length) {
+const [a, b, d] = v.sw[k0], i = slot.indexOf(a), j = slot.indexOf(b), f = glatt(s - k0), w = Math.sin(f * Math.PI), A0 = g.at(a), B0 = g.at(b), tief = Math.min(1.1, 0.55 + Math.abs(a - b) * 0.18) * g.s * 0.62, dir = d ? 1 : -1;
+const lean = Math.sin(f * Math.PI) * 0.14 * Math.sign(B0[0] - A0[0]);
+Object.assign(pos[i], { u: A0[0] + (B0[0] - A0[0]) * f, v: A0[1] + (B0[1] - A0[1]) * f + w * tief * dir, roll: lean });
+Object.assign(pos[j], { u: B0[0] + (A0[0] - B0[0]) * f, v: B0[1] + (A0[1] - B0[1]) * f - w * tief * dir, roll: -lean });
+if (klack !== k0) { klack = k0; A.go('whoosh', 1); A.go('tick', 0.5, v.ms / 1000 * 0.8); }
+}
+} else if (v.phase === 'tipp' || v.phase === 'auf') { for (let i = 0; i < n; i++) { slot[i] = platz(i, v.sw); const [u, w] = g.at(slot[i]); pos[i].u = u; pos[i].v = w; } }
+void zuk;
+const heb = (i) => {
+if (v.phase === 'zeig') { const a = (now - start) / 1000; return i === v.pos ? glatt(a / 0.45) * (1 - glatt((a - 1.25) / 0.4)) : 0; }
+if (v.phase === 'auf') { const a = (now - (auf || now)) / 1000; return i === v.pos ? glatt((a - 0.75) / 0.35) : glatt((a - 0.1 - slot[i] * 0.07) / 0.35) * 0.72; }
+return 0;
+};
+const kugel = pos[v.pos], zeigt = v.phase === 'zeig' || v.phase === 'auf', kr = g.s * 0.17;
+const reihe = pos.map((p, i) => ({ p, i })).sort((a, b) => a.p.v - b.p.v);
+for (const { p, i } of reihe) {
+if (v.phase === 'tipp' && ver === null && v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done) G.decal(p.u, p.v, 0.6, g.s * (0.66 + 0.03 * Math.sin(t * 6 + slot[i])), [1, 0.84, 0.42], 0.34, 3, 0);
+const mein = v.phase === 'tipp' ? (v.mein >= 0 ? v.mein : ver) : v.phase === 'auf' && v.me >= 0 ? (v.wahl.find(x => x[0] === v.me) || [0, -1])[1] : -1;
+if (mein === slot[i] && mein !== null) G.decal(p.u, p.v, 0.7, g.s * 0.74, v.phase === 'auf' ? (i === v.pos ? [0.35, 1, 0.5] : [1, 0.25, 0.18]) : [1, 0.84, 0.42], 0.75, 3, 0);
+}
+if (zeigt) {
+X.shade(kugel.u, kugel.v, kr * 1.5, 0, 0.75);
+if (v.phase === 'auf') G.decal(kugel.u, kugel.v, 0.9, g.s * (0.9 + 0.1 * Math.sin(t * 5)), [1, 0.72, 0.3], 0.5 * heb(v.pos), 3, 0);
+G.solid({ mesh: 'ball', mat: 0, u: kugel.u, v: kugel.v, h: kr, s: kr, r: R.id(), col: [0.86, 0.10, 0.08], par: [0.62, 0, 0, 0] });
+}
+for (const { p, i } of reihe) { const h = heb(i); D.cup({ u: p.u, v: p.v - h * g.s * 0.16, h: h * g.s * 0.86, tilt: h * 0.42, roll: p.roll, turn: p.turn }, g.s); }
+letzt = t;
+},
+items: () => [],
+grab(art, x, y, name, el) {
+if (art !== 'down') return;
+const v = V();
+if (v.me < 0 || v.phase !== 'tipp' || !v.seats[v.me].ask || v.seats[v.me].done || ver !== null) { if (v.phase === 'misch') A.go('no', 0.5); return; }
+const r = el.getBoundingClientRect(), g = geo(T.L, v.n), px = x + r.left;
+let best = 0;
+for (let k = 1; k < v.n; k++) if (Math.abs(g.sx(k) - px) < Math.abs(g.sx(best) - px)) best = k;
+ver = best;
+A.go('knock'); A.haptic(25);
+P.act({ type: 'tipp', x: best, y: Math.round(performance.now() - los) });
+},
+leave: legen,
+}, {
+zeig(e) { legen(); start = performance.now(); if (e.n > 3 && (V().round === 4 || V().round === 8)) stamp(e.n === 4 ? 'Vier Becher!' : 'Fünf Becher!', { ms: 900, cls: 'soft' }); A.go('cupdown', 1, 1.5); },
+misch() { los = performance.now() + 220; klack = -1; },
+tipp() { los = performance.now(); ver = null; A.go('turn'); A.haptic(20); stamp('Wo ist sie?', { ms: 620, cls: 'soft' }); },
+auf(e, x) {
+auf = performance.now();
+A.go('drum', 0.7); A.go('cupdown', 1, 0.72);
+setTimeout(() => {
+const v = P.v;
+if (!v || v.g !== 'huetchen' || v.phase !== 'auf') return;
+const me = v.me >= 0 && e.ok.some(P.mine), mit = v.me >= 0;
+for (const id of e.ok) x.pop(id, id === e.s ? '+3' : '+2', 'good');
+if (!e.ok.length) { stamp('Keiner!\nDer Wirt grinst', { ms: 1500, cls: 'soft', sound: 'lose' }); return; }
+if (mit) stamp(me ? (P.mine(e.s) ? 'Schnellster!' : 'Richtig!') : 'Reingefallen!', { ms: 1200, cls: me ? '' : 'soft', color: me ? '#ffd34d' : '#ff7a59', sound: me ? 'sting' : 'no' });
+A.haptic(me ? [30, 30, 80] : [120]);
+if (me) { const g = geo(T.L, v.n); P.FX.confetti(P.mine(e.s) ? 90 : 45, g.sx(platz(v.pos, v.sw)), g.y); }
+}, 1080);
+setTimeout(() => P.redraw && P.redraw(), 1100);
+},
+});
+void $; void esc; void letzt;
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
