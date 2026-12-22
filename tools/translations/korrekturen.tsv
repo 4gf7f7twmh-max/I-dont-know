@@ -1,0 +1,163 @@
+# Korrekturen an der Übersetzung des Sprachmodells: Kennung TAB falsch TAB richtig
+# Kennung: * alle Rezepte (falsch ist ein regulärer Ausdruck), wb-en-12 ein Rezept, wb-en-12/3 eine Zeile (B Beschreibung, 1 Schritt, T1 Tipp); „=“ ersetzt die ganze Zeile
+*	\bDampfgarbehälterdeckel\b	Deckel des Dampfgarers
+*	\bDampfgarbehälter\b	Dampfgarer
+*	\bKracker	Cracker
+*	\bKohlensäurewasser\b	Sprudelwasser
+*	\bOkro-	Okra-
+*	\bPasteteig	Pastetenteig
+*	\bgesübt	gesüßt
+*	\bAnanansdose	Ananasdose
+*	\bBananenfritters\b	Bananenküchlein
+*	\bBrühewürfel	Brühwürfel
+*	\bChill?i(s?)\b	Chili\1
+*	\bFeuerige	Feurige
+*	\bGarnelenknusper\b	Krabbenchips
+*	\bGrenadin-Sirup	Grenadinesirup
+*	\bKarottemischung	Karottenmischung
+*	\bKochbanenchips	Kochbananenchips
+*	\bKängur-	Känguru-
+*	\bKängurs	Kängurus
+*	\bzur Marinierung von\b	zum Marinieren von
+*	\bMarmeladengläsers\b	Marmeladenglases
+*	\bMatzemahl\b	Matzemehl
+*	\bPalmfrucht-Extra\b	Palmfruchtextrakt
+*	\bPalmfruchttextrakt	Palmfruchtextrakt
+*	\bReisanrichtungsgericht	Reisgericht
+*	\bSchweinefleischknusper\b	Schweinegrieben
+*	\bSchweinesfett	Schweinefett
+*	\bSchweineswurst	Schweinswurst
+*	\bSemmollengrieß	Hartweizengrieß
+*	\bSpaghettensoße	Spaghettisoße
+*	\bSuppekonsistenz	Suppenkonsistenz
+*	\bVanillcola	Vanillecola
+*	\bWasserkehlchen\b	Brunnenkresse
+*	\bYamms\b	Yams
+*	\bYamswürzel\b	Yamsstücke
+*	\bZartmachung\b	Zartmachen
+*	\bZentral-Kenyas\b	Zentralkenias
+*	\bbutterierte	gebutterte
+*	\berfrischeend	erfrischend
+*	\bgeschmackvoler	geschmackvoller
+*	\bhandgerolt(?!l)	handgerollt
+*	\bhochwandige	hohe
+*	\bmittelheißeren\b	mittelheißen
+*	\bprovenzale\b	provenzalische
+*	\bpudelartig	puddingartig
+*	\bselbstgemster\b	selbstgemachter
+*	\bvorheiztem\b	vorgeheiztem
+*	\b[Ee]vaporierte Milch	Kondensmilch
+*	\bImitationsvanille\b	Künstliches Vanillearoma
+*	\bessbereit\b	fertig
+*	\bStreet Food\b	Streetfood
+*	\bBarbecued Spare Ribs\b	Gegrillte Spareribs
+*	\bSpare Ribs\b	Spareribs
+*	\bsüß-saure	süßsaure
+*	\bstein gemahlen	steingemahlen
+*	\bgoldbraun toast\b	goldbraun toasten
+wb-en-2571	Den Teig in großen Löffeln zu Frittenten geben.	Den Teig esslöffelweise in das heiße Öl geben.
+wb-en-2970	lokalere Variante mit Bockshornbohnen (Iru)	ursprünglichere Variante mit fermentierten Johannisbrotbohnen (Iru)
+wb-en-1245	(Angebots-Cherbet) genannt, da	(Cherbet zum Heiratsantrag) genannt, da
+wb-en-3766	„Hurensspaghetti“	„Hurenspaghetti“
+wb-en-3766	einem berühmten Ischianischen Restaurant und Nachtclub	einem berühmten Restaurant und Nachtclub auf Ischia
+wb-en-823	den Küstengemeinden Kapverdis verbunden	den Küstengemeinden der Kapverden verbunden
+wb-en-1860	Verteilung des Kohlensäurezuckers	Verteilung des Zuckers für die Nachgärung
+wb-en-1860	Wasser mashing	Wasser maischen
+wb-en-1860	spargen	anschwänzen
+wb-en-1551	„Prinzessenswurst“	„Prinzenwurst“
+wb-en-3759	und eines Reibes	und einer Reibe
+wb-en-4204	Eine 12-Tassen-Bundttorte einfetten und mit Mehl bestäuben, beiseitestellen	Eine Gugelhupfform (2,8 l) einfetten, mit Mehl bestäuben und beiseitestellen
+wb-en-1811/T1	=	Falls kein Portulak erhältlich ist, Brunnenkresse, Petersilie oder Rucola nehmen.
+wb-en-2174	aus den Zitrusabfällen	aus den Zitrusschalen
+wb-en-4126	ungarantete Ei	noch flüssige Ei
+wb-en-4253	keine vorangereifte Schweinswurst	kein vorgewürztes Schweinswurstbrät
+wb-en-910	mit Öl vorzubürsten	mit Öl zu bestreichen
+wb-en-755	wikifiziert wurde	aufbereitet wurde
+wb-en-3523	deutlich winierten Geschmack	deutlichen Weingeschmack
+wb-en-1165	ist ein Gericht aus Kap-Malai	ist ein Gericht der kapmalaiischen Küche
+wb-en-1013	Bobotie wird vermutet, dass es aus der kap-malaiischen Küche in Südafrika stammt.	Bobotie stammt vermutlich aus der kapmalaiischen Küche in Südafrika.
+wb-en-4182	Die getrockneten Körner mahlen oder zerstoßen zu einem feinen Pulver.	Die getrockneten Körner zu einem feinen Pulver mahlen oder zerstoßen.
+wb-en-3525	am Rankengewuchs	an der Ranke
+wb-en-1360	Bei vollständiger Garung von der Hitze nehmen.	Vom Herd nehmen, sobald alles gar ist.
+wb-en-1371/B	=	Diese glutenfreien Schokoladenkekse werden mit Klebreismehl gebacken. Der englische Name „glutinous rice flour“ täuscht: Klebreismehl enthält wie jedes Reismehl kein Gluten. Es ist in Asialäden leicht zu finden, außerdem in vielen Feinkostläden.
+wb-en-4182	ist ein traditionelles nigerianisches Swallowing-Gericht	ist ein traditioneller nigerianischer fester Brei (Swallow)
+wb-en-2284	das Schaumbildung	die Schaumbildung
+wb-en-2349	eine Fleischwolf	einen Fleischwolf
+wb-en-3738	den armen Landbevölkerung	der armen Landbevölkerung
+wb-en-2371	einem Schnur	einer Schnur
+wb-en-1185	das gesamte Flüssigkeit	die gesamte Flüssigkeit
+wb-en-1204	ein würziger südafrikanischer Gemüseragout	ein würziges südafrikanisches Gemüseragout
+wb-en-3833	eine Spritzbeutel	einen Spritzbeutel
+wb-en-3834	dem gleichen Schüssel	der gleichen Schüssel
+wb-en-2397	einer Nudelholz	einem Nudelholz
+wb-en-3981	Dieses traditionelle Süßspeise	Diese traditionelle Süßspeise
+wb-en-1360	die Chili bei Verwendung	nach Wunsch die Chilischote
+wb-en-3983	einem ungarischen Journalist	einem ungarischen Journalisten
+wb-en-3983	das Schweineschulter	die Schweineschulter
+wb-en-4023	den Salatschleuder	die Salatschleuder
+wb-en-2584	ein Beilage	eine Beilage
+wb-en-2584	jedem geschmorten Bohnensorten	geschmorten Hülsenfrüchten
+wb-en-2614	einer Topf	einem Topf
+wb-en-1448	ein elektrischer Kaffeemühle	eine elektrische Kaffeemühle
+wb-en-4115	eine Tapas	eine Tapa
+wb-en-4115	das Krume	die Krume
+wb-en-4129	die Omelett	das Omelett
+wb-en-4187	ein griechischer Schichtgebäck-Vorspeise	eine griechische Vorspeise aus Blätterteiggebäck
+wb-en-2767	eine Geschmacks Tiefe	mehr Geschmackstiefe
+wb-en-1665	Den restlichen Butter	Die restliche Butter
+wb-en-4220	Einige Verbrauchern zufolge	Einigen Verbrauchern zufolge
+wb-en-1709	einen Kranzform	eine Kranzform
+wb-en-1796	einer Pizzastückchen	einem Stück Pizza
+wb-en-1818	Die geschlagen Eiweiß	Die geschlagenen Eiweiße
+wb-en-4299	Die Frisée-Salat	Den Frisée-Salat
+wb-en-4329	das köstliche Pudding	den köstlichen Pudding
+wb-en-4329	Optional Zutaten	Weitere Zutaten
+wb-en-2871	die Chili zu	die Chilis zu
+wb-en-710	Ein zusammengelegter Käsetuch oder eine Nussmilchbeutel	Ein zusammengelegtes Käsetuch oder ein Nussmilchbeutel
+wb-en-1944	jegliche Fruchtfleisch	jegliches Fruchtfleisch
+wb-en-1944	Mischung durch gießen	Mischung hindurchgießen
+wb-en-772	eine gute italienische Baguette	ein gutes italienisches Baguette
+wb-en-772	perfekt zum dippen	perfekt zum Dippen
+wb-en-2010	Das eingeweichte Mais	Den eingeweichten Mais
+wb-en-812	der Eigelb	das Eigelb
+wb-en-2049	des Dünsten	des Dünstens
+wb-en-833	Die entstehende Püree	Das entstehende Püree
+wb-en-3004	dem Zimtbroten	dem Zimtbrot
+wb-en-840	Die ungekochten Penne in 4 l gesalzenem, kochendem	Die ungekochten Penne in 4 l gesalzenem, kochendem
+wb-en-2106	der Nudelholz	dem Nudelholz
+wb-en-898	das Rost	den Rost
+wb-en-898	den unteren Fach	das untere Fach
+wb-en-3096	die rote Chili	die rote Chilischote
+wb-en-908	Die Stück	Die Stücke
+wb-en-3103	zur traditioneller spanischen	zur traditionellen spanischen
+wb-en-3128	die Topping	das Topping
+wb-en-3128	Die Topping	Das Topping
+wb-en-2237	der Mundgefühl	das Mundgefühl
+wb-en-3228	Einen Gyoza-Teigtasche	Ein Gyoza-Teigblatt
+wb-en-3245	einen Kartoffelpresse	eine Kartoffelpresse
+wb-en-3386	die Gebot des Gesetzes	die Gebote des Gesetzes
+wb-en-3422	der restlichen Ricotta	aus dem restlichen Ricotta
+wb-en-2478	Goldenen Sirup	goldenen Sirup
+wb-en-2305	Schichten schichten	Schichten einfüllen
+wb-en-3411	 / 0,2 x 1,6 Zoll	
+wb-en-3868	(8 x 8 Zoll)	(20 x 20 cm)
+wb-en-774	zu verbessern kann	zu verbessern, kann
+wb-en-3622	aus meist Fleisch	meist aus Fleisch
+wb-en-1383	mit Butter bestrichene, mit	mit Butter bestrichene und mit
+wb-en-1383/1	=	Eine quadratische Form (23 cm) oder eine Form von 33 x 23 cm mit Alufolie auslegen, sodass die Folie über den Rand hinausragt. Die Folie mit Butter bestreichen.
+wb-en-2825	das Piment	den Piment
+wb-en-4296	von 5–7,5 cm	von 5–7,5 cm Breite
+wb-en-2868	sieben Mal Streuen	siebenmaliges Streuen
+wb-en-2735	Bei 1000 oder	Bei 1000- oder
+wb-en-2187	China Tung Hing Zimt, gemahlene Zimtbäume, gemahlene Sternanis und Anis Samen	China-Tung-Hing-Zimt, gemahlene Zimtblüten, gemahlenen Sternanis und Anissamen
+wb-en-2187	in einem Pfeffer- oder Kaffeemühlen	in einer Pfeffer- oder Kaffeemühle
+wb-en-2187	größere Stück zu	größere Stücke zu
+wb-en-1513	eine Art schneller Brot, die aus Maismehl und manchmal mit Weizenmehl ergänzt wird	ein schnelles Brot ohne Hefe aus Maismehl, das manchmal mit Weizenmehl ergänzt wird
+wb-en-1513	bis ein an einem hineingesteckten Holzstäbchen an kein Teig klebt	bis an einem hineingesteckten Holzstäbchen kein Teig kleben bleibt
+wb-en-1976	Die Essenden erlauben, ihre eigenen Toppings darüber zu streuen.	Alle streuen sich am Tisch ihre Garnitur selbst darüber.
+wb-en-1878	anfangen zu fest werden	anfangen, fest zu werden
+wb-en-1878	Mit zwei Pfannenwender die	Mit zwei Pfannenwendern die
+wb-en-899	Ein großes, flaches Bräter	Einen großen, flachen Bräter
+wb-en-899	auf ein Rost	auf einen Rost
+*	\bGoulash\b	Gulasch
+wb-en-2025	Gulasch-Eintopf-Rezept	Gulaschrezept

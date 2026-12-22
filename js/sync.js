@@ -42,7 +42,7 @@
   /* ---------- Erreichbarkeit ---------- */
   function checkServer() {
     if (CFG.sync === 'off' || CFG.sync === 'firebase') return Promise.resolve(false);
-    if (!/^https?:$/.test(location.protocol) && !base()) return Promise.resolve(false);
+    if (!base() && (!/^https?:$/.test(location.protocol) || /\.(?:github\.io|gitlab\.io|pages\.dev|netlify\.app|web\.app)$/.test(location.hostname))) return Promise.resolve(false);   // reine Webspeicher haben keine Schnittstelle
     var ctl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (ctl) ctl.abort(); }, 3500);
     return fetch(base() + '/api/health', { signal: ctl ? ctl.signal : undefined, cache: 'no-store' })

@@ -16,6 +16,7 @@ import import_wikibooks as wb
 import translate_en as te
 from diet import diet
 import kategorie
+import translate_llm as llm
 
 WEB = os.path.join(HERE, '..', 'data', 'web')
 SRC = os.path.join(HERE, 'translations', 'en_src.json.gz')
@@ -186,6 +187,8 @@ def main():
                 s = src.get(i) or {'n': r.get('on', r['n']), 'g': r.get('og', r['g']), 's': k.get('s', []), 'x': k.get('x', []), 'desc': k.get('desc') or ''}
                 if q: s = {'n': s['n'], 'g': q['g'], 's': q['s'], 'x': q['x'], 'desc': q['desc'] or ''}
                 src[i] = s
+                de = llm.deutsch(i, s)                      # None, solange das Sprachmodell noch nicht alle Zeilen übersetzt hat
+                if de: r['s'], r['x'], r['desc'] = de; C['neu übersetzt'] += 1
                 r['g'] = ['#Optional' if x.strip().lower() == 'optional' else te.translate_line(x, T, miss) for x in s['g']]
                 base = s
             else:

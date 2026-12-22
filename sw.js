@@ -2,7 +2,7 @@
    Jede Datei steht mit ihrem Stand in der Adresse (?v=…). Gleiche Adresse heißt gleicher Inhalt, deshalb kommt sie aus dem Speicher.
    index.html wird immer frisch geholt; dauert das länger als anderthalb Sekunden, startet die gespeicherte Fassung. */
 /* >>> eingetragen von tools/release.js */
-const FASSUNG = "83c28f2a";
+const FASSUNG = "17a9150a";
 const KERN = [
  "css/style.css?v=7d04b809",
  "css/scenes.css?v=6be15ae9",
@@ -32,7 +32,7 @@ const KERN = [
  "data/preise.js?v=4d379ef9",
  "js/kern.js?v=c432dded",
  "js/daten.js?v=9fd46997",
- "js/sync.js?v=0f021892",
+ "js/sync.js?v=d570efdb",
  "js/karten.js?v=6643a8c3",
  "js/start.js?v=cc7d06e1",
  "js/rezept.js?v=f6f49344",
@@ -51,27 +51,27 @@ const KERN = [
  "manifest.webmanifest"
 ];
 const NACH = [
- "data/web/index.js?v=6b123f57",
+ "data/web/index.js?v=5df966c1",
  "data/web/suche.js?v=84b9bfc4",
  "js/prices.js?v=b4bea547",
  "data/web/chunk-00.js?v=7c4a0601",
  "data/web/chunk-01.js?v=5930f78d",
- "data/web/chunk-02.js?v=7304f365",
- "data/web/chunk-03.js?v=abdfb4a3",
- "data/web/chunk-04.js?v=563faf4e",
- "data/web/chunk-05.js?v=1be99d0a",
- "data/web/chunk-06.js?v=6fbe9150",
- "data/web/chunk-07.js?v=bfc81100",
- "data/web/chunk-08.js?v=04940826",
- "data/web/chunk-09.js?v=ea605e4d",
- "data/web/chunk-10.js?v=e79c22b1",
- "data/web/chunk-11.js?v=373ef419",
- "data/web/chunk-12.js?v=9c9a4982",
- "data/web/chunk-13.js?v=744255eb",
- "data/web/chunk-14.js?v=953629cc",
- "data/web/chunk-15.js?v=948ad66d",
- "data/web/chunk-16.js?v=21c2a7cf",
- "data/web/chunk-17.js?v=610d56b4"
+ "data/web/chunk-02.js?v=67b532b0",
+ "data/web/chunk-03.js?v=4c1243de",
+ "data/web/chunk-04.js?v=b827aac1",
+ "data/web/chunk-05.js?v=bfd3d840",
+ "data/web/chunk-06.js?v=46835dc8",
+ "data/web/chunk-07.js?v=495b6c55",
+ "data/web/chunk-08.js?v=b731bc66",
+ "data/web/chunk-09.js?v=e2e55e79",
+ "data/web/chunk-10.js?v=224d0034",
+ "data/web/chunk-11.js?v=fa72efa9",
+ "data/web/chunk-12.js?v=76915469",
+ "data/web/chunk-13.js?v=bc91a728",
+ "data/web/chunk-14.js?v=5b11982c",
+ "data/web/chunk-15.js?v=686d1b52",
+ "data/web/chunk-16.js?v=d1f5e1d4",
+ "data/web/chunk-17.js?v=60e2c4c9"
 ];
 /* <<< */
 const CACHE = 'kochatlas-2', WARTEN = 1500, BASIS = new URL('./', location);
