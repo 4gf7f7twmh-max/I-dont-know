@@ -9,6 +9,44 @@ Inhalte stehen unter CC BY-SA (Wikibooks). Jedes Rezept behält einen Link auf d
 """
 import json, re, sys, os, html, math
 
+# ---------------- Vorlagen mit Inhalt auflösen ----------------
+FRAC = {('1', '2'): '½', ('1', '4'): '¼', ('3', '4'): '¾', ('1', '3'): '⅓', ('2', '3'): '⅔', ('1', '8'): '⅛'}
+UNIT_TEXT = {'f': '°F', 'c': '°C', '°f': '°F', '°c': '°C', 'in': ' inch', 'inch': ' inch', 'oz': ' oz', 'floz': ' fl oz', 'usfloz': ' fl oz', 'fl oz': ' fl oz', 'lb': ' lb'}
+
+def _unit(u):
+    return UNIT_TEXT.get(u.strip().lower(), ' ' + u.strip())
+
+def _template(m):
+    """löst eine innerste Vorlage {{name|a|b}} in Text auf; unbekannte Vorlagen fallen weg"""
+    parts = [p.strip() for p in m.group(1).split('|')]
+    name = parts[0].lower()
+    a = [p for p in parts[1:] if not re.match(r'^[a-z_ ]+=', p)]
+    if name in ('convert', 'cvt') and len(a) >= 2:
+        if len(a) >= 4 and a[1].lower() in ('-', '–', 'to', 'by', 'x', '×', 'and', 'or'):   # Bereich: {{convert|5|-|6|in|cm}}
+            sep = {'-': '–', 'to': '–'}.get(a[1].lower(), a[1])
+            return a[0] + (sep if sep == '–' else ' ' + sep + ' ') + a[2] + _unit(a[3])
+        return a[0].replace('+', ' ') + _unit(a[1])
+    if name.startswith('convert/3') and len(a) >= 6: return '%s x %s x %s%s' % (a[0], a[2], a[4], _unit(a[5]))
+    if name == '#invoke:temperature' and len(a) >= 2: return a[1] + _unit(a[0])
+    if name in ('fraction', 'frac', 'sfrac'):
+        if len(a) == 3: return a[0] + FRAC.get((a[1], a[2]), ' %s/%s' % (a[1], a[2]))
+        if len(a) == 2: return FRAC.get((a[0], a[1]), '%s/%s' % (a[0], a[1]))
+    if name == 'cb' and a: return a[-1]
+    if name == 'lang' and len(a) >= 2: return a[1]
+    if name == 'w' and a: return a[-1]
+    if name in ('g', 'kg'): return name
+    if name == 'cups' and a: return a[0] + ' cups'
+    if name == '1' and a: return a[0]
+    if name == '!': return '|'
+    return ''
+
+def expand_templates(t):
+    for _ in range(6):
+        n = re.sub(r'\{\{([^{}]*)\}\}', _template, t)
+        if n == t: break
+        t = n
+    return t
+
 # ---------------- Wikitext bereinigen ----------------
 def strip_templates(t):
     out, depth, i = [], 0, 0
@@ -30,6 +68,21 @@ def strip_tables(t):
 
 FILE_RE = re.compile(r'\[\[(?:Bild|Datei|File|Image|Kategorie|Category):[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]', re.I)
 
+def drop_blocks(t):
+    """Blöcke ohne Rezepttext entfernen, bevor zeilenweise gelesen wird"""
+    t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
+    t = re.sub(r'<ref[^>]*/>', '', t)
+    t = re.sub(r'<ref[^>]*>.*?</ref>', '', t, flags=re.S)
+    def gallery(m):
+        out = []
+        for l in m.group(1).split('\n'):
+            c = re.match(r'\s*(?:File|Image|Datei|Bild):[^|]*\|(?:[a-z]+=[^|]*\|)?(.*)$', l.strip(), re.I)
+            if c and c.group(1).strip(): out.append('\x01' + c.group(1).strip())
+        return '\n' + '\n'.join(out) + '\n'
+    t = re.sub(r'<gallery[^>]*>(.*?)</gallery>', gallery, t, flags=re.S | re.I)
+    t = re.sub(r'__[A-Z]+__', '', t)
+    return t
+
 def clean_inline(s):
     s = re.sub(r'<ref[^>]*/>', '', s)
     s = re.sub(r'<ref[^>]*>.*?</ref>', '', s, flags=re.S)
@@ -50,7 +103,7 @@ def sections(text):
     """Liefert [(ebene, überschrift, zeilen)]; Ebene 0 ist der Vorspann."""
     res, cur = [], (0, '', [])
     for line in text.split('\n'):
-        m = re.match(r'^(={2,6})\s*(.*?)\s*\1\s*$', line)
+        m = re.match(r'^(={1,6})\s*([^=].*?)\s*\1\s*$', line)
         if m:
             res.append(cur); cur = (len(m.group(1)), clean_inline(m.group(2)), [])
         else:
@@ -71,7 +124,10 @@ def list_items(lines):
     items, para = [], []
     for raw in lines:
         l = raw.rstrip()
-        if re.match(r'^\s*[*#:]+', l):
+        if l.startswith('\x01'):                     # Bildunterschrift aus einer Galerie
+            if para: items.append(('p', ' '.join(para))); para = []
+            items.append(('bild', re.sub(r'^\s*(?:(?:Step|Schritt)\s*)?\d+[.:)]\s*', '', l[1:])))
+        elif re.match(r'^\s*[*#:]+', l):
             if para: items.append(('p', ' '.join(para))); para = []
             items.append(('li', re.sub(r'^\s*[*#:]+\s*', '', l)))
         elif l.strip() == '':
@@ -93,30 +149,93 @@ def split_long(text, maxlen=260):
 
 # ---------------- Metadaten ----------------
 def param(text, *names):
+    """Wert aus der Rezeptbox; eingebettete Vorlagen wie {{convert|…}} werden aufgelöst"""
     for n in names:
-        m = re.search(r'\|\s*' + n + r'\s*=\s*([^|\n}]*)', text, re.I)
-        if m:
-            v = clean_inline(m.group(1))
-            if v: return v
+        m = re.search(r'\|\s*' + n + r'\s*=[ \t]*([^\n]*)', text, re.I)
+        if not m: continue
+        v = m.group(1)
+        for _ in range(3):
+            w = re.sub(r'\{\{([^{}]*)\}\}', _template, v)
+            if w == v: break
+            v = w
+        v = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', v)
+        v = clean_inline(re.split(r'\||\}\}', v)[0])
+        if v: return v
     return ''
 
+DUR = re.compile(r'(\d+(?:\.\d+)?)(?:\s*(?:-|–|—|to|bis)\s*(\d+(?:\.\d+)?))?\s*(tage?n?|days?|std|stunden?|hours?|hrs?|h\b|min(?:ute)?[ns]?)', re.I)
+
 def minutes(s):
+    """Zeitangabe in Minuten. „Total: …“ gewinnt, sonst zählen alle Teile zusammen; bei Spannen gilt der obere Wert."""
     if not s: return 0
-    s = s.lower().replace(',', '.')
+    s = s.lower().replace(',', '.').replace('½', '.5').replace('¼', '.25').replace('¾', '.75')
+    s = re.sub(r'(\d)\s+\.(\d)', r'\1.\2', s); s = re.sub(r'(^|[^\d])\.(\d)', r'\g<1>0.\2', s)
+    s = re.sub(r'\b(an|one|eine?) (hour|stunde)', '1 hour', s)
+    m = re.search(r'(?:total|gesamt|insgesamt)[^\d]{0,20}(\d.*)$', s, re.S)
+    if m and DUR.search(m.group(1)): s = m.group(1)
+    s = re.sub(r'\d+\s*min\w*\s*(?:to|-|–|bis)\s*(?=\d+(?:\.\d+)?\s*(?:h|std|stund))', '', s)       # „45 min to 1 hour“ -> 1 hour
     total = 0
-    h = re.search(r'(\d+(?:\.\d+)?)\s*(?:-\s*\d+(?:\.\d+)?\s*)?(h\b|std|stunde|hour|hr)', s)
-    m = re.search(r'(\d+)\s*(?:-\s*\d+\s*)?(min|minute)', s)
-    if h: total += float(h.group(1)) * 60
-    if m: total += int(m.group(1))
+    for a, b, u in DUR.findall(s):
+        v = float(b or a); u = u.lower()
+        total += v * (1440 if u[0] in 'td' else 60 if u[0] in 'hs' else 1)
     if not total:
         n = re.search(r'(\d+)', s)
         if n and int(n.group(1)) <= 300: total = int(n.group(1))
     return int(round(total))
 
+ZAHLWORT = {'eine': 1, 'einen': 1, 'ein': 1, 'zwei': 2, 'drei': 3, 'vier': 4, 'fünf': 5, 'sechs': 6, 'acht': 8, 'zehn': 10, 'zwölf': 12}
+def head_servings(h):
+    """Portionen aus Überschriften wie „Zutaten für zwei Personen“ oder „Ingredients for 4 people“"""
+    m = re.search(r'(?:für|for|pro)\s+(?:ca\. |etwa )?(\d+|%s)?(?:\s*(?:-|–|bis)\s*\d+)?\s*(?:person|portion|people|serving)' % '|'.join(ZAHLWORT), h.lower())
+    if not m: return 0
+    g = m.group(1)
+    if g is None: return 1 if 'pro person' in h.lower() or 'pro portion' in h.lower() else 0
+    return int(g) if g.isdigit() else ZAHLWORT[g]
+
+DOZEN = re.compile(r'(\d+)(?:\s*(?:-|–|to)\s*(\d+))?\s*dozens?', re.I)
+VOL = r'cups?|tbsp|tablespoons?|quarts?|pints?|gallons?|ml|cl|dl|l\b|lit(?:er|re)s?|g\b|grams?|kg|kilos?|oz|ounces?|lbs?|pounds?|fl\b|inch|cm|jars?|bottles?|flasks?|pot\b|pitcher'
+# Stückzahl -> Stück je Person
+PER = [(r'pancake|blini', 2), (r'slice|stück kuchen|wedge|muffin|cupcake|burger|slider|sandwich|bagel|pita|naan|roti|flat ?bread|scone|tart(?!let)|pastr|pie|cake(?!s of)|bowl|glass|ear|plate|pizza|donut|doughnut|brownie|square|bar\b|biscuit|bun|roll|empanada|pasty|burrito|calzone|patt', 1),
+       (r'cr[eêè]pe|waffle|dosa|blini|taco|tortilla|fritter|croquette|bhaj|samosa|piece|bruschett|arepa|pupusa|tamale', 2),
+       (r'', 4)]
+
 def servings(s):
-    n = re.search(r'(\d+)', s or '')
-    v = int(n.group(1)) if n else 4
-    return v if 1 <= v <= 60 else 4
+    """Portionen aus der Angabe „servings“; bei Spannen die Mitte"""
+    s = (s or '').replace('½', '.5')
+    m = re.search(r'(\d+)(?:\s*(?:-|–|—|to|or|bis)\s*(\d+))?\s*(?:servings?|people|persons?|personen|portion)', s, re.I) or re.search(r'(\d+)(?:\s*(?:-|–|—|to|or|bis)\s*(\d+))?(?!\s*(?:%s))' % VOL, s, re.I)
+    if not m or re.match(r'\s*\d+\s*(?:%s)' % VOL, s, re.I) and not re.search(r'serving|people|person|portion', s, re.I): return 0
+    a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+    v = round((a + b) / 2) if b >= a else a
+    return v if 1 <= v <= 60 else 0
+
+def pieces(s):
+    """Stückzahl aus „yield“, z. B. „12 muffins“, „8 ea. 4-inch pancakes“, „3 dozen“; Mengen wie „2 cups“ zählen nicht"""
+    s = re.sub(r'\([^)]*\)', ' ', s or '')
+    s = re.sub(r'(?i)\b(about|makes|approximately|varies|ca|~|≈|\+)\b[.;]?|[~≈+]', ' ', s)
+    d = DOZEN.search(s)
+    if d: return 12 * int(d.group(2) or d.group(1)), s
+    if re.search(r'dozen and a half', s): return 18, s
+    if re.search(r'a dozen', s): return 12, s
+    s2 = re.sub(r'(?:\d+\s*x\s*)?[\d.½¼¾⅓⅔]+\s*-?\s*(?:%s)' % VOL, ' ', s, flags=re.I)
+    m = re.search(r'(?<![\d.⅓½¼¾⅔])(\d+)(?:\s*(?:-|–|to)\s*(\d+))?(?![\d.]*\s*[½¼¾⅓⅔])\s*(.*)$', s2)
+    if not m: return 0, s
+    if re.search(r'^\s*(?:%s)' % VOL, m.group(3), re.I): return 0, s
+    a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+    return (round((a + b) / 2) if b >= a else a), m.group(3) or s
+
+def portions(serv, yld, title):
+    """(Personen, Stück) – 0, wenn die Quelle nichts angibt"""
+    p = servings(serv)
+    n, what = pieces(yld)
+    if serv and not p: n2, w2 = pieces(serv); n, what = n or n2, what if n else w2
+    if re.search(r'cookies|pieces|pcs|fritters|hallacas|\bcakes?\b|loa(?:f|ves)|disc', serv or '', re.I): n, what, p = p, serv, 0
+    if re.search(r'serving|portion|people|person', yld or '', re.I) and n and not p: return n, 0
+    if not p and n:
+        k = next(v for rx, v in PER if re.search(rx, (what + ' ' + title).lower()))
+        if re.search(r'\b(cake|pie|loaf|loaves|quiche|pizza|torte|shell|crust|reindling|tourte)s?\b', what.lower()) and n <= 3: return n * (8 if 'pie' in what or 'quiche' in what else 10 if 'loa' in what else 3 if 'pizza' in what else 12), 0
+        p = max(1, round(n / k))
+        return min(p, 60), n if n > 1 else 0
+    return p, n if n > p else 0
 
 # ---------------- Kategorien & Länder ----------------
 CAT_RULES = [
@@ -136,24 +255,99 @@ CAT_RULES = [
     ('veggie', r'vegetar|vegan|gemüse|vegetable|bohnen|tofu|zucchini|kürbis|brokkoli|kohl|aufläufe'),
 ]
 
-MEAT = r'chicken|beef|pork|lamb|mutton|turkey|duck|veal|goat|venison|bacon|ham\\b|sausage|rabbit|goose|mince|ground meat|chorizo|prosciutto|lard'
-FISH = r'fish|salmon|tuna|cod|shrimp|prawn|crab|lobster|mussel|clam|oyster|squid|anchov|sardine|trout|haddock|mackerel|scallop|seafood'
-def guess_cat(cats, title, veg=0):
-    using = ' | '.join(c for c in cats if re.match(r'\s*recipes using', c, re.I)).lower()
-    cats = [c for c in cats if not re.match(r'\s*(recipes using|recipes with|featured|pages|articles|cookbook)', c, re.I)]
-    txt = ' | '.join(cats).lower()
-    found = None
-    for c, rx in CAT_RULES:
-        if re.search(rx, txt): found = c; break
-    if not found:
-        t = title.lower()
-        for c, rx in CAT_RULES:
-            if re.search(rx, t): found = c; break
-    if found in (None, 'veggie', 'welt') and not veg:
-        if re.search(FISH, using) or re.search(FISH, title.lower()): return 'fisch'
-        if re.search(MEAT, using) or re.search(MEAT, title.lower()): return 'fleisch'
-    if not found and veg: return 'veggie'
-    return found or 'welt'
+MEAT = r'chicken|beef|pork|lamb\b|mutton|turkey|duck|veal|goat\b(?! cheese)|venison|bacon|\bham\b|sausage|rabbit|goose|ground meat|chorizo|prosciutto|pancetta|salami|pepperoni|meatball|steak|ribs\b|oxtail|tripe|liver\b|kidney(?! bean)|\bmeats?\b|\bhen\b|bison|kangaroo'
+FISH = r'\bfish\b(?! sauce)|salmon|tuna|\bcod\b|shrimp|prawn|crab|lobster|mussel|clams?\b|oysters?\b(?! sauce)|squid|sardine|trout|haddock|mackerel|scallop|seafood|catfish|tilapia|herring|snapper|octopus|halibut|crayfish|crawfish|eel\b|barramundi'
+# (Kochatlas-Kategorie, Muster für die Hauptkategorie der Quelle)
+MAIN_RULES = [
+    ('getraenke', r'beverage|smoothie|cocktail|\btea\b|coffee|milkshake|juice|punch|drink|getränk|milchshake|likör|bowle|\btee\b'),
+    ('salate', r'\bsalad recipes|recipes for salad|salat'),
+    ('saucen', r'sauce|spice mix|dressing|\bdip\b|marinade|condiment|chutney|salsa|relish|pesto|jam\b|gravy|butter recipes|vinegar|gewürz|füllung|syrup'),
+    ('suppen', r'soup|stew|chowder|broth and stock|chili recipes|suppe|eintopf|eintöpfe'),
+    ('kuchen', r'cake(?!d)|\bpie\b|pies\b|tart\b|cheesecake|cupcake|brownie|frosting|gebäck und kuchen|torte|kuchen'),
+    ('fruehstueck', r'pancake|waffle|breakfast|porridge|\boat\b|cereal|\begg recipes|eier- und mehlspeisen|eierspeisen'),
+    ('brot', r'bread|cookie|muffin|scone|biscuit|pastry|pastries|dough|\brolls?\b|bagel|cracker|gebäck|brötchen|\bbacken|weihnachtsgebäck'),
+    ('dessert', r'dessert|confection|pudding|custard|meringue|ice cream|candy|fudge|frozen|sweet recipes|fruit recipes|apple recipes|\beis$|süßigkeit|nachtisch|obstgericht'),
+    ('pasta', r'pasta|noodle|macaroni|lasagna|spaghetti|nudel|gnocchi'),
+    ('fisch', r'fish|seafood|shrimp|salmon|tuna|sushi|crab|lobster|clam|fisch|squid'),
+    ('fleisch', r'chicken|\bmeat|pork|beef|lamb|duck|turkey|sausage|hamburger|goat|veal|poultry|ham recipes|bacon|fleisch|geflügel|braten|wild'),
+    ('beilagen', r'side dish|\brice\b|potato|dumpling|swallow|stuffing|plantain|\byam\b|grain|cassava|couscous|beilage|kartoffel|reisgericht|knödel|getreide|fufu'),
+    ('snacks', r'appetizer|snack|sandwich|fritter|hors|tapas|vorspeise|pickle|popcorn|taco|burrito|quesadilla|wrap recipes|nachos'),
+    ('veggie', r'vegetable|\bbean|vegan|vegetarian|tofu|eggplant|mushroom|cabbage|lentil|chickpea|\bpea\b|tomato|gemüse|bohnen|linsen|zucchini|brokkoli|kürbis|spargel|möhren|kohlrezept|zwiebelrezept|knoblauch'),
+]
+MIXED = re.compile(r'curry|casserole|pizza|main course|cheese recipes|dinner|fried recipes|aufl[aä]uf|käsegericht|hauptspeise|corn recipes|wok', re.I)
+
+def _rule(txt, skip=()):
+    for c, rx in MAIN_RULES:
+        if c not in skip and re.search(rx, txt, re.I): return c
+    return None
+
+MEAT_DE = r'(?<!soja)(?<!frucht)fleisch(?!tomate|ige)|hähnchen|hühn|huhn|\bpute|\bente|gans\b|rinder|\brind\b|schwein|kalb|lamm|hack(?!en)|schinken|speck\b|wurst|würst|salami|gulasch|steak|kotelett|kaninchen|hirsch|\breh|leber'
+FISH_DE = r'fisch|lachs|forelle|garnele|kabeljau|hering|krabbe|muschel|scampi|zander|karpfen|sardine|sardelle|dorsch|scholle|barsch|tintenfisch'
+MEAT = MEAT + '|' + MEAT_DE
+FISH = FISH + '|' + FISH_DE
+
+def by_protein(title, ing, veg):
+    """Hauptgericht nach Titel und den ersten Zutaten einordnen"""
+    t = title.lower()
+    head = ' | '.join(x for x in ing[:9] if not x.startswith('#')).lower()
+    head = re.sub(r'[^|]*(\b(broth|stock|bouillon|sauce|fat|dripping)s?\b|brühe|fond\b|schmalz|soße)[^|]*', '', head)
+    if re.search(FISH, t): return 'fisch'
+    if re.search(MEAT, t) and not veg: return 'fleisch'
+    if veg: return 'veggie'
+    if re.search(MEAT, head): return 'fleisch'
+    if re.search(FISH, re.sub(r'[^|]*(crayfish|crawfish)[^|]*', '', head)): return 'fisch'
+    return 'veggie'
+
+SWEET_BAKE = r'\b(cake|pie|torte|tart|tarte|cheesecake|gateau|gâteau|brownie|blondie|cobbler|crumble|strudel|cupcake|kuchen)s?\b'
+BITES = r'pakod|pakora|bhaj|\bvada\b|samosa|spring rolls?|egg rolls?|lumpia|wonton|pot ?stickers?|gyoza|nuggets?|croquettes?|deviled eggs?|jalapeño poppers|onion rings|frühlingsrolle'
+TYPES = r'(?:soup|stew|chowder|gumbo|chili|salad|bread|cake|pie|cookie|biscuit|muffin|scone|pancake|waffle|sauce|dressing|chutney|salsa|dip|marinade|smoothie|tea|lemonade|suppe|eintopf|salat|kuchen|torte|brot|soße)s?'
+
+def title_type(title):
+    """Art des Gerichts aus dem Titel, wenn er damit endet: „Beef Stew“, „Ekwang (Cameroonian Taro Leaf Stew)“"""
+    parts = [re.sub(r'\([^)]*\)', '', title)] + re.findall(r'\(([^)]*)\)', title)
+    for x in parts:
+        x = re.sub(r'\s+[IVX]+\s*$', '', x.strip())
+        if re.search(r'\b(in|with|and|mit|in der)\b.*\b(sauce|soße|salsa|dressing|marinade)', x, re.I): continue
+        m = re.search(r'(?:^|[\s-]|(?<=[a-zäöü]))' + TYPES + r'$', x, re.I)
+        if m:
+            c = _rule(m.group(0), skip=('fleisch', 'fisch', 'veggie', 'beilagen', 'dessert'))
+            if c: return c
+    return None
+
+HAND = {}
+_hand = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'translations', 'kategorien.tsv')
+if os.path.exists(_hand):
+    for _l in open(_hand, encoding='utf8'):
+        if '\t' in _l and not _l.startswith('#'): _n, _c = _l.rstrip('\n').split('\t'); HAND[_n] = _c
+
+def guess_cat(cats, title, veg=0, main='', ing=()):
+    """main = Hauptkategorie aus der Rezeptbox. Danach andere Kategorien der Seite, Titel, Zutaten."""
+    if title in HAND: return HAND[title]
+    tl = title.lower()
+    if re.search(r'food colou?ring|\bfilling\b', tl): return 'saucen'
+    if re.search(r'arroz con leche|rice pudding|milchreis|\bhal[wv]a|kheer|bar?fi\b|ladd?oo|laddu|gulab|rasmalai|payasam', tl) and not veg == 3: return 'dessert'
+    general = [c for c in cats if not re.match(r'\s*(recipes using|recipes[ _]with|featured|pages|articles|cookbook|inexpensive|kid|holiday|boiled|baked|baking|pan fried|grilled|roasted|refrigerated|naturally|gluten|halal|kosher|kochbuch/ alle)', c, re.I)]
+    if re.search(BITES, tl): return 'snacks'
+    if re.search(r'\bsalad\b|salat\b', tl) and not re.search(r'sandwich|dressing|wrap|dessert', tl + ' ' + main.lower()): return 'salate'
+    c = _rule(main) if main and not MIXED.search(main) else None
+    if c == 'dessert' and re.search(SWEET_BAKE, tl): return 'kuchen'
+    if c == 'beilagen':
+        if re.search(MEAT, tl): return 'fleisch'
+        if re.search(FISH, tl): return 'fisch'
+        if re.search(r'biryani|biriyani|pilaf|pilau|pulao|jambalaya|paella|fried rice|risotto', tl): return by_protein(title, ing, veg)
+    if c and not (c == 'veggie' and by_protein(title, ing, veg) != 'veggie'):
+        if c == 'fruehstueck' and re.search(r'\begg recipes', main, re.I) and re.search(MEAT + '|curry|salad', title, re.I): return by_protein(title, ing, veg)
+        return c
+    t = title_type(title)
+    if t: return t
+    if main and MIXED.search(main): return by_protein(title, ing, veg)
+    order = ('veggie', 'saucen')                     # „vegan“ sagt nichts über die Art des Gerichts, Gewürzmischungen sind oft nur Beiwerk
+    found = _rule(' | '.join(general), skip=order)
+    if found in ('beilagen', 'snacks', None) and not veg and not re.search(r'rice|reis|potato|kartoffel|sandwich', title, re.I):
+        p = by_protein(title, ing, veg)
+        if p != 'veggie': return p
+    if found: return found
+    return _rule(title) or _rule(' | '.join(general)) or by_protein(title, ing, veg)
 
 COUNTRY = {
     # englische Adjektive / Ländernamen -> deutsch
@@ -219,17 +413,40 @@ def guess_country_de(cats):
     return ''
 
 # ---------------- Rezept parsen ----------------
-SIG = re.compile(r'^(erfasst von|--|autor|quelle|source|from:|submitted by|contributed by|kategorie)', re.I)
-SKIP_ING = re.compile(r'^(siehe|see also|für \d+ personen?:?$)', re.I)
+SIG = re.compile(r'^(erfasst (von|am)|erfaßt|--|autor\b|quelle|source|from:|submitted by|contributed by|kategorie|rezept (von|aus)\b|gefunden (in|bei)|\*+$|=+$)', re.I)
+CREDIT = re.compile(r'(erfasst von|erfaßt von|post von|gepostet|newsgroup|usenet|mealmaster|:?z\d+\)|meal-master)', re.I)
+SKIP_ING = re.compile(r'^(siehe|see also|für \d+ personen?:?$|zutaten:?$|ingredients:?$)', re.I)
+PORTION_LINE = re.compile(r'^(?:zutaten )?(?:für|for|serves|makes|reicht für|ergibt)\s+(?:ca\.?|etwa|about)?\s*(\d+|%s)(?:\s*(?:-|–|bis|to)\s*\d+)?\s*(?:person\w*|portion\w*|people|servings?)?\s*[:.]?$' % '|'.join(ZAHLWORT), re.I)
+
+def cut_sentence(t, n=420):
+    """kürzt an einem Satzende"""
+    if len(t) <= n: return t
+    k = max(t.rfind(x, 0, n) for x in ('. ', '! ', '? '))
+    return t[:k + 1] if k > 80 else t[:t.rfind(' ', 0, n)] + ' …'
+
+def lead(lines, title):
+    """erste Absätze des Vorspanns, ohne Navigationszeilen"""
+    paras = []
+    for k, p in list_items(lines):
+        if k != 'p': continue
+        c = clean_inline(p)
+        if c.startswith('|') or c.count('|') > 1: continue
+        c = re.sub(r'^(?:Cookbook(?:\s*\|)?|Kochbuch)\s*', '', c)
+        if len(c) > 25 and c.count(' ') > 2 and not re.match(r'(Datei|File|Bild|Image):', c): paras.append(c)
+    return cut_sentence(' '.join(paras[:2])) if paras else ''
 
 def parse(title, text, lang):
     if re.search(r'^#(weiterleitung|redirect)', text.strip(), re.I): return None
-    raw = text
-    cats = re.findall(r'\[\[(?:Kategorie|Category):(?:Kochbuch/\s*)?([^\]|]+)', raw)
+    raw = re.sub(r'_(?=[^\[\]]*\]\])', ' ', text)
+    cats = [c.strip().lstrip('_ ') for c in re.findall(r'\[\[(?:Kategorie|Category):(?:Kochbuch/\s*)?([^\]|\n]+)', raw)]
+    main = param(re.sub(r'<!--.*?-->', '', raw, flags=re.S), 'Category', 'Kategorie')
+    main = re.sub(r'^(Kochbuch/\s*)', '', main)
+    if '=' in main or '{' in main or (lang == 'en' and not re.search(r'recipes|beverage|dishes|soups|salads', main, re.I)): main = ''
     L = LANG[lang]
-    meta_portions = param(raw, 'Portionen', 'servings', 'Servings', 'yield')
-    meta_time = param(raw, 'Zubereitungszeit', 'Zeit bis Servierung', 'time', 'Time')
-    meta_diff = param(raw, 'Schwierigkeitsgrad', 'difficulty', 'Difficulty')
+    meta_portions = param(raw, 'Portionen', 'servings')
+    meta_yield = param(raw, 'yield') if lang == 'en' else ''
+    meta_time = param(raw, 'Zubereitungszeit', 'Zeit bis Servierung', 'time')
+    meta_diff = param(raw, 'Schwierigkeitsgrad', 'difficulty')
     meta_veg = param(raw, 'Vegetarisch')
     img = ''
     m = re.search(r'\|\s*(?:Bild|Image)\s*=\s*(?:\[\[(?:Image|File|Bild|Datei):)?([^|\]\n]+\.(?:jpe?g|png|webp))', raw, re.I)
@@ -238,42 +455,50 @@ def parse(title, text, lang):
         tm = re.search(r'Rezeptmenge für:\s*\n\|\s*([^\n]+)', raw); meta_portions = meta_portions or (tm.group(1) if tm else '')
         tz = re.search(r'Zeitbedarf:\s*\n\|\s*([^\n]+)', raw); meta_time = meta_time or (tz.group(1) if tz else '')
         dz = re.search(r'\[\[Bild:(\d)v5', raw); meta_diff = meta_diff or (dz.group(1) if dz else '')
-    body = strip_tables(strip_templates(raw))
+    body = drop_blocks(raw)
+    body = re.sub(r'\{\{\s*(?:recipe|ingredient|technique)\s*\}\}[^\n]*', '', body, flags=re.I)   # Navigationszeile
+    body = strip_tables(strip_templates(expand_templates(body)))
     secs = sections(body)
-    ing, steps, tips, desc = [], [], [], ''
-    mode = None
+    ing, steps, tips, desc, persons, bild = [], [], [], '', 0, []
+    mode, seen_body = None, False
     for lvl, head, lines in secs:
         h = head.lower()
-        if lvl == 0:
-            paras = [clean_inline(p) for k, p in list_items(lines) if k == 'p']
-            paras = [p for p in paras if len(p) > 40 and not p.startswith('|')]
-            desc = paras[0] if paras else ''
+        if lvl == 0 or (lvl == 1 and not seen_body and mode is None and not re.search(L['ing'], h)):
+            desc = desc or lead(lines, title)
             continue
-        if lvl == 2:
-            mode = 'ing' if re.search(L['ing'], h) else 'steps' if re.search(L['steps'], h) else 'tips' if re.search(L['tips'], h) else None
-            sub = None
+        seen_body = True
+        sub = None
+        if lvl <= 2:
+            mode = 'ing' if re.search(L['ing'], h) and not re.search(L['steps'], h) else 'steps' if re.search(L['steps'], h) else 'tips' if re.search(L['tips'], h) else None
         else:
             if mode is None:
                 if re.search(L['ing'], h): mode = 'ing'
                 elif re.search(L['steps'], h): mode = 'steps'
             sub = head
         if mode == 'ing':
-            if lvl > 2 and head: ing.append('#' + head)
-            elif lvl == 2 and re.search(r'für (die|den|das) ', h): ing.append('#' + re.sub(r'^zutaten\s*', '', head, flags=re.I).strip().capitalize())
+            persons = persons or head_servings(h)
+            if lvl > 2 and head and not re.match(r'(zutaten|ingredients)$', h): ing.append('#' + head)
+            elif lvl <= 2 and re.search(r'für (die|den|das) ', h): ing.append('#' + re.sub(r'^zutaten\s*', '', head, flags=re.I).strip().capitalize())
             for k, it in list_items(lines):
                 c = clean_inline(it)
-                if not c or len(c) > 220 or SKIP_ING.match(c): continue
+                pm = PORTION_LINE.match(c)
+                if pm:
+                    g = pm.group(1).lower(); persons = persons or (int(g) if g.isdigit() else ZAHLWORT.get(g, 0)); continue
+                if not c or len(c) > 220 or SKIP_ING.match(c) or SIG.match(c): continue
                 if k == 'li': ing.append(c)
         elif mode == 'steps':
             for k, it in list_items(lines):
                 c = clean_inline(it)
-                if len(c) < 3 or SIG.match(c): continue
+                if len(c) < 3 or SIG.match(c) or CREDIT.search(c): continue
+                if k == 'bild': bild.append(c); continue
                 steps.extend(split_long(c))
         elif mode == 'tips':
             for k, it in list_items(lines):
                 c = clean_inline(it)
-                if 15 < len(c) < 400 and len(tips) < 6: tips.append(c)
+                if k == 'bild' or SIG.match(c) or CREDIT.search(c): continue
+                if 15 < len(c) < 500 and len(tips) < 8: tips.append(c)
     ing = [x for x in ing if x != '#']
+    if len(steps) < 2 and len(bild) > 2: steps = steps + bild        # Anleitung nur als Bilderfolge
     # leere Gruppenüberschriften entfernen
     ing = [x for i, x in enumerate(ing) if not (x.startswith('#') and (i + 1 == len(ing) or ing[i + 1].startswith('#')))]
     real_ing = [x for x in ing if not x.startswith('#')]
@@ -284,13 +509,15 @@ def parse(title, text, lang):
     country = guess_country_de(cats) if lang == 'de' else guess_country_en(cats, raw)
     catlow = ' '.join(cats).lower()
     v = 2 if ('vegan' in catlow or meta_veg.lower().startswith('vegan')) else 1 if ('vegetar' in catlow or meta_veg.lower().startswith('ja')) else 0
-    cat = guess_cat(cats, name, v)
+    cat = guess_cat(cats, name, v, main, real_ing)
     try: d = max(1, min(3, round(int(re.search(r'\d', meta_diff).group(0)) * 3 / 5 + 0.2)))
     except Exception: d = 2
     t = minutes(meta_time)
+    pp, stk = portions(meta_portions, meta_yield, name)
+    pp = pp or persons
     url = ('https://de.wikibooks.org/wiki/' if lang == 'de' else 'https://en.wikibooks.org/wiki/') + title.replace(' ', '_')
-    return {'n': name, 'c': cat, 'k': country, 'p': servings(meta_portions), 't': t, 'd': d, 'v': v, 'l': lang,
-            'g': ing[:60], 's': steps[:40], 'x': tips, 'desc': desc[:300], 'img': img, 'u': url}
+    return {'n': name, 'c': cat, 'k': country, 'p': pp or 4, 'pe': 0 if pp else 1, 'y': stk, 't': t, 'd': d, 'v': v, 'l': lang,
+            'g': ing[:80], 's': steps[:60], 'x': tips, 'desc': desc, 'img': img, 'u': url, 'main': main}
 
 DEV_RX = [
     ('a', r'air ?fryer|heißluftfritteuse'), ('d', r'pressure cooker|instant pot|schnellkochtopf|dampfdrucktopf'),
@@ -321,6 +548,7 @@ def main():
     CH = 250
     index = []
     for i, r in enumerate(uniq):
+        r.pop('main', None)
         r['i'] = 'wb-%s-%d' % (r['l'], i)
         index.append([r['i'], r['n'], r['c'], r['k'], r['v'], r['t'], r['l'], i // CH, 1 if r['img'] else 0, devices(r['s'])])
     for f in os.listdir(out_dir):

@@ -1,0 +1,121 @@
+# Von Hand festgelegte Kategorien (Name der Quelle, Kategorie). Geht jeder Regel in import_wikibooks.py vor.
+Avocadoshake	getraenke
+Bandnudeln mit Sahnesauce	pasta
+Benachin	fisch
+Bechamel	saucen
+Bananenmuffins	kuchen
+Aufgesetzter	getraenke
+Aufschnitt aus Serviettenknödeln	beilagen
+All’arrabbiata	pasta
+Bayerische Creme	dessert
+Aubergine mit Salsa	veggie
+Brotaufstrich aus Dinkel, Tofu und Haferflocken	saucen
+Brotaufstrich aus Reis und Weizen	saucen
+Brotaufstrich aus Bohnen, Dinkel und Hafer	saucen
+Brokkolitorte	veggie
+Boterkoek	kuchen
+Cacık	saucen
+Chapati	brot
+Borschtsch	suppen
+Brokkoli-Kartoffel-Käse-Suppe	suppen
+Creamed Broccoli Soup	suppen
+Eierpfannkuchen	fruehstueck
+Haferpfannkuchen	fruehstueck
+Estragonessig	saucen
+Farfalle in Käsesauce	pasta
+Farfalle mit Erbsenrahm	pasta
+Dill-Senf-Soße	saucen
+Flammkuchen	brot
+Entenbrust mit Orangensauce	fleisch
+Flan	dessert
+Frucht-Reis-Auflauf	dessert
+Gegrillter grüner Spargel mit Tomaten-Salsa	veggie
+Gefüllte Paprika	fleisch
+Geräucherte Lachspakete mit Reissalat	fisch
+Geschnetzeltes oder Pfannengyros	veggie
+Gewürzmuffins	kuchen
+Gelbe Currypaste	saucen
+Garam masala	saucen
+Fries Suikerbrood	brot
+Germknödel	dessert
+Ghormeh Sabzi	fleisch
+Garnelen mit Fenchel	fisch
+Gorgonzolasoße	saucen
+Gorgonzolasoße für Anfänger	saucen
+Grüner Spargel in Schinken-Teig-Hülle	snacks
+Haferbrei	fruehstueck
+Hackbaellchen - Zwiebel - Pfanne	fleisch
+Gnocchi mit Lauch und Schinken	pasta
+Gulasch	fleisch
+Kesselgulasch	suppen
+Karelische Pirogge	brot
+Kartoffel-Dinkel-Hafer-Bratling	veggie
+Kaesetoast	snacks
+Kaspreßknödel	beilagen
+Kaiserschmarren	dessert
+Kalbskotelett an Bandnudeln in Pfifferlings-Rahmsauce	fleisch
+Italienischer Brotauflauf	fleisch
+Kröte im Loch	fleisch
+Krautspätzle	pasta
+Kölscher Kaviar	snacks
+Kochkäse aus Handkäse	snacks
+Kochkäse	snacks
+Knoblauchöl	saucen
+Lachslasagne	fisch
+Lachs-Pie	fisch
+Moussaka	fleisch
+Maultaschenlasagne	pasta
+Möhrenkuchen	kuchen
+Obstsalat	dessert
+Muffins	kuchen
+Paella marisco	fisch
+Marzipanmuffins	kuchen
+Mousse au chocolat ohne Butter ohne Sahne	dessert
+Millionaires' Shortbread	kuchen
+Pizza-Brötchen	snacks
+Pizzaboden	brot
+Pav Bhaji	veggie
+Quiche mit Lauch und Schinken	fleisch
+Raita	saucen
+Paniertes Lachsfilet	fisch
+Powidldatschgerl	dessert
+Reindling	kuchen
+Pizza pollo e funghi	fleisch
+Rinderzunge in Südweinsauce	fleisch
+Rote Grütze	dessert
+Schmetterlingsgarnelen	fisch
+Schinkensülze	fleisch
+Senf	saucen
+Schwarzwald	kuchen
+Succotash	beilagen
+Strudel	kuchen
+Thunfischtarte	fisch
+Utopenci	snacks
+Süßkartoffeln in Sirup	beilagen
+Tsatsiki	saucen
+Toast Hawaii	snacks
+Tortilla Española	veggie
+Xaucuti	fleisch
+Weckfüllsel	beilagen
+Weincreme	dessert
+rTsam pa	fruehstueck
+Veldeser Kremschnitte	kuchen
+White House Honey Ale	getraenke
+Kuchen	kuchen
+Cookies	brot
+Modeling Chocolate	dessert
+Cornstarch Slurry	saucen
+Yellow Saffron Food Coloring	saucen
+Green Spinach Food Coloring	saucen
+Cheese Filling for Peynirli Börek	saucen
+Shahan ful	veggie
+Kichererbsen Falafel Bratwurst	veggie
+Seitan Bratwurst	veggie
+Tofu Seitan Bratwurst	veggie
+Paprikawurst	veggie
+Kürbis-Risotto	veggie
+Risotto alla milanese	veggie
+Spargelrisotto	veggie
+Tortilla de Patatas	veggie
+Quark-Schinkencreme	saucen
+Bohnen mit Panade	beilagen
