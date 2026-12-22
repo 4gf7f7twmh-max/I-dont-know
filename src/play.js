@@ -61,7 +61,7 @@ P.add = function (id, ui, ev) {
 // Zug aus der Bühne: das Spiel darf ihn ablehnen
 P.party = function (type, val) { if (!v || v.over) return false; const g = GAME[v.g]; if (g[type]) return g[type](val); return act({ type, x: val }); };
 P.act = (a) => act(a);
-P.me = me; P.mine = mine; P.nm = nm; P.at = at; P.list = list; P.redraw = () => { if (v) paint(); };
+P.me = me; P.mine = mine; P.nm = nm; P.at = at; P.du = (i) => (i === v.me ? 'Du' : at(i)); P.list = list; P.redraw = () => { if (v) paint(); };
 P.left = () => (clocks.all ? Math.max(0, clocks.all[0] - (performance.now() - clockAt)) : 0);
 P.span = () => (clocks.all ? clocks.all[1] : 0);
 P.clear = function () { const ui = v && GAME[v.g]; if (ui && ui.leave) ui.leave(); if (HZ.Stage) { HZ.Stage.morph($('stage'), ''); HZ.Stage.hush(); } $('table').classList.remove('party'); sv = v = L = null; P.v = null; T.clear(); closePick(); for (const [, e] of els) e.remove(); els.clear(); for (const [, e] of labs) e.remove(); labs.clear(); $('bar').innerHTML = ''; sig = ''; };
@@ -523,7 +523,7 @@ function fit(s) {
   for (let n = 0; n < 7; n++) {
     s.style.setProperty('--u', (U * k).toFixed(4));
     let h = 0, c = 0;
-    for (const e of s.children) if (!e.classList.contains('arrows')) { h += e.offsetHeight; c++; }
+    for (const e of s.children) if (!/\b(arrows|hit)\b/.test(e.getAttribute('class') || '')) { h += e.offsetHeight; c++; }
     h += Math.max(0, c - 1) * 12 * U * k;
     if (h <= H || k <= 0.5) break;
     k = Math.max(0.5, k * Math.max(0.8, Math.min(0.97, H / h)));

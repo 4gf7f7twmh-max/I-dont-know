@@ -66,7 +66,7 @@ D.roll = function (o) {
       }
       // Rand der Wurffläche
       const ex = d.p[0] - o.to[0], ez = d.p[2] - o.to[1], er = Math.hypot(ex, ez);
-      if (er > lim && t > 0.12) { const nx = ex / er, nz = ez / er, vn = d.v[0] * nx + d.v[2] * nz; if (vn > 0) { d.v[0] -= 1.5 * vn * nx; d.v[2] -= 1.5 * vn * nz; hit(0, vn); } }
+      if (!o.box && er > lim && t > 0.12) { const nx = ex / er, nz = ez / er, vn = d.v[0] * nx + d.v[2] * nz; if (vn > 0) { d.v[0] -= 1.5 * vn * nx; d.v[2] -= 1.5 * vn * nz; hit(0, vn); } }
       const f = Math.exp(-dt * (0.35 + late)), fw = Math.exp(-dt * (0.55 + late));
       for (let k = 0; k < 3; k++) { if (k !== 1) d.v[k] *= f; d.w[k] *= fw; d.p[k] += d.v[k] * dt; }
       d.q = qn(qmul([1, d.w[0] * dt / 2, d.w[1] * dt / 2, d.w[2] * dt / 2], d.q));
@@ -86,7 +86,27 @@ D.roll = function (o) {
     return { p: [d.p[0], a, d.p[2]], q, k };
   });
   // Würfel, die sich am Ende noch überlappen, auseinanderschieben
-  for (let it = 0; it < 30; it++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const A = end[i].p, B = end[j].p, x = B[0] - A[0], z = B[2] - A[2], l = Math.hypot(x, z) || 1, m = 2.75 * a - l; if (m > 0) { A[0] -= x / l * m / 2; A[2] -= z / l * m / 2; B[0] += x / l * m / 2; B[2] += z / l * m / 2; } }
+  if (!o.box) for (let it = 0; it < 30; it++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const A = end[i].p, B = end[j].p, x = B[0] - A[0], z = B[2] - A[2], l = Math.hypot(x, z) || 1, m = 2.75 * a - l; if (m > 0) { A[0] -= x / l * m / 2; A[2] -= z / l * m / 2; B[0] += x / l * m / 2; B[2] += z / l * m / 2; } }
+  // In die Fläche rücken: Der Weg wird so verschoben, dass die Mitte stimmt und nichts vom Tisch fällt.
+  // Verteilt über die Strecke, die jeder Würfel rollt. Liegt er still, rutscht auch nichts nach.
+  const box = o.box;
+  if (box) {
+    const c = [0, 0], goal = [];
+    for (const e of end) { c[0] += e.p[0] / n; c[1] += e.p[2] / n; }
+    for (const e of end) goal.push([o.to[0] + (e.p[0] - c[0]), o.to[1] + (e.p[2] - c[1])]);
+    for (let it = 0; it < 40; it++) {
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const A = goal[i], B = goal[j], x = B[0] - A[0] || 0.01, z = B[1] - A[1], l = Math.hypot(x, z) || 1, m = 3.0 * a - l; if (m > 0) { A[0] -= x / l * m / 2; A[1] -= z / l * m / 2; B[0] += x / l * m / 2; B[1] += z / l * m / 2; } }
+      for (const g2 of goal) for (const k of [0, 1]) g2[k] = Math.max(o.to[k] - box[k], Math.min(o.to[k] + box[k], g2[k]));
+    }
+    for (let i = 0; i < n; i++) {
+      const off = [goal[i][0] - end[i].p[0], goal[i][1] - end[i].p[2]], len = [0];
+      for (let f = 1; f < frames.length; f++) len[f] = len[f - 1] + Math.hypot(frames[f][i][0] - frames[f - 1][i][0], frames[f][i][2] - frames[f - 1][i][2]);
+      const L = len[len.length - 1] || 1;
+      frames.forEach((fr, f) => { fr[i][0] += off[0] * len[f] / L; fr[i][2] += off[1] * len[f] / L; });
+      end[i].p[0] = goal[i][0]; end[i].p[2] = goal[i][1];
+      P[i].p[0] += off[0]; P[i].p[2] += off[1];
+    }
+  }
   const N = 14;
   for (let f = 1; f <= N; f++) { const s = f / N, e = s * s * (3 - 2 * s); frames.push(P.map((d, i) => { let b = end[i].q; if (d.q[0] * b[0] + d.q[1] * b[1] + d.q[2] * b[2] + d.q[3] * b[3] < 0) b = b.map(x => -x); return [...d.p.map((x, k) => x + (end[i].p[k] - x) * e), ...qn(d.q.map((x, k) => x + (b[k] - x) * e))]; })); }
   const lab = o.values.map((v, i) => relabel(v, end[i].k, Math.floor(rnd() * 4)));
@@ -101,5 +121,35 @@ D.roll = function (o) {
 };
 // Ruhender Würfel mit gewünschter Augenzahl oben
 D.face = (n, turn) => HZ.Gfx.rot.mul(HZ.Gfx.rot.y(turn || 0), relabel(n, 2, 0));
+// ---------- Auf dem Tisch ----------
+// Wurf starten und Bild für Bild zeichnen, jeder Aufprall klackert im richtigen Moment
+D.start = function (o) { const r = D.roll(o); r.t0 = performance.now(); return r; };
+D.age = (r) => (performance.now() - r.t0) / 1000;
+D.done = (r) => D.age(r) >= r.T;
+// o: { col(i) → [Farbe, Punktfarbe], up(i) → Höhe, skip(i) }
+D.draw = function (r, o) {
+  o = o || {};
+  const s = D.age(r), X = HZ.Gfx.Thing;
+  for (; r.next < r.hits.length && r.hits[r.next][0] <= s; r.next++) if (s - r.hits[r.next][0] < 0.25) HZ.Audio.go('dice', 0.3 + 0.7 * r.hits[r.next][1]);
+  for (let i = 0; i < r.n; i++) {
+    if (o.skip && o.skip(i)) continue;
+    const q = r.at(i, s), up = o.up ? o.up(i) : 0, c = o.col ? o.col(i) : null;
+    D.shadow(q.u, q.v, q.h + up, r.a, 0);
+    X.die(q.u, q.v, q.h + up, r.a, q.r, c && c[0], c && c[1]);
+  }
+  return s >= r.T;
+};
+// Becher. c: { u, v, h, tilt (nach hinten kippen), roll, turn }, s: Höhe
+D.cup = function (c, s) {
+  const R = HZ.Gfx.rot, X = HZ.Gfx.Thing, r = R.mul(R.x(c.tilt || 0), R.mul(R.z(c.roll || 0), R.y(c.turn || 0))), p = [0, 0, 0.46 * s], q = R.at(R.x(c.tilt || 0), p);
+  const k = Math.min(1, Math.max(0, c.tilt || 0) * 4), h = (c.h || 0) + (p[1] - q[1]) * k, v = c.v + (p[2] - q[2]) * k;
+  X.shade(c.u, c.v, s * 0.62, h, 0.7 / (1 + h / s * 1.4)); X.shade(c.u, c.v, s * 0.5, h, 0.55 / (1 + h / s * 3));
+  X.cup(c.u, v, h, s, r);
+};
+// Schütteln: Becher tanzt über dem Tisch. t: Sekunden seit Beginn, T: Dauer
+D.shake = function (c, t, T, U) {
+  const k = t < T ? Math.min(1, t * 6) * Math.min(1, (T - t) * 9) : 0;
+  return { u: c.u + Math.sin(t * 27) * 17 * U * k, v: c.v + Math.cos(t * 21) * 9 * U * k, h: (c.h || 0) + (26 + 16 * Math.abs(Math.sin(t * 24))) * U * k, tilt: 0, roll: Math.sin(t * 27 + 0.6) * 0.30 * k, turn: c.turn || 0 };
+};
 D.shadow = function (u, v, h, a, r) { HZ.Gfx.Thing.shade(u, v, a * (1.75 + h / a * 0.10), h, 0.72 / (1 + Math.max(0, h - a) / a * 0.16), r || 0); };
 })(globalThis.HZ);

@@ -51,7 +51,7 @@ P.add('fuffziger', {
     if (v.phase !== 'fazit' || !v.res) return '';
     const r = v.res, rows = v.by.map((b, i) => ({ id: v.seats[i].id, n: b.length, by: b.map(k => v.seats[k].id), cls: i === v.fake ? 'first' : '' })).filter(x => x.n).sort((a, b) => b.n - a.n);
     return St.card({ k: 'f' + v.round, cls: 'slim', kick: v.near ? `Das Wort, der Fuffziger hatte „${esc(v.near)}“` : 'Das Wort war', more: `<div class="wort">${esc(v.word)}</div>` })
-      + `<div class="stagehead small">${esc(P.at(v.fake))} ${v.fake === v.me ? 'warst' : 'war'} der Falsche Fuffziger<small>${r.caught ? (r.knew ? `Ertappt, aber das Wort erraten: 2 Punkte` : r.guess ? `Ertappt, und „${esc(r.guess)}“ war falsch geraten` : 'Ertappt!') : 'Davongekommen: 3 Punkte'}</small></div>`
+      + `<div class="stagehead small">${esc(P.du(v.fake))} ${v.fake === v.me ? 'warst' : 'war'} der Falsche Fuffziger<small>${r.caught ? (r.knew ? `Ertappt, aber das Wort erraten: 2 Punkte` : r.guess ? `Ertappt, und „${esc(r.guess)}“ war falsch geraten` : 'Ertappt!') : 'Davongekommen: 3 Punkte'}</small></div>`
       + (rows.length ? St.votes(rows, { k: 'v' + v.round }) : '');
   },
   leave() { hide = false; },

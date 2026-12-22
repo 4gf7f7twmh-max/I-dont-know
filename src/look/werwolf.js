@@ -85,7 +85,7 @@ P.add('werwolf', {
     if (v.phase === 'schuss') return `<div class="mid0 night" data-k="schuss"><div class="roleimg klein">${ART.f}</div><h3>${v.shot === v.me ? 'Wen nimmst du mit?' : 'Der Förster zielt'}</h3></div>`;
     const s = v.say;
     if (!s) return '';
-    const head = s.t === 'morgen' ? (s.i < 0 ? 'Alle leben noch!' : `${esc(P.at(s.i))} ${s.i === v.me ? 'wurdest' : 'wurde'} gefressen`) : s.t === 'schuss' ? `${esc(P.at(s.i))} ${s.i === v.me ? 'musst' : 'muss'} mit` : s.i < 0 ? (s.tie ? 'Unentschieden' : 'Niemand gewählt') : `${esc(P.at(s.i))} ${s.i === v.me ? 'fliegst' : 'fliegt'} raus`;
+    const head = s.t === 'morgen' ? (s.i < 0 ? 'Alle leben noch!' : `${esc(P.du(s.i))} ${s.i === v.me ? 'wurdest' : 'wurde'} gefressen`) : s.t === 'schuss' ? `${esc(P.du(s.i))} ${s.i === v.me ? 'musst' : 'muss'} mit` : s.i < 0 ? (s.tie ? 'Unentschieden' : 'Niemand gewählt') : `${esc(P.du(s.i))} ${s.i === v.me ? 'fliegst' : 'fliegt'} raus`;
     const text = s.i < 0 ? (s.t === 'morgen' ? (s.safe ? 'Der Nachtwächter war rechtzeitig da.' : 'Die Wölfe haben nichts erwischt.') : 'Heute muss keiner gehen.') : `Das war: ${HZ.ROLE[s.r]}`;
     return `<div class="mid0 ${s.i >= 0 && s.r === 'w' ? 'gut' : ''}" data-k="${s.t}${v.ph}">${s.i >= 0 ? `<div class="roleimg klein">${ART[s.r]}</div>` : ''}<h3>${head}</h3><p>${text}</p></div>`;
   },

@@ -440,7 +440,7 @@ T.set = function (v, evs, name) {
   ctx.label = (k, x, y, html, cls) => labels.push({ k, x, y, html, cls });
   ctx.keep = [];
   const items = (S[v.g] || S.party)(v, L, ctx);
-  if (HZ.Props) HZ.Props.place(v, L, items, labels, ctx.keep, L.party && !L.ring);
+  if (HZ.Props) HZ.Props.place(v, L, items, labels, ctx.keep, L.party && (!L.ring || (HZ.Play.GAME[v.g].bare && HZ.Play.GAME[v.g].bare(v))));
   T.deco = ctx.deco; T.over = ctx.over; T.labels = labels;
   sync(items, () => (ctx.trash ? Object.assign({}, ctx.trash) : null), first && !evs.some(e => e.e === 'deal' || e.e === 'hand'));
   for (const c of [...T.sel]) if (!v.hand.includes(c)) T.sel.delete(c);

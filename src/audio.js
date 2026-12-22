@@ -66,11 +66,17 @@ const SND = {
   howl: (t) => { const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(), v = ac.createOscillator(), vg = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(610, t + 0.7); o.frequency.setValueAtTime(610, t + 1.3); o.frequency.exponentialRampToValueAtTime(300, t + 2.7); v.frequency.value = 5.2; vg.gain.value = 9; v.connect(vg); vg.connect(o.frequency); f.type = 'bandpass'; f.frequency.value = 760; f.Q.value = 1.4; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.6); g.gain.setValueAtTime(0.16, t + 1.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8); o.connect(f); f.connect(g); g.connect(out); g.connect(room); o.start(t); v.start(t); o.stop(t + 2.9); v.stop(t + 2.9); },
   bell: (t) => { for (const d of [0, 1.1]) for (const [f, g, l] of [[196, 0.20, 2.4], [392, 0.12, 1.8], [470, 0.07, 1.4], [588, 0.06, 1.1], [784, 0.04, 0.9]]) tone(t + d, 'sine', f, f * 0.998, g, 0.004, l); },
   cricket: (t) => { for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) tone(t + k * 0.5 + j * 0.055, 'sine', 4350, 4300, 0.018, 0.004, 0.03, 0); },
+  dice: (t, p) => { const v = p || 1, f = 1500 + Math.random() * 900; hiss(t, 'bandpass', f * 1.5, f, 2.2, 0.34 * v, 0.001, 0.028); tone(t, 'triangle', f, f * 0.8, 0.10 * v, 0.001, 0.03); tone(t, 'sine', 240, 130, 0.16 * v, 0.001, 0.04); },
+  rattle: (t) => { for (let k = 0; k < 15; k++) { const d = k * 0.058 + Math.random() * 0.03, f = 1900 + Math.random() * 1500; hiss(t + d, 'bandpass', f, f * 0.8, 3, 0.15, 0.001, 0.022); tone(t + d, 'triangle', f * 0.7, f * 0.6, 0.045, 0.001, 0.02); } },
+  cupdown: (t) => { tone(t, 'sine', 210, 90, 0.5, 0.001, 0.10); hiss(t, 'bandpass', 1300, 600, 1.1, 0.34, 0.001, 0.05); SND.dice(t + 0.03, 0.4); },
+  drum: (t) => { for (let k = 0; k < 16; k++) hiss(t + k * 0.052, 'bandpass', 420 + Math.random() * 80, 300, 1.2, 0.05 + 0.011 * k, 0.001, 0.045); },
   thud: (t) => { tone(t, 'sine', 95, 32, 0.8, 0.002, 0.5); hiss(t, 'lowpass', 500, 80, 0.8, 0.4, 0.002, 0.25); },
   fist: (t) => { tone(t, 'sine', 190, 88, 0.42, 0.001, 0.09); hiss(t, 'lowpass', 900, 300, 0.8, 0.22, 0.001, 0.05); },
   crowd: (t) => { for (let k = 0; k < 5; k++) { hiss(t + Math.random() * 0.12, 'bandpass', 700 + Math.random() * 900, 900 + Math.random() * 700, 2.2, 0.10, 0.09, 0.5); } for (let k = 0; k < 9; k++) hiss(t + 0.08 + Math.random() * 0.6, 'bandpass', 1900 + Math.random() * 900, 1500, 1.4, 0.10, 0.001, 0.03); },
   burn: (t) => { hiss(t, 'lowpass', 300, 2600, 0.8, 0.34, 0.12, 0.5); for (let k = 0; k < 8; k++) hiss(t + 0.1 + Math.random() * 0.5, 'highpass', 4000, 3000, 0.8, 0.08, 0.001, 0.02, 0); },
 };
+// Einzelner Ton, zum Beispiel für Merkspiele
+A.note = function (f, len) { if (!A.on || !ac) return; const t = ac.currentTime + 0.005; tone(t, 'triangle', f, f, 0.22, 0.008, Math.max(0.08, len)); tone(t, 'sine', f * 2, f * 2, 0.05, 0.008, Math.max(0.06, len * 0.7)); };
 const lastAt = {};
 A.go = function (name, p, delay) {
   if (!A.on || !ac || ac.state !== 'running' || document.hidden) return;

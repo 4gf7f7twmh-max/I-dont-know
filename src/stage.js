@@ -62,6 +62,12 @@ St.votes = function (rows, o) {
   const top = Math.max(1, ...rows.map(r => r.n));
   return `<div class="votes ${rows.length > 6 ? 'many' : ''}" data-k="${esc(o.k || 'stimmen')}">${rows.map((r, k) => `<div class="vrow ${r.cls || ''}" data-k="r${esc(r.id)}" style="--i:${k}">${St.face(r.id)}<div class="vt"><span>${esc(HZ.App.name(r.id))}</span><div class="vby" style="width:${Math.max(16, r.n / top * 100).toFixed(1)}%">${r.by.map((b, j) => `<i style="--j:${k * 2 + j}" title="${esc(HZ.App.name(b))}">${Art.avatar(mem(b).av)}</i>`).join('')}</div></div><b>${r.n}</b></div>`).join('')}</div>`;
 };
+// Flacher Würfel für Texte und Knöpfe
+const PIP = { 1: [[15, 15]], 2: [[8.5, 8.5], [21.5, 21.5]], 3: [[8, 8], [15, 15], [22, 22]], 4: [[8.5, 8.5], [21.5, 8.5], [8.5, 21.5], [21.5, 21.5]], 5: [[8, 8], [22, 8], [15, 15], [8, 22], [22, 22]], 6: [[8.5, 7.5], [21.5, 7.5], [8.5, 15], [21.5, 15], [8.5, 22.5], [21.5, 22.5]] };
+St.die = (n, cls) => `<svg class="w6 ${cls || ''}" viewBox="0 0 30 30"><rect x="1.5" y="1.5" width="27" height="27" rx="6.5"/>${(PIP[n] || []).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${n === 1 ? 4 : 3}"/>`).join('')}</svg>`;
+// Freie Fläche für etwas in 3D. St.spot() liefert ihre Mitte und Größe auf dem Bildschirm
+St.hole = (h, k) => `<div class="hole" data-k="${k || 'hole'}" style="height:calc(${h}px*var(--u))"></div>`;
+St.spot = function () { const e = document.querySelector('#stage .hole'); if (!e) return { x: T.L.cx, y: T.L.cy, w: 200 * T.L.U, h: 120 * T.L.U, u: T.L.U }; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, u: parseFloat(getComputedStyle(e).getPropertyValue('--u')) || T.L.U }; };
 // Zahlen zum Antippen
 St.nums = (a, b, o) => `<div class="nums" data-k="${esc(o.k || 'zahlen')}">${Array.from({ length: b - a + 1 }, (_, k) => `<button data-do="move" data-x="${o.do}" data-y="${a + k}" class="${o.sel === a + k ? 'sel' : ''}">${a + k}</button>`).join('')}</div>`;
 // Knopf „Weiter“: Die Hälfte der Leute reicht

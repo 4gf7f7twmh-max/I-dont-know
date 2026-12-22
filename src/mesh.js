@@ -166,6 +166,8 @@ const MAKE = {
   // Pokal: Fuß, Schaft, Kelch und zwei Henkel
   trophy: () => { const s = lathe([[0.001, 0.10], [0.24, 0.10], [0.25, 0.13], [0.20, 0.17], [0.09, 0.22], [0.055, 0.29], [0.075, 0.32], [0.055, 0.35], [0.06, 0.39], [0.15, 0.43], [0.27, 0.52], [0.335, 0.66], [0.355, 0.82], [0.36, 0.94], [0.38, 0.97], [0.375, 1.0], [0.345, 1.0], [0.33, 0.94], [0.30, 0.66], [0.001, 0.50]], 48); for (const g of [-1, 1]) tube(arc(14, t => { const a = -0.55 * PI + t * 1.16 * PI; return [g * (0.33 + Math.cos(a) * 0.20), 0.735 + Math.sin(a) * 0.175, 0]; }), (t) => 0.026 + 0.012 * Math.sin(t * PI), 10, s); return s; },
   plinth: () => lathe([[0.001, 0.0], [0.30, 0.0], [0.30, 0.0], [0.30, 0.10], [0.285, 0.115], [0.001, 0.115]], 4, null, (c, y) => [c, y]),
+  // Kronkorken: gewölbt, mit 21 Zacken
+  cap: () => lathe([[0.001, 0.36], [0.55, 0.355], [0.78, 0.33], [0.88, 0.27], [0.93, 0.16], [1.0, 0.0], [1.0, 0.0], [0.94, 0.02], [0.86, 0.2], [0.001, 0.26]], 84, (a, y, r) => (r > 0.85 && y < 0.22 ? 1 + 0.055 * Math.cos(a * 21) * (0.24 - y) / 0.24 : 1)),
   ball: () => blob(14, () => [1, 1, 1]),
 };
 
@@ -339,6 +341,7 @@ Thing.lamp = function (u, v, h, s, tilt) {
   G.solid({ mesh: 'cord', mat: 0, u: u + top[0], v: v + top[2], h: h + top[1], s: 2.2 * G.unit, sy: 420, r, col: [0.10, 0.08, 0.07], par: [0.1, 0, 1, 0] });
   G.solid({ mesh: 'shade', mat: 9, u, v, h, s, r, col: G.shadeCol || [0.05, 0.22, 0.14], par: [0.5, 0, 0.60, 0], both: true });
 };
+Thing.cap = function (u, v, h, s, r, col) { const c = col || [0.78, 0.09, 0.07]; r = r || R.id(); G.solid({ mesh: 'cap', mat: 0, u, v, h, s, r, col: c, col2: c, par: [0.85, 0, 1, 0], both: true }); G.solid({ mesh: 'cap', mat: 8, u, v, h: h + s * 0.09, s: s * 0.50, sy: s * 0.78, r, col: [1, 0.76, 0.32], par: [0.9, 1, 0, 0] }); };
 Thing.trophy = function (u, v, h, s, turn, col) {
   const r = R.y(turn || 0);
   G.solid({ mesh: 'plinth', mat: 0, u, v, h, s, r: R.y((turn || 0) + PI / 4), col: [0.11, 0.05, 0.03], col2: [0.2, 0.09, 0.05], par: [0.6, 0, 6, 1] });
