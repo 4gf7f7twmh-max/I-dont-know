@@ -192,6 +192,9 @@ const MAKE = {
   stift: () => lathe([[0.001, 0.0], [0.055, 0.0], [0.055, 0.0], [0.055, 1.62]], 6),
   spitze: () => lathe([[0.055, 1.62], [0.016, 1.80]], 6),
   mine: () => lathe([[0.017, 1.797], [0.001, 1.85]], 6),
+  // Hocker: drei Beine mit Ring, rundes Polster
+  beine: () => { const s = new Shape(); for (let k = 0; k < 3; k++) { const a = k / 3 * 2 * PI + 0.5; tube([[Math.cos(a) * 0.60, 0, Math.sin(a) * 0.60], [Math.cos(a) * 0.50, 0.45, Math.sin(a) * 0.50], [Math.cos(a) * 0.40, 0.90, Math.sin(a) * 0.40]], 0.062, 8, s); } tube(arc(24, t => [Math.cos(t * 2 * PI) * 0.52, 0.34, Math.sin(t * 2 * PI) * 0.52]), 0.034, 6, s); return s; },
+  polster: () => lathe([[0.001, 0.86], [0.50, 0.86], [0.57, 0.89], [0.60, 0.96], [0.585, 1.02], [0.50, 1.07], [0.30, 1.10], [0.001, 1.11]], 32),
 };
 
 let gl, prog, skin = null, bound = null;
@@ -405,6 +408,12 @@ Thing.zettel = function (u, v, s, turn, a) {
   G.solid({ mesh: 'mine', mat: 0, u: pu, v: pv, h, s, r: q, col: [0.10, 0.10, 0.14], par: [0.5, 0, 1, 0], a });
 };
 Thing.stapel = function (u, v, s, turn, a) { Thing.shade(u, v, s * 1.2, s * 0.3, 0.6); for (let k = 0; k < 5; k++) G.solid({ mesh: 'disc', mat: 6, u: u + Math.sin(k * 2.1 + turn) * s * 0.05, v: v + Math.cos(k * 1.7 + turn) * s * 0.05, h: 0.2 + k * s * 0.042, s, r: R.y(turn + k * 0.9), par: [0.06, 0, 0, 0], a }); };
+Thing.hocker = function (u, v, s, col, h, r) {
+  h = h || 0; r = r || R.id();
+  Thing.shade(u, v, s * 0.95, s * 0.5 + h, 0.62);
+  G.solid({ mesh: 'beine', mat: 10, u, v, h, s, r, col: [0.42, 0.25, 0.12], par: [0.35, 0, 0, 0] });
+  G.solid({ mesh: 'polster', mat: 7, u, v, h, s, r, col, par: [0.3, 0, 0.93, 0.93] });
+};
 Thing.potato = function (u, v, h, s, r, heat) { G.solid({ mesh: 'potato', mat: 5, u, v, h, s, r, par: [0.1, 0, 0, heat || 0] }); };
 Thing.lamp = function (u, v, h, s, tilt) {
   const r = R.z(tilt || 0), top = R.at(r, [0, 0.85 * s, 0]);

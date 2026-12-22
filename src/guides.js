@@ -281,5 +281,33 @@ F.post = [
   ['Das Album', 'Am Ende blättert ihr alles zusammen durch. Für jedes Herz bekommt der Künstler einen Punkt.', () => [
     note('Ein Fisch fährt Fahrrad', 76, 40, 128, 'sheet').in(0.3), arrow(76, 66, 104, 92, 6).in(0.8), kritzel('Fisch', 170, 112, 116).in(1), arrow(238, 128, 262, 150, -6).in(1.8), note('Ein Goldfisch im Urlaub', 260, 180, 132, 'sheet').in(2), herz(232, 62, 34).in(2.8).big(3.3, 1.4), herz(262, 80, 26).in(3.1), tag('+2', 296, 58).in(3.5)]],
 ];
+F.wahr = [
+  ['Drei Sätze', 'Jeder schreibt drei Sätze über sich selbst. Zwei sind wahr, einer ist gelogen.', () => [
+    av('me', 44, 104, 52), note('Ich habe mal eine Ziege gehütet.', 206, 46, 220, 'sheet').in(0.5), note('Ich war schon in Island.', 206, 104, 220, 'sheet').in(1.4), note('Ich habe einen Onkel im Zirkus.', 206, 162, 220, 'sheet').in(2.3), ok(322, 40).in(3.2), ok(322, 98).in(3.5), no(322, 156).in(3.8)]],
+  ['Die Lüge suchen', 'Deine Sätze liegen gemischt auf dem Tisch. Alle anderen tippen auf den, der gelogen sein soll.', () => [
+    note('Ich war schon in Island.', 178, 44, 226, 'sheet'), note('Onkel im Zirkus', 178, 102, 226, 'sheet'), note('Eine Ziege gehütet', 178, 160, 226, 'sheet'), av(5, 36, 102, 42), av(9, 308, 160, 34).in(1.2, 380, 214), av(15, 308, 102, 34).in(1.9, 380, 214), av(2, 276, 162, 34).in(2.5, 380, 214)]],
+  ['Punkte', 'Wer die Lüge findet, bekommt einen Punkt. Für jeden, der danebenliegt, bekommst du einen.', () => [
+    note('Eine Ziege gehütet', 150, 52, 200, 'sheet'), ok(56, 44).in(0.8), av(9, 236, 52, 36), av(2, 270, 52, 36), note('Onkel im Zirkus', 150, 146, 200, 'red').in(1.4), av(15, 250, 146, 40), tag('+1', 292, 146).in(2.2), av('me', 306, 84, 46).in(2.6), tag('+2', 306, 40).in(3)]],
+];
+F.werbin = [
+  ['Der Zettel', 'Auf deiner Stirn klebt ein Zettel. Alle können ihn lesen, nur du nicht.', () => [
+    av('me', 170, 116, 96), note('?', 170, 74, 74, 'sheet').in(0.5, 170, -30).big(1.2, 1.1), av(3, 46, 160, 46), say('Haha!', 62, 112).in(1.8), av(11, 296, 160, 46), say('Au weia.', 276, 112).in(2.4)]],
+  ['Fragen', 'Tipp eine Frage an. Bei Ja darfst du weiterfragen, bei Nein ist der Nächste dran.', () => [
+    av('me', 52, 104, 60), note('Bin ich ein Tier?', 206, 40, 190, 'sheet').in(0.4), tag('Ja', 300, 72).in(1.2), note('Habe ich ein Fell?', 206, 108, 190, 'sheet').in(1.8), tag('Ja', 300, 140).in(2.6), note('Kann ich fliegen?', 206, 176, 190, 'sheet').in(3.2), no(306, 178).in(4)]],
+  ['Laut fragen', 'Eigene Fragen stellst du laut. Dann tippen die anderen auf Ja, Nein oder Jein.', () => [
+    av('me', 52, 70, 54), say('Hatte ich schon mal Fernsehen?', 204, 44).in(0.4), av(4, 62, 160, 42), tag('Nein', 62, 194, 'red').in(1.6), av(6, 170, 160, 42), tag('Nein', 170, 194, 'red').in(2), av(18, 278, 160, 42), tag('Jein', 278, 194, 'paper').in(2.4)]],
+  ['Raten', 'Du hast eine Ahnung? Schreib den Namen hin. Je früher du es weißt, desto mehr Punkte.', () => [
+    av('me', 80, 116, 84), note('?', 80, 80, 66, 'sheet').out(2.4), say('Bin ich der gestiefelte Kater?', 226, 60).in(0.6), note('Der gestiefelte Kater', 80, 80, 80, 'sheet').in(2.4), ok(240, 130).in(2.6).big(3.2), tag('+5', 290, 130).in(3.4)]],
+];
+const hocker = (x, y, w, c) => S.svg(`<svg viewBox="0 0 80 84"><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="#a5672c" stroke-width="5" stroke-linecap="round"/><path d="M6 16C6 4 74 4 74 16V24C74 36 6 36 6 24Z" fill="${c || '#d3372a'}" ${LN}/></svg>`, x, y, w || 46, (w || 46) * 1.05, 0, 3);
+const noten = (x, y) => S.svg('<svg viewBox="0 0 60 50"><path d="M16 38V12L46 6V32" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linejoin="round"/><ellipse cx="10" cy="39" rx="8" ry="6" fill="#ffd34d"/><ellipse cx="40" cy="33" rx="8" ry="6" fill="#ffd34d"/></svg>', x, y, 40, 33);
+F.stuhl = [
+  ['Im Kreis', 'Solange die Musik spielt, laufen alle um die Hocker. Finger weg vom Bildschirm.', () => [
+    hocker(128, 112, 44), hocker(170, 124, 44, '#2a6fc0'), hocker(212, 112, 44, '#e3aa3e'), ...[['me', 60, 70], [4, 120, 40], [9, 226, 40], [15, 284, 76]].map(([a, x, y], k) => av(a, x, y, 38).to(0.6 + k * 0.05, x + 34, y + (k < 2 ? -8 : 14)).to(1.6 + k * 0.05, x + 62, y + (k < 2 ? 12 : 46)).to(2.6, x + 20, y + 84)), noten(60, 176).in(0.3).wob(1), noten(276, 176).in(0.9).wob(1.4)]],
+  ['Hinsetzen', 'Stoppt die Musik, tippst du sofort auf einen freien Hocker. Ist er besetzt, such den nächsten.', () => [
+    hocker(80, 130, 56), hocker(170, 138, 56, '#2a6fc0'), hocker(260, 130, 56, '#e3aa3e'), text('Stopp!', 170, 34, 34).in(0.4).out(2.4), av(4, 80, 30, 44).to(1, 80, 88), av(9, 316, 60, 44).to(1.3, 260, 88), av('me', 170, 60, 46).in(1).to(2, 170, 96), tap(170, 128, 1.7)]],
+  ['Raus', 'Wer keinen Hocker bekommt, ist raus. Dann kommt ein Hocker weg und die Musik spielt weiter.', () => [
+    hocker(90, 128, 56), av(4, 90, 86, 44), hocker(170, 136, 56, '#2a6fc0'), av('me', 170, 94, 46), hocker(250, 128, 56, '#e3aa3e').in(0).to(3, 250, 280), av(9, 250, 86, 44).to(3, 250, 40), av(15, 312, 96, 44).in(0.5).to(1.8, 400, 240), tag('Raus', 296, 40, 'red').in(1)]],
+];
 void sign; void hid;
 })(globalThis.HZ);

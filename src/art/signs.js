@@ -24,6 +24,9 @@ Object.assign(Art.THEME, {
   zehntausend: { felt: '#143f5e', felt2: '#071b2c', neon: '#6ad0ff', back: '#175281', dark: '#06192a', pop: '#ff6a5a', sky: '#2a7ab8' },
   dudo:        { felt: '#6a1f1f', felt2: '#2e0a0a', neon: '#ff6a4d', back: '#8c2620', dark: '#2c0806', pop: '#ffd98c', sky: '#c04432' },
   sport:       { felt: '#1f5e2e', felt2: '#0b2b13', neon: '#7dff7a', back: '#247a38', dark: '#09290f', pop: '#ffd34d', sky: '#3cab54' },
+  wahr:        { felt: '#0f5a4a', felt2: '#05261f', neon: '#6affc4', back: '#14735f', dark: '#04241d', pop: '#ff7a5a', sky: '#26a386' },
+  werbin:      { felt: '#1b466b', felt2: '#081c2e', neon: '#ffe14d', back: '#1f5f94', dark: '#071b2c', pop: '#ffe14d', sky: '#3f8fd0' },
+  stuhl:       { felt: '#5e1f52', felt2: '#290a24', neon: '#ffb35a', back: '#83286f', dark: '#270820', pop: '#ffd34d', sky: '#bb4399' },
   busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
   stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
   galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
@@ -210,6 +213,36 @@ Object.assign(E, {
     p.mirror(() => p.line('M-24 70 L-34 94 L-46 94', L, 7));
   },
   // Omnibus von vorn
+  // Zwei ehrliche Karten und eine mit Maske
+  wahr(p, t) {
+    for (const [x, y, r, c, k] of [[-40, 14, -0.24, C.cream, 1], [40, 14, 0.24, C.cream, 1], [0, -8, 0, '#ff8a6b', 0]]) p.at(x, y, 1, r, () => {
+      p.form('M-36 -62 L36 -62 Q42 -62 42 -56 L42 56 Q42 62 36 62 L-36 62 Q-42 62 -42 56 L-42 -56 Q-42 -62 -36 -62 Z', c, 5, L);
+      if (k) { p.line('M-14 -34 L-3 -22 L18 -48', '#2f8f4e', 9); p.line('M-22 6 L22 6 M-22 24 L22 24 M-22 42 L6 42', '#b9ae9a', 5); }
+    });
+    p.form('M-34 -26 C-34 -46 34 -46 34 -26 C34 -6 14 0 6 -12 L-6 -12 C-14 0 -34 -6 -34 -26 Z', L, 3, L); p.mirror(() => p.oval(-17, -23, 9, 7, 0.1, '#fff')); p.dot(-14, -22, 4, L); p.dot(20, -22, 4, L);
+    p.form('M-7 0 L44 14 L-3 18 Z', '#ffd3b0', 4, L); p.line('M-16 36 C-6 46 8 46 18 34', L, 5);
+    star(p, 66, -60, 1.2, t.pop); star(p, -70, -54, 0.9, t.pop);
+  },
+  // Kopf mit Klebezettel
+  werbin(p, t) {
+    p.form('M-58 96 C-54 62 -30 54 0 54 C30 54 54 62 58 96 Z', '#d3372a', 5, L);
+    p.form('M-46 -8 C-46 -56 -26 -74 0 -74 C26 -74 46 -56 46 -8 C46 36 26 62 0 62 C-26 62 -46 36 -46 -8 Z', C.skin, 5, L);
+    p.mirror(() => p.form('M-46 -6 C-62 -14 -64 20 -46 18 Z', C.skin, 4.4, L));
+    p.form('M-50 -30 C-60 -84 -14 -98 4 -88 C36 -100 60 -66 50 -30 C42 -48 34 -58 26 -60 L-26 -60 C-36 -56 -44 -46 -50 -30 Z', '#6b3d20', 4.6, L);
+    p.mirror(() => { p.ball(-18, 12, 10, '#fff', 3.6); }); p.dot(-15, 7, 4.6, L); p.dot(21, 7, 4.6, L);
+    p.line('M0 16 C8 24 6 30 -2 30', L, 4.4); p.line('M-16 44 C-6 50 8 50 16 42', L, 5);
+    p.at(0, -34, 1, -0.07, () => { p.form('M-34 -30 L34 -30 L34 20 L18 32 L-34 32 Z', '#ffe14d', 5, L); p.fill('M34 20 L18 20 L18 32 Z', '#d9b01f'); p.line('M34 20 L18 20 L18 32', L, 3.4); p.text('?', -4, 21, '800 58px Grenze', L); });
+    star(p, 78, -52, 1.2, t.pop); star(p, -80, -30, 0.9, t.pop);
+  },
+  // Hocker und Noten
+  stuhl(p, t) {
+    p.line('M-30 14 L-50 92 M30 14 L50 92', L, 17); p.line('M-30 14 L-50 92 M30 14 L50 92', '#a5672c', 9);
+    p.line('M-42 60 L42 60', L, 14); p.line('M-42 60 L42 60', '#a5672c', 7); p.line('M0 18 L0 94', L, 17); p.line('M0 18 L0 94', '#8a5422', 9);
+    p.form('M-62 2 C-62 -18 62 -18 62 2 L62 14 C62 34 -62 34 -62 14 Z', '#8c2f26', 5, L); p.form('M-62 2 C-62 -18 62 -18 62 2 C62 22 -62 22 -62 2 Z', '#d3372a', 4.6, L); p.line('M-44 -2 C-30 -8 -14 -10 4 -10', 'rgba(255,255,255,.55)', 5);
+    p.at(-34, -62, 1, -0.12, () => { p.line('M12 -30 L12 18', L, 9); p.form('M12 -32 C30 -26 40 -14 34 6 C32 -8 24 -14 12 -14 Z', C.gold, 4, L); p.oval(1, 20, 15, 11, -0.3, L); p.oval(1, 20, 10, 6.5, -0.3, C.gold); });
+    p.at(42, -58, 0.86, 0.14, () => { p.line('M-14 -26 L-14 20 M26 -32 L26 14', L, 9); p.form('M-18 -28 L30 -36 L30 -22 L-18 -14 Z', t.pop, 4, L); p.oval(-24, 22, 14, 10, -0.3, L); p.oval(16, 16, 14, 10, -0.3, L); p.oval(-24, 22, 9, 6, -0.3, t.pop); p.oval(16, 16, 9, 6, -0.3, t.pop); });
+    for (const a of [0.2, 3.35]) p.at(0, 18, 1, a, () => { p.line('M80 -14 A84 84 0 0 1 58 44', C.gold, 8); });
+  },
   busfahrer(p, t) {
     p.mirror(() => p.form('M-54 60 L-34 60 L-34 90 L-54 90 Z', L, 3, L));
     p.form('M-68 -54 C-66 -80 -40 -84 0 -84 C40 -84 66 -80 68 -54 L72 68 L-72 68 Z', '#ffd34d', 5.2, L);

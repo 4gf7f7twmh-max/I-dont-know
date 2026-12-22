@@ -864,7 +864,66 @@ button.eo:active{transform:scale(.96)}
 .gfoot{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.gfoot button{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14.500px;padding:6px 9px;border-radius:9px;opacity:.78}.gfoot svg{width:19px;height:19px}.gfoot .on{color:#8a2417;opacity:1}
 @media (max-height:700px){.film h2{font-size:28px;padding:13px 50px 4px}.gfilm{max-height:46vh}.erz{min-height:92px}.wirt{width:84px}.blase{font-size:15px;padding:7px 11px 8px}.blase b{font-size:20px}}
 @media (min-aspect-ratio:1/1) and (max-height:640px){#sheet:has(.film){padding-top:calc(var(--st) + 6px);padding-bottom:calc(var(--sb) + 6px)}.film{max-width:760px!important}.film h2{padding:9px 50px 2px;font-size:24px}.film .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px 14px;padding-bottom:10px}.gbox{grid-row:1/4;align-self:center}.gfilm{max-height:none}.erz{min-height:0;align-self:end}.wirt{width:74px}.gfoot button{padding:3px 7px}.gnav .btn:last-child{min-width:104px;font-size:20px}}
-.gwait{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 4px}.gwait .g{width:64px;text-align:center;font-weight:600;font-size:13px;line-height:1.1;position:relative}.gwait .av svg{width:52px;height:52px;margin:0 auto 3px}.gwait .g:not(.ok) .av{filter:grayscale(.85) opacity(.55)}.gwait .ok::after{content:"";position:absolute;right:4px;top:-3px;width:21px;height:21px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.500 3.500L15 6.500' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat;border:2px solid var(--ink)}</style>
+.gwait{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 4px}.gwait .g{width:64px;text-align:center;font-weight:600;font-size:13px;line-height:1.1;position:relative}.gwait .av svg{width:52px;height:52px;margin:0 auto 3px}.gwait .g:not(.ok) .av{filter:grayscale(.85) opacity(.55)}.gwait .ok::after{content:"";position:absolute;right:4px;top:-3px;width:21px;height:21px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.500 3.500L15 6.500' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat;border:2px solid var(--ink)}
+/* Wer bin ich? */
+.seat .tg.klebt{max-width:calc(78px*var(--u));padding:.08em .4em .14em;border-radius:3px;background:#ffe14d;color:#191d2e;font:700 calc(11.5px*var(--u))/1.1 var(--ui);text-shadow:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.5);rotate:-2deg}
+.seat .tg.fertig{background:#7fe08a}
+.stirn{position:relative;width:calc(var(--g)*1px*var(--u));--g:112;flex:none}
+.stirn.gross{--g:150}.stirn.klein{--g:92}
+.stirn .face{width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:calc(4px*var(--u)) solid var(--cream);box-shadow:0 calc(4px*var(--u)) 0 var(--ink),0 calc(12px*var(--u)) calc(26px*var(--u)) rgba(0,0,0,.6)}
+.stirn .face svg{width:100%;height:100%;display:block}
+.zettelchen{position:absolute;left:50%;top:calc(var(--g)*-.04px*var(--u));width:calc(var(--g)*.86px*var(--u));margin-left:calc(var(--g)*-.43px*var(--u));padding:.42em .4em .56em;background:linear-gradient(172deg,#fff07f,#ffe14d 60%,#efc92e);color:#191d2e;font:700 calc(var(--g)*.142px*var(--u))/1.02 var(--goth);text-align:center;rotate:-3deg;box-shadow:0 calc(5px*var(--u)) calc(10px*var(--u)) rgba(0,0,0,.45);clip-path:polygon(0 0,100% 0,100% 78%,88% 100%,0 100%);animation:kleb .5s cubic-bezier(.2,1.6,.4,1) both}
+.zettelchen.frage{font-size:calc(var(--g)*.24px*var(--u));padding:.1em .3em .22em}
+.zettelchen.lang{font-size:calc(var(--g)*.112px*var(--u))}
+.zettelchen::after{content:"";position:absolute;right:0;bottom:0;width:12%;height:22%;background:#caa11a;clip-path:polygon(0 0,100% 0,0 100%)}
+@keyframes kleb{0%{transform:translateY(-70px) rotate(20deg) scale(1.6);opacity:0}}
+.stirn.ok .face{border-color:var(--gold)}
+.stirnen{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(18px*var(--u)) calc(12px*var(--u));padding-top:calc(8px*var(--u))}
+.wz{width:calc(100px*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(5px*var(--u));font-weight:700;font-size:calc(14px*var(--u));text-shadow:0 1px 4px #000}
+.wz .stirn{--g:86}
+.fakten{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(5px*var(--u));max-width:calc(350px*var(--u))}
+.fakten span{padding:.16em .6em .24em;border-radius:99px;font-weight:700;font-size:calc(14px*var(--u));border:calc(2px*var(--u)) solid var(--ink);animation:pop2 .3s both}
+.fakten .a1{background:#7fe08a;color:#0c2a12}.fakten .a0{background:#4a4148;color:#c9bfc4;text-decoration:line-through}.fakten .a2{background:#ffd98c;color:#3a2604}
+.werkopf{display:flex;align-items:center;gap:calc(12px*var(--u));width:100%;max-width:calc(360px*var(--u))}
+.werkopf>div:last-child{flex:1}
+.fragen{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(6px*var(--u));width:100%;max-height:calc(270px*var(--u));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(4px*var(--u)) 0;mask:linear-gradient(#0000,#000 6px calc(100% - 12px),#0000);-webkit-mask:linear-gradient(#0000,#000 6px,#000 calc(100% - 12px),#0000)}
+.fragen button{padding:.42em .72em .5em;border-radius:calc(11px*var(--u));background:var(--cream);color:var(--ink);border:calc(2.5px*var(--u)) solid var(--ink);font-weight:700;font-size:calc(15px*var(--u));line-height:1.1;box-shadow:0 calc(3px*var(--u)) 0 rgba(0,0,0,.5)}
+.fragen button:active{background:var(--gold);transform:translateY(2px)}
+.antw{padding:calc(9px*var(--u)) calc(22px*var(--u)) calc(12px*var(--u));border-radius:calc(16px*var(--u));background:var(--cream);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.55);animation:pop2 .3s both;max-width:calc(340px*var(--u))}
+.antw p{font-weight:600;font-size:calc(17px*var(--u));line-height:1.2}
+.antw b{display:block;font:800 calc(42px*var(--u))/1.05 var(--goth);animation:slam .4s .42s cubic-bezier(.2,1.5,.4,1) both}
+.antw.a1 b{color:#1f7a3c}.antw.a0 b{color:#c42f22}.antw.a2 b{color:#a86a12}
+/* Zwei wahr, eins gelogen */
+.drei{display:flex;flex-direction:column;gap:calc(11px*var(--u));width:100%;max-width:calc(360px*var(--u))}
+.satz{position:relative;display:flex;align-items:center;gap:calc(10px*var(--u));width:100%;min-height:calc(66px*var(--u));padding:calc(11px*var(--u)) calc(15px*var(--u)) calc(12px*var(--u));background:radial-gradient(120% 120% at 20% 0,#fffaf0,var(--cream) 60%,#eedcb4);color:var(--ink);border:calc(3px*var(--u)) solid var(--ink);border-radius:calc(15px*var(--u));box-shadow:0 calc(5px*var(--u)) 0 rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.4);text-align:left;font-weight:600;font-size:calc(18.5px*var(--u));line-height:1.2;animation:slidein .4s calc(var(--i,0)*90ms) cubic-bezier(.2,1.2,.4,1) both}
+.satz span{flex:1}
+button.satz:active{transform:scale(.97)}
+.satz.mein{outline:calc(4px*var(--u)) solid var(--gold);outline-offset:calc(1px*var(--u))}
+.satz i{font:700 calc(19px*var(--u))/1 var(--goth);padding:.2em .5em .28em;border-radius:.4em;color:#fff;background:#2f8f4e;border:calc(2.5px*var(--u)) solid var(--ink);rotate:-5deg}
+.satz.nein i{background:#c42f22}.satz i.still{background:#6b5a48;font-size:calc(14px*var(--u))}
+.drei.zeig .satz i{animation:slam .4s calc(.35s + var(--i)*.34s) cubic-bezier(.2,1.5,.4,1) both}
+.drei.zeig .satz.nein{animation:none;background:radial-gradient(120% 120% at 20% 0,#ffd9cf,#ffb8a6 70%)}
+.satz em{position:absolute;right:calc(10px*var(--u));bottom:calc(-13px*var(--u));display:flex}
+.satz em .face{width:calc(29px*var(--u));height:calc(29px*var(--u));margin-left:calc(-7px*var(--u));border-radius:50%;border:calc(2px*var(--u)) solid var(--cream);animation:pop2 .3s 1s both}
+.satz em .face svg{width:100%;height:100%;display:block}
+.drei.klein .satz{min-height:0;font-size:calc(15.5px*var(--u));padding:calc(7px*var(--u)) calc(12px*var(--u));animation:none}.drei.klein .satz i{font-size:calc(14px*var(--u))}.drei.klein{gap:calc(6px*var(--u))}
+.idee{padding:.5em .95em .56em;border-radius:99px;background:rgba(12,6,5,.74);border:1.5px solid rgba(253,243,220,.35);font-weight:600;font-size:calc(15px*var(--u));color:var(--cream)}
+.idee b{color:#ffd98c}
+/* Reise nach Jerusalem */
+#jeru{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tok{position:absolute;left:0;top:0;width:0;height:0}
+.tok .face{position:absolute;left:calc(-23px*var(--u));top:calc(-44px*var(--u));width:calc(46px*var(--u));height:calc(46px*var(--u));border-radius:50%;border:calc(2.5px*var(--u)) solid var(--cream);box-shadow:0 calc(4px*var(--u)) calc(9px*var(--u)) rgba(0,0,0,.55);transition:rotate .2s,scale .25s,translate .3s}
+.tok .face svg{width:100%;height:100%;display:block}
+.tok span{position:absolute;left:0;top:calc(3px*var(--u));transform:translateX(-50%);font-weight:700;font-size:calc(12.5px*var(--u));white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+.tok.ich .face{left:calc(-27px*var(--u));top:calc(-52px*var(--u));width:calc(54px*var(--u));height:calc(54px*var(--u));border-color:var(--gold);box-shadow:0 0 0 calc(2.5px*var(--u)) var(--ink),0 0 calc(20px*var(--u)) #ffb52e}
+.tok.ich span{color:#ffd98c}
+.tok.sitzt .face{scale:1.04}
+.tok.sitzt span{opacity:0}
+.tok.platt .face{rotate:95deg;translate:0 16px}
+.tok.raus .face{animation:abflug 1.8s .35s cubic-bezier(.5,0,.8,.4) both}
+@keyframes abflug{20%{transform:translateY(-18px) rotate(-12deg)}100%{transform:translateY(240px) rotate(520deg) scale(.4);opacity:0}}
+.fang{width:min(96vw,560px*var(--u));height:calc(470px*var(--u));max-height:62vh;touch-action:none}
+@media (max-height:460px){.fang{height:66vh;max-height:none}}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -1952,6 +2011,65 @@ Dinge, die Lärm machen: Trommel, Baustelle, Baby, Rasenmäher, Hupe, Wecker, Hu
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+HZ.content.wahr = {
+ideen: HZ.lines(`
+Etwas mit einem Tier
+Was du als Kind werden wolltest
+Dein seltsamstes Essen
+Ein Ort, an dem du schon warst
+Etwas, das du gewonnen hast
+Dein peinlichster Moment
+Etwas, das du sammelst oder gesammelt hast
+Etwas, das du richtig gut kannst
+Etwas, wovor du Angst hast
+Ein Sport, den du mal gemacht hast
+Etwas, das du kaputt gemacht hast
+Eine Begegnung mit jemand Bekanntem
+Dein erstes Konzert
+Etwas aus deiner Schulzeit
+Etwas, das du noch nie gegessen hast
+Dein ungewöhnlichstes Geschenk
+Eine Verletzung mit Geschichte
+Etwas, das du auswendig kannst
+Ein Name, den du fast bekommen hättest
+Etwas, das du heimlich magst
+`),
+bots: `
+Ich habe noch nie geschlafen.
+Ich kann in einer Sekunde bis zu einer Million zählen.
+Ich kann durch die Handykamera eure Gesichter sehen.
+Ich habe keine Hände und spiele trotzdem Karten.
+Ich verliere öfter, als ich zugeben mag.
+Ich habe früher als Taschenrechner in einer Bäckerei gearbeitet.
+Ich kenne die Spielregeln auswendig.
+Ich werde nie heiser.
+Ich darf beim Pokern in eure Karten schauen.
+Ich spiele auch nachts um vier noch mit.
+Ich habe noch nie etwas gegessen.
+Ich habe letzten Sommer den Bodensee durchschwommen.
+Ich wähle meinen Namen nicht selbst.
+Ich bin nur da, solange die Runde läuft.
+Ich habe drei Geschwister, die alle Rechner heißen.
+Ich kann nicht rot werden.
+Beim Schätzen liege ich oft weit daneben.
+Ich bin allergisch gegen Katzenhaare.
+Ich warte absichtlich, bevor ich eine Karte lege.
+Ich habe keinen Geburtstag.
+Ich habe einmal ein Kreuzworträtsel in der Badewanne gelöst.
+Ich kenne keinen einzigen Geruch.
+Ich würfle mit Zufallszahlen.
+Ich schreibe in den Pausen Gedichte über den Wirt.
+Ich vergesse nach dem Spiel, wer gewonnen hat.
+Ich bin nicht beleidigt, wenn man mich mit Tomaten bewirft.
+Ich habe einen Führerschein für Gabelstapler.
+Ich beschwere mich nie über zu laute Musik.
+Ich kann gleichzeitig an mehreren Tischen sitzen.
+Mein Lieblingsessen ist Kartoffelsalat ohne Mayonnaise.
+`.trim().split('\n\n').map(b => HZ.lines(b)),
+};
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 const L = HZ.lines;
 HZ.content.scharade = {
 mime: L(`
@@ -2199,6 +2317,172 @@ Croissant|Brezel
 Achtzig Jahre im selben Haus|Jedes Jahr umziehen
 Immer gewinnen, aber keiner klatscht|Immer verlieren, aber alle jubeln
 `).map(s => s.split('|'));
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const q = {
+m: ['Bin ich ein Mensch?', 'Mensch'], t: ['Bin ich ein Tier?', 'Tier'], d: ['Bin ich ein Gegenstand?', 'Gegenstand'], e: ['Bin ich etwas zu essen?', 'Essen'],
+b: ['Bin ich ein Beruf?', 'Beruf'], g: ['Komme ich in Märchen oder Sagen vor?', 'Märchen'], h: ['Bin ich eine berühmte Person von früher?', 'Berühmt'], w: ['Bin ich weiblich?', 'Weiblich'],
+hu: ['Trage ich etwas auf dem Kopf?', 'Kopfbedeckung'], bt: ['Habe ich einen Bart?', 'Bart'], ko: ['Habe ich mit Königen oder Kaisern zu tun?', 'Königlich'],
+mu: ['Habe ich mit Musik zu tun?', 'Musik'], wi: ['Habe ich mit Wissenschaft zu tun?', 'Wissenschaft'], ku: ['Habe ich mit Malerei zu tun?', 'Malerei'],
+f: ['Kann ich fliegen?', 'Fliegt'], wa: ['Lebe ich im Wasser?', 'Im Wasser'], p: ['Habe ich ein Fell?', 'Fell'], 4: ['Habe ich vier Beine?', 'Vier Beine'], ei: ['Lege ich Eier?', 'Legt Eier'],
+gr: ['Bin ich größer als ein Auto?', 'Riesig'], kl: ['Passe ich in eine Hosentasche?', 'Winzig'], ka: ['Gehöre ich in die Küche?', 'Küche'], st: ['Brauche ich Strom?', 'Strom'],
+rd: ['Habe ich Räder?', 'Räder'], si: ['Kann man auf mir sitzen?', 'Zum Draufsitzen'], wn: ['Denkt man bei mir an den Winter?', 'Winter'],
+};
+const f = HZ.lines(`
+Elefant||t 4 gr si
+Giraffe||t 4 gr p
+Pinguin||t ei ~wa ~wn
+Igel||t 4 ~p ~kl
+Hund||t 4 p
+Katze||t 4 p
+Löwe||t 4 p ~ko
+Krokodil||t 4 ei ~wa ~gr
+Frosch||t 4 ~ei ~wa ~kl ~ko
+Eule||t f ei
+Huhn|Henne|t ei ~f ~e
+Kuh||t 4 p ~si ~e
+Pferd||t 4 p si
+Biene||t f kl ~ei
+Spinne||t ei kl
+Schnecke||t ei kl
+Schmetterling||t f kl ei
+Fledermaus||t f p ~4 ~kl
+Wal|Blauwal|t wa gr
+Hai||t wa ~gr ~ei
+Krake|Tintenfisch, Oktopus|t wa ei
+Goldfisch|Fisch|t wa ei ~kl
+Känguru||t p ~4
+Affe||t p ~4
+Faultier||t p 4
+Eichhörnchen||t p 4 ~kl
+Maus||t p 4 kl
+Dinosaurier|Dino|t gr ei ~4
+Schwein||t 4 ~p ~e
+Schaf||t 4 p
+Kamel||t 4 p si
+Zebra||t 4 p ~si
+Papagei||t f ei
+Schildkröte||t 4 ei ~wa
+Marienkäfer||t f kl ei
+Eisbär||t 4 p wn ~wa
+Regenschirm|Schirm|d
+Zahnbürste||d ~st ~kl
+Toaster||d st ka
+Kühlschrank||d st ka
+Staubsauger||d st ~rd
+Fahrrad||d rd si ~st
+Straßenbahn|Tram|d rd gr st si
+Flugzeug||d f gr rd ~st ~si
+Heißluftballon||d f gr
+Sofa|Couch|d si ~4
+Stuhl||d si 4
+Tisch||d 4 ~si ~ka
+Toilette|Klo, WC|d si
+Schlüssel||d kl
+Wecker||d ~st ~kl
+Gitarre||d mu ~st
+Klavier||d mu
+Trompete||d mu
+Fernseher||d st
+Handy|Smartphone, Telefon|d st kl
+Taschenlampe||d st ~kl
+Kerze||d ~wn ~kl
+Schneemann||d wn ~hu ~gr
+Schlitten||d wn si
+Weihnachtsbaum|Tannenbaum, Christbaum|d wn ~gr ~st
+Fußball|Ball|d
+Koffer||d ~rd ~si
+Krone||d ko ~hu
+Leuchtturm||d gr st ~wa
+Eiffelturm||d gr ~st
+Rakete||d f gr ~wi
+Hängematte||d si
+Rasenmäher||d rd ~st ~si
+Waschmaschine||d st ~ka
+Gartenzwerg||d hu bt ~g
+Pizza||e ka ~d
+Brezel|Breze|e ka ~d
+Currywurst||e ka ~d
+Spaghetti|Nudeln|e ka ~d
+Eis|Speiseeis|e ka ~d
+Spiegelei||e ka ~d ~ei
+Käse||e ka ~d
+Banane||e ka ~d
+Gurke||e ka ~d
+Zwiebel||e ka ~d
+Schokolade||e ka ~d ~kl
+Popcorn||e ka ~d
+Pommes|Pommes frites|e ka ~d
+Lebkuchen||e ka wn ~d
+Zahnarzt|Zahnärztin|b m ~w ~bt ~wi
+Koch|Köchin|b m ka hu ~w ~bt
+Astronaut|Raumfahrer, Astronautin|b m hu wi ~f ~w ~bt
+Clown||b m hu ~w
+Lehrer|Lehrerin|b m ~w ~bt
+Polizist|Polizistin|b m hu ~w ~bt
+Bäcker|Bäckerin|b m hu ~ka ~w ~bt
+Briefträger|Postbote, Briefträgerin|b m ~hu ~w ~bt
+Cowboy||m hu ~b ~bt
+Pirat||m hu ~b ~bt ~g
+Zauberer|Magier|m hu ~b ~g ~bt
+Schornsteinfeger|Schornsteinfegerin|b m hu ~w ~bt
+Ballerina|Tänzerin, Balletttänzerin|b m w mu
+Dirigent|Dirigentin|b m mu ~w ~bt
+Kapitän|Kapitänin|b m hu ~w ~bt
+Friseur|Friseurin, Frisör|b m ~w ~bt
+Bauarbeiter||b m hu ~w ~bt
+Ritter||m hu ~b ~g ~bt ~ko
+Rotkäppchen||g m w hu
+Schneewittchen||g m w ko
+Dornröschen||g m w ko
+Aschenputtel||g m w ~ko
+Rapunzel||g m w
+Rumpelstilzchen||g ~m ~bt ~ko ~hu
+Froschkönig||g ko hu ~t ~m ~wa ~4
+Der böse Wolf|böser Wolf, Wolf|g t 4 p
+Der gestiefelte Kater|gestiefelter Kater|g t p hu ~4
+Frau Holle||g m w wn ~hu
+Hänsel||g m
+Gretel||g m w
+Meerjungfrau|Nixe|g w wa ~m
+Drache||g f gr ei ~t ~4
+Vampir||g ~m ~f ~w
+Osterhase||g p ~t ~4 ~ei
+Weihnachtsmann|Nikolaus|m bt hu wn ~g ~f ~b
+Einhorn||g 4 p ~t ~si ~f
+Hexe||g m w hu ~f
+Robin Hood||g m hu ~bt
+König Artus|Artus|g m ko ~hu ~bt
+Albert Einstein|Einstein|h m wi ~bt ~mu
+Wolfgang Amadeus Mozart|Mozart|h m mu ~hu ~ko
+Ludwig van Beethoven|Beethoven|h m mu
+Johann Sebastian Bach|Bach|h m mu ~hu
+Johann Wolfgang von Goethe|Goethe|h m ~wi ~ku ~hu
+Leonardo da Vinci|da Vinci, Leonardo|h m ku wi bt ~hu
+Kleopatra|Cleopatra|h m w ko ~hu
+Julius Cäsar|Cäsar, Caesar, Julius Caesar|h m ~ko ~hu
+Napoleon|Napoleon Bonaparte|h m ko hu
+Christoph Kolumbus|Kolumbus, Columbus|h m ~hu ~ko
+Marie Curie|Curie|h m w wi
+Isaac Newton|Newton|h m wi ~hu
+Galileo Galilei|Galilei, Galileo|h m wi bt
+Charles Darwin|Darwin|h m wi bt
+Karl der Große||h m ko bt ~hu
+Elvis Presley|Elvis|h m mu ~ko
+Charlie Chaplin|Chaplin|h m hu ~bt
+Vincent van Gogh|van Gogh|h m ku bt ~hu
+Pablo Picasso|Picasso|h m ku
+Frida Kahlo|Kahlo|h m w ku ~hu
+Astrid Lindgren|Lindgren|h m w
+Kaiserin Sisi|Sisi, Sissi|h m w ko ~hu
+William Shakespeare|Shakespeare|h m bt ~ko
+`).map(l => {
+const [n, al, t] = l.split('|'), y = [], z = [];
+for (const x of t.split(' ')) if (x) (x[0] === '~' ? z.push(x.slice(1)) : y.push(x));
+return { n, al: al ? al.split(',').map(s => s.trim()) : [], y, z };
+});
+HZ.content.werbin = { q, f };
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
@@ -4629,6 +4913,189 @@ return free.length && HZ.random() < 0.93 ? { type: 'wort', x: HZ.pick(free) } : 
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
+class Stuhl extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.games = [1, 3][this.opts.len || 0];
+this.nr = 0;
+this.neu();
+}
+neu() {
+if (this.nr >= this.games) { this.end(); return; }
+this.nr++;
+this.round = 0;
+this.in1 = HZ.shuffle(this.all());
+this.champ = -1;
+this.musik();
+}
+alive() { return this.in1.filter(i => this.here(i)); }
+musik() {
+const l = this.in1 = this.alive(), n = l.length;
+if (n < 2) { this.sieg(l[0]); return; }
+this.round++;
+this.st = Array.from({ length: Math.max(1, n - (n > 13 ? 3 : n > 8 ? 2 : 1)) }, () => null);
+this.raus = [];
+const flott = !l.some(i => !this.bot[i]);
+this.to('musik', { limit: Math.round(flott ? 1800 + HZ.random() * 1400 : 3200 + HZ.random() * 7200), hard: true, dark: true });
+this.ev('musik', { n, s: this.st.length });
+}
+canMore() { return !this.ask.length && this.phase === 'sieg'; }
+play(i, a) {
+if (a.type === 'stolper') { if (this.phase === 'musik' && this.in1.includes(i)) this.ev('stolper', { p: this.ids[i] }); return; }
+if (this.phase !== 'sitz' || a.type !== 'sitz') throw new Error('Moment noch.');
+if (!this.ask.includes(i) || this.in[i] !== undefined) throw new Error('Du sitzt schon.');
+const k = Math.floor(+a.x), ms = Math.max(0, Math.min(9999, Math.floor(+a.y) || 9999)), now = Date.now();
+if (!(k >= 0 && k < this.st.length)) return;
+const s = this.st[k];
+if (s && !(ms + 30 < s.ms && now - s.at < 420)) { this.ev('besetzt', { p: this.ids[i], s: k }); return; }
+if (s) { delete this.in[s.i]; this.ev('schubs', { p: this.ids[i], to: this.ids[s.i], s: k }); } else this.ev('sitzt', { p: this.ids[i], s: k });
+this.st[k] = { i, ms, at: now };
+this.in[i] = 1;
+if (this.st.every(x => x)) this.full();
+}
+full() {
+if (this.phase === 'musik') { this.to('sitz', { ask: this.in1, limit: 6500, hard: true }); this.ev('halt', {}); return; }
+if (this.phase === 'sitz') {
+const l = this.alive();
+let out = l.filter(i => !this.st.some(s => s && s.i === i));
+if (out.length === l.length) out = [];
+for (const i of l) if (!out.includes(i)) this.add(i, 1);
+this.raus = out;
+this.in1 = l.filter(i => !out.includes(i));
+this.to('raus');
+this.wait = 2900;
+this.ev('raus', { p: out.map(i => this.ids[i]) });
+return;
+}
+if (this.phase === 'sieg') this.neu();
+}
+step() { if (this.phase === 'raus') this.musik(); }
+sieg(i) {
+this.champ = i === undefined ? -1 : i;
+if (i !== undefined) this.add(i, 2);
+this.to('sieg', { limit: 9000 });
+this.ev('sieg', { p: i === undefined ? '' : this.ids[i] });
+}
+skip(i) { if (this.phase === 'sitz') { this.in[i] = null; if (!this.open().length) this.full(); } }
+left(i) { this.in1 = this.in1.filter(k => k !== i); if (this.phase === 'musik' && this.alive().length < 2) this.sieg(this.alive()[0]); }
+see() { return { nr: this.nr, games: this.games, alive: this.in1, st: this.st.map(s => (s ? s.i : -1)), raus: this.raus, champ: this.champ, ms: this.st.map(s => (s ? s.ms : 0)) }; }
+}
+HZ.party({
+id: 'stuhl', name: 'Reise nach Jerusalem', cat: 'party', min: 2, max: 20, Engine: Stuhl, think: [820, 1500],
+short: 'Solange die Musik spielt, laufen alle. Dann fehlt ein Hocker.',
+options: [{ key: 'len', name: 'Durchgänge', def: 0, choices: [['Ein Durchgang', 'Zwei bis fünf Minuten'], ['Drei Durchgänge', 'Rund zehn Minuten']] }],
+rules: [
+'In der Mitte stehen Hocker, immer zu wenige für alle.',
+'Solange die Musik spielt, laufen alle im Kreis. Finger weg vom Bildschirm!',
+'Stoppt die Musik, tippst du so schnell du kannst auf einen freien Hocker.',
+'Ist er schon besetzt, such dir sofort den nächsten.',
+'Wer keinen Hocker bekommt, ist raus. Danach kommen Hocker weg und die Musik spielt weiter.',
+'Wer tippt, solange die Musik noch spielt, stolpert und muss kurz warten.',
+'Jede überstandene Runde bringt einen Punkt, der Sieg zwei extra.',
+],
+soft: () => true,
+bot: (v) => {
+if (v.phase !== 'sitz' || !v.seats[v.me].ask || v.seats[v.me].done) return null;
+const free = v.st.map((s, k) => (s < 0 ? k : -1)).filter(k => k >= 0);
+return free.length ? { type: 'sitz', x: HZ.pick(free), y: 1200 } : null;
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+class Wahr extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [1, 2][this.opts.len || 0];
+this.p.forEach(p => { p.found = 0; p.fool = 0; });
+this.tour();
+}
+tour() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+this.p.forEach(p => { p.s = []; });
+this.to('schreib', { ask: this.all(), limit: 260000 });
+this.ev('schreib', {});
+}
+play(i, a) {
+const p = this.p[i];
+if (this.phase === 'schreib') {
+if (a.type === 'neu') { if (this.in[i] === undefined) p.s = []; return; }
+if (a.type !== 'satz') return;
+if (!this.ask.includes(i) || this.in[i] !== undefined) throw new Error('Deine drei Sätze stehen schon.');
+const t = HZ.cleanText(a.x, 90);
+if (t.length < 4) throw new Error('Schreib einen ganzen Satz.');
+if (p.s.some(x => HZ.fold(x) === HZ.fold(t))) throw new Error('Den Satz hast du schon.');
+p.s.push(t);
+if (p.s.length >= 3) this.put(i, 1);
+return;
+}
+if (this.phase !== 'rate') throw new Error('Moment noch.');
+if (a.type !== 'tipp') return;
+const k = Math.floor(+a.x);
+if (!(k >= 0 && k < 3)) return;
+this.put(i, k);
+}
+full() {
+if (this.phase === 'schreib') { this.order = HZ.shuffle(this.all().filter(i => this.p[i].s.length === 3)); this.n = this.order.length; this.at = 0; this.one(); } else if (this.phase === 'rate') this.solve(); else this.one();
+}
+one() {
+let i = -1;
+while (this.order.length) { const k = this.order.shift(); this.at++; if (this.here(k)) { i = k; break; } }
+if (i < 0) { this.tour(); return; }
+this.cur = i;
+this.mix = HZ.shuffle([0, 1, 2]);
+this.res = null;
+this.to('rate', { ask: this.all().filter(k => k !== i), limit: 80000 });
+this.ev('rate', { p: this.ids[i] });
+}
+solve() {
+const lie = this.mix.indexOf(2), by = [[], [], []], g = {};
+for (const i of this.ask) if (Number.isInteger(this.in[i])) by[this.in[i]].push(i);
+for (const i of by[lie]) { g[i] = 1; this.p[i].found++; }
+const f = by.reduce((a, b, k) => a + (k === lie ? 0 : b.length), 0);
+if (f) { g[this.cur] = f; this.p[this.cur].fool += f; }
+for (const i in g) this.add(+i, g[i]);
+this.res = { lie, by, g };
+this.to('zeig', { limit: 25000 });
+this.ev('zeig', { p: this.ids[this.cur], f });
+}
+end() {
+const info = {};
+for (const x of this.ranking()) { const p = this.p[x.i]; info[this.ids[x.i]] = `${p.pts} ${this.unit(p.pts)}, ${p.found} Lügen gefunden, ${p.fool} Mal getäuscht`; }
+super.end({ info });
+}
+see(i) {
+const r = this.phase === 'rate' || this.phase === 'zeig';
+return { mine: i >= 0 ? this.p[i].s : [], cur: r ? this.cur : -1, s: r ? this.mix.map(k => this.p[this.cur].s[k]) : [], own: r && i === this.cur ? this.mix.indexOf(2) : -1, my: this.in[i] === undefined ? -1 : this.in[i], res: this.phase === 'zeig' ? this.res : null, at: this.at || 0, n: this.n || 0 };
+}
+}
+HZ.party({
+id: 'wahr', name: 'Zwei wahr, eins gelogen', cat: 'party', min: 2, max: 20, Engine: Wahr, think: [2600, 5200],
+short: 'Drei Sätze über dich, einer ist erfunden. Wer findet ihn?',
+options: [{ key: 'len', name: 'Runden', def: 0, choices: [['Eine Runde', 'Jeder kommt einmal dran'], ['Zwei Runden', 'Jeder kommt zweimal dran']] }],
+rules: [
+'Jeder schreibt drei Sätze über sich selbst: zwei wahre und einen gelogenen.',
+'Dann ist einer nach dem anderen dran. Seine drei Sätze liegen gemischt auf dem Tisch.',
+'Alle anderen tippen auf den Satz, den sie für gelogen halten. Nachfragen ist erlaubt, Ausreden auch.',
+'Wer die Lüge findet, bekommt einen Punkt.',
+'Für jeden, der danebenliegt, bekommt der Erzähler einen Punkt.',
+'Die besten Lügen sind klein und die besten Wahrheiten klingen verrückt.',
+],
+soft: (v, a) => (a.type === 'satz' && v.mine.length < 2) || a.type === 'neu',
+guess: (v, a) => { if (a.type === 'satz') v.mine = v.mine.concat(a.x); if (a.type === 'neu') v.mine = []; if (a.type === 'tipp') v.my = a.x; },
+bot: (v, g) => {
+if (v.phase === 'schreib' && g) {
+const n = g.p[v.me].s.length;
+if (!n) { const u = g.used.wahrbot = g.used.wahrbot || [], all = HZ.content.wahr.bots.map((_, k) => k), free = all.filter(k => !u.includes(k)); const k = HZ.pick(free.length ? free : all); u.push(k); g.p[v.me].b = k; }
+return { type: 'satz', x: HZ.content.wahr.bots[g.p[v.me].b || 0][n] };
+}
+return v.phase === 'rate' ? { type: 'tipp', x: HZ.rnd(3) } : null;
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
 class Fuffziger extends HZ.Party {
 constructor(ids, opts) {
 super(ids, opts);
@@ -5669,6 +6136,132 @@ rules: [
 'Wer am Ende die meisten Punkte hat, gewinnt.',
 ],
 bot: (v) => { if (v.phase === 'bereit') return { type: 'ok' }; if (v.phase === 'los') return { type: 'fertig', x: Math.round(D[v.d].rob() * 10) / 10 }; return null; },
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const PACK = [null, ['m'], ['t'], ['d', 'e']];
+const C = () => HZ.content.werbin;
+HZ.werBin = (f, k) => (f.y.includes(k) ? 1 : f.z.includes(k) ? 2 : 0);
+class WerBin extends HZ.Party {
+constructor(ids, opts) {
+super(ids, opts);
+this.rounds = [1, 2, 3][this.opts.len || 0];
+this.cur = HZ.rnd(ids.length);
+this.neu();
+}
+pool() { const k = PACK[this.opts.pack || 0]; return k ? C().f.filter(f => k.some(x => f.y.includes(x) || f.z.includes(x))) : C().f; }
+neu() {
+if (this.round >= this.rounds) { this.end(); return; }
+this.round++;
+const l = this.pool();
+this.p.forEach(p => { p.f = this.draw(l, 'wer' + (this.opts.pack || 0)); p.facts = []; p.ok = 0; p.turns = 0; });
+this.last = null; this.solved = 0;
+this.to('zettel', { limit: 9000 });
+this.ev('zettel', {});
+}
+playing() { return this.all().filter(i => !this.p[i].ok); }
+turn(i) { this.cur = i; this.row = 0; this.p[i].turns++; this.ask1(); this.ev('dran', { p: this.ids[i] }); }
+ask1() { this.last = null; this.to('zug', { ask: [this.cur], limit: 75000 }); }
+go() {
+const l = this.playing(), left = l.filter(i => !this.bot[i]);
+if (!l.length || (this.people().length && !left.length) || l.length < 2 && this.all().length > 2 || l.every(i => this.p[i].turns >= 16)) { this.to('zeig', { limit: 24000 }); this.ev('zeig', {}); return; }
+this.turn(this.next(this.cur, k => this.here(k) && !this.p[k].ok));
+}
+note(a, k) {
+const p = this.p[this.cur];
+if (k) p.facts.push([k, a]);
+this.last = { p: this.cur, k: k || '', a };
+this.row++;
+this.phase = 'antwort'; this.ask = []; this.in = {}; this.limit = 0; this.ph++;
+this.again = a !== 0 && this.row < 6;
+this.wait = 2300;
+this.ev('antwort', { p: this.ids[this.cur], k: k || '', a });
+}
+step() {
+if (this.phase === 'antwort' || this.phase === 'raten') { if (this.phase === 'antwort' && this.again && this.here(this.cur)) this.ask1(); else this.go(); }
+}
+play(i, a) {
+if (this.phase === 'laut') {
+if (!['ja', 'nein', 'jein'].includes(a.type)) return;
+this.put(i, a.type === 'ja' ? 1 : a.type === 'nein' ? 0 : 2);
+return;
+}
+if (this.phase !== 'zug' || i !== this.cur) throw new Error('Du bist gerade nicht dran.');
+const p = this.p[i];
+if (a.type === 'frage') {
+if (!C().q[a.x] || p.facts.some(f => f[0] === a.x)) throw new Error('Das weißt du schon.');
+this.note(HZ.werBin(p.f, a.x), a.x);
+} else if (a.type === 'laut') {
+const o = this.people().filter(k => k !== i);
+if (!o.length) throw new Error('Außer dir sind nur Computer da. Tipp eine Frage an.');
+this.to('laut', { ask: o, limit: 40000 });
+this.ev('laut', { p: this.ids[i] });
+} else if (a.type === 'raten') {
+const t = HZ.cleanText(a.x, 40), ok = [p.f.n, ...p.f.al].some(n => HZ.alike(n, t));
+if (HZ.fold(t).length < 2) throw new Error('Schreib einen Namen hin.');
+this.guess(i, t, ok);
+} else if (a.type === 'verrat') {
+if (p.facts.length + p.turns < 9) throw new Error('Ein paar Fragen schaffst du noch.');
+p.ok = -1;
+this.last = { p: i, t: '', ok: false, was: p.f.n };
+this.rest('raten');
+this.ev('verrat', { p: this.ids[i], n: p.f.n });
+}
+}
+rest(ph) { this.phase = ph; this.ask = []; this.in = {}; this.limit = 0; this.ph++; this.wait = 3200; }
+guess(i, t, ok) {
+const p = this.p[i], n = this.playing().length;
+if (ok) { p.ok = ++this.solved; p.got = n; this.add(i, n); }
+this.last = { p: i, t, ok };
+this.rest('raten');
+this.ev('raten', { p: this.ids[i], t, ok, n: ok ? p.f.n : '', g: ok ? n : 0 });
+}
+full() {
+if (this.phase === 'zettel') { const l = this.playing(); this.turn(l.includes(this.cur) ? this.cur : l[0]); return; }
+if (this.phase === 'zug') { this.go(); return; }
+if (this.phase === 'laut') {
+const v = Object.values(this.in).filter(x => x !== null), n = (a) => v.filter(x => x === a).length;
+this.note(!v.length ? 2 : n(1) > n(0) && n(1) >= n(2) ? 1 : n(0) > n(1) && n(0) >= n(2) ? 0 : 2, '');
+return;
+}
+if (this.phase === 'zeig') this.neu();
+}
+left(i) { if (i === this.cur && (this.phase === 'zug' || this.phase === 'laut')) { this.p[i].ok = this.p[i].ok || -1; this.go(); } }
+see(i, full) {
+const all = this.phase === 'zeig' || full;
+return {
+cur: this.cur, last: this.last, rr: this.round,
+wer: this.p.map((p, k) => (k === i && !p.ok && !all ? null : p.f.n)), ok: this.p.map(p => p.ok),
+facts: this.p[this.cur].facts, mine: i >= 0 ? this.p[i].facts : [], can: i >= 0 && this.p[i].facts.length + this.p[i].turns >= 9, my: this.in[i] === undefined ? -1 : this.in[i],
+laut: this.people().filter(k => k !== this.cur).length > 0,
+};
+}
+}
+HZ.party({
+id: 'werbin', name: 'Wer bin ich?', cat: 'grips', min: 2, max: 12, Engine: WerBin, think: [2600, 4200],
+short: 'Alle lesen, was auf deiner Stirn klebt. Nur du nicht.',
+options: [
+{ key: 'pack', name: 'Gemischt', def: 0, choices: [['Gemischt', 'Leute, Tiere und Dinge durcheinander'], ['Nur Leute', 'Berühmte, Märchenfiguren und Berufe'], ['Nur Tiere', 'Vom Marienkäfer bis zum Wal'], ['Nur Dinge', 'Gegenstände und Essen']] },
+{ key: 'len', name: 'Durchgänge', def: 0, choices: [['Ein Durchgang', 'Rund zehn Minuten'], ['Zwei Durchgänge', 'Rund zwanzig Minuten'], ['Drei Durchgänge', 'Für einen langen Abend']] },
+],
+rules: [
+'Jeder bekommt einen Zettel auf die Stirn. Darauf steht eine Person, ein Tier oder ein Ding. Alle können ihn lesen, nur du selbst nicht.',
+'Wenn du dran bist, stellst du eine Frage, die man mit Ja oder Nein beantworten kann. Tipp eine aus der Liste an, dann antwortet das Spiel.',
+'Oder frag laut in die Runde. Dann tippen die anderen auf Ja, Nein oder Jein.',
+'Bei Ja oder Jein darfst du weiterfragen. Bei Nein ist der Nächste dran.',
+'Du hast eine Ahnung? Schreib den Namen hin. Stimmt er, bist du fertig. Stimmt er nicht, ist der Nächste dran.',
+'Wer zuerst weiß, wer er ist, bekommt die meisten Punkte. Danach gibt es immer einen weniger.',
+],
+bot: (v, g) => {
+if (v.phase !== 'zug' || v.cur !== v.me || !g) return null;
+const l = g.pool().filter(f => v.mine.every(([k, a]) => HZ.werBin(f, k) === a));
+if (l.length === 1 || (l.length && l.length < 4 && HZ.random() < 0.45)) return { type: 'raten', x: HZ.pick(l).n };
+const open = Object.keys(C().q).filter(k => !v.mine.some(m => m[0] === k));
+const s = open.map(k => ({ k, n: l.filter(f => HZ.werBin(f, k) === 1).length })).filter(x => x.n && x.n < l.length).sort((a, b) => Math.abs(a.n - l.length / 2) - Math.abs(b.n - l.length / 2));
+if (!s.length) return l.length ? { type: 'raten', x: HZ.pick(l).n } : { type: 'frage', x: open[0] };
+return { type: 'frage', x: HZ.pick(s.slice(0, HZ.random() < 0.3 ? 9 : 3)).k };
+},
 });
 })(globalThis.HZ);
 (function (HZ) {
@@ -8116,6 +8709,9 @@ maexchen:    { felt: '#5a3316', felt2: '#281406', neon: '#ffb15a', back: '#7d451
 zehntausend: { felt: '#143f5e', felt2: '#071b2c', neon: '#6ad0ff', back: '#175281', dark: '#06192a', pop: '#ff6a5a', sky: '#2a7ab8' },
 dudo:        { felt: '#6a1f1f', felt2: '#2e0a0a', neon: '#ff6a4d', back: '#8c2620', dark: '#2c0806', pop: '#ffd98c', sky: '#c04432' },
 sport:       { felt: '#1f5e2e', felt2: '#0b2b13', neon: '#7dff7a', back: '#247a38', dark: '#09290f', pop: '#ffd34d', sky: '#3cab54' },
+wahr:        { felt: '#0f5a4a', felt2: '#05261f', neon: '#6affc4', back: '#14735f', dark: '#04241d', pop: '#ff7a5a', sky: '#26a386' },
+werbin:      { felt: '#1b466b', felt2: '#081c2e', neon: '#ffe14d', back: '#1f5f94', dark: '#071b2c', pop: '#ffe14d', sky: '#3f8fd0' },
+stuhl:       { felt: '#5e1f52', felt2: '#290a24', neon: '#ffb35a', back: '#83286f', dark: '#270820', pop: '#ffd34d', sky: '#bb4399' },
 busfahrer:   { felt: '#7a6412', felt2: '#372c04', neon: '#ffe34d', back: '#b08f12', dark: '#352a03', pop: '#ff5638', sky: '#e0bb2a' },
 stiche:      { felt: '#3a2a6e', felt2: '#181034', neon: '#b59cff', back: '#4a358f', dark: '#160d33', pop: '#ffd166', sky: '#6d53c4' },
 galgen:      { felt: '#3d4a5a', felt2: '#181f28', neon: '#a8d0ff', back: '#4a5d75', dark: '#141b24', pop: '#ffb14d', sky: '#6f8bac' },
@@ -8279,6 +8875,33 @@ for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; p.line(`M${Math.cos(a) 
 p.mirror(() => { p.dot(-15, 2, 5, L); p.line('M-26 -10 L-8 -6', L, 4.4); }); p.form('M-20 22 C-8 30 8 30 20 22 C16 42 -16 42 -20 22 Z', '#7a1420', 3.6, L);
 p.line('M0 10 L22 -18', C.red, 5); p.dot(0, 10, 4.4, L);
 p.mirror(() => p.line('M-24 70 L-34 94 L-46 94', L, 7));
+},
+wahr(p, t) {
+for (const [x, y, r, c, k] of [[-40, 14, -0.24, C.cream, 1], [40, 14, 0.24, C.cream, 1], [0, -8, 0, '#ff8a6b', 0]]) p.at(x, y, 1, r, () => {
+p.form('M-36 -62 L36 -62 Q42 -62 42 -56 L42 56 Q42 62 36 62 L-36 62 Q-42 62 -42 56 L-42 -56 Q-42 -62 -36 -62 Z', c, 5, L);
+if (k) { p.line('M-14 -34 L-3 -22 L18 -48', '#2f8f4e', 9); p.line('M-22 6 L22 6 M-22 24 L22 24 M-22 42 L6 42', '#b9ae9a', 5); }
+});
+p.form('M-34 -26 C-34 -46 34 -46 34 -26 C34 -6 14 0 6 -12 L-6 -12 C-14 0 -34 -6 -34 -26 Z', L, 3, L); p.mirror(() => p.oval(-17, -23, 9, 7, 0.1, '#fff')); p.dot(-14, -22, 4, L); p.dot(20, -22, 4, L);
+p.form('M-7 0 L44 14 L-3 18 Z', '#ffd3b0', 4, L); p.line('M-16 36 C-6 46 8 46 18 34', L, 5);
+star(p, 66, -60, 1.2, t.pop); star(p, -70, -54, 0.9, t.pop);
+},
+werbin(p, t) {
+p.form('M-58 96 C-54 62 -30 54 0 54 C30 54 54 62 58 96 Z', '#d3372a', 5, L);
+p.form('M-46 -8 C-46 -56 -26 -74 0 -74 C26 -74 46 -56 46 -8 C46 36 26 62 0 62 C-26 62 -46 36 -46 -8 Z', C.skin, 5, L);
+p.mirror(() => p.form('M-46 -6 C-62 -14 -64 20 -46 18 Z', C.skin, 4.4, L));
+p.form('M-50 -30 C-60 -84 -14 -98 4 -88 C36 -100 60 -66 50 -30 C42 -48 34 -58 26 -60 L-26 -60 C-36 -56 -44 -46 -50 -30 Z', '#6b3d20', 4.6, L);
+p.mirror(() => { p.ball(-18, 12, 10, '#fff', 3.6); }); p.dot(-15, 7, 4.6, L); p.dot(21, 7, 4.6, L);
+p.line('M0 16 C8 24 6 30 -2 30', L, 4.4); p.line('M-16 44 C-6 50 8 50 16 42', L, 5);
+p.at(0, -34, 1, -0.07, () => { p.form('M-34 -30 L34 -30 L34 20 L18 32 L-34 32 Z', '#ffe14d', 5, L); p.fill('M34 20 L18 20 L18 32 Z', '#d9b01f'); p.line('M34 20 L18 20 L18 32', L, 3.4); p.text('?', -4, 21, '800 58px Grenze', L); });
+star(p, 78, -52, 1.2, t.pop); star(p, -80, -30, 0.9, t.pop);
+},
+stuhl(p, t) {
+p.line('M-30 14 L-50 92 M30 14 L50 92', L, 17); p.line('M-30 14 L-50 92 M30 14 L50 92', '#a5672c', 9);
+p.line('M-42 60 L42 60', L, 14); p.line('M-42 60 L42 60', '#a5672c', 7); p.line('M0 18 L0 94', L, 17); p.line('M0 18 L0 94', '#8a5422', 9);
+p.form('M-62 2 C-62 -18 62 -18 62 2 L62 14 C62 34 -62 34 -62 14 Z', '#8c2f26', 5, L); p.form('M-62 2 C-62 -18 62 -18 62 2 C62 22 -62 22 -62 2 Z', '#d3372a', 4.6, L); p.line('M-44 -2 C-30 -8 -14 -10 4 -10', 'rgba(255,255,255,.55)', 5);
+p.at(-34, -62, 1, -0.12, () => { p.line('M12 -30 L12 18', L, 9); p.form('M12 -32 C30 -26 40 -14 34 6 C32 -8 24 -14 12 -14 Z', C.gold, 4, L); p.oval(1, 20, 15, 11, -0.3, L); p.oval(1, 20, 10, 6.5, -0.3, C.gold); });
+p.at(42, -58, 0.86, 0.14, () => { p.line('M-14 -26 L-14 20 M26 -32 L26 14', L, 9); p.form('M-18 -28 L30 -36 L30 -22 L-18 -14 Z', t.pop, 4, L); p.oval(-24, 22, 14, 10, -0.3, L); p.oval(16, 16, 14, 10, -0.3, L); p.oval(-24, 22, 9, 6, -0.3, t.pop); p.oval(16, 16, 9, 6, -0.3, t.pop); });
+for (const a of [0.2, 3.35]) p.at(0, 18, 1, a, () => { p.line('M80 -14 A84 84 0 0 1 58 44', C.gold, 8); });
 },
 busfahrer(p, t) {
 p.mirror(() => p.form('M-54 60 L-34 60 L-34 90 L-54 90 Z', L, 3, L));
@@ -9274,6 +9897,8 @@ zettel: () => { const s = new Shape(); s.grid(10, 2, (r, c) => { const y = 0.02 
 stift: () => lathe([[0.001, 0.0], [0.055, 0.0], [0.055, 0.0], [0.055, 1.62]], 6),
 spitze: () => lathe([[0.055, 1.62], [0.016, 1.80]], 6),
 mine: () => lathe([[0.017, 1.797], [0.001, 1.85]], 6),
+beine: () => { const s = new Shape(); for (let k = 0; k < 3; k++) { const a = k / 3 * 2 * PI + 0.5; tube([[Math.cos(a) * 0.60, 0, Math.sin(a) * 0.60], [Math.cos(a) * 0.50, 0.45, Math.sin(a) * 0.50], [Math.cos(a) * 0.40, 0.90, Math.sin(a) * 0.40]], 0.062, 8, s); } tube(arc(24, t => [Math.cos(t * 2 * PI) * 0.52, 0.34, Math.sin(t * 2 * PI) * 0.52]), 0.034, 6, s); return s; },
+polster: () => lathe([[0.001, 0.86], [0.50, 0.86], [0.57, 0.89], [0.60, 0.96], [0.585, 1.02], [0.50, 1.07], [0.30, 1.10], [0.001, 1.11]], 32),
 };
 let gl, prog, skin = null, bound = null;
 G.solidInit = function (ctx, make) {
@@ -9470,6 +10095,12 @@ G.solid({ mesh: 'spitze', mat: 0, u: pu, v: pv, h, s, r: q, col: [0.86, 0.66, 0.
 G.solid({ mesh: 'mine', mat: 0, u: pu, v: pv, h, s, r: q, col: [0.10, 0.10, 0.14], par: [0.5, 0, 1, 0], a });
 };
 Thing.stapel = function (u, v, s, turn, a) { Thing.shade(u, v, s * 1.2, s * 0.3, 0.6); for (let k = 0; k < 5; k++) G.solid({ mesh: 'disc', mat: 6, u: u + Math.sin(k * 2.1 + turn) * s * 0.05, v: v + Math.cos(k * 1.7 + turn) * s * 0.05, h: 0.2 + k * s * 0.042, s, r: R.y(turn + k * 0.9), par: [0.06, 0, 0, 0], a }); };
+Thing.hocker = function (u, v, s, col, h, r) {
+h = h || 0; r = r || R.id();
+Thing.shade(u, v, s * 0.95, s * 0.5 + h, 0.62);
+G.solid({ mesh: 'beine', mat: 10, u, v, h, s, r, col: [0.42, 0.25, 0.12], par: [0.35, 0, 0, 0] });
+G.solid({ mesh: 'polster', mat: 7, u, v, h, s, r, col, par: [0.3, 0, 0.93, 0.93] });
+};
 Thing.potato = function (u, v, h, s, r, heat) { G.solid({ mesh: 'potato', mat: 5, u, v, h, s, r, par: [0.1, 0, 0, heat || 0] }); };
 Thing.lamp = function (u, v, h, s, tilt) {
 const r = R.z(tilt || 0), top = R.at(r, [0, 0.85 * s, 0]);
@@ -12081,6 +12712,34 @@ kritzel('Fisch', 100, 100, 160), av(8, 240, 56, 48), note('Ein Goldfisch im Urla
 ['Das Album', 'Am Ende blättert ihr alles zusammen durch. Für jedes Herz bekommt der Künstler einen Punkt.', () => [
 note('Ein Fisch fährt Fahrrad', 76, 40, 128, 'sheet').in(0.3), arrow(76, 66, 104, 92, 6).in(0.8), kritzel('Fisch', 170, 112, 116).in(1), arrow(238, 128, 262, 150, -6).in(1.8), note('Ein Goldfisch im Urlaub', 260, 180, 132, 'sheet').in(2), herz(232, 62, 34).in(2.8).big(3.3, 1.4), herz(262, 80, 26).in(3.1), tag('+2', 296, 58).in(3.5)]],
 ];
+F.wahr = [
+['Drei Sätze', 'Jeder schreibt drei Sätze über sich selbst. Zwei sind wahr, einer ist gelogen.', () => [
+av('me', 44, 104, 52), note('Ich habe mal eine Ziege gehütet.', 206, 46, 220, 'sheet').in(0.5), note('Ich war schon in Island.', 206, 104, 220, 'sheet').in(1.4), note('Ich habe einen Onkel im Zirkus.', 206, 162, 220, 'sheet').in(2.3), ok(322, 40).in(3.2), ok(322, 98).in(3.5), no(322, 156).in(3.8)]],
+['Die Lüge suchen', 'Deine Sätze liegen gemischt auf dem Tisch. Alle anderen tippen auf den, der gelogen sein soll.', () => [
+note('Ich war schon in Island.', 178, 44, 226, 'sheet'), note('Onkel im Zirkus', 178, 102, 226, 'sheet'), note('Eine Ziege gehütet', 178, 160, 226, 'sheet'), av(5, 36, 102, 42), av(9, 308, 160, 34).in(1.2, 380, 214), av(15, 308, 102, 34).in(1.9, 380, 214), av(2, 276, 162, 34).in(2.5, 380, 214)]],
+['Punkte', 'Wer die Lüge findet, bekommt einen Punkt. Für jeden, der danebenliegt, bekommst du einen.', () => [
+note('Eine Ziege gehütet', 150, 52, 200, 'sheet'), ok(56, 44).in(0.8), av(9, 236, 52, 36), av(2, 270, 52, 36), note('Onkel im Zirkus', 150, 146, 200, 'red').in(1.4), av(15, 250, 146, 40), tag('+1', 292, 146).in(2.2), av('me', 306, 84, 46).in(2.6), tag('+2', 306, 40).in(3)]],
+];
+F.werbin = [
+['Der Zettel', 'Auf deiner Stirn klebt ein Zettel. Alle können ihn lesen, nur du nicht.', () => [
+av('me', 170, 116, 96), note('?', 170, 74, 74, 'sheet').in(0.5, 170, -30).big(1.2, 1.1), av(3, 46, 160, 46), say('Haha!', 62, 112).in(1.8), av(11, 296, 160, 46), say('Au weia.', 276, 112).in(2.4)]],
+['Fragen', 'Tipp eine Frage an. Bei Ja darfst du weiterfragen, bei Nein ist der Nächste dran.', () => [
+av('me', 52, 104, 60), note('Bin ich ein Tier?', 206, 40, 190, 'sheet').in(0.4), tag('Ja', 300, 72).in(1.2), note('Habe ich ein Fell?', 206, 108, 190, 'sheet').in(1.8), tag('Ja', 300, 140).in(2.6), note('Kann ich fliegen?', 206, 176, 190, 'sheet').in(3.2), no(306, 178).in(4)]],
+['Laut fragen', 'Eigene Fragen stellst du laut. Dann tippen die anderen auf Ja, Nein oder Jein.', () => [
+av('me', 52, 70, 54), say('Hatte ich schon mal Fernsehen?', 204, 44).in(0.4), av(4, 62, 160, 42), tag('Nein', 62, 194, 'red').in(1.6), av(6, 170, 160, 42), tag('Nein', 170, 194, 'red').in(2), av(18, 278, 160, 42), tag('Jein', 278, 194, 'paper').in(2.4)]],
+['Raten', 'Du hast eine Ahnung? Schreib den Namen hin. Je früher du es weißt, desto mehr Punkte.', () => [
+av('me', 80, 116, 84), note('?', 80, 80, 66, 'sheet').out(2.4), say('Bin ich der gestiefelte Kater?', 226, 60).in(0.6), note('Der gestiefelte Kater', 80, 80, 80, 'sheet').in(2.4), ok(240, 130).in(2.6).big(3.2), tag('+5', 290, 130).in(3.4)]],
+];
+const hocker = (x, y, w, c) => S.svg(`<svg viewBox="0 0 80 84"><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M22 26L10 80M58 26L70 80M40 28V82M14 60H66" fill="none" stroke="#a5672c" stroke-width="5" stroke-linecap="round"/><path d="M6 16C6 4 74 4 74 16V24C74 36 6 36 6 24Z" fill="${c || '#d3372a'}" ${LN}/></svg>`, x, y, w || 46, (w || 46) * 1.05, 0, 3);
+const noten = (x, y) => S.svg('<svg viewBox="0 0 60 50"><path d="M16 38V12L46 6V32" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linejoin="round"/><ellipse cx="10" cy="39" rx="8" ry="6" fill="#ffd34d"/><ellipse cx="40" cy="33" rx="8" ry="6" fill="#ffd34d"/></svg>', x, y, 40, 33);
+F.stuhl = [
+['Im Kreis', 'Solange die Musik spielt, laufen alle um die Hocker. Finger weg vom Bildschirm.', () => [
+hocker(128, 112, 44), hocker(170, 124, 44, '#2a6fc0'), hocker(212, 112, 44, '#e3aa3e'), ...[['me', 60, 70], [4, 120, 40], [9, 226, 40], [15, 284, 76]].map(([a, x, y], k) => av(a, x, y, 38).to(0.6 + k * 0.05, x + 34, y + (k < 2 ? -8 : 14)).to(1.6 + k * 0.05, x + 62, y + (k < 2 ? 12 : 46)).to(2.6, x + 20, y + 84)), noten(60, 176).in(0.3).wob(1), noten(276, 176).in(0.9).wob(1.4)]],
+['Hinsetzen', 'Stoppt die Musik, tippst du sofort auf einen freien Hocker. Ist er besetzt, such den nächsten.', () => [
+hocker(80, 130, 56), hocker(170, 138, 56, '#2a6fc0'), hocker(260, 130, 56, '#e3aa3e'), text('Stopp!', 170, 34, 34).in(0.4).out(2.4), av(4, 80, 30, 44).to(1, 80, 88), av(9, 316, 60, 44).to(1.3, 260, 88), av('me', 170, 60, 46).in(1).to(2, 170, 96), tap(170, 128, 1.7)]],
+['Raus', 'Wer keinen Hocker bekommt, ist raus. Dann kommt ein Hocker weg und die Musik spielt weiter.', () => [
+hocker(90, 128, 56), av(4, 90, 86, 44), hocker(170, 136, 56, '#2a6fc0'), av('me', 170, 94, 46), hocker(250, 128, 56, '#e3aa3e').in(0).to(3, 250, 280), av(9, 250, 86, 44).to(3, 250, 40), av(15, 312, 96, 44).in(0.5).to(1.8, 400, 240), tag('Raus', 296, 40, 'red').in(1)]],
+];
 void sign; void hid;
 })(globalThis.HZ);
 (function (HZ) {
@@ -12797,6 +13456,182 @@ for (let j = 0; j < 12; j++) smoke(p[0] + (Math.random() - 0.5) * 60 * x.U, p[1]
 if (P.mine(e.p)) A.haptic([220, 60, 160, 60, 260]); else A.haptic(90);
 if (q && q.e) { q.e.classList.remove('hurt'); void q.e.offsetWidth; q.e.classList.add('hurt'); setTimeout(() => q.e.classList.remove('hurt'), 500); }
 x.pop(e.p, 'Ein Strich', 'bad', 500);
+},
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { $, esc, stamp } = HZ.UI;
+const P = HZ.Play, T = HZ.Table, A = HZ.Audio, G = HZ.Gfx, X = G.Thing, St = HZ.Stage;
+const V = () => P.v, TAU = Math.PI * 2;
+let layer = null, tok = new Map(), spin = 0, last = 0, halt = 0, lock = 0, sat = {}, tune = 0, beat = 0;
+const COL = [[0.80, 0.16, 0.13], [0.16, 0.42, 0.74], [0.92, 0.66, 0.16], [0.20, 0.56, 0.32], [0.62, 0.28, 0.62]];
+const N = { c3: 130.8, d3: 146.8, e3: 164.8, f3: 174.6, g3: 196, g2: 98, f2: 87.3, h3: 246.9, c4: 261.6, e4: 329.6, f4: 349.2, a3: 220, g4: 392, h4: 493.9, c5: 523.3, d5: 587.3, e5: 659.3, f5: 698.5, g5: 784, a5: 880 };
+const MEL = 'g4 e5 e5 g4 e5 g5 e5 c5 d5 f5 f5 d5 e5 g5 e5 . a5 a5 f5 a5 g5 g5 e5 g5 f5 d5 h4 d5 c5 . c5 .'.split(' ');
+const BAS = [['c3', 'e4'], ['c3', 'e4'], ['g2', 'f4'], ['c3', 'e4'], ['f2', 'a3'], ['c3', 'e4'], ['g2', 'f4'], ['c3', 'e4']];
+function music(on) {
+clearInterval(tune); tune = 0;
+if (!on) return;
+const v = V(), ms = Math.max(104, 158 - v.round * 6);
+tune = setInterval(() => {
+const q = P.v;
+if (!q || q.g !== 'stuhl' || q.phase !== 'musik' || document.hidden) { if (!q || q.phase !== 'musik') music(false); return; }
+const k = beat++ % 32, b = BAS[k >> 2], n = MEL[k];
+if (n !== '.') A.note(N[n], ms / 1000 * 0.8);
+if (k % 4 === 0) A.note(N[b[0]], 0.16); else if (k % 4 === 2) { A.note(N[b[1]] / 1, 0.07); A.go('tick', 0.5); }
+}, ms);
+}
+function geo(L, n) {
+const U = L.U, r = (L.port ? Math.min(124, 74 + n * 7) : Math.min(150, 74 + n * 7)) * U, s = Math.min((L.port ? 58 : 48) * U, TAU * r / Math.max(4, n) * 0.40), [cu, cv] = G.toTable(L.cx, L.cy + (L.port ? 26 : 34) * U);
+return { r, s, cu, cv, at: (k, m) => { const a = k / m * TAU - Math.PI / 2; return [cu + Math.cos(a) * r, cv + Math.sin(a) * r]; } };
+}
+function build() {
+if (layer) return;
+layer = document.createElement('div');
+layer.id = 'jeru';
+$('stage').before(layer);
+}
+function token(v, i) {
+let e = tok.get(i);
+if (e) return e;
+e = document.createElement('div');
+e.className = 'tok' + (i === v.me ? ' ich' : '');
+e.innerHTML = `${St.face(v.seats[i].id)}<span>${esc(i === v.me ? 'Du' : HZ.App.name(v.seats[i].id))}</span>`;
+layer.appendChild(e);
+e._p = null;
+tok.set(i, e);
+return e;
+}
+function clear() { music(false); if (layer) layer.remove(); layer = null; tok = new Map(); sat = {}; spin = 0; lock = 0; }
+const chairAt = (x, y) => {
+const v = V(), L = T.L, g = geo(L, v.st.length);
+let best = -1, d0 = 1e9;
+v.st.forEach((o, k) => { if (o >= 0 || sat[k] !== undefined) return; const [u, w] = g.at(k, v.st.length), s = G.fromTable(u, w, g.s * 0.9), d = Math.hypot(s[0] - x, s[1] - y); if (d < d0) { d0 = d; best = k; } });
+return best;
+};
+P.add('stuhl', {
+frei: true,
+must: () => { const v = V(); return v.phase === 'sitz' && v.me >= 0 && v.seats[v.me].ask && !v.st.includes(v.me); },
+turn: () => false,
+seat: (s, i) => { const v = V(), inn = v.alive.includes(i); return { out: s.gone || (!inn && v.phase !== 'sieg'), tg: s.pts ? `${s.pts} P.` : '', done: false, mark: v.champ === i ? 'star' : '' }; },
+sub: () => { const v = V(); return v.phase === 'sieg' ? '' : `${v.alive.length} Leute, ${v.st.length} Hocker`; },
+hint() {
+const v = V(), me = v.alive.includes(v.me);
+if (v.phase === 'musik') return !me ? 'Du bist raus. Feuer die anderen an.' : performance.now() < lock ? 'Gestolpert!' : 'Finger weg, solange die Musik spielt.';
+if (v.phase === 'sitz') return !me ? '' : v.st.includes(v.me) ? 'Du sitzt.' : 'Schnell, tipp auf einen freien Hocker!';
+return '';
+},
+btns: () => (V().phase === 'sieg' ? St.more(V()) : []),
+stage() {
+const v = V();
+if (v.phase === 'sieg') return v.champ < 0 ? '' : `<div class="stagehead" data-k="sg">${v.champ === v.me ? 'Du hast den letzten Hocker!' : `${esc(P.at(v.champ))} hat den letzten Hocker!`}</div>${St.who(v.seats[v.champ].id, 'big')}`;
+return '<div class="fang" data-grab="hocker" data-k="fang"></div>';
+},
+after() { const v = V(); build(); for (const [i, e] of tok) if (!v.alive.includes(i) && !v.raus.includes(i)) { e.remove(); tok.delete(i); } },
+deco(v, L, t) {
+build();
+const dt = Math.min(0.05, Math.max(0, t - last)), U = L.U, n = v.st.length, g = geo(L, n), l = v.phase === 'raus' ? v.alive.concat(v.raus) : v.alive, m = l.length;
+last = t;
+if (v.phase === 'sieg') { layer.style.opacity = 0; X.trophy(...G.toTable(L.cx, L.cy + 150 * U), 0, 90 * U, t); return; }
+layer.style.opacity = 1;
+if (v.phase === 'musik') spin += dt * (0.85 + v.round * 0.09);
+const order = l.slice().sort((a, b) => a - b);
+for (let k = 0; k < n; k++) {
+const [u, w] = g.at(k, n), hot = v.phase === 'sitz' && v.st[k] < 0 && sat[k] === undefined && v.alive.includes(v.me) && !v.st.includes(v.me);
+if (hot) G.decal(u, w, 0.7, g.s * (1.35 + 0.12 * Math.sin(t * 11)), [1, 0.82, 0.35], 0.5, 3, 0);
+X.hocker(u, w, g.s, COL[(k + v.round) % 5]);
+}
+order.forEach((i, k) => {
+const e = token(v, i), k0 = v.st.indexOf(i), out = v.phase === 'raus' && v.raus.includes(i);
+let u, w, h = 0;
+if (k0 >= 0) { [u, w] = g.at(k0, n); h = g.s * 1.12; } else { const a = k / m * TAU + spin, R = g.r + (L.port ? 50 : 58) * U; u = g.cu + Math.cos(a) * R; w = g.cv + Math.sin(a) * R * (L.port ? 1 : 0.86); if (v.phase === 'musik') h = Math.abs(Math.sin(t * 9 + k * 1.7)) * 9 * U; }
+const q = e._p || (e._p = [u, w, h]), f = 1 - Math.exp(-dt * (k0 >= 0 ? 15 : 12));
+q[0] += (u - q[0]) * f; q[1] += (w - q[1]) * f; q[2] += (h + (k0 >= 0 ? Math.hypot(u - q[0], w - q[1]) * 0.5 : 0) - q[2]) * f;
+const s = G.fromTable(q[0], q[1], q[2]);
+X.shade(q[0], q[1], 26 * U, 4, k0 >= 0 ? 0 : 0.5);
+e.style.transform = `translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px)`;
+e.style.zIndex = Math.round(2000 - q[1]);
+e.classList.toggle('sitzt', k0 >= 0);
+e.classList.toggle('raus', out);
+e.classList.toggle('platt', i === v.me && performance.now() < lock);
+});
+},
+items: () => [],
+grab(art, x, y, name, el) {
+if (art !== 'down') return;
+const v = V(), now = performance.now(), r = el.getBoundingClientRect();
+if (v.me < 0 || !v.alive.includes(v.me) || now < lock) return;
+if (v.phase === 'musik') { lock = now + 1500; A.go('no'); A.haptic([40, 30, 40]); stamp('Zu früh!', { ms: 700, cls: 'soft' }); P.act({ type: 'stolper' }); setTimeout(P.redraw, 1520); return; }
+if (v.phase !== 'sitz' || v.st.includes(v.me)) return;
+const k = chairAt(x + r.left, y + r.top);
+if (k < 0) return;
+A.go('tap');
+P.act({ type: 'sitz', x: k, y: Math.round(now - halt) });
+},
+leave: clear,
+}, {
+musik(e) { sat = {}; beat = 0; music(true); if (e.n === 2) stamp('Finale!', { ms: 1100, cls: 'soft', sound: 'sting' }); },
+halt() { halt = performance.now(); music(false); A.go('boom', 0.4); A.go('knock'); A.haptic(40); if (V().alive.includes(V().me)) stamp('Hinsetzen!', { ms: 620, color: '#ffd34d' }); },
+sitzt(e, x) { A.go('fist'); if (P.mine(e.p)) { A.go('turn'); A.haptic(30); } void x; },
+schubs(e, x) { A.go('patsch'); x.pop(e.to, 'Weggeschubst!', 'bad'); if (P.mine(e.to)) A.haptic([60, 30, 60]); if (P.mine(e.p)) A.go('turn'); },
+besetzt(e) { if (P.mine(e.p)) { A.go('no'); A.haptic(50); stamp('Besetzt!', { ms: 500, cls: 'soft', color: '#ff7a59' }); } },
+stolper(e, x) { x.pop(e.p, 'stolpert', 'bad'); if (!P.mine(e.p)) A.go('fist', 0.6); },
+raus(e, x) {
+const me = e.p.some(P.mine);
+A.go('lose', 0.6); A.go('crowd', 1, 0.2);
+if (!e.p.length) stamp('Keiner sitzt?', { ms: 1200, cls: 'soft' });
+else stamp(me ? 'Du stehst noch!' : `${St.list(e.p.slice(0, 2).map(P.nm))}\n${e.p.length > 1 ? 'sind' : 'ist'} raus`, { ms: 1400, cls: 'soft' });
+if (me) { A.haptic([120, 60, 120]); G.shake = 8; }
+for (const id of e.p) x.pop(id, 'Raus', 'bad');
+},
+sieg(e) { music(false); if (!e.p) return; stamp(P.mine(e.p) ? 'Gewonnen!' : `${P.nm(e.p)}\ngewinnt!`, { ms: 1600, sound: 'win' }); P.FX.confetti(130); if (P.mine(e.p)) A.haptic([40, 40, 40, 40, 160]); },
+});
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v;
+const free = (v) => v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done && !v.hold;
+let idea = 0;
+HZ.UI.does.idee = () => { idea++; A.go('deal'); P.redraw(); };
+P.add('wahr', {
+must: () => { const v = V(); return (v.phase === 'rate' || v.phase === 'schreib') && free(v); },
+turn: (i) => { const v = V(); return i === v.cur; },
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: s.pts ? `${s.pts} P.` : '', mark: v.phase === 'zeig' && v.res.by[v.res.lie].includes(i) ? 'star' : '', done: v.phase === 'zeig' ? false : s.done }; },
+sub: () => { const v = V(); return v.cur >= 0 ? `${v.at} von ${v.n}` : ''; },
+btns() { const v = V(); if (v.phase === 'zeig') return St.more(v); if (v.phase === 'schreib' && free(v) && v.mine.length) return [['neu', 'Von vorn', 'paper']]; return []; },
+hint() { const v = V(), n = v.seats.filter(s => s.ask && !s.done && !s.gone).length; return v.phase === 'zeig' || free(v) || !n ? '' : v.phase === 'rate' && v.cur === v.me ? `Pokerface! Noch ${n} überlegen.` : v.phase === 'schreib' ? `Noch ${n} schreiben.` : `Noch ${n} überlegen.`; },
+stage() {
+const v = V();
+if (v.phase === 'schreib') {
+const n = v.mine.length, l = HZ.content.wahr.ideen, k0 = (idea + n * 7 + (v.me + 1) * 3) % l.length;
+const list = n ? `<div class="drei klein">${v.mine.map((t, k) => `<div class="satz ${k === 2 ? 'nein' : 'ja'}" data-k="m${k}"><i>${k === 2 ? 'Lüge' : 'Wahr'}</i><span>${esc(t)}</span></div>`).join('')}</div>` : '';
+if (!free(v) || n > 2) return `<div class="stagehead">Deine Sätze stehen<small>Üb schon mal dein Pokerface.</small></div>${list}`;
+return `<div class="stagehead">${['Etwas Wahres über dich', 'Noch etwas Wahres', 'Jetzt eine Lüge'][n]}<small>${n === 2 ? 'Sie soll klingen wie die anderen beiden.' : 'Am besten etwas, das keiner glaubt.'}</small></div>${list}${St.input({ k: 'satz' + v.round + '_' + n, send: 'satz', max: 90, ph: n === 2 ? 'Ich habe noch nie …' : 'Ich habe einmal …', label: 'Weiter' })}<button class="idee" data-do="idee" data-k="idee"><b>Idee:</b> ${esc(l[k0])}</button>`;
+}
+if (v.cur < 0) return '';
+const z = v.phase === 'zeig', me = v.cur === v.me, f = free(v), id = v.seats[v.cur].id;
+const head = `<div class="ansage" data-k="an${v.round}_${v.at}">${St.face(id)}<div><small>Was ist gelogen bei</small><b>${me ? 'dir' : esc(HZ.App.name(id))}?</b></div></div>`;
+return head + `<div class="drei ${z ? 'zeig' : ''}" data-k="d${v.round}_${v.at}">${v.s.map((t, k) => {
+const lie = z && v.res.lie === k, by = z ? v.res.by[k] : [];
+return `<${f ? 'button' : 'div'} data-k="s${k}" class="satz ${z ? (lie ? 'nein' : 'ja') : ''} ${v.my === k ? 'mein' : ''}" style="--i:${lie ? 2.6 : k === (v.res && v.res.lie < k ? k - 1 : k) ? k : k - 1}"${f ? ` data-do="move" data-x="tipp" data-y="${k}"` : ''}><span>${esc(t)}</span>${z ? `<i>${lie ? 'Gelogen' : 'Wahr'}</i>` : me && v.own === k ? '<i class="still">deine Lüge</i>' : ''}${by.length ? `<em>${by.slice(0, 10).map(q => St.face(v.seats[q].id)).join('')}</em>` : ''}</${f ? 'button' : 'div'}>`;
+}).join('')}</div>`;
+},
+}, {
+schreib() { A.go('deal'); idea = Math.floor(Math.random() * 20); },
+rate(e) { A.go('deal'); A.go('deal', 1, 0.12); A.go('deal', 1, 0.24); if (!P.mine(e.p)) St.speak(`Was ist gelogen bei ${P.nm(e.p)}?`); },
+zeig(e) {
+const n = V().no;
+A.go('drum'); A.go('slap', 0.7, 0.25); A.go('slap', 0.7, 0.6);
+setTimeout(() => {
+const v = P.v;
+if (!v || v.g !== 'wahr' || v.no !== n || v.phase !== 'zeig') return;
+A.go('fist'); A.go('sting', 1, 0.1); G.shake = 7;
+stamp('Gelogen!', { ms: 1100, color: '#ff5638' });
+for (const i in v.res.g) { const id = v.seats[i].id, q = P.spotOf(id); P.pop(id, `+${v.res.g[i]}`, 'good', 500); if (q && +i === v.me) { P.FX.confetti(20 + 12 * v.res.g[i], q.x, q.y); A.haptic([20, 30, 40]); } }
+if (e.f > 2) setTimeout(() => stamp(`${e.f} sind\nreingefallen`, { ms: 1300, cls: 'soft', sound: 'crowd' }), 1200);
+}, 1150);
 },
 });
 })(globalThis.HZ);
@@ -13660,6 +14495,68 @@ fertig(e, x) { if (!P.mine(e.p)) x.pop(e.p, 'Fertig', ''); },
 wertung(e) { A.go('sting'); for (const id of e.w) { const s = P.spotOf(id); if (s) P.FX.confetti(40, s.x, s.y); } if (e.w.some(P.mine)) { stamp('Gewonnen!', { ms: 1300, color: '#ffd34d', y: T.L.barY - 78 * T.L.U }); A.haptic([30, 30, 80]); } },
 });
 HZ.capSvg = cap;
+})(globalThis.HZ);
+(function (HZ) {
+'use strict';
+const { esc, stamp } = HZ.UI;
+const P = HZ.Play, A = HZ.Audio, G = HZ.Gfx, St = HZ.Stage;
+const V = () => P.v, Q = () => HZ.content.werbin.q;
+const mine = (v) => v.phase === 'zug' && v.cur === v.me && !v.hold;
+const SAY = ['Nein', 'Ja', 'Jein'];
+const stirn = (id, name, k, cls) => `<div class="stirn ${cls || ''}" data-k="${esc(k)}">${St.face(id)}<div class="zettelchen${name && name.length > 13 ? ' lang' : name ? '' : ' frage'}">${name ? esc(name) : '?'}</div></div>`;
+const chips = (l) => (l.length ? `<div class="fakten">${l.map(([k, a]) => `<span class="a${a}" data-k="f${k}">${Q()[k][1]}</span>`).join('')}</div>` : '');
+P.add('werbin', {
+must: () => { const v = V(); return mine(v) || (v.phase === 'laut' && v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done); },
+turn: (i) => { const v = V(); return i === v.cur && v.phase !== 'zettel' && v.phase !== 'zeig'; },
+seat: (s, i) => { const v = V(); return { out: s.gone, tg: v.wer[i] || '?', mark: v.ok[i] > 0 ? 'star' : '', done: false, cls: 'klebt' + (v.ok[i] ? ' fertig' : '') }; },
+sub: () => { const v = V(); return v.rounds > 1 ? `Durchgang ${v.round} von ${v.rounds}` : ''; },
+hint() {
+const v = V();
+if (v.phase === 'zug' && v.cur !== v.me) return `${P.at(v.cur)} überlegt sich eine Frage.`;
+if (v.phase === 'laut' && v.cur === v.me) return 'Stell deine Frage laut. Die anderen tippen die Antwort.';
+return '';
+},
+btns() {
+const v = V();
+if (v.phase === 'zettel' || v.phase === 'zeig') return St.more(v);
+if (v.phase === 'laut' && v.me >= 0 && v.seats[v.me].ask && !v.seats[v.me].done) return [['ja', 'Ja', 'glow'], ['jein', 'Jein', 'paper'], ['nein', 'Nein', 'red']];
+if (mine(v)) { const b = []; if (v.laut) b.push(['laut', 'Laut fragen', 'blue']); if (v.can) b.push(['verrat', 'Verrat’s mir', 'paper']); return b; }
+return [];
+},
+stage() {
+const v = V(), cur = v.seats[v.cur], me = v.cur === v.me;
+if (v.phase === 'zettel') return `<div class="stagehead">Zettel auf die Stirn<small>Lest, was bei den anderen steht. Und verratet nichts.</small></div>${v.me >= 0 ? stirn(v.seats[v.me].id, null, 'ich' + v.rr, 'gross') : ''}`;
+if (v.phase === 'zeig') return `<div class="stagehead">Das wart ihr</div><div class="stirnen" data-k="z${v.rr}">${v.seats.map((s, i) => ({ s, i })).filter(x => !x.s.gone).sort((a, b) => (v.ok[a.i] > 0 ? v.ok[a.i] : 99) - (v.ok[b.i] > 0 ? v.ok[b.i] : 99)).map(({ s, i }) => `<div class="wz" data-k="w${esc(s.id)}">${stirn(s.id, v.wer[i], 's' + s.id, v.ok[i] > 0 ? 'ok' : '')}<span>${esc(HZ.App.name(s.id))}${v.ok[i] > 0 ? `, ${v.ok[i]}.` : ''}</span></div>`).join('')}</div>`;
+const l = v.last, say = v.phase === 'antwort' && l ? `<div class="antw a${l.a}" data-k="a${v.ph}">${l.k ? `<p>${Q()[l.k][0]}</p>` : ''}<b>${SAY[l.a]}</b></div>` : v.phase === 'raten' && l ? `<div class="antw ${l.ok ? 'a1' : 'a0'}" data-k="r${v.ph}">${l.t ? `<p>„Bin ich ${esc(l.t)}?“</p><b>${l.ok ? 'Richtig!' : 'Leider nein'}</b>` : `<p>Aufgelöst</p><b>${esc(l.was)}</b>`}</div>` : '';
+const top = stirn(cur.id, me && !v.ok[v.cur] ? null : v.wer[v.cur], 'c' + v.rr + cur.id, mine(v) ? 'klein' : 'gross');
+if (mine(v)) return `<div class="werkopf">${top}<div>${chips(v.mine) || '<div class="waiting">Wer oder was bist du? Tipp eine Frage an.</div>'}</div></div><div class="fragen" data-k="fr${v.rr}">${Object.keys(Q()).filter(k => !v.mine.some(m => m[0] === k)).map(k => `<button data-k="q${k}" data-do="move" data-x="frage" data-y="${k}">${Q()[k][0]}</button>`).join('')}</div>${St.input({ k: 'raten' + v.rr, send: 'raten', max: 40, ph: 'Ich bin …', label: 'Raten' })}`;
+return top + chips(me ? v.mine : v.facts) + (say || (v.phase === 'laut' ? `<div class="stagehead small">${me ? 'Frag die anderen' : `${esc(HZ.App.name(cur.id))} fragt laut`}<small>${me ? 'Eine Frage, auf die Ja oder Nein passt.' : 'Stimmt das für die Figur auf dem Zettel?'}</small></div>` : ''));
+},
+}, {
+zettel() { A.go('deal'); for (let k = 1; k < Math.min(8, V().seats.length); k++) A.go('slap', 0.5, k * 0.12); },
+dran(e) { if (P.mine(e.p)) { A.go('turn'); A.haptic(25); } },
+laut(e, x) { x.pop(e.p, 'fragt laut', 'say'); A.go('knock', 0.5); },
+antwort(e, x) {
+A.go('tap');
+setTimeout(() => { A.go(e.a === 1 ? 'turn' : e.a ? 'chip' : 'no'); if (P.mine(e.p)) A.haptic(e.a === 1 ? [20, 30, 40] : 60); }, 420);
+if (!P.mine(e.p) && e.k) x.pop(e.p, Q()[e.k][0], 'say');
+},
+raten(e, x) {
+const me = P.mine(e.p);
+if (!me) x.pop(e.p, `Bin ich ${e.t}?`, 'say');
+A.go('drum');
+setTimeout(() => {
+if (!P.v || P.v.g !== 'werbin') return;
+if (!e.ok) { A.go('no'); if (me) A.haptic([60, 40, 60]); return; }
+A.go('win'); A.go('crowd', 1, 0.3); G.shake = 6;
+stamp(`${me ? 'Du bist' : `${P.nm(e.p)} ist`}\n${e.n}!`, { ms: 1700 });
+const q = P.spotOf(e.p); if (q) { P.FX.confetti(70, q.x, q.y); P.pop(e.p, `+${e.g}`, 'good', 500); }
+if (me) { P.FX.confetti(120); A.haptic([40, 40, 160]); }
+}, 700);
+},
+verrat(e, x) { A.go('lose'); x.pop(e.p, 'gibt auf', 'bad'); },
+zeig() { A.go('sting'); },
+});
 })(globalThis.HZ);
 (function (HZ) {
 'use strict';
