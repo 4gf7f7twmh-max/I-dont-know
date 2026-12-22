@@ -36,7 +36,8 @@ void main(){
  vec3 n=normalize(v_n)*u_side,e=normalize(u_eye-v_w),l=normalize(u_lamp-v_w);
  float far=distance(u_lamp,v_w)/u_unit,fall=1./(1.+pow(far*.00105,4.));
  float ht=((u_pl.x-v_w.y)*u_pl.y+v_w.z*u_pl.z)/u_unit;float ao=mix(.5,1.,smoothstep(-1.,16.,ht));
- vec3 c=u_col;float gloss=u_par.x,metal=u_par.y,a=u_a;vec3 add=vec3(0.);float soft=0.;
+ float gv=dot(n,e),ed=clamp(gv/(fwidth(gv)+.0002)*.85,0.,1.);
+ vec3 c=u_col;float gloss=u_par.x,metal=u_par.y,a=u_a*ed;vec3 add=vec3(0.);float soft=0.;
  if(u_k<.5){float g=fbm(v_l*u_par.z);c=mix(u_col,u_col2,smoothstep(.35,.7,g)*u_par.w);}
  else if(u_k<1.5){
   vec3 q=v_l,m=abs(v_ln);vec2 p;float f;
@@ -45,17 +46,19 @@ void main(){
   c=mix(c*(.93+.09*vn(q*3.)),u_col2,k);gloss*=1.-.35*k;soft=.35;
   float rim=smoothstep(.05,0.,abs(d))*(1.-k);c*=1.-.18*rim;}
  else if(u_k<2.5){
-  float nv=max(dot(n,e),0.);float fr=pow(1.-nv,3.);vec3 r=reflect(-e,n);vec3 en=env(r);float sp=pow(max(dot(n,normalize(l+e)),0.),220.);
+  float nv=max(dot(n,e),0.);vec3 fw=fwidth(n);float fl=1./(1.+9.*dot(fw,fw));float fr=pow(1.-nv,3.)*fl;vec3 r=reflect(-e,n);vec3 en=env(r);float sp=pow(max(dot(n,normalize(l+e)),0.),220.);
   float thick=pow(1.-nv,1.4);vec3 body=u_col*(.10+.9*thick)*(.35+.9*fall*u_warm);
   // Licht, das durch das Glas fällt, hellt die lampenferne Seite auf
   float tr=pow(max(dot(-n,l),0.),1.5);body+=u_col2*tr*fall*.55*u_warm;
-  float al=clamp(u_a*(.35+.75*thick)+fr*.4,0.,.96);if(u_side<0.){gl_FragColor=vec4(body*.8*al,al*.8);return;}
-  gl_FragColor=vec4(body*al+en*(.10+.75*fr)+u_warm*sp*2.2,al);return;}
+  body+=u_warm*(1.-fl)*.30*(.4+.6*fall);sp*=fl;
+  float al=clamp(u_a*(.35+.75*thick)+fr*.4,0.,.96);if(u_side<0.){gl_FragColor=vec4(body*.8*al,al*.8)*ed;return;}
+  gl_FragColor=vec4(body*al+min(en,vec3(1.5))*(.10+.75*fr)+u_warm*sp*2.2,al)*ed;return;}
  else if(u_k<3.5){
   float up=clamp(v_l.y/u_par.x,0.,1.);float edge=pow(1.-max(dot(n,e),0.),2.);float bub=smoothstep(.80,.9,vn(vec3(v_l.xz*34.,v_l.y*26.-u_t*1.3)));
   c=mix(vec3(.62,.24,.03),vec3(1.,.66,.14),up*.75+.25);c*=.42+.85*fall;c+=vec3(1.,.72,.22)*pow(max(dot(-n,l),0.),2.)*.35;c=mix(c,vec3(.42,.15,.02),edge*.65);c+=vec3(1.,.85,.5)*bub*.35;c*=u_warm;
-  gl_FragColor=vec4(c*mix(.75,1.,ao),1.);return;}
- else if(u_k<4.5){float g=vn(v_l*46.)*.6+vn(v_l*95.)*.4;c=mix(vec3(.86,.78,.62),vec3(1.,.98,.92),g);n=normalize(n+vec3(vn(v_l*60.)-.5,vn(v_l*60.+9.)-.5,0.)*.35);gloss=.05;soft=.5;}
+  gl_FragColor=vec4(c*mix(.75,1.,ao),1.)*ed;return;}
+ else if(u_k<4.5){float g=vn(v_l*46.)*.6+vn(v_l*95.)*.4;c=mix(vec3(.93,.86,.70),vec3(1.1,1.07,1.),g);n=normalize(n+vec3(vn(v_l*60.)-.5,vn(v_l*60.+9.)-.5,0.)*.35);gloss=.05;soft=.5;
+  float fy=v_l.y+.035*vn(v_l*17.);c=mix(vec3(1.,.76,.42),c,smoothstep(-.10,.07,fy));add=vec3(.20,.13,.055)*fall*u_warm*smoothstep(.16,-.05,v_l.y);a*=smoothstep(-.118,-.045,fy);}
  else if(u_k<5.5){
   float g=fbm(v_l*2.6),s=fbm(v_l*9.+4.);c=mix(vec3(.46,.29,.14),vec3(.74,.54,.29),g*1.1);c*=.72+.5*s;float eye=smoothstep(.66,.74,vn(v_l*3.1+11.));c*=1.-.55*eye;float spk=smoothstep(.75,.82,vn(v_l*22.));c*=1.-.25*spk;
   n=normalize(n+(vec3(vn(v_l*12.),vn(v_l*12.+5.),vn(v_l*12.+9.))-.5)*.42);gloss=.10;
@@ -70,7 +73,7 @@ void main(){
   if(u_side<0.){gl_FragColor=vec4(vec3(1.,.86,.60)*1.5*u_warm,1.);return;}
   c=y>u_par.z?vec3(.80,.56,.22):u_col;float rim=smoothstep(.035,.02,y);c=mix(c,vec3(.95,.9,.8),rim);
   // Der Schirm hängt über der Lampe und bekommt nur Licht vom Raum und vom Tisch zurück
-  vec3 k=c*(vec3(.17,.16,.18)+u_warm*.20*(1.-smoothstep(0.,.8,y))+u_neon*u_flick*.10*max(0.,-n.y))+en*fr*.8;k+=vec3(1.,.8,.5)*rim*.55*u_warm;gl_FragColor=vec4(k,1.);return;}
+  vec3 k=c*(vec3(.17,.16,.18)+u_warm*.20*(1.-smoothstep(0.,.8,y))+u_neon*u_flick*.10*max(0.,-n.y))+en*fr*.8;k+=vec3(1.,.8,.5)*rim*.55*u_warm;gl_FragColor=vec4(k,1.)*ed;return;}
  else if(u_k<10.5){float g=fbm(vec3(v_l.x*2.,v_l.y*14.+fbm(v_l*3.)*2.,v_l.z*2.));c=mix(u_col*.55,u_col*1.35,g);}
  else{gl_FragColor=vec4(u_col*u_a*(.7+.5*pow(max(dot(n,e),0.),2.)),u_par.x);return;}
  float dif=dot(n,l);dif=mix(max(dif,0.),max(dif*.5+.5,0.)*.8,soft);
@@ -157,7 +160,7 @@ const MAKE = {
   mug: () => lathe([[0.001, 0.02], [0.32, 0.02], [0.36, 0.0], [0.385, 0.03], [0.375, 0.10], [0.365, 0.5], [0.375, 0.9], [0.39, 0.97], [0.385, 1.0], [0.355, 1.0], [0.345, 0.96]], 40, (a, y) => (y > 0.08 && y < 0.8 ? 1 + 0.022 * Math.cos(a * 10) * Math.min(1, (y - 0.08) * 9) * Math.min(1, (0.8 - y) * 9) : 1)),
   handle: () => tube(arc(16, t => { const a = -PI / 2 + t * PI, x = 0.36 + Math.cos(a) * 0.27, y = 0.50 + Math.sin(a) * 0.29; return [x, y, 0]; }), (t) => 0.052 + 0.02 * Math.abs(t - 0.5), 12),
   beer: () => lathe([[0.001, 0.06], [0.33, 0.06], [0.345, 0.10], [0.337, 0.5], [0.337, 0.999], [0.337, 1.0], [0.001, 1.0]], 32),
-  foam: () => lathe([[0.337, -0.16], [0.340, 0.0], [0.372, 0.05], [0.385, 0.10], [0.36, 0.17], [0.27, 0.215], [0.13, 0.225], [0.001, 0.22]], 36, (a, y) => (y > 0.02 ? 1 + 0.035 * Math.sin(a * 3 + 1) + 0.025 * Math.sin(a * 5) : 1)),
+  foam: () => lathe([[0.347, -0.13], [0.347, 0.0], [0.372, 0.05], [0.385, 0.10], [0.36, 0.17], [0.27, 0.215], [0.13, 0.225], [0.001, 0.22]], 36, (a, y) => (y > 0.02 ? 1 + 0.035 * Math.sin(a * 3 + 1) + 0.025 * Math.sin(a * 5) : 1)),
   die: () => roundbox(0.30, 5),
   block: () => roundbox(0.09, 3),
   cup: () => lathe([[0.40, 0.0], [0.46, 0.0], [0.475, 0.02], [0.47, 0.06], [0.44, 0.10], [0.40, 0.90], [0.395, 0.96], [0.375, 0.99], [0.34, 1.0], [0.30, 0.985], [0.001, 0.985]], 44),

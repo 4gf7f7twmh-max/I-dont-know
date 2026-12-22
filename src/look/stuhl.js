@@ -59,7 +59,7 @@ P.add('stuhl', {
   must: () => { const v = V(); return v.phase === 'sitz' && v.me >= 0 && v.seats[v.me].ask && !v.st.includes(v.me); },
   turn: () => false,
   seat: (s, i) => { const v = V(), inn = v.alive.includes(i); return { out: s.gone || (!inn && v.phase !== 'sieg'), tg: s.pts ? `${s.pts} P.` : '', done: false, mark: v.champ === i ? 'star' : '' }; },
-  sub: () => { const v = V(); return v.phase === 'sieg' ? '' : `${v.alive.length} Leute, ${v.st.length} Hocker`; },
+  sub: () => { const v = V(); return v.phase === 'sieg' ? '' : v.st.length === 1 ? 'Letzter Hocker' : `Noch ${v.st.length} Hocker`; },
   hint() {
     const v = V(), me = v.alive.includes(v.me);
     if (v.phase === 'musik') return !me ? 'Du bist raus. Feuer die anderen an.' : performance.now() < lock ? 'Gestolpert!' : 'Finger weg, solange die Musik spielt.';
