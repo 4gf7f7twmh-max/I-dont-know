@@ -36,10 +36,11 @@ P.add('dudo', {
     if (bid) b.push(['biet', `${bid.n} ${PL[bid.f]}`, 'glow', !higher(bid.n, bid.f, v.bid)]);
     return b;
   },
-  biet: () => { const b = bid; bid = null; return P.act({ type: 'biet', x: `${b.n},${b.f}` }); },
-  mehr() { const v = V(); bid.n = Math.min(v.sum, bid.n + 1); A.go('tick'); P.redraw(); },
-  wen() { bid.n = Math.max(1, bid.n - 1); A.go('tick'); P.redraw(); },
-  auge(f) { bid.f = +f; const v = V(); while (!higher(bid.n, bid.f, v.bid) && bid.n < v.sum) bid.n++; A.go('tick'); P.redraw(); },
+  // Nach dem Abschicken ist kein Gebot mehr in Arbeit, ein zweiter schneller Tipp geht ins Leere
+  biet: () => { const b = bid; if (!b) return undefined; bid = null; return P.act({ type: 'biet', x: `${b.n},${b.f}` }); },
+  mehr() { if (!bid) return; const v = V(); bid.n = Math.min(v.sum, bid.n + 1); A.go('tick'); P.redraw(); },
+  wen() { if (!bid) return; bid.n = Math.max(1, bid.n - 1); A.go('tick'); P.redraw(); },
+  auge(f) { if (!bid) return; bid.f = +f; const v = V(); while (!higher(bid.n, bid.f, v.bid) && bid.n < v.sum) bid.n++; A.go('tick'); P.redraw(); },
   stage() {
     const v = V();
     if (v.phase === 'auf') {
