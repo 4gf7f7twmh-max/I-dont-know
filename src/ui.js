@@ -126,5 +126,16 @@ U.profile = function (title, label, done, intro) {
   f.addEventListener('keydown', (e) => { if (e.key === 'Enter') ok(); });
   if (!Prefs.name && matchMedia('(hover:hover)').matches) f.focus();
 };
+// Spielzeichen in alle vorgemerkten Flächen malen
+U.emblems = function (root) {
+  for (const c of root.querySelectorAll('canvas[data-emb]')) {
+    if (c._k === c.dataset.emb) continue;
+    c._k = c.dataset.emb;
+    const px = Math.round((c.clientWidth || 44) * Math.min(3, devicePixelRatio || 1)), g = c.getContext('2d');
+    c.width = c.height = px;
+    g.scale(px / 220, px / 220); g.translate(110, 110);
+    Art.emblem(new Art.Pen(g, null), c.dataset.emb, 0, 0, 1);
+  }
+};
 U.icon = (id, name) => { $(id).innerHTML = I[name]; };
 })(globalThis.HZ);

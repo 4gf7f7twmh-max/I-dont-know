@@ -47,6 +47,7 @@ class Room {
     this.due = { wait: 0, seat: {}, phase: null };
     this.used = {};          // schon gestellte Fragen und Aufgaben je Spiel
     this.intro = null;       // Erklärrunde vor dem Start
+    this.abend = null;       // Spieleabend: { list, n (gespielte Spiele), pts, plus, who, wins, done }
     this.timer = null;
     this.onChange = null;    // nach jeder Änderung, zum Speichern
     this.onRemove = null;    // (id) jemand ist endgültig weg
@@ -192,6 +193,7 @@ class Room {
     g.booked = true;
     if (g.used) this.used[g.constructor.id] = g.used;
     const r = g.result || {};
+    this.score(g, r);
     const team = (r.winners || [r.winner]).map(x => this.member(x)).filter(Boolean), w = team[0], l = this.member(r.loser);
     for (const x of team) x.w++;
     if (l) l.l++;
@@ -203,6 +205,27 @@ class Room {
       return !m.gone;
     });
     this.v++;
+  }
+
+  // Spieleabend: Punkte nach Platz, gleicher Punktestand heißt gleicher Platz. Das letzte Spiel zählt doppelt
+  score(g, r) {
+    const A = this.abend;
+    if (!A || A.done || A.n >= A.list.length || !r.order) return;
+    const x2 = A.list.length > 1 && A.n === A.list.length - 1 ? 2 : 1, own = {}, plus = {};
+    let top = 0;
+    if (HZ.games[g.constructor.id].party && g.p) for (const id of r.order) { const p = g.p[g.idx(id)]; own[id] = p && typeof p.pts === 'number' ? p.pts : 0; top = Math.max(top, own[id]); }
+    r.order.forEach((id, k) => {
+      const place = top > 0 ? r.order.filter(x => own[x] > own[id]).length : k;
+      const n = (r.winners ? (r.winners.includes(id) ? 4 : 1) : id === r.loser && r.order.length > 1 ? 0 : [5, 3, 2][place] || 1) * x2, m = this.member(id);
+      plus[id] = n;
+      A.pts[id] = (A.pts[id] || 0) + n;
+      if (m) A.who[id] = [m.name, m.av];
+    });
+    for (const id of r.winners || [r.winner]) if (id) A.wins[id] = (A.wins[id] || 0) + 1;
+    A.plus = plus;
+    A.last = g.constructor.id;
+    A.n++;
+    if (A.n < A.list.length) this.gid = A.list[A.n];
   }
 
   // ---------- Uhr ----------
@@ -327,7 +350,7 @@ class Room {
   // ---------- Nachrichten ----------
   info() {
     return {
-      code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, speed: this.speed, no: this.no, log: this.log.slice(-12), intro: this.intro,
+      code: this.code, host: this.host, gid: this.gid, opts: this.opts, tempo: this.tempo, speed: this.speed, no: this.no, log: this.log.slice(-12), intro: this.intro, abend: this.abend,
       members: this.members.map(m => ({ id: m.id, name: m.name, av: m.av, bot: m.bot, on: !!m.on, auto: !m.bot && !!m.auto, gone: !!m.gone, w: m.w, l: m.l })),
     };
   }
@@ -421,10 +444,23 @@ class Room {
         this.needPause();
         if (!HZ.games[msg.g]) return;
         this.gid = msg.g;
+        if (this.abend) { if (this.abend.n < this.abend.list.length) this.abend.list[this.abend.n] = msg.g; else this.abend = null; }
         this.game = null;
         this.intro = null;
         this.v++;
         break;
+      case 'abend': {
+        // Spieleabend anlegen oder beenden
+        this.needHost(id);
+        this.needPause();
+        const list = (Array.isArray(msg.list) ? msg.list : []).filter(g => HZ.games[g]).slice(0, 9);
+        this.abend = list.length ? { list, n: 0, pts: {}, plus: null, who: {}, wins: {}, done: false, last: '' } : null;
+        if (list.length) this.gid = list[0];
+        this.game = null;
+        this.intro = null;
+        this.v++;
+        break;
+      }
       case 'opt': {
         this.needHost(id);
         const G = HZ.games[msg.g];
@@ -471,6 +507,12 @@ class Room {
       }
       case 'start':
         this.needHost(id);
+        if (this.abend && this.abend.n >= this.abend.list.length) {
+          // Letztes Spiel vorbei: erst die Siegerehrung, danach geht es ohne Abend weiter
+          if (!this.abend.done && !this.running()) { this.abend.done = true; this.v++; break; }
+          this.abend = null;
+          this.v++;
+        }
         // Wer das Spiel noch nicht kennt, bekommt es erst erklärt
         if (msg.intro && !this.intro && !this.running() && this.humans().some(x => x.on && !(x.seen && x.seen[this.gid]))) {
           this.enough();
@@ -513,6 +555,7 @@ class Room {
         this.needPause();
         this.game = null;
         this.intro = null;
+        if (this.abend && this.abend.done) this.abend = null;
         this.v++;
         break;
       case 'say':
@@ -535,9 +578,9 @@ class Room {
 
   // ---------- Speichern und Übergeben ----------
   toJSON() {
-    const { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, used, intro } = this;
+    const { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, used, intro, abend } = this;
     const D = this.due.phase, clock = D && D.limit ? { no: D.no, raw: D.raw, limit: D.limit, rest: Math.max(0, D.at - this.env.now()) } : null;
-    return { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, used, intro, clock, g: game ? game.constructor.id : null,
+    return { code, host, gid, opts, tempo, speed, game, no, log, last, blocked, q, v, used, intro, abend, clock, g: game ? game.constructor.id : null,
       members: this.members.map(m => { const c = Object.assign({}, m); delete c.said; return c; }) };
   }
   static restore(d, out, env) {
@@ -545,6 +588,7 @@ class Room {
     if (d.speed !== undefined) r.speed = d.speed;
     if (d.used) r.used = HZ.clone(d.used);
     if (d.intro) r.intro = HZ.clone(d.intro);
+    if (d.abend) r.abend = HZ.clone(d.abend);
     for (const k of ['host', 'gid', 'tempo', 'no', 'log', 'last', 'blocked', 'q', 'v', 'members']) r[k] = HZ.clone(d[k] === undefined ? null : d[k]);
     for (const g in d.opts) if (r.opts[g]) Object.assign(r.opts[g], d.opts[g]);
     r.game = d.game ? HZ.restoreGame(d.g, HZ.clone(d.game)) : null;

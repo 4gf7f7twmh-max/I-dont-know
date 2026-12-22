@@ -495,7 +495,7 @@ P.tick = function () { // zweimal je Sekunde: letzte Sekunden anmahnen
 function head() {
   const g = HZ.games[v.g], l = Net.link, sub = { durak: () => `Trumpf ${HZ.SUIT_NAME[v.trump]}`, maumau: () => (v.dir < 0 ? 'andersrum' : ''), poker: () => `Hand ${v.handNo}, Blinds ${v.sb} und ${v.bb}`, blackjack: () => `Runde ${v.round} von ${v.rounds}`, schwimmen: () => `Runde ${v.round}` }[v.g] || GAME[v.g].sub || (g.party && v.rounds ? () => `Runde ${Math.max(1, v.round)} von ${v.rounds}` : null);
   const code = HZ.App.room && HZ.App.room.code;
-  const html = `<b data-do="rules">${esc(g.name)}<i>?</i></b>${l.ok ? esc([sub ? sub() : '', code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
+  const html = `<b data-do="rules">${esc(g.name)}<i>?</i></b>${l.ok ? esc([sub ? sub() : '', HZ.Abend.now() ? `Spiel ${Math.min(HZ.Abend.now().n + (v.over ? 0 : 1), HZ.Abend.now().list.length)}/${HZ.Abend.now().list.length}` : code ? `Raum ${code}` : ''].filter(Boolean).join(', ')) : `<span class="bad">${esc(l.text)}</span>`}`;
   const e = $('info');
   if (e._h !== html) { e._h = html; e.innerHTML = html; }
 }
@@ -734,7 +734,7 @@ P.talk = function (to) {
 };
 does.arm = (k, b) => { arm = +k; for (const c of b.parentNode.children) c.classList.toggle('on', c === b); };
 does.say = (k) => { HZ.UI.close(); Net.send({ t: 'say', k: +k }); };
-does.hurl = (id) => { HZ.UI.close(); Net.send({ t: 'throw', k: arm, to: id }); };
+does.hurl = (id) => { HZ.UI.close(); Net.send({ t: 'throw', k: arm, to: id }); HZ.Korken.thrown(); };
 does.kick = (id) => { HZ.UI.close(); Net.send({ t: 'kick', id }); };
 does.seat = (id) => { const ui = v && GAME[v.g]; if (ui && ui.who && ui.who(id)) return; if (id !== Net.id) P.talk(id); };
 void I;

@@ -531,6 +531,7 @@ function drawEnt(e, back) {
 let order = [];
 T.draw = function () {
   if (!T.view) return;
+  if (T.show) { T.show(G.time); return; }
   const back = G.backOf(T.view.g);
   if (HZ.Props) HZ.Props.draw();
   if (T.deco) T.deco(G.time);

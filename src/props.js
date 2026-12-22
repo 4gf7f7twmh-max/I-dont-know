@@ -140,6 +140,7 @@ Pr.tap = function (x, y) {
     if (q.hide || q.a < 0.5 || Math.hypot(q.sx - x, (q.sy - q.dy * U * 0.5) - y) > (q.r + 12) * U) continue;
     if (q.k === 'kerze') {
       q.on = !q.on; A.go(q.on ? 'kratz' : 'whoosh', 0.5);
+      if (!q.on && HZ.Korken) HZ.Korken.once('kerze');
       if (!q.on) for (let k = 0; k < 7; k++) G.emit({ x: q.sx, y: q.sy - 26 * U, z: 30, vx: (Math.random() - 0.5) * 12, vy: -26 - Math.random() * 22, d: 0.5, r: 4 * U, gr: 11 * U, c: [0.55, 0.52, 0.5], a: 0.20, life: 1.5 + Math.random(), kind: 10, m1: 0.5, sway: k + 1 });
     } else if (q.k === 'schale') { A.go('tap', 0.8); A.go('tick', 0.7, 0.07); for (let k = 0; k < 3; k++) G.emit({ x: q.sx, y: q.sy - 14 * U, z: 20, vx: (Math.random() - 0.5) * 170 * U, vy: -190 * U - Math.random() * 90 * U, g: 620 * U, r: 4.2 * U, asp: 0.55, c: [0.82, 0.58, 0.3], a: 1, life: 0.85, kind: 5, spin: 9 }); } else if (q.k === 'krug') A.go('clink', 0.6); else if (q.k === 'stangen') { A.go('tick', 0.8); A.go('tick', 0.5, 0.05); } else A.go('tap', 0.6);
     A.haptic(8);

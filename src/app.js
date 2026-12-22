@@ -2,7 +2,7 @@
 'use strict';
 
 // Ablauf: Start, Raum, Partie, Ergebnis. Hier laufen Netz, Grafik und Oberfläche zusammen.
-const UI = HZ.UI, { $, esc, btn, toast, does, sheet } = UI;
+const UI = HZ.UI, { $, esc, btn, toast, does, sheet } = UI, Ab = HZ.Abend;
 const G = HZ.Gfx, T = HZ.Table, A = HZ.Audio, M = HZ.Home, P = HZ.Play, Net = HZ.Net, Art = HZ.Art, I = Art.ICON, Prefs = HZ.Prefs;
 const Q = new URLSearchParams(location.search);
 M.names = Object.fromEntries(HZ.order.map(id => [id, id === 'poker' ? 'Hold’em' : HZ.games[id].name]));
@@ -56,11 +56,13 @@ function game(m) {
   const g = m.g;
   P.state(g, m.left);
   if (m.r) P.repaint();
-  if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && !$('over').hidden) results(true); } else if (!$('over').hidden) $('over').hidden = true;
+  if (!g.over) Ab.stop();
+  if (g.over) { if (App.overFor !== App.room.code + g.no) { App.overFor = App.room.code + g.no; HZ.Korken.result(g); const n = g.no; clearTimeout(game.t); game.t = setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && P.v.over) results(); }, g.g === 'poker' ? 2400 : g.g === 'luegen' || g.g === 'schwimmen' ? 1900 : 1250); } else if (m.r && (!$('over').hidden || Ab.live)) results(true); } else if (!$('over').hidden) $('over').hidden = true;
   if (UI.open === 'menue' && (menu.run !== !g.over || menu.speed !== App.room.speed)) menu();
 }
 function fx(m) {
   const later = (f) => setTimeout(f, 80);
+
   if (m.k === 'join') later(() => { if (!App.isMe(m.id) && App.scr) { toast(`${App.name(m.id)} ist da.`); A.go('clink'); } });
   else if (m.k === 'ink') P.ink(m);
   else if (m.k === 'host') later(() => toast(App.isMe(m.id) ? 'Du bist jetzt der Gastgeber.' : `${App.name(m.id)} ist jetzt der Gastgeber.`));
@@ -86,7 +88,7 @@ function show(scr) {
   UI.clearStamp();
   const go = () => {
     const tab = App.scr === 'table';
-    if (!tab) P.clear();
+    if (!tab) { Ab.stop(); P.clear(); }
     G.parts.length = 0;
     $('home').hidden = tab;
     $('table').hidden = !tab;
@@ -197,7 +199,8 @@ function lobby() {
   if (!p.querySelector('.crowd')) { p.innerHTML = '<div class="pills"></div><div class="crowd"></div><div class="foot"></div>'; guests.clear(); }
   const [pills, crowd, foot] = p.children;
   const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
-  set(pills, `<button class="pill" data-do="rules">So geht’s</button>${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
+  const ab = r.abend;
+  set(pills, `<button class="pill" data-do="rules">So geht’s</button>${ab ? `<button class="pill gold" data-do="abinfo">${I.crown}Spieleabend, Spiel ${Math.min(ab.n + 1, ab.list.length)} von ${ab.list.length}</button>` : host ? `<button class="pill gold" data-do="abend">${I.crown}Spieleabend</button>` : ''}${g.options.map(o => { const on = r.opts[r.gid][o.key]; if (o.choices) return `<button class="pill lvl" data-do="opt" data-x="${o.key}" title="${esc(o.choices[on][1])}"${host ? '' : ' disabled'}>${esc(o.choices[on][0])}</button>`; return host || on ? `<button class="pill ${on ? 'on' : ''}" data-do="opt" data-x="${o.key}" title="${esc(o.hint)}"${host ? '' : ' disabled'}><i class="dot"></i>${esc(o.name)}</button>` : ''; }).join('')}<button class="pill" data-do="tempo"${host ? '' : ' disabled'}>${g.party ? ZEIT[r.tempo] : TEMPO[r.tempo]}</button>${r.members.some(m => m.bot) ? `<button class="pill" data-do="speed"${host ? '' : ' disabled'}>${SPEED[r.speed]}</button>` : ''}`);
   const seen = new Set();
   for (const m of r.members) {
     seen.add(m.id);
@@ -228,7 +231,7 @@ does.speed = () => { const s = [1, 2, 0][App.room.speed]; Prefs.speed = s; HZ.sa
 does.tempo = () => { const o = [30, 15, 0, 60], s = o[(o.indexOf(App.room.tempo) + 1) % 4]; Net.send({ t: 'tempo', s }); };
 does.bot = () => { A.go('clink'); Net.send({ t: 'bot' }); };
 does.guest = (id) => { if (App.isMe(id)) does.who(); else P.talk(id); };
-does.start = () => { $('over').hidden = true; if (UI.open === 'warte') UI.close(); Net.send({ t: 'start', intro: 1 }); };
+does.start = () => { if (!(App.room.abend && !Ab.next())) $('over').hidden = true; if (UI.open === 'warte') UI.close(); Net.send({ t: 'start', intro: 1 }); };
 does.lobby = () => { $('over').hidden = true; Net.send({ t: 'lobby' }); };
 does.talk = () => P.talk();
 does.share = async () => {
@@ -266,16 +269,23 @@ does.score = () => {
 
 // ---------- Ergebnis ----------
 function results(again) {
-  const v = P.v, r = v.result, id = Net.id, o = $('over'), isMe = (x) => x === id;
+  const v = P.v, r = v.result, id = Net.id, o = $('over'), isMe = (x) => x === id, ab = App.room.abend;
+  if (ab && ab.done) { const first = !Ab.live; Ab.podium(again); if (first && ab.pts[id] !== undefined) HZ.Korken.evening(Object.keys(ab.pts).every(x => ab.pts[x] <= ab.pts[id])); return; }
+  if (again && o.dataset.k === 'stand') { Ab.stand(true); return; }
+  o.dataset.k = 'res';
   const du = (x, a, b) => (isMe(x) ? `Du ${a}` : `${App.name(x)} ${b}`);
   const lead = { durak: r.loser, praesident: r.winner }[v.g] || r.winner;
   const title = { durak: () => (r.loser ? du(r.loser, 'bist der Durak', 'ist der Durak') : 'Unentschieden'), praesident: () => du(r.winner, 'bist Präsident', 'ist Präsident'), schwimmen: () => du(r.winner, 'bleibst trocken', 'bleibt trocken'), poker: () => du(r.winner, 'gewinnst alles', 'gewinnt alles'), blackjack: () => du(r.winner, 'gewinnst', 'gewinnt') }[v.g] || (P.GAME[v.g].title ? () => P.GAME[v.g].title(r, du) : () => du(r.winner, 'gewinnst', 'gewinnt'));
   const lost = v.g === 'durak' && !!r.loser, host = App.amHost(), av = App.member(lead);
-  const info = r.info || {}, boss = App.member(App.room.host);
-  o.innerHTML = `<div class="menu res${lost ? ' lost' : ''}"><div class="face"><div class="hat">${Art.HAT[lost ? 'narr' : 'krone']}</div>${Art.avatar(av ? av.av : 0)}</div><h2>${esc(title())}</h2><div class="in">${r.order.map((x, k) => { const m = App.member(x) || { av: 0, l: 0, w: 0 }; return `<div class="rank${isMe(x) ? ' me' : ''}"><i>${v.g === 'durak' && x === r.loser ? '' : k + 1}</i><div class="av">${Art.avatar(m.av)}</div><div class="n">${esc(App.name(x))}${info[x] ? `<small>${esc(info[x])}</small>` : ''}</div>${m.l ? `<div class="strokes">${UI.tally(m.l)}</div>` : ''}</div>`; }).join('')}</div>
-    <div class="ends">${host ? btn('start', 'Noch eine Runde', 'big') + btn('lobby', 'Anderes Spiel', 'mid paper') + (HZ.Pad.gallery.length && (v.g === 'malen' || v.g === 'post') ? btn('galerie', 'Galerie', 'mid paper') : '') : `<p>${esc(boss ? boss.name : 'Der Gastgeber')} entscheidet, wie es weitergeht.</p>${HZ.Pad.gallery.length && (v.g === 'malen' || v.g === 'post') ? btn('galerie', 'Galerie', 'mid paper') : ''}`}</div></div>`;
+  const info = r.info || {}, boss = App.member(App.room.host), plus = ab && ab.plus && ab.last === v.g ? ab.plus : null, team = (r.winners || []).filter(x => App.member(x));
+  const gal = HZ.Pad.gallery.length && (v.g === 'malen' || v.g === 'post') ? btn('galerie', 'Galerie', 'mid paper') : '';
+  o.innerHTML = `<div class="menu res${lost ? ' lost' : ''}">${team.length > 1 ? `<div class="team"><div class="hat">${Art.HAT.krone}</div>${team.slice(0, 7).map(x => `<div class="av">${Art.avatar(App.member(x).av)}</div>`).join('')}</div>` : `<div class="face"><div class="hat">${Art.HAT[lost ? 'narr' : 'krone']}</div>${Art.avatar(av ? av.av : 0)}</div>`}<h2>${esc(title())}</h2><div class="in">${r.order.map((x, k) => { const m = App.member(x) || { av: 0, l: 0, w: 0 }; return `<div class="rank${isMe(x) ? ' me' : ''}"><i>${v.g === 'durak' && x === r.loser ? '' : k + 1}</i><div class="av">${Art.avatar(m.av)}</div><div class="n">${esc(App.name(x))}${info[x] ? `<small>${esc(info[x])}</small>` : ''}</div>${plus ? `<em class="plus" style="--k:${k}">+${plus[x] || 0}</em>` : m.l ? `<div class="strokes">${UI.tally(m.l)}</div>` : ''}</div>`; }).join('')}</div>
+    <div class="ends">${plus ? Ab.ends() + gal : host ? btn('start', 'Noch eine Runde', 'big') + btn('lobby', 'Anderes Spiel', 'mid paper') + gal : `<p>${esc(boss ? boss.name : 'Der Gastgeber')} entscheidet, wie es weitergeht.</p>${gal}`}</div></div>`;
+  UI.emblems(o);
   o.hidden = false;
   if (again) return;
+  HZ.Korken.show(plus ? 5200 : 1700);
+  if (plus) { const n = v.no; setTimeout(() => { if (App.scr === 'table' && P.v && P.v.no === n && !o.hidden && o.dataset.k === 'res' && !UI.open) Ab.stand(); }, 3600); }
   const won = r.winners ? r.winners.includes(id) : isMe(r.winner), bad = isMe(r.loser) || (!!r.winners && !won && v.me >= 0);
   A.go(won ? 'win' : bad ? 'lose' : 'sting');
   if (won) { P.FX.confetti(170); A.haptic([40, 40, 40, 40, 90]); } else if (!bad) P.FX.confetti(60);
@@ -384,7 +394,8 @@ function govern(dt) {
 // ---------- Start ----------
 const nextFrame = () => new Promise(r => requestAnimationFrame(r));
 async function boot() {
-  for (const [id, icon] of [['gear', 'gear'], ['prev', 'back'], ['next', 'back'], ['menu', 'menu'], ['talk', 'talk']]) { UI.icon(id, icon); $(id).dataset.do = id; }
+  HZ.Korken.badge();
+  for (const [id, icon] of [['korken', 'cap'], ['gear', 'gear'], ['prev', 'back'], ['next', 'back'], ['menu', 'menu'], ['talk', 'talk']]) { UI.icon(id, icon); $(id).dataset.do = id; }
   for (const id of ['who', 'share', 'qr']) $(id).dataset.do = id;
   $('cats').innerHTML = HZ.CATS.map(([c, n]) => `<button data-do="cat" data-x="${c}">${n}</button>`).join('');
   A.on = Prefs.sound; A.music = Prefs.music;
