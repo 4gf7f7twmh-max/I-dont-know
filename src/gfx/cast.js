@@ -31,7 +31,7 @@ export const CAST = {
 
 // Der Praktikant trägt immer denselben zu großen Anzug, nur der Mensch darin wechselt.
 export function praktikant(nr = 1) {
-  const r = makeRng(nr * 97 + 5), fem = nr % 3 === 2, last = nr >= 23;
+  const r = makeRng(nr * 97 + 5), fem = nr % 3 === 2 && nr !== 23, last = nr >= 23;
   return { key: 'prakt' + nr, seed: nr, h: 0.95, girth: 0.80, belly: 0, sh: 0.82, arm: 0.80, leg: 0.82, fem, hunch: 0.25, headS: 1.18, skin: last ? 0xecb898 : r.pick(SKINS), eye: r.pick([0x4a7aa6, 0x5a7a4a, 0x5a3a22]), eyeS: 1.3, lid: 0.02, lash: fem, hair: last ? 'side' : fem ? r.pick(['bob', 'bun', 'long']) : r.pick(['side', 'spiky', 'buzz', 'curly', 'side']), hairC: last ? 0xd0a04a : r.pick([0x2a1a10, 0x6a3a1a, 0xc99a4a, 0x141010, 0x8a3a1a]), freckles: r() < 0.5 || last, blush: 0.5, head: { w: 0.94, h: 0.98, d: 0.98, jaw: 0.3, chin: 0.1, cheek: 0.3, brow: 0, jowl: 0, fore: 0.2 }, nose: { w: 0.8, h: 0.8, d: 0.85, hook: 0, tip: 0.95 }, brow: { w: 0.85, t: 0.8, c: null, tilt: -0.75 }, mouth: { w: 0.85, lip: 0.4, c: null }, outfit: 'suit', jacket: 0x8f8a78, pants: 0x7a7565, shirt: 0xf4f2ea, tie: 0x3f6a3a, tieP: 'stripe', tieL: 1.12, acc: ['tag'], pocket: null, shoe: 0x4a3a2a, glasses: last || r() < 0.3 ? 'round' : null };
 }
 

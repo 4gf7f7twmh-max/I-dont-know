@@ -106,6 +106,7 @@ export const FACES = {
 const E = new THREE.Euler(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), V = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), M4 = new THREE.Matrix4(), DOWN = new THREE.Vector3(0, -1, 0);
 const easeK = { s: (t) => t * t * (3 - 2 * t), o: (t) => 1 - (1 - t) ** 3, i: (t) => t * t * t, l: (t) => t };
 
+const SEAT = compilePose(SIT);
 export class Animator {
   constructor(ch) {
     this.ch = ch; this.rot = new Float32Array(NB * 3); this.tmp = new Float32Array(NB * 3); this.actions = []; this.phase = Math.random(); this.time = Math.random() * 10;
@@ -150,6 +151,7 @@ export class Animator {
       if (!a.loop && !a.hold && a.t > c.dur - c.fadeOut) a.out = a.out || 1; if (a.out) a.w -= dt / (c.fadeOut * (a.out === 1 ? 1 : a.out)); else a.w = Math.min(1, a.w + dt / c.fadeIn); if (a.w <= 0 && a.out) { this.actions.splice(i--, 1); if (this.current === c.name && !this.actions.some((q) => q.c.name === c.name)) this.current = null; continue; }
       for (const f in o) o[f] = 0; a.t = Math.min(a.t, c.dur); this.sample(a, o); const w = easeK.s(clamp(a.w)); for (const b of c.bones) for (let j = 0; j < 3; j++) R[b * 3 + j] = lerp(R[b * 3 + j], T[b * 3 + j], w); if (c.body) for (const f in o) OF[f] = lerp(OF[f], o[f] + (f === 'y' && !c.full ? OF.y : 0), w);
     }
+    if (this.seat) { for (const b in SEAT.rot) for (let j = 0; j < 3; j++) R[b * 3 + j] = SEAT.rot[b][j]; OF.y = SEAT.y + (this.seatY || 0); OF.z = this.seatZ || 0; } // sitzt fest, zum Beispiel auf einem Fahrzeug
     // Blick
     this.ly = damp(this.ly, clamp(this.lookYaw, -1.25, 1.25), 7, dt); this.lp = damp(this.lp, clamp(this.lookPitch, -0.7, 0.7), 7, dt); R[B.neck * 3 + 1] += this.ly * 0.35; R[B.head * 3 + 1] += this.ly * 0.45; R[B.chest * 3 + 1] += this.ly * 0.12; R[B.head * 3] += this.lp * 0.5; R[B.neck * 3] += this.lp * 0.3;
     if (this.recoil > 0.001) { this.recoil = damp(this.recoil, 0, 16, dt); R[B.uaR * 3] -= this.recoil * 0.5; R[B.faR * 3] -= this.recoil * 0.35; R[B.chest * 3] -= this.recoil * 0.16; R[B.uaL * 3] -= this.recoil * 0.3; }

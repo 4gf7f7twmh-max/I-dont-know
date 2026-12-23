@@ -3,6 +3,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { Actor } from './actor.js';
 import { extra } from '../gfx/cast.js';
 import { getClip } from '../gfx/anim.js';
+import { rollator } from '../gfx/fahrzeug.js';
 import { BARKS, COWER } from '../story/barks.js';
 import { clamp, damp, pick, wrapPi, angleDamp, rnd, PI } from '../core/util.js';
 
@@ -42,6 +43,7 @@ export class Enemy extends Actor {
     this.type = type; this.T = T; this.isEnemy = true; this.aware = !!o.aware; this.cd = 0.6 + R(); this.rcd = 1.5 + R() * 3; this.orbit = R() < 0.5 ? 1 : -1; this.tempo = T.tempo || 1; this.seen = 0; this.see = false; this.mood = 'angry'; this.cash = Math.round(rnd.range(...T.cash)); this.barkT = 2 + R() * 5; this.home = null; this.turn = 9; this.walkIn = true;
     if (!T.weapon && T.armed) { let k = R(); for (const w in T.armed) { k -= T.armed[w]; if (k < 0) { this.setWeapon(w); break; } } } if (!this.weapon) this.hold('fists'); if (T.prop && this.addProp) this.addProp(T.prop);
   }
+  addProp() { const m = this.propMesh = rollator(); this.ch.root.add(m); this.hold('carry'); }
   get diff() { return this.L.director; }
   alert(bark) { if (this.aware || this.dead) return; this.aware = true; this.an.setFace(this.mood); if (bark !== false && R() < 0.4) this.say('los'); }
   say(k) { const g = this.L.g, now = this.L.time; if (g.barkAt > now || this.dead) return; const b = BARKS[this.T.base || this.type]; if (!b || !b[k]) return; g.barkAt = now + 1.6 + R() * 1.6; this.bark(g.bag ? g.bag(b[k]) : pick(b[k])); }
