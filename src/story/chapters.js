@@ -4,4 +4,5 @@ import { K2 } from './k2.js';
 import { K3 } from './k3.js';
 import { K4 } from './k4.js';
 import { K5 } from './k5.js';
-export const CHAPTERS = [K1, K2, K3, K4, K5];
+import { K6 } from './k6.js';
+export const CHAPTERS = [K1, K2, K3, K4, K5, K6];

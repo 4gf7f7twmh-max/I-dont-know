@@ -36,7 +36,7 @@ export class Hud {
   unhint(id) { if (!id || this.hint1 === id) { this.hintE.classList.remove('on'); this.hintT = 0; this.hint1 = null; } }
   objective(t) { if (this.objText === t) return; this.objText = t; this.obj.textContent = ''; if (t) { this.obj.append(el('span', 'AUFTRAG'), el('b', t)); this.obj.classList.remove('new'); void this.obj.offsetWidth; this.obj.classList.add('new'); } }
   setBoss(a, name, sub) { this.bossA = a; this.boss.classList.toggle('on', !!a); if (a) { this.bossN.textContent = ''; this.bossN.append(el('b', name || a.name), el('span', sub || '')); this.bossK = this.bossL = 1; } }
-  banner(t, sub, dur = 2.6, cls = '') { this.big.textContent = ''; this.big.className = 'big on ' + cls; this.big.append(el('b', t)); if (sub) this.big.append(el('span', sub)); this.bigT = dur; }
+  banner(t, sub, dur = 2.6, cls = '') { this.big.textContent = ''; this.big.className = 'big on ' + cls; const b = el('b', t); this.big.append(b); const w = b.offsetWidth, m = innerWidth * 0.94; b.style.fontSize = w > m ? `calc(var(--u) * ${(9 * m / w).toFixed(2)})` : ''; if (sub) this.big.append(el('span', sub)); this.bigT = dur; }
   weaponGet(w) { this.toast('NEU: ' + w.name + '. ' + w.sub, 'gold'); if (w.ranged) this.hint('ranged', 'Halte die [linke Maustaste] zum Schießen, mit der [rechten] zielst du genauer.', 7); else if (w.saw) this.hint('saw', '[Linke Maustaste] halten. Den Rest macht die Kette.', 7); else this.hint('wheel', 'Waffe wechseln: [Mausrad] oder [1] bis [8].', 6); }
   healed() { this.life.classList.remove('heal'); void this.life.offsetWidth; this.life.classList.add('heal'); }
   hurt() { this.life.classList.remove('hurt'); void this.life.offsetWidth; this.life.classList.add('hurt'); }
