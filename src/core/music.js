@@ -75,7 +75,7 @@ export class Music {
 }
 export { INS };
 
-const STUECK = { warten: [116, 32], keller: [94, 24], wurst: [138, 40], fleisch: [122, 32], party: [122, 32], trip: [96, 24], rentner: [140, 40], pruefung: [116, 32], silvester: [126, 32], fall: [170, 48], arena: [140, 40], ende: [72, 20] }; // Tempo, Takte
+const STUECK = { warten: [116, 32], keller: [94, 24], wurst: [138, 40], fleisch: [122, 32], party: [122, 32], trip: [96, 24], rentner: [140, 40], pruefung: [116, 32], silvester: [126, 32], fall: [170, 48], arena: [140, 40], ende: [72, 20], keller2: [88, 24], wurst2: [132, 36], fleisch2: [140, 36], party2: [118, 32], rentner2: [176, 48], pruefung2: [92, 24], silvester2: [128, 32], arena2: [174, 48] }; // Tempo, Takte
 // Die fertig gerechnete Musik aus tools/musik.mjs: je Stück eine Grundspur (a) und eine Kampfspur (b), beide laufen im Gleichtakt. Fehlen die Dateien, spielt Music das Stück live.
 export class Band {
   constructor(ctx, out, alt) { this.c = ctx; this.out = out; this.alt = alt; this.P = {}; this.w = 0; this.name = null; this.tok = 0; this.X = null; }
@@ -83,12 +83,13 @@ export class Band {
   set want(l) { this.w = l; this.alt.want = l; if (this.X) this.misch(0.5); }
   lade(n) { return this.P[n] || (this.P[n] = Promise.all(['a', 'b'].map((s) => fetch(`musik/${n}-${s}.mp3`).then((r) => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }))).catch(() => null)); }
   misch(z) { const t = this.c.currentTime, l = Math.max(0, Math.min(3, Math.round(this.w))); this.X.a.gain.setTargetAtTime([0.55, 0.85, 0.76, 0.7][l], t, z); this.X.b.gain.setTargetAtTime([0, 0, 0.5, 0.84][l], t, z); }
-  async play(name, level) {
-    if (level !== undefined) this.want = level; if (name === this.name) return; this.name = name; const tok = ++this.tok, c = this.c; this.aus(); this.alt.play(undefined); if (!STUECK[name]) return;
-    const D = await this.lade(name), B = D && await Promise.all(D.map((d) => c.decodeAudioData(d.slice(0)))).catch(() => null); if (tok !== this.tok) return; if (!B) { this.alt.play(name, this.w); return; }
-    const [bpm, T] = STUECK[name], L = Math.round(T * 240 / bpm * 44100) / 44100, t = c.currentTime + 0.05, X = this.X = { S: [] };
+  play(name, level) { if (level !== undefined) this.want = level; if (name === this.name) return; this.name = name; this.aus(); this.alt.play(undefined); if (STUECK[name]) this.start(name, ++this.tok); else this.tok++; }
+  async start(n, tok) {
+    const c = this.c, D = await this.lade(n), B = D && await Promise.all(D.map((d) => c.decodeAudioData(d.slice(0)))).catch(() => null); if (tok !== this.tok) return; if (!B) { if (!this.X) this.alt.play(this.name, this.w); return; }
+    let t = c.currentTime + 0.05; if (this.X) { const z = this.X.t + Math.ceil((t - this.X.t) / this.X.takt) * this.X.takt; if (z - t < 3) t = z; } this.aus(t); const [bpm, T] = STUECK[n], L = Math.round(T * 240 / bpm * 44100) / 44100, X = this.X = { S: [], n, t, L, takt: 240 / bpm };
     ['a', 'b'].forEach((k, i) => { const g = X[k] = c.createGain(), s = c.createBufferSource(); g.gain.value = 0; s.buffer = B[i]; s.loop = true; s.loopStart = 0.25; s.loopEnd = 0.25 + L; s.connect(g); g.connect(this.out); s.start(t, 0.25); X.S.push(s); }); this.misch(0.05);
   }
-  aus() { const X = this.X; if (!X) return; this.X = null; const t = this.c.currentTime; for (const k of ['a', 'b']) { X[k].gain.cancelScheduledValues(t); X[k].gain.setTargetAtTime(0, t, 0.22); } for (const s of X.S) s.stop(t + 1.5); }
-  update() { if (!this.X) this.alt.update(); }
+  aus(t = this.c.currentTime) { const X = this.X; if (!X) return; this.X = null; for (const k of ['a', 'b']) { X[k].gain.cancelScheduledValues(t); X[k].gain.setTargetAtTime(0, t, 0.22); } for (const s of X.S) s.stop(t + 1.5); }
+  // Nach zwei Durchläufen wechselt sich das Stück mit seinem Geschwister ab, zum Ende einer Schleife
+  update() { const X = this.X; if (!X) { this.alt.update(); return; } if (X.neu || this.c.currentTime < X.t + X.L * 2 - 1.2) return; X.neu = true; const m = X.n.endsWith('2') ? X.n.slice(0, -1) : X.n + '2'; if (STUECK[m]) this.start(m, ++this.tok); }
 }

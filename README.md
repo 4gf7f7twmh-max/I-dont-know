@@ -57,7 +57,7 @@ Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die
 
 ## Aufbau
 
-Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen und Geräusche werden beim Start berechnet. Musik (`musik`, zwölf Stücke mit je einer Grund- und einer Kampfspur) und Stimmen (`stimmen`, je Kapitel eine Datei mit Verzeichnis) sind vorab gerechnet und liegen als MP3 bei. In `bilder` liegen die Aufnahmen für diese Seite. In jeder Datei steht oben, was sie macht.
+Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen und Geräusche werden beim Start berechnet. Musik (`musik`, 20 Stücke mit je einer Grund- und einer Kampfspur) und Stimmen (`stimmen`, je Kapitel eine Datei mit Verzeichnis) sind vorab gerechnet und liegen als MP3 bei. In `bilder` liegen die Aufnahmen für diese Seite. In jeder Datei steht oben, was sie macht.
 
 - `src/core`: Renderer mit eigener Nachbearbeitung, Eingabe, Ton, Musik, Spielstand
 - `src/gfx`: Figuren, Tiere, Bewegung, Licht, Oberflächen, Stadt

@@ -1,4 +1,4 @@
-// Rechnet die Musik des Spiels: eigener Klangerzeuger und zwölf eigene Stücke, je eine Grundspur (a) und eine Kampfspur (b).
+// Rechnet die Musik des Spiels: eigener Klangerzeuger und die Stücke aus stuecke.mjs, je eine Grundspur (a) und eine Kampfspur (b).
 // node tools/musik.mjs <ordner> [stück ...]   braucht ffmpeg zum Verpacken als MP3
 import fs from 'node:fs'; import { spawnSync } from 'node:child_process';
 const SR = 44100, W2 = Math.PI * 2, [, , ZIEL, ...NUR] = process.argv; let seed = 7;

@@ -19,8 +19,11 @@ def fnv(s):  # wie in src/core/audio.js, ueber UTF-16
     for i in range(0, len(b), 2): h = ((h ^ (b[i] | b[i + 1] << 8)) * 16777619) & 0xffffffff
     return format(h, 'x')
 def liste(texte, mit):
-    D = json.load(open(texte, encoding='utf-8')); J = {}
+    D = json.load(open(texte, encoding='utf-8')); D['weich'] = 0; J = {}
     def neu(bank, rolle, t, g):
+        if D['weich']:  # höfliche Zweitfassung: eigenes Paket, unveränderte Sätze liegen schon im Hauptpaket
+            if (bank, fnv(t), rolle) in J: return
+            bank = 'w'
         if t and re.search(r'[a-zA-ZäöüÄÖÜ]', t): J.setdefault((bank, fnv(t), rolle), (t, g))
     def rolle(w, p, fem, t, ch):
         a, _, name = w.partition(':'); a = NAMEN.get(a, a)
@@ -35,8 +38,8 @@ def liste(texte, mit):
         return [('gewissen', 2)] if 'ewissen' in n else [('w0' if fem or p > 1.3 else 'm1', 2)]
     for x in D['aus']:
         ch = int(x['d'][1]) if re.match(r'k\d$', x['d']) else 0
-        for r, g in rolle(x['w'], 1, 0, x['t'], ch): neu(f's{ch}' if ch else 'ruf', r, x['t'], g)
-    for k, c in [*D['CALLS'].items(), *D.get('CALLSW', {}).items()]:
+        for r, g in rolle(x['w'], 1, 0, x['t'], ch): neu('w' if x.get('weich') else f's{ch}' if ch else 'ruf', r, x['t'], g)
+    for D['weich'], k, c in [*((0, *q) for q in D['CALLS'].items()), *((1, *q) for q in D.get('CALLSW', {}).items())]:
         for t in [c['open'], c['win'], c['lose']] + [z for r in c['rounds'] for z in [r[0]] + [a[3] for a in r[1]]]: neu('tel', k, t, 2)
         for t in [c['pitch']] + [a[0] for r in c['rounds'] for a in r[1]]:
             for r, g in (('raffke-m', 0), ('raffke-f', 1)): neu('tel', r, t, g)
@@ -46,7 +49,8 @@ def liste(texte, mit):
         if isinstance(v, str): rufe(typ, v)
         elif isinstance(v, list): [durch(typ, x) for x in v]
         elif isinstance(v, dict): [durch(typ, x) for x in v.values()]
-    for typ, v in [*D['BARKS'].items(), *D.get('BARKSW', {}).items()]: durch(typ, v)
+    for D['weich'], typ, v in [*((0, *q) for q in D['BARKS'].items()), *((1, *q) for q in D.get('BARKSW', {}).items())]: durch(typ, v)
+    D['weich'] = 0
     fest = {(b, h) for b, h, _ in J}
     for f in mit:
         for z in open(f, encoding='utf-8'):
@@ -63,6 +67,7 @@ def liste(texte, mit):
     return J
 def sprich(t):  # Schreibweise fuer die Sprachausgabe
     from num2words import num2words
+    t = re.sub(r'^Macht Und', 'Macht eine Menge. Und', t).lstrip(' ,.?!:')  # Saetze, aus denen ein wechselnder Betrag gestrichen ist
     t = t.replace('&', 'und').replace('%', ' Prozent').replace('a. D.', 'außer Dienst').replace('z. B.', 'zum Beispiel').replace('Dr.', 'Doktor').replace('Prof.', 'Professor').replace('Nr.', 'Nummer').replace('56k', '56 Kah'); t = re.sub(r'\bDM\b', 'Mark', t); t = re.sub(r'(?<=\d)\.(?=\d{3})', '', t)
     z = lambda m: num2words(int(m[1]), lang='de') + ' Komma ' + ' '.join(num2words(int(c), lang='de') for c in m[2]); t = re.sub(r'(\d+),(\d+)', z, t)
     t = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='de', to='year' if 1100 <= int(m[0]) <= 1999 else 'cardinal'), t)
