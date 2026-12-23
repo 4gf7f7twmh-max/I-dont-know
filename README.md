@@ -8,14 +8,16 @@ Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedma�
 
 ## Starten
 
-Du brauchst Node.js ab Version 18, sonst nichts. Es gibt nichts zu installieren und nichts zu bauen.
+Ohne Installation läuft das Spiel unter https://4gf7f7twmh-max.github.io/kurssturz/, sobald für dieses Repo GitHub Pages eingeschaltet ist.
+
+Auf dem eigenen Rechner brauchst du Node.js ab Version 18, sonst nichts. Es gibt nichts zu installieren und nichts zu bauen.
 
 1. `npm start`
 2. `http://localhost:8080` im Browser öffnen
 
 Ein anderer Port geht mit `PORT=8090 npm start`. Die `index.html` direkt per Doppelklick zu öffnen klappt nicht, weil Browser Module nur von einem Server laden.
 
-Gemacht ist das Spiel für aktuelle Browser mit WebGL 2 auf einem Laptop mit Tastatur und Maus. Die Grafik stellt sich selbst ein. Wenn es ruckelt, stell sie unter „Einstellungen“ auf Niedrig.
+Gemacht ist das Spiel für aktuelle Browser mit WebGL 2 auf einem Laptop mit Tastatur und Maus. Die Grafik stellt sich selbst ein. Wenn es ruckelt, stell sie unter „Einstellungen“ auf Niedrig. Auf dem Handy lässt es sich nicht steuern, dort zeigt es einen Hinweis und verschickt die Adresse an den Laptop.
 
 ## Steuerung
 
@@ -42,7 +44,7 @@ Ohne Maus drehen die Pfeiltasten die Kamera, J schlägt, K zielt. Ein Gamepad ge
 
 Im Menü „Börsenparkett“ gibt es zwei Spielarten für bis zu acht Leute. In der Feindlichen Übernahme klaut jeder jedem das Geld und schleppt es zum Tresor, vier Minuten lang, mit Ereignissen wie Crash, Razzia und Kettensägen in der Saalmitte. In der Hauptversammlung kämpfen alle zusammen gegen acht Wellen wütender Aktionäre. Freie Plätze füllen Computergegner, wenn du willst.
 
-Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die Adresse, die die anderen in ihren Browser tippen. Wer denselben Raumnamen einträgt, landet auf demselben Parkett. Der Server prüft nicht, ob jemand schummelt, also spiel mit Leuten, denen du halbwegs traust. Als Artefakt auf claude.ai läuft der Mehrspieler über die Seite selbst, dort braucht es keinen eigenen Server. Mitspielen können dann alle, die bei Claude angemeldet sind und denen die Seite freigegeben ist. Wer nur einen öffentlichen Link hat, spielt gegen Computergegner.
+Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die Adresse, die die anderen in ihren Browser tippen. Wer denselben Raumnamen einträgt, landet auf demselben Parkett. Der Server prüft nicht, ob jemand schummelt, also spiel mit Leuten, denen du halbwegs traust. Als Artefakt auf claude.ai läuft der Mehrspieler über die Seite selbst, dort braucht es keinen eigenen Server. Mitspielen können dann alle, die bei Claude angemeldet sind und denen die Seite freigegeben ist. Wer nur einen öffentlichen Link hat, spielt gegen Computergegner. Das gilt auch für GitHub Pages: Dort liegen nur Dateien, es läuft kein Server. Mitmachen können da nur weitere Tabs im selben Browser.
 
 ## Aufbau
 
