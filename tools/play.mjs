@@ -7,7 +7,7 @@ const ROOT = path.resolve(import.meta.dirname, '..'), OUT = process.env.OUT || '
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); fs.readFile(p, (e, d) => { if (e) return r.writeHead(404).end(); r.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'text/plain' }); r.end(d); }); }).listen(0);
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
-const pg = await b.newPage({ viewport: { width: +w, height: +h } }), t0 = Date.now(), log = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...a);
+const pg = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +(process.env.DPR || 1) }), t0 = Date.now(), log = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...a);
 pg.on('console', (m) => { const t = m.text(); if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver/.test(t)) log('[' + m.type() + ']', t.slice(0, 1200)); }); pg.on('pageerror', (e) => log('[pageerror]', e.stack.slice(0, 1200)));
 if (process.env.SAVE) await pg.addInitScript((s) => { localStorage.setItem('kurssturz.v1', s); }, process.env.SAVE);
 await pg.goto(`http://localhost:${srv.address().port}/index.html`); await pg.waitForFunction('window.ready||document.querySelector("#menu.black .vt.mid") && window.err', null, { timeout: 90000 }).catch((e) => log(e.message)); log('bereit');

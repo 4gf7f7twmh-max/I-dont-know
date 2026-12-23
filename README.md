@@ -2,9 +2,18 @@
 
 Eine Karriere in 5,9 Sekunden. 3D-Actionspiel für den Browser, ab 18, auf Deutsch.
 
+<img src="bilder/titel.jpg" alt="Titelseite im Videotext, daneben fällt Rico Raffke im goldenen Anzug schreiend an der Fassade vorbei">
+
 31. Dezember 1999, 23:59 Uhr und 55 Sekunden: Rico Raffke (oder Rica, das entscheidest du) fliegt aus dem 44. Stock der Firma Aas & Geier in Bad Rendite. Jemand hat gestoßen. Während du fällst und unterwegs Brieftaschen mitnimmst, spielst du nach, wie es so weit kommen konnte: vom Heizungskeller, in dem man sich den ersten Job mit den Fäusten holt, über Bratwurstaktien, Geldwäsche im Schlachthof und Praktikanten-Curling bis zur Silvesterfeier ganz oben. Du haust Rentner am Telefon übers Ohr, treibst Kurse hoch und kündigst Leuten fristlos, also mit dem Tacker oder der Kettensäge. Sieben Kapitel und ein Aufschlag, der je nach deinen Entscheidungen auf sechs Arten ausgeht.
 
 Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedmaßen, viel Blut, viel Geschimpfe. In den Einstellungen gibt es weniger Blut („Kindergeburtstag“) und eine höfliche Ausdrucksweise („Kundenservice“). Alle Personen, Firmen und Maschen sind erfunden. Handlung, Figuren, Grafik, Musik und Geräusche sind für dieses Spiel gemacht, es ist kein Spiel zu einem Film.
+
+<p>
+<img src="bilder/fernsehen.jpg" width="49%" alt="Kapitel 2: Moderator Bernd Brüller verkauft in seiner Sendung Wurst aus dem Internet">
+<img src="bilder/baer.jpg" width="49%" alt="Kapitel 4: Kampf mit der Kettensäge gegen den Bären zwischen Aktienkursen">
+<img src="bilder/oma.jpg" width="49%" alt="Kapitel 5: Oma Erna greift mit Panzerscooter und Maschinengewehr das Großraumbüro an">
+<img src="bilder/parkett.jpg" width="49%" alt="Mehrspieler: Feindliche Übernahme auf dem Börsenparkett">
+</p>
 
 ## Starten
 
@@ -48,7 +57,7 @@ Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die
 
 ## Aufbau
 
-Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen, Geräusche und Musik werden beim Start berechnet, Bild- und Tondateien gibt es keine. In jeder Datei steht oben, was sie macht.
+Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen, Geräusche und Musik werden beim Start berechnet, Bild- und Tondateien braucht das Spiel keine. In `bilder` liegen nur die Aufnahmen für diese Seite. In jeder Datei steht oben, was sie macht.
 
 - `src/core`: Renderer mit eigener Nachbearbeitung, Eingabe, Ton, Musik, Spielstand
 - `src/gfx`: Figuren, Tiere, Bewegung, Licht, Oberflächen, Stadt
