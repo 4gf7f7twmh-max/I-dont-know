@@ -35,10 +35,11 @@ const FRESS = {
   wolf: { boss: 46, me: 22, fx: (L, p, k) => { L.fx.meat(p, k ? 34 : 8, 5); L.fx.blood(p, new THREE.Vector3(0, 1, 0), k ? 3 : 1.2, 6); L.sound('knochen', p, 1); L.sound('matsch', p, 1); if (k) { L.sound('saegestart', p, 0.7); for (let i = 1; i < 6; i++) L.fx.after(i * 0.12, () => { L.fx.meat(p, 9, 6); L.fx.blood(p, new THREE.Vector3(Math.random() - 0.5, 1, Math.random() - 0.5), 1.6, 6); L.sound('matsch', p, 0.7); }); } } },
   schredder: { boss: 46, me: 20, fx: (L, p, k) => { L.fx.paper(p, k ? 26 : 8, 4, 5); L.fx.blood(p, new THREE.Vector3(0, 1, 0), k ? 3 : 1.2, 5); L.sound('knochen', p, 1); L.sound('papier', p, 1); if (k) for (let i = 1; i < 5; i++) L.fx.after(i * 0.13, () => { L.fx.meat(p, 8, 5); L.fx.paper(p, 8, 4, 5); L.sound('matsch', p, 0.7); }); } },
 };
+export const fressBild = (L, kind, p) => { if (FRESS[kind]) FRESS[kind].fx(L, p, 1); return !!FRESS[kind]; };
 export const schlund = (L, kind, o = {}) => { const F = FRESS[kind]; return (a, h) => {
   const g = L.g, away = () => { const d = new THREE.Vector3((o.out ? o.out[0] : a.pos.x - h.x), 0, (o.out ? o.out[1] : a.pos.z - h.z)); return d.lengthSq() < 0.01 ? d.set(0, 0, 1) : d.normalize(); };
   if (a.isBoss) { if (a.beaten || a.fressT > L.time || a.state === 'script') return; a.fressT = L.time + 2.5; F.fx(L, a.center, 0); if (o.onBoss) o.onBoss(a); a.damage({ amount: F.boss, dir: away(), kind, part: 'chest', push: 8, up: 2, stun: 9, from: g.player }); return; }
-  if (a.isPlayer) { if (a.fressT > L.time) return; a.fressT = L.time + 0.8; F.fx(L, a.center, 0); a.damage({ amount: F.me, dir: away(), kind, part: 'chest', push: 9, up: 1, knock: false }); return; }
+  if (a.inv > 0 && g.mp) return; if (a.isPlayer && !g.mp) { if (a.fressT > L.time) return; a.fressT = L.time + 0.8; F.fx(L, a.center, 0); a.damage({ amount: F.me, dir: away(), kind, part: 'chest', push: 9, up: 1, knock: false }); return; }
   if (a.verheizt || a.canHit === false || a.team === 'n') return; a.verheizt = true; F.fx(L, a.center, 1); const by = a.lastHit && a.lastHit.from; if (!a.dead) { a.hp = 0; a.die({ kind, dir: a.forward().clone(), push: 0.5, clean: true, from: by }); } L.fx.after(0.1, () => { if (!a.gone) { a.keep = false; L.remove(a); } }); }; };
 // Loch im Boden, Fahrstuhlschacht, Balkon: der Rest ist Schwerkraft
 export const kulisse = (key, art) => paintMat('kulisse_' + key, 1024, 512, (g, w, h) => {

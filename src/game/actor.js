@@ -64,7 +64,8 @@ export class Actor {
     this.dropWeapon(); if (this.onDie) this.onDie(d); g.onKill && g.onKill(this, d);
   }
   cutBy(d, dir) { // welche Waffe trennt was ab
-    const g = this.L.g.opt.gore; if (!g || this.whole) return; const k = d.kind, p = g === 2 ? 1.6 : 1, v = (u) => new THREE.Vector3(dir.x * u + RS() * 1.5, 3 + R() * 2.5, dir.z * u + RS() * 1.5);
+    const g = this.L.g.opt.gore; if (!g) return; const k = d.kind, p = g === 2 ? 1.6 : 1, v = (u) => new THREE.Vector3(dir.x * u + RS() * 1.5, 3 + R() * 2.5, dir.z * u + RS() * 1.5);
+    if (d.maske !== undefined) { ['head', 'armL', 'armR', 'legL', 'legR'].forEach((t, i) => { if (d.maske & 1 << i) this.sever(t, v(3)); }); if (d.maske) this.L.fx.meat(this.center, 14, 4); return; } if (this.whole) return; // Mehrspieler: Schnitt steht schon fest
     if (k === 'saege') { if (R() < 0.5 * p) this.sever(pick(['armL', 'armR', 'head']), v(2)); if (R() < 0.5 * p) this.sever(pick(['legL', 'legR']), v(1.5)); this.L.fx.meat(this.center, 14, 4); }
     else if (k === 'rakete' || k === 'explosion') { for (const q of ['head', 'armL', 'armR', 'legL', 'legR']) if (R() < 0.55 * p) this.sever(q, v(5)); this.L.fx.meat(this.center, 26, 7); }
     else if (k === 'muenz') { if (R() < 0.5 * p) this.sever(pick(['head', 'armL', 'armR', 'legL', 'legR']), v(4)); this.L.fx.meat(this.center, 10, 4, dir); this.L.fx.coins(this.center, 10, 3); }

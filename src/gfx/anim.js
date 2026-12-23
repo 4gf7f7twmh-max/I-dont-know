@@ -10,6 +10,7 @@ const clips = {};
 const compilePose = (p) => { const o = { rot: {}, y: p._y || 0, z: p._z || 0, x: p._x || 0, rx: (p._rx || 0) * DEG, ry: (p._ry || 0) * DEG, rz: (p._rz || 0) * DEG }; for (const k in p) if (k[0] !== '_') o.rot[B[k]] = p[k].map((v) => v * DEG); return o; };
 export function clip(name, dur, keys, opt = {}) { const ks = keys.map(([t, p, e]) => ({ t: t * dur, p: compilePose(p), e: e || 's' })); const used = new Set(); for (const k of ks) for (const b in k.p.rot) used.add(+b); clips[name] = Object.assign({ name, dur, keys: ks, bones: [...used], body: keys.some(([, p]) => p._y || p._z || p._x || p._rx || p._ry || p._rz), fadeIn: 0.08, fadeOut: 0.16 }, opt); return clips[name]; }
 export const getClip = (n) => clips[n];
+export const clipNames = () => Object.keys(clips); // feste Reihenfolge, damit im Netz eine Nummer reicht
 // Spiegelt eine Pose links/rechts.
 const mir = (p) => { const o = {}; for (const k in p) { if (k[0] === '_') { o[k] = k === '_x' || k === '_ry' || k === '_rz' ? -p[k] : p[k]; continue; } const m = k.endsWith('L') ? k.slice(0, -1) + 'R' : k.endsWith('R') ? k.slice(0, -1) + 'L' : k; o[m] = [p[k][0], -p[k][1], -p[k][2]]; } return o; };
 
@@ -111,11 +112,11 @@ export class Animator {
   constructor(ch) {
     this.ch = ch; this.rot = new Float32Array(NB * 3); this.tmp = new Float32Array(NB * 3); this.actions = []; this.phase = Math.random(); this.time = Math.random() * 10;
     this.vx = 0; this.vz = 0; this.crouch = 0; this.hold = null; this.holdK = 0; this.aim = 0; this.aimPitch = 0; this.aimK = 0; this.lookYaw = 0; this.lookPitch = 0; this.ly = 0; this.lp = 0; this.recoil = 0; this.face = Object.assign({}, FACES.neutral); this.faceT = FACES.neutral; this.talk = 0; this.blink = 2; this.blinkT = 0;
-    this.tie = { ax: 0, az: 0, vx: 0, vz: 0, bx: 0, bvx: 0 }; this.lastP = new THREE.Vector3(); this.lastV = new THREE.Vector3(); this.accel = new THREE.Vector3(); this.wind = 0; this.off = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }; this.step = 0; this.idleStyle = Math.random(); this.hunch = ch.cfg.hunch || 0; this.airborne = 0; this.lean = 0; this.leanZ = 0;
+    this.tie = { ax: 0, az: 0, vx: 0, vz: 0, bx: 0, bvx: 0 }; this.lastP = new THREE.Vector3(); this.lastV = new THREE.Vector3(); this.accel = new THREE.Vector3(); this.wind = 0; this.off = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }; this.step = 0; this.idleStyle = Math.random(); this.hunch = ch.cfg.hunch || 0; this.airborne = 0; this.lean = 0; this.leanZ = 0; this.seq = 0; this.tempo = 1; this.current = null;
   }
   setFace(n) { this.faceT = FACES[n] || FACES.neutral; this.faceName = n; }
-  play(name, opt = {}) { const c = clips[name]; if (!c) { console.warn('Clip fehlt:', name); return null; } for (const a of this.actions) if (!a.out && (!opt.layer || a.layer === opt.layer)) a.out = 1; const a = { c, t: opt.at || 0, w: 0, out: 0, speed: opt.speed || 1, layer: opt.layer || 0, loop: opt.loop !== undefined ? opt.loop : c.loop, hold: opt.hold !== undefined ? opt.hold : c.hold, mirror: opt.mirror }; this.actions.push(a); this.current = name; return a; }
-  stop(fade) { for (const a of this.actions) a.out = fade || 1; this.current = null; }
+  play(name, opt = {}) { const c = clips[name]; if (!c) { console.warn('Clip fehlt:', name); return null; } for (const a of this.actions) if (!a.out && (!opt.layer || a.layer === opt.layer)) a.out = 1; const a = { c, t: opt.at || 0, w: 0, out: 0, speed: opt.speed || 1, layer: opt.layer || 0, loop: opt.loop !== undefined ? opt.loop : c.loop, hold: opt.hold !== undefined ? opt.hold : c.hold, mirror: opt.mirror }; this.actions.push(a); this.current = name; this.seq = (this.seq + 1) & 1023; this.tempo = a.speed; return a; }
+  stop(fade) { for (const a of this.actions) a.out = fade || 1; if (this.current) this.seq = (this.seq + 1) & 1023; this.current = null; }
   isPlaying(n) { return this.actions.some((a) => a.c.name === n && !a.out); }
   get busy() { return this.actions.some((a) => !a.out && !a.loop); }
   sample(a, out) { // schreibt Winkel in this.tmp

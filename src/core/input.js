@@ -2,7 +2,7 @@
 import { clamp } from './util.js';
 export const BIND = {
   attack: ['Mouse0', 'KeyJ'], aim: ['Mouse2', 'KeyK'], roll: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], use: ['KeyE'], finish: ['KeyF'], gier: ['KeyQ'], next: ['Tab', 'KeyR'], melee: ['KeyV'], pause: ['Escape', 'KeyP'], skip: ['KeyX'],
-  w1: ['Digit1'], w2: ['Digit2'], w3: ['Digit3'], w4: ['Digit4'], w5: ['Digit5'], w6: ['Digit6'], w7: ['Digit7'], w8: ['Digit8'], ok: ['Enter', 'Space', 'KeyE'], tab: ['KeyT'],
+  w1: ['Digit1'], w2: ['Digit2'], w3: ['Digit3'], w4: ['Digit4'], w5: ['Digit5'], w6: ['Digit6'], w7: ['Digit7'], w8: ['Digit8'], ok: ['Enter', 'Space', 'KeyE'], tab: ['KeyT'], poebel: ['KeyB', 'KeyG'],
 };
 const PAD = { attack: 2, aim: 6, roll: 0, sprint: 10, use: 3, finish: 1, gier: 4, next: 5, pause: 9, ok: 0, skip: 8, fire: 7 };
 export class Input {

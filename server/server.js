@@ -25,6 +25,7 @@ const server = http.createServer((req, res) => {
   try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
   if (p === '/') p = '/index.html';
   if (p === '/favicon.ico') { res.writeHead(204).end(); return; }
+  if (p === '/raeume') { res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' }).end(JSON.stringify([...rooms].map(([n, r]) => [n, r.size]))); return; }
   const file = path.normalize(path.join(ROOT, p));
   if (!file.startsWith(ROOT + path.sep) || !PUBLIC.some((r) => r.test(p))) { res.writeHead(404).end('Nicht gefunden'); return; }
   fs.readFile(file, (err, data) => {
