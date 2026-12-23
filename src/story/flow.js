@@ -40,15 +40,17 @@ export class Flow {
     const g = this.g, S = this.S, save = this.save; this.run = g.run = run; g.cash = run.cash; this.playing = true; g.stats = run.cs ? Object.assign(g.blank(), run.cs) : g.blank(); g.seenHints = {}; g.hud.shownCash = g.cash;
     while (run.ch <= CHAPTERS.length) {
       const C = CHAPTERS[run.ch - 1]; this.cur = C; if (run.beat < 0) { await this.sturz(C, t); run.beat = 0; run.look = C.look || run.look; run.cs = null; g.stats = g.blank(); run.intern0 = run.stats.interns; save.open = Math.max(save.open, Math.min(7, run.ch)); save.write(); }
-      if (C.beats) await this.chapter(C, t); this.chk(t); if (C.ende) { this.playing = false; await C.ende(S, g, this); this.chk(t); return this.title(); } await this.after(C, t); run.ch++; run.beat = -1; run.hp = 100; save.write();
+      const leer = C.beats && await this.chapter(C, t); this.chk(t); if (C.ende) { this.playing = false; await C.ende(S, g, this); this.chk(t); return this.title(); } await this.after(C, t, leer); run.ch++; run.beat = -1; run.hp = 100; run.zu = false; save.write();
     }
   }
+  // Liefert true, wenn das Kapitel schon fertig gespielt war und deshalb kein Raum geladen wurde
   async chapter(C, t) {
     const g = this.g, S = this.S, run = this.run; let fresh = true; while (run.beat < C.beats.length) {
       const B = C.beats[run.beat]; try {
         const bau = B.build || C.build; if (fresh || bau !== this.bau) { this.bau = bau; await this.load(() => { const L = bau(g, run); g.setLevel(L); const [x, z, y] = B.at || C.at || [0, 0, 0]; g.spawnPlayer(x, z, y); }, B.lade || C.titel); g.hud.show(true); g.input.capture = true; g.cam.follow(true); g.audio.music(B.music || C.music, C.lv === undefined ? 1 : C.lv); } this.chk(t); if (S.cutOn) S.cut(false); g.locked = false; if (fresh && (run.beat > 0 || B.hell)) { S.fadeT = 0; S.fadeS = 4; } g.store(); run.cs = g.stats; this.save.write(); g.seenHints = g.seenHints || {}; await B.run(S, g.level, g, fresh, run); this.chk(t); fresh = false; run.beat++; if (g.player && !g.player.dead) g.store();
       } catch (e) { if (e !== DEATH && e !== RETRY) throw e; this.chk(t); if (e === DEATH) { run.stats.deaths++; await this.tod(t); } this.chk(t); g.cash = run.cash; run.hp = 100; for (const [w, n] of [['tacker', 45], ['muenz', 6], ['saege', 50], ['rakete', 2]]) if (run.arms[w]) run.ammo[w] = Math.max(run.ammo[w] || 0, n); fresh = true; }
     }
+    this.save.write(); return fresh;
   }
   tod() { return new Promise((res) => { const g = this.g, w = g.input.wantLock; this.busy = true; this.menu.tot({ name: g.player ? g.player.name : 'Raffke', weiter: () => { this.busy = false; g.input.capture = true; g.input.wantLock = w; g.input.lock(); res(); }, ende: () => { this.busy = false; this.stop(); res(); } }); if (this.S.auto) setTimeout(() => { this.menu.mode = ''; this.menu.hide(); this.busy = false; res(); }, 10); }); }
   // Sturzabschnitt vor jedem Kapitel
@@ -56,9 +58,9 @@ export class Flow {
     const g = this.g, S = this.S, run = this.run, o = C.fall; if (!o) return; let F; await this.load(() => { const L = buildFall(g, o); g.setLevel(L); const lk = run.look; g.spawnPlayer(0, 0, Math.PI, { look: 'gold' }); run.look = lk; F = this.F = new Fall(g, L, Object.assign({ host: S.dom }, o)); }, o.lade || 'Sturz wird fortgesetzt'); g.audio.music('fall', o.lv === undefined ? 1 : o.lv); S.dom.classList.add('play'); g.locked = true; S.onSkip = () => { F.len = Math.max(F.d + 60, F.len - 170); }; if (S.auto) { F.bot = true; F.len = Math.min(F.len, S.fallLen || 260); }
     try { await o.run(S, F, g, run); this.chk(t); await S.until(() => F.done); if (o.out) await o.out(S, F, g, run); else { await S.fade(true, 0.5); } } finally { S.onSkip = null; if (g.level === F.L) F.end(); } this.chk(t);
   }
-  async after(C, t) {
-    const g = this.g, S = this.S, run = this.run; const st = g.stats, sum = run.stats; const foto = C.paper ? (C.foto && C.foto(g, S), snap(g)) : null; g.audio.music('warten', 0); g.hud.show(false); if (C.paper) { this.busy = true; const P = typeof C.paper === 'function' ? C.paper(run, g) : C.paper; g.audio.play('papier', null, 1); await paper(this.host, Object.assign({ foto, auto: S.auto }, P)); this.busy = false; this.chk(t); }
-    for (const k of ['kills', 'fin', 'windows', 'cash', 'heads', 'time']) sum[k] = (sum[k] || 0) + (st[k] || 0); for (const k in st.names) sum.names[k] = (sum.names[k] || 0) + st.names[k]; g.store(); run.cash = g.cash; const B = this.save.best; B.kills = Math.max(B.kills || 0, sum.kills); B.cash = Math.max(B.cash || 0, g.cash); this.save.write();
+  async after(C, t, leer) {
+    const g = this.g, S = this.S, run = this.run; const st = g.stats, sum = run.stats, zeitung = C.paper && !run.zu; if (leer && zeitung) await this.load(() => { const B = C.beats[C.beats.length - 1], L = (this.bau = B.build || C.build)(g, run), [x, z, y] = B.at || C.at || [0, 0, 0]; g.setLevel(L); g.spawnPlayer(x, z, y); }, C.titel); const foto = zeitung ? (C.foto && C.foto(g, S), snap(g)) : null; g.audio.music('warten', 0); g.hud.show(false); if (zeitung) { this.busy = true; const P = typeof C.paper === 'function' ? C.paper(run, g) : C.paper; g.audio.play('papier', null, 1); await paper(this.host, Object.assign({ foto, auto: S.auto }, P)); this.busy = false; this.chk(t); }
+    if (!run.zu) { for (const k of ['kills', 'fin', 'windows', 'cash', 'heads', 'time']) sum[k] = (sum[k] || 0) + (st[k] || 0); for (const k in st.names) sum.names[k] = (sum.names[k] || 0) + st.names[k]; if (!leer) g.store(); run.zu = true; } run.cash = g.cash; const B = this.save.best; B.kills = Math.max(B.kills || 0, sum.kills); B.cash = Math.max(B.cash || 0, g.cash); this.save.write();
     if (C.id < 7) { this.busy = true; const q = this.menu.bericht({ nr: C.id, titel: C.titel, datum: C.datum, stats: Object.assign({}, st, { deaths: st.deaths }), prakt: run.stats.interns }); if (S.auto) { this.menu.mode = ''; this.menu.hide(); const k = Object.keys(PERKS).filter((x) => !run.perks.includes(x)); run.perks.push(pick(k)); } else await q; this.busy = false; this.chk(t); this.grab(); }
   }
   // ---- Pause -------------------------------------------------------------------------------
