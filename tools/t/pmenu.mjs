@@ -1,0 +1,7 @@
+// Menüseite 200, Zwischenstand, Pause im Mehrspieler, zurück zum Titel und wieder hinein
+export default async ({ pg, shot, ev, sleep, log, sim }) => {
+  await ev('KS.flow.adult = true; KS.menu.arena(); 0'); await sleep(900); await shot('pm0'); await ev('KS.menu.ar.mode = 1; KS.menu.arena(); 0'); await sleep(500);
+  await ev('window.PK = KS.flow.arena.start({ mode: 0, bots: 7, room: "test", name: "Rico Raffke 1999", look: 3 }); 0'); await pg.waitForFunction('KS.g.mp && KS.flow.arena.netz', null, { timeout: 40000 }); await sim(9); await ev('KS.flow.arena.konto = 1234000; [...KS.flow.arena.bots.values()].forEach((b, i) => { b.konto = i * 81000; b.kills = i * 3; b.tode = 12 - i; }); KS.g.input.keys.add("KeyT"); 0'); await sim(0.7); await shot('pm1'); await ev('KS.g.input.keys.delete("KeyT"); 0'); await sim(0.2);
+  await ev('KS.flow.pause(); 0'); await sim(1.5); await shot('pm2'); const z = await ev('KS.flow.arena.t'); await sim(1); log('Uhr läuft weiter', z, await ev('KS.flow.arena.t'), 'gesperrt', await ev('KS.g.locked'), 'pausiert', await ev('KS.g.paused'));
+  await ev('[...document.querySelectorAll("#menu .item")].find((b) => /Kündigen/.test(b.textContent)).click(); 0'); await sleep(2500); await pg.waitForFunction('!KS.flow.busy && KS.menu.isOpen', null, { timeout: 30000 }); await shot('pm3'); log('Reste', await ev('JSON.stringify({ mp: !!KS.g.mp, pk: document.querySelectorAll(".pk, .pk-n, .pk-x").length, hook: !!KS.g.onKillHook, cls: KS.g.hud.root.className })'));
+};

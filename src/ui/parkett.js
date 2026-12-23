@@ -2,7 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { VText, bar, center, wrap } from './vtext.js';
 import { KILLNAMES } from '../game/weapons.js';
-import { EREIGNIS, TITEL, TOPS, TOT, SIEG, NIEDERLAGE } from '../mp/texte.js';
+import { EREIGNIS, TITEL, SAAL, TOPS, TOT, SIEG, NIEDERLAGE } from '../mp/texte.js';
 import { clamp, el, money, num, pick } from '../core/util.js';
 
 const V = new THREE.Vector3(), O = {}, zwei = (t) => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0'), tausend = (n) => (n < 1000 ? num(n) : n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' Mio' : num(n / 1000) + ' T');
@@ -29,10 +29,10 @@ export class Parkett {
   ergebnis(L) { this.liste = L; if (L) { this.totE.classList.remove('on'); this.g.after(this.A.modus ? 1.4 : 1.8, () => { if (this.liste === L) { this.zeigen(true); this.g.audio.play(L[0] && L[0].ich ? 'jubelklein' : 'applaus', null, 0.7); } }); } else { this.voll = false; this.zu(); } }
   zu() { if (this.vt) { this.tab.textContent = ''; this.tab.classList.remove('on'); this.vt = null; } }
   zeigen(ende) {
-    const A = this.A, L = ende ? this.liste : A.liste(); if (!this.vt) { this.vt = new VText(this.tab, null); this.tab.classList.add('on'); } this.voll = ende; const max = (k) => Math.max(...L.map((x) => x[k])), mk = max('kills'), mt = max('tode'), rows = [''];
+    const A = this.A, L = ende ? this.liste : A.liste(); if (!this.vt) { this.vt = new VText(this.tab, null); this.tab.classList.add('on'); } this.voll = ende; const max = (k) => Math.max(...L.map((x) => x[k])), mk = max('kills'), mt = max('tode'), weg = new Set(), rows = [''];
     if (ende && A.modus) rows.push(center((A.sieg ? '{g}' : '{r}') + (A.sieg ? SIEG : NIEDERLAGE)[0]), ...wrap('{w}' + (A.sieg ? SIEG : NIEDERLAGE)[1], 38), `{o} Geschafft: ${A.sieg ? TOPS.length : Math.max(0, A.w - 1)} von ${TOPS.length} Tagesordnungspunkten`, ''); else if (ende) rows.push(center('{y}SCHLUSSABRECHNUNG'), center('{o}Bargeld zählt nur halb. Selber schuld.'), ''); else rows.push(center('{y}ZWISCHENSTAND'), '');
     rows.push('{c} ' + 'NAME'.padEnd(17) + (A.modus ? 'PRÄMIEN'.padStart(11) : 'TRESOR'.padStart(11)) + 'KÜND'.padStart(6) + 'TOT'.padStart(4), '{b}' + '\ue00c'.repeat(40));
-    L.slice(0, 8).forEach((x, i) => { const k = ende && !A.modus ? x.konto + x.bar / 2 : x.konto, f = x.ich ? '{k}{Y}' : x.bot ? '{o}' : '{w}'; rows.push(`${f} ${(i + 1 + ' ' + x.name).slice(0, 17).padEnd(17)}${num(k).padStart(11)}${String(x.kills).padStart(6)}${String(x.tode).padStart(4)} `); if (ende) { const s = Object.assign({}, x, { platz: i + 1, von: L.length, konto: x.konto, meist: x.kills === mk && mk > 0 ? 'kills' : x.tode === mt && mt > 0 ? 'tode' : '' }); rows.push('{c}   ' + (A.modus ? (x.kills === mk && mk ? 'Schlimmstes Schwein im Saal' : x.tode === mt && mt ? 'Lag am meisten im Weg' : 'War auch dabei, leider') : TITEL.find(([f1]) => f1(s))[1]).slice(0, 36)); } });
+    L.slice(0, 8).forEach((x, i) => { const k = ende && !A.modus ? x.konto + x.bar / 2 : x.konto, f = x.ich ? '{k}{Y}' : x.bot ? '{o}' : '{w}'; rows.push(`${f} ${(i + 1 + ' ' + x.name).slice(0, 17).padEnd(17)}${num(k).padStart(11)}${String(x.kills).padStart(6)}${String(x.tode).padStart(4)} `); if (ende) { const s = Object.assign({}, x, { platz: i + 1, von: L.length, konto: x.konto, meist: x.kills === mk && mk > 0 ? 'kills' : x.tode === mt && mt > 0 ? 'tode' : '' }); const T = (A.modus ? SAAL : TITEL).find(([f1, t1]) => !weg.has(t1) && f1(s)); weg.add(T[1]); rows.push('{c}   ' + T[1]); } });
     rows.push(''); if (ende) { this.restZ = el('div.vr'); rows.push(this.restZ); } this.vt.page({ no: 201, name: 'PARKETT-TEXT', rows, solid: true, cls: 'mid' });
   }
   // ---- Bild für Bild ---------------------------------------------------------------------

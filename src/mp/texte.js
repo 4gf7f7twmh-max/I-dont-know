@@ -34,14 +34,20 @@ export const TOPS = [
   ['TOP 7: Entlastung des Vorstands', 'Entlastet wird mit Gewalt.', 12, ['pruefer', 'blutegel', 'security', 'metzger'], 6],
   ['TOP 8: Verschiedenes', 'Der Großaktionär möchte persönlich werden.', 6, ['BOSS', 'gast', 'blutegel'], 4],
 ];
-export const BOSS = { name: 'Freiherr von und zu Dividende', sub: 'Großaktionär: 51 Prozent Anteile, null Manieren', lines: {
+export const BOSS = { name: 'Freiherr von und zu Dividende', sub: '51 Prozent, null Manieren', lines: {
   los: ['Ich hab euch gekauft, ihr Hurensöhne! GEKAUFT!', 'Einundfünfzig Prozent, du Wurm! Du gehörst mir bis zum Arsch!', 'Ich fress dich zum Frühstück und setz dich ab, du Wicht!', 'Kniet nieder, ihr Angestellten!'],
   hit: ['Stimmrecht, du Sau!', 'Mehrheitsbeschluss, Arschloch!', 'Dividende in die Fresse!'], aua: ['Das Hemd kostet mehr als deine Niere, du Bastard!', 'Au! Dafür kauf ich deine Bude und schmeiß dich raus!', 'Ihr Pisser! Ich ruf meinen Notar!'] } };
 export const SIEG = ['VORSTAND ENTLASTET', 'Alle Aktionäre sind zufrieden oder tot. Überwiegend tot.'], NIEDERLAGE = ['ABGEWÄHLT', 'Der Vorstand wurde einstimmig in Stücke gerissen.'];
 // Titel am Rundenende, erster passender gewinnt. s = { platz, von, kills, tode, konto, bar }
 export const TITEL = [
-  [(s) => s.platz === 1 && s.kills === 0, 'Hat keinen angefasst. Typisch Vorstand.'], [(s) => s.platz === 1 && s.tode === 0, 'Unkündbares Arschloch'], [(s) => s.platz === 1, 'Vorstandsvorsitz, diese Drecksau'],
+  [(s) => s.platz === 1 && s.kills === 0, 'Keinen angefasst. Typisch Vorstand.'], [(s) => s.platz === 1 && s.tode === 0, 'Unkündbares Arschloch'], [(s) => s.platz === 1, 'Vorstandsvorsitz, diese Drecksau'],
   [(s) => s.meist === 'kills' && s.kills > 2, 'Personalchef des Monats'], [(s) => s.meist === 'tode' && s.tode > 2, 'Wurde am häufigsten gefeuert'], [(s) => s.bar > 60000, 'Starb reich, aber blöd'],
   [(s) => s.konto === 0 && s.kills === 0, 'War das ein Praktikum oder was?'], [(s) => s.konto === 0, 'Pleite wie ein Wahlversprechen'], [(s) => s.platz === s.von, 'Letzter. Holt Kaffee.'], [(s) => s.tode > s.kills * 2, 'Boxsack mit Krawatte'], [(s) => s.kills > s.tode * 2, 'Zu brutal für die Geschäftsführung'], [() => true, 'Mittleres Management'],
+  [() => true, 'Fiel nicht weiter auf, der Penner'], [() => true, 'Kann man behalten, muss man nicht'], [() => true, 'Hat immerhin geblutet'], [() => true, 'Arschkriecher ohne Aufstieg'], [() => true, 'War auch dabei, leider'], [() => true, 'Zeugnis: stets bemüht und beschissen'], [() => true, 'Name unbekannt, Leiche bekannt'], [() => true, 'Bitte wer?'],
+];
+// Dasselbe für die Hauptversammlung
+export const SAAL = [
+  [(s) => s.meist === 'kills', 'Schlimmstes Schwein im Saal'], [(s) => s.meist === 'tode', 'Lag am meisten im Weg'], [(s) => s.kills === 0, 'Hat nur die Häppchen gefressen'], [(s) => s.tode === 0, 'Kein Kratzer. Verdächtig.'],
+  [() => true, 'Schlägt zu wie ein Beamter'], [() => true, 'Hat für die Blutflecken gesorgt'], [() => true, 'War auch dabei, leider'], [() => true, 'Kriegt den Klappstuhl hinten links'], [() => true, 'Stand rum wie ein Aufsichtsrat'], [() => true, 'Kommt auf die Lohnliste, ganz unten'], [() => true, 'Bitte wer?'],
 ];
 export const TOT = ['Neueinstellung in {n}', 'Zeitarbeitsfirma schickt Ersatz in {n}', 'Sarg wird abgerechnet, weiter in {n}', 'Bewerbung läuft, noch {n}', 'Die Rente ist abgelehnt. Zurück in {n}'];
