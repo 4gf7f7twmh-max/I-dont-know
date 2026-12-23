@@ -1,1 +1,67 @@
-# I-dont-know
+# KURSSTURZ
+
+Eine Karriere in 5,9 Sekunden. 3D-Actionspiel für den Browser, ab 18, auf Deutsch.
+
+31. Dezember 1999, 23:59 Uhr und 55 Sekunden: Rico Raffke (oder Rica, das entscheidest du) fliegt aus dem 44. Stock der Firma Aas & Geier in Bad Rendite. Jemand hat gestoßen. Während du fällst und unterwegs Brieftaschen mitnimmst, spielst du nach, wie es so weit kommen konnte: vom Heizungskeller, in dem man sich den ersten Job mit den Fäusten holt, über Bratwurstaktien, Geldwäsche im Schlachthof und Praktikanten-Curling bis zur Silvesterfeier ganz oben. Du haust Rentner am Telefon übers Ohr, treibst Kurse hoch und kündigst Leuten fristlos, also mit der Axt oder dem Tacker. Sieben Kapitel und ein Aufschlag, der je nach deinen Entscheidungen auf sechs Arten ausgeht.
+
+Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedmaßen, viel Blut, Flüche in jedem zweiten Satz. In den Einstellungen gibt es weniger Blut („Kindergeburtstag“) und eine höfliche Ausdrucksweise („Kundenservice“). Alle Personen, Firmen und Maschen sind erfunden. Handlung, Figuren, Grafik, Musik und Geräusche sind für dieses Spiel gemacht, es ist kein Spiel zu einem Film.
+
+## Starten
+
+Du brauchst Node.js ab Version 18, sonst nichts. Es gibt nichts zu installieren und nichts zu bauen.
+
+1. `npm start`
+2. `http://localhost:8080` im Browser öffnen
+
+Ein anderer Port geht mit `PORT=8090 npm start`. Die `index.html` direkt per Doppelklick zu öffnen klappt nicht, weil Browser Module nur von einem Server laden.
+
+Gemacht ist das Spiel für aktuelle Browser mit WebGL 2 auf einem Laptop mit Tastatur und Maus. Die Grafik stellt sich selbst ein. Wenn es ruckelt, stell sie unter „Einstellungen“ auf Niedrig.
+
+## Steuerung
+
+| Taste | Wirkung |
+| --- | --- |
+| W A S D | Laufen, im Sturz steuern |
+| Maus | Umsehen |
+| Linke Maustaste | Zuschlagen, schießen |
+| Rechte Maustaste | Schwerer Schlag, zielen |
+| Leertaste | Ausweichrolle |
+| Umschalt | Rennen, Sturzflug |
+| E | Benutzen, aufheben, werfen |
+| F | Fristlose Kündigung, wenn der Gegner taumelt |
+| Q | Gierrausch, wenn der Balken voll ist |
+| V | Tritt mit Schusswaffe |
+| 1 bis 8, Mausrad | Waffe wechseln |
+| X | Gelaber überspringen |
+| B, T | Mehrspieler: pöbeln, Rangliste |
+| Esc, P | Pause |
+
+Ohne Maus drehen die Pfeiltasten die Kamera, J schlägt, K zielt. Ein Gamepad geht auch.
+
+## Mehrspieler
+
+Im Menü „Börsenparkett“ gibt es zwei Spielarten für bis zu acht Leute. In der Feindlichen Übernahme klaut jeder jedem das Geld und schleppt es zum Tresor, vier Minuten lang, mit Ereignissen wie Crash, Razzia und Kettensägen in der Saalmitte. In der Hauptversammlung kämpfen alle zusammen gegen acht Wellen wütender Aktionäre. Freie Plätze füllen Computergegner, wenn du willst.
+
+Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die Adresse, die die anderen in ihren Browser tippen. Wer denselben Raumnamen einträgt, landet auf demselben Parkett. Der Server prüft nicht, ob jemand schummelt, also spiel mit Leuten, denen du halbwegs traust. Als Artefakt auf claude.ai läuft der Mehrspieler über den Raum der Seite, dort braucht es keinen eigenen Server.
+
+## Aufbau
+
+Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen, Geräusche und Musik werden beim Start berechnet, Bild- und Tondateien gibt es keine. In jeder Datei steht oben, was sie macht.
+
+- `src/core`: Renderer mit eigener Nachbearbeitung, Eingabe, Ton, Musik, Spielstand
+- `src/gfx`: Figuren, Tiere, Bewegung, Licht, Oberflächen, Stadt
+- `src/game`: Spielkern, Kampf, Gegner, Waffen, Kamera
+- `src/levels`: die Schauplätze
+- `src/story`: Drehbücher der Kapitel, Telefonate, Ablauf
+- `src/mp`: Mehrspieler
+- `src/ui`: Menü im Videotext, Anzeigen, Zeitung, Minispiele
+- `server`: Spielserver ohne Abhängigkeiten
+- `tools`: Testwerkzeug
+
+## Prüfen
+
+`npm test` prüft die Syntax aller Dateien, lässt jedes Kapitel automatisch bis zum Ende laufen und schickt zwei Mitspieler über den eigenen Server aufs Parkett. Dafür braucht es Playwright mit Chromium, das Spiel selbst kommt ohne aus. Auf vier Kernen dauert es anderthalb Minuten.
+
+## Fremde Teile
+
+`vendor` enthält three.js (MIT-Lizenz), `fonts` die Schrift Sofia Sans (SIL Open Font License). Beide Lizenztexte liegen daneben. Die Videotext-Schrift ist selbst gezeichnet (`tools/makefont.py`).
