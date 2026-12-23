@@ -24,7 +24,7 @@ class Plattform extends Netz {
   static async auf(lobby, name, cb) {
     for (let k = 1; k < 5; k++) {
       const n = new Plattform(cb); Object.assign(n, { art: 'claude', lobby, name: raumName(name, k), wo: new Map(), ohne: new Set(), offs: [] }); n.r = await eigener(lobby, n.name); n.ruf(lobby, { r: n.name, o: n.r ? null : 1 });
-      await frist(Promise.all([[n.r, 1], [lobby, 2]].filter(([q]) => q).map(([q, w]) => new Promise((erst) => n.offs.push(n.horche(q, w, erst))))), 2500); await warte(n.r ? 700 : 1100); if (n.wo.size < VOLL) return n; n.schliesse();
+      await frist(Promise.all([[n.r, 1], [lobby, 2]].filter(([q]) => q).map(([q, w]) => new Promise((erst) => n.offs.push(n.horche(q, w, erst))))), 2500); if (!n.taub) await warte(n.r ? 700 : 1100); if (!n.r && n.taub) { n.schliesse(); return null; } if (n.wo.size < VOLL) { n.steht = true; return n; } n.schliesse();
     } return null;
   }
   // w: 1 eigener Raum, 2 Vorraum. Jemand ist erst weg, wenn er in keinem von beiden mehr steht.
@@ -32,10 +32,10 @@ class Plattform extends Netz {
     return q.onPeers(({ joined, updated, left }) => {
       if (this.zu) return; for (const p of [...joined, ...updated]) { if (p.sameTab || p.kind !== 'viewer') continue; const d = p.presence || {}, hier = w === 1 || d.r === this.name; if (w === 2) { if (hier && d.o) this.ohne.add(p.peer); else this.ohne.delete(p.peer); } if (hier && d.s && typeof d.s === 'object') { this.wo.set(p.peer, this.wo.get(p.peer) | w); this.hat(p.peer, d.s); } else this.fort(p.peer, w); }
       for (const p of left) { if (w === 2) this.ohne.delete(p.peer); this.fort(p.peer, w); } erst();
-    }, (e) => this.aus(w, e && e.code));
+    }, (e) => { this.aus(w, e && e.code); erst(); });
   }
   fort(id, w) { if (!this.wo.has(id)) return; const x = this.wo.get(id) & ~w; if (x) this.wo.set(id, x); else { this.wo.delete(id); this.weg(id); } }
-  aus(w, code) { if (this.zu) return; if (w === 1) { this.r = null; for (const id of [...this.wo.keys()]) this.fort(id, 1); this.ruf(this.lobby, { r: this.name, o: 1 }); } else this.taub = true; if (!this.r && this.taub) this.cb.aus(code); }
+  aus(w, code) { if (this.zu) return; if (w === 1) { this.r = null; for (const id of [...this.wo.keys()]) this.fort(id, 1); this.ruf(this.lobby, { r: this.name, o: 1 }); } else this.taub = true; if (!this.r && this.taub && this.steht) this.cb.aus(code); }
   ruf(q, d) { try { q.presence(d).catch(() => {}); } catch { /* der nächste Zustand kommt gleich */ } }
   sende(d) { if (this.zu) return; const vorne = !this.r || this.ohne.size > 0; if (this.r) this.ruf(this.r, { s: d }); if (vorne) this.ruf(this.lobby, { s: d }); else if (this.vorne) this.ruf(this.lobby, { s: null }); this.vorne = vorne; }
   schliesse() { if (this.zu) return; super.schliesse(); for (const f of this.offs) f(); if (this.r) { try { this.r.leave().catch(() => {}); } catch { /* schon weg */ } } this.ruf(this.lobby, { r: null, o: null, s: null }); }

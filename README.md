@@ -42,7 +42,7 @@ Ohne Maus drehen die Pfeiltasten die Kamera, J schlägt, K zielt. Ein Gamepad ge
 
 Im Menü „Börsenparkett“ gibt es zwei Spielarten für bis zu acht Leute. In der Feindlichen Übernahme klaut jeder jedem das Geld und schleppt es zum Tresor, vier Minuten lang, mit Ereignissen wie Crash, Razzia und Kettensägen in der Saalmitte. In der Hauptversammlung kämpfen alle zusammen gegen acht Wellen wütender Aktionäre. Freie Plätze füllen Computergegner, wenn du willst.
 
-Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die Adresse, die die anderen in ihren Browser tippen. Wer denselben Raumnamen einträgt, landet auf demselben Parkett. Der Server prüft nicht, ob jemand schummelt, also spiel mit Leuten, denen du halbwegs traust. Als Artefakt auf claude.ai läuft der Mehrspieler über den Raum der Seite, dort braucht es keinen eigenen Server.
+Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die Adresse, die die anderen in ihren Browser tippen. Wer denselben Raumnamen einträgt, landet auf demselben Parkett. Der Server prüft nicht, ob jemand schummelt, also spiel mit Leuten, denen du halbwegs traust. Als Artefakt auf claude.ai läuft der Mehrspieler über die Seite selbst, dort braucht es keinen eigenen Server. Mitspielen können dann alle, die bei Claude angemeldet sind und denen die Seite freigegeben ist. Wer nur einen öffentlichen Link hat, spielt gegen Computergegner.
 
 ## Aufbau
 
