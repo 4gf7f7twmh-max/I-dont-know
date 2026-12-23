@@ -4,7 +4,6 @@
   "description": "KURSSTURZ: Eine Karriere in 5,9 Sekunden. 3D-Satirespiel über Abzocke, Größenwahn und Schwerkraft.",
   "type": "module",
   "private": true,
-  "license": "MIT",
   "scripts": {
     "start": "node server/server.js",
     "test": "node tools/test.mjs"

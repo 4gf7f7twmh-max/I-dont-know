@@ -20,7 +20,7 @@ export class Npc extends Actor {
 export class Story {
   constructor(game, dom) {
     this.g = game; game.story = this; this.dom = dom; this.W = []; this.A = {}; this.fast = false; this.auto = false; this.cutOn = false; this.token = 0; this.kills = [];
-    dom.textContent = ''; this.eFade = el('div.fade'); this.eCard = el('div.card'); this.eSub = el('div.sub'); this.eCh = el('div.choice'); this.eSkip = el('div.skip', 'X  ÜBERSPRINGEN'); this.eSkip.style.display = 'none'; dom.append(this.eFade, this.eSkip, this.eSub, this.eCh, this.eCard); this.fadeV = 0; this.fadeT = 0; this.fadeS = 4;
+    dom.textContent = ''; this.eFade = el('div.fade'); this.eCard = el('div.card'); this.eSub = el('div.sub'); this.eCh = el('div.choice'); this.eSkip = el('div.skip', 'X  ÜBERSPRINGEN'); this.eSkip.style.display = 'none'; dom.append(this.eFade, this.eSkip, this.eSub, this.eCh, this.eCard); this.fest = new Set(dom.children); this.fadeV = 0; this.fadeT = 0; this.fadeS = 4;
   }
   get P() { return this.g.player; } get L() { return this.g.level; }
   V3(x, y, z) { return new THREE.Vector3(x, y, z); }
@@ -31,7 +31,8 @@ export class Story {
     const L = this.W; for (let i = 0; i < L.length; i++) { const w = L[i]; let r; try { r = w.f(dt, raw); } catch (e) { L.splice(i--, 1); w.rej(e); continue; } if (r) { L.splice(L.indexOf(w), 1); i--; w.res(r); } }
   }
   abort(why = ABORT) { const L = this.W.splice(0); this.token++; this.clearUi(); for (const w of L) w.rej(why); this.g.audio.hush(); }
-  clearUi() { this.eSub.textContent = ''; this.eCh.textContent = ''; this.eCard.className = 'card'; this.eCard.textContent = ''; this.eSkip.style.display = 'none'; this.cutOn = false; this.fast = false; this.g.hud.cine(false); this.g.locked = false; }
+  // Räumt auch Telefonkasten, Kurstafeln und Minispiele weg, falls eine Szene mittendrin abgebrochen wurde
+  clearUi() { for (const e of [...this.dom.children]) if (!this.fest.has(e)) e.remove(); this.eSub.textContent = ''; this.eCh.textContent = ''; this.eCard.className = 'card'; this.eCard.textContent = ''; this.eSkip.style.display = 'none'; this.cutOn = false; this.fast = false; this.g.hud.cine(false); this.g.locked = false; }
   begin() { this.g.engine.fx.trip = 0; this.A = {}; this.W.length = 0; this.onSkip = null; this.skipLine = false; this.partner = null; this.g.lastFoe = null; this.g.onKillHook = null; this.g.noLoot = false; this.clearUi(); }
   wait(t) { if (this.auto) t = Math.min(t, 0.1); let q = 0; return this.hold((dt) => (q += dt) >= t || (this.fast && this.cutOn)); }
   real(t) { if (this.auto) t = Math.min(t, 0.1); let q = 0; return this.hold((dt, raw) => (q += raw) >= t || (this.fast && this.cutOn)); }
