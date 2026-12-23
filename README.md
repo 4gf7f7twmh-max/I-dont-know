@@ -2,9 +2,9 @@
 
 Eine Karriere in 5,9 Sekunden. 3D-Actionspiel für den Browser, ab 18, auf Deutsch.
 
-31. Dezember 1999, 23:59 Uhr und 55 Sekunden: Rico Raffke (oder Rica, das entscheidest du) fliegt aus dem 44. Stock der Firma Aas & Geier in Bad Rendite. Jemand hat gestoßen. Während du fällst und unterwegs Brieftaschen mitnimmst, spielst du nach, wie es so weit kommen konnte: vom Heizungskeller, in dem man sich den ersten Job mit den Fäusten holt, über Bratwurstaktien, Geldwäsche im Schlachthof und Praktikanten-Curling bis zur Silvesterfeier ganz oben. Du haust Rentner am Telefon übers Ohr, treibst Kurse hoch und kündigst Leuten fristlos, also mit der Axt oder dem Tacker. Sieben Kapitel und ein Aufschlag, der je nach deinen Entscheidungen auf sechs Arten ausgeht.
+31. Dezember 1999, 23:59 Uhr und 55 Sekunden: Rico Raffke (oder Rica, das entscheidest du) fliegt aus dem 44. Stock der Firma Aas & Geier in Bad Rendite. Jemand hat gestoßen. Während du fällst und unterwegs Brieftaschen mitnimmst, spielst du nach, wie es so weit kommen konnte: vom Heizungskeller, in dem man sich den ersten Job mit den Fäusten holt, über Bratwurstaktien, Geldwäsche im Schlachthof und Praktikanten-Curling bis zur Silvesterfeier ganz oben. Du haust Rentner am Telefon übers Ohr, treibst Kurse hoch und kündigst Leuten fristlos, also mit dem Tacker oder der Kettensäge. Sieben Kapitel und ein Aufschlag, der je nach deinen Entscheidungen auf sechs Arten ausgeht.
 
-Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedmaßen, viel Blut, Flüche in jedem zweiten Satz. In den Einstellungen gibt es weniger Blut („Kindergeburtstag“) und eine höfliche Ausdrucksweise („Kundenservice“). Alle Personen, Firmen und Maschen sind erfunden. Handlung, Figuren, Grafik, Musik und Geräusche sind für dieses Spiel gemacht, es ist kein Spiel zu einem Film.
+Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedmaßen, viel Blut, viel Geschimpfe. In den Einstellungen gibt es weniger Blut („Kindergeburtstag“) und eine höfliche Ausdrucksweise („Kundenservice“). Alle Personen, Firmen und Maschen sind erfunden. Handlung, Figuren, Grafik, Musik und Geräusche sind für dieses Spiel gemacht, es ist kein Spiel zu einem Film.
 
 ## Starten
 
