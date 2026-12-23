@@ -64,6 +64,7 @@ YS = [(0, 6), (6, 14), (14, 20)]
 for m in range(64):   # Blockgrafik: 2x3 Felder, Bit 0 oben links bis Bit 5 unten rechts
     add(0xE000 + m, {(x, y) for b in range(6) if m >> b & 1 for x in range(b % 2 * 6, b % 2 * 6 + 6) for y in range(*YS[b // 2])})
 fb = FontBuilder(1000, isTTF=True); fb.setupGlyphOrder(names); fb.setupCharacterMap(cmap); fb.setupGlyf(gl)
-fb.setupHorizontalMetrics({n: (W * PX, 0) for n in names}); fb.setupHorizontalHeader(ascent=850, descent=-150)
+[g.recalcBounds(fb.font['glyf']) for g in gl.values()]; fb.setupHorizontalMetrics({n: (W * PX, getattr(gl[n], 'xMin', 0) or 0) for n in names})   # linker Rand muss zum Umriss passen, sonst rutschen schmale Zeichen nach links
+fb.setupHorizontalHeader(ascent=850, descent=-150)
 fb.setupNameTable({'familyName': 'Kurssturz Videotext', 'styleName': 'Regular'}); fb.setupOS2(sTypoAscender=850, sTypoDescender=-150, usWinAscent=850, usWinDescent=150, xAvgCharWidth=W * PX); fb.setupPost(isFixedPitch=1)
 fb.font.flavor = 'woff2'; fb.save(sys.argv[1]); print(len(names), 'Zeichen')

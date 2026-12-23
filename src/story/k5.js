@@ -9,7 +9,7 @@ import { PI, angleDamp, pick } from '../core/util.js';
 
 const RS = () => Math.random() * 2 - 1;
 // Auf den Panzerscooter setzen
-export function panzer(a) { const m = scooter(); a.ch.root.add(m); a.an.seat = 1; a.an.seatY = 0.33; a.an.seatZ = -0.24; a.stepSound = false; a.hold('rifle'); a.r = 0.6; a.panzer = m; return a; }
+export function panzer(a, ohne) { if (a.panzer) a.ch.root.remove(a.panzer); const m = scooter(ohne); a.ch.root.add(m); a.an.seat = 1; a.an.seatY = 0.33; a.an.seatZ = -0.24; a.stepSound = false; a.hold(ohne ? null : 'rifle'); a.r = 0.6; a.panzer = m; return a; }
 export const lauf = (a, v) => { const c = Math.cos(a.yaw), s = Math.sin(a.yaw); return v.set(a.pos.x + 0.30 * c + 1.4 * s, a.pos.y + 1.24, a.pos.z - 0.30 * s + 1.4 * c); };
 export function knall(S, a, D) { const L = S.L, M = lauf(a, S.V3()); L.rig.flash(M, 0xffc060, 9, 0.05, 6); L.fx.sparks(M, D, 2, 0xffe0a0, 6); a.sound('mg', 0.8); return M; }
 // Maschinengewehr: zielt nach, aber langsamer, als man rennen kann. Stellwände halten.
