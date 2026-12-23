@@ -5,7 +5,7 @@ import { KILLNAMES } from '../game/weapons.js';
 import { EREIGNIS, TITEL, TOPS, TOT, SIEG, NIEDERLAGE } from '../mp/texte.js';
 import { clamp, el, money, num, pick } from '../core/util.js';
 
-const V = new THREE.Vector3(), O = {}, zwei = (t) => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0'), tausend = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' Mio' : num(n / 1000) + ' T');
+const V = new THREE.Vector3(), O = {}, zwei = (t) => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0'), tausend = (n) => (n < 1000 ? num(n) : n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' Mio' : num(n / 1000) + ' T');
 export class Parkett {
   constructor(g, A) {
     this.g = g; this.A = A; const H = g.hud; this.uhr = el('div.pk-u'); this.lage = el('div.pk-e'); this.rang = el('div.pk-r'); this.links = el('div.pk-l', this.uhr, this.lage, this.rang); this.bank = el('div.pk-b'); this.feed = el('div.pk-f'); this.ein = el('div.pk-d'); this.totE = el('div.pk-t'); this.tab = el('div.pk-x'); this.e = el('div.pk', this.links, this.bank, this.feed, this.ein); H.ui.append(this.e); H.root.append(this.totE, this.tab); H.root.classList.add('mp');
@@ -23,7 +23,7 @@ export class Parkett {
   // Farbe der Tresorkreise: grün offen, gold doppelt, rot versiegelt
   tresor() { const L = this.A.L; if (!L) return; const c = this.A.modus ? 0x303840 : this.A.evc === 3 ? 0xff2020 : this.A.evc === 1 ? 0xffd020 : 0x30ff70; for (const t of L.tresore) t.m.material.color.setHex(c); }
   // ---- Tod ----------------------------------------------------------------------------
-  tot(o) { this.totE.textContent = ''; this.totE.classList.toggle('on', !!o); if (!o) return; const L = KILLNAMES[o.kind] || KILLNAMES.sturz; this.satz = this.g.bag(TOT); this.totN = el('p'); this.totE.append(el('b', 'GEFEUERT'), el('span', o.von ? `von ${o.von}. Grund: ${pick(L)}.` : `Ohne Fremdeinwirkung. ${pick(L)}, du Trottel.`), this.totN); this.wt = -1; }
+  tot(o) { this.totE.textContent = ''; this.totE.classList.toggle('on', !!o); if (!o) return; const L = KILLNAMES[o.kind] || KILLNAMES.sturz; this.satz = this.g.bag(TOT); this.totN = el('span'); this.g.hud.unhint(); this.totE.append(el('b', 'GEFEUERT'), el('span', o.von ? `von ${o.von}. Grund: ${pick(L)}.` : `Ohne Fremdeinwirkung. ${pick(L)}, du Trottel.`), el('p', this.totN)); this.wt = -1; }
   warten(n) { if (!this.totN || n === this.wt) return; this.wt = n; this.totN.textContent = n === null ? 'Du liegst, bis die anderen den Tagesordnungspunkt überleben.' : this.satz.replace('{n}', Math.max(1, n)); }
   // ---- Abrechnung und Zwischenstand ----------------------------------------------------
   ergebnis(L) { this.liste = L; if (L) { this.totE.classList.remove('on'); this.g.after(this.A.modus ? 1.4 : 1.8, () => { if (this.liste === L) { this.zeigen(true); this.g.audio.play(L[0] && L[0].ich ? 'jubelklein' : 'applaus', null, 0.7); } }); } else { this.voll = false; this.zu(); } }
