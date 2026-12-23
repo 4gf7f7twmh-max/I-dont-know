@@ -52,7 +52,7 @@ export class Flow {
     }
     this.save.write(); return fresh;
   }
-  tod() { return new Promise((res) => { const g = this.g, w = g.input.wantLock; this.busy = true; this.menu.tot({ name: g.player ? g.player.name : 'Raffke', weiter: () => { this.busy = false; g.input.capture = true; g.input.wantLock = w; g.input.lock(); res(); }, ende: () => { this.busy = false; this.stop(); res(); } }); if (this.S.auto) setTimeout(() => { this.menu.mode = ''; this.menu.hide(); this.busy = false; res(); }, 10); }); }
+  tod() { return new Promise((res) => { const g = this.g, w = g.input.wantLock; this.busy = true; this.menu.tot({ name: g.player ? g.player.name : 'Raffke', weiter: () => { this.busy = false; g.input.capture = true; g.input.wantLock = w; g.input.lock(); res(); }, ende: () => { this.busy = false; this.stop(); this.title(); res(); } }); if (this.S.auto) setTimeout(() => { this.menu.mode = ''; this.menu.hide(); this.busy = false; res(); }, 10); }); }
   // Sturzabschnitt vor jedem Kapitel
   async sturz(C, t) {
     const g = this.g, S = this.S, run = this.run, o = C.fall; if (!o) return; let F; await this.load(() => { const L = buildFall(g, o); g.setLevel(L); const lk = run.look; g.spawnPlayer(0, 0, Math.PI, { look: 'gold' }); run.look = lk; F = this.F = new Fall(g, L, Object.assign({ host: S.dom }, o)); }, o.lade || 'Sturz wird fortgesetzt'); g.audio.music('fall', o.lv === undefined ? 1 : o.lv); S.dom.classList.add('play'); g.locked = true; S.onSkip = () => { F.len = Math.max(F.d + 60, F.len - 170); }; if (S.auto) { F.bot = true; F.len = Math.min(F.len, S.fallLen || 260); }
