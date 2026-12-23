@@ -132,8 +132,9 @@ void main(){
     col = mix(col, a * 0.25, smoothstep(0.12, 0.6, length(uv - 0.5)));
   }
   // Tiefenschärfe in Gesprächen: Scheibe aus zwölf Proben, scharfe Figuren laufen nicht in den Hintergrund aus
+  float weich = 0.0;
   if (uDof.x > 0.02) {
-    float z0 = -viewPos(uv, d).z, k0 = unsch(z0);
+    float z0 = -viewPos(uv, d).z, k0 = unsch(z0); weich = k0;
     if (k0 > 0.03) { vec3 s = col; float w = 1.0, dr = hash(gl_FragCoord.xy) * 6.283; for (int i = 0; i < 12; i++) { float r = sqrt((float(i) + 0.6) / 12.0), a = float(i) * 2.39996 + dr; vec2 q = uv + vec2(cos(a), sin(a)) * r * k0 * uDof.z * px; float zi = -viewPos(q, depthAt(q)).z, g = zi < z0 - 0.35 ? unsch(zi) : 1.0; vec3 c = min(texture2D(tColor, q).rgb, vec3(14.0)); g *= 1.0 + 0.6 * smoothstep(0.8, 4.0, max(c.r, max(c.g, c.b))); s += c * g; w += g; } col = mix(s / w, texture2D(tBlur, uv).rgb, smoothstep(0.7, 1.0, k0) * 0.45); }
   }
   bool sky = d >= 0.99999;
@@ -193,6 +194,7 @@ void main(){
     float dn = 1.0 / max(max(max(abs(l), abs(r)), max(abs(u), abs(b))), 1e-6);
     edge *= 1.0 - smoothstep(uEdgeFar * 0.35, uEdgeFar, min(dn, sky ? 1e9 : dist));
   }
+  edge *= 1.0 - weich * 0.92; // unscharfe Dinge bekommen keine scharfe Kontur
   vec3 bloom = texture2D(tBloom, uv).rgb;
   // Stichschraffur wie auf alten Geldscheinen, nur in dunklen Flächen, fest an der Welt verankert.
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722)) * uExposure;
@@ -203,7 +205,7 @@ void main(){
     float h1 = 1.0 - smoothstep(0.0, 0.34, hatchLines(p, dist, 0.72) - (0.52 - s) * 1.1);
     float h2 = 1.0 - smoothstep(0.0, 0.34, hatchLines(p, dist, -0.86) - (0.30 - s) * 1.4);
     float h = max(h1 * smoothstep(0.62, 0.36, s), h2 * smoothstep(0.36, 0.16, s));
-    h *= uHatch * (1.0 - smoothstep(12.0, 30.0, dist)) * (1.0 - edge) * (n.y > 0.8 ? 0.30 : 1.0);
+    h *= uHatch * (1.0 - weich) * (1.0 - smoothstep(12.0, 30.0, dist)) * (1.0 - edge) * (n.y > 0.8 ? 0.30 : 1.0);
     col *= 1.0 - h * 0.42;
     col += h * 0.012 * uShadowTint;
   }
