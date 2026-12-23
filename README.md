@@ -17,7 +17,7 @@ Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedma�
 
 ## Starten
 
-Ohne Installation läuft das Spiel unter https://4gf7f7twmh-max.github.io/kurssturz/, sobald für dieses Repo GitHub Pages eingeschaltet ist.
+Ohne Installation läuft das Spiel unter https://4gf7f7twmh-max.github.io/kurssturz/.
 
 Auf dem eigenen Rechner brauchst du Node.js ab Version 18, sonst nichts. Es gibt nichts zu installieren und nichts zu bauen.
 
