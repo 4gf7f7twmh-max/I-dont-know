@@ -60,7 +60,7 @@ Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen, Geräusche und M
 
 ## Prüfen
 
-`npm test` prüft die Syntax aller Dateien, lässt jedes Kapitel automatisch bis zum Ende laufen und schickt zwei Mitspieler über den eigenen Server aufs Parkett. Dafür braucht es Playwright mit Chromium, das Spiel selbst kommt ohne aus. Auf vier Kernen dauert es anderthalb Minuten.
+`npm test` prüft die Syntax aller Dateien, lässt jedes Kapitel automatisch bis zum Ende laufen und schickt zwei Mitspieler aufs Parkett, einmal über den eigenen Server und einmal über einen nachgebauten Plattformraum. Dafür braucht es Playwright mit Chromium, das Spiel selbst kommt ohne aus. Auf vier Kernen dauert es anderthalb Minuten.
 
 ## Fremde Teile
 

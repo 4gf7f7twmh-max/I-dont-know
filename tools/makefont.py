@@ -7,7 +7,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 # Je Zeichen bis zu neun Zeilen, eine Stelle zur Basis 32 pro Zeile (fünf Punkte breit)
 G = {
  'A':'4ahhvhh','B':'uhhuhhu','C':'ehggghe','D':'uhhhhhu','E':'vgguggv','F':'vgguggg','G':'ehggjhf','H':'hhhvhhh','I':'e44444e','J':'11111he','K':'hikokih','L':'ggggggv','M':'hrllhhh','N':'hhpljhh','O':'ehhhhhe','P':'uhhuggg','Q':'ehhhlid','R':'uhhukih','S':'ehge1he','T':'v444444','U':'hhhhhhe','V':'hhhaa44','W':'hhhllla','X':'hha4ahh','Y':'hha4444','Z':'v1248gv',
- 'Ä':'a0ehvhh','Ö':'a0ehhhe','Ü':'a0hhhhe',
+ 'Ä':'04ahvhh','Ö':'0ehhhhe','Ü':'0hhhhhe',   # die Punkte kommen unten dazu, einen halben Punkt höher als alles andere
  'a':'00e1fhf','b':'gguhhhu','c':'00fgggf','d':'11fhhhf','e':'00ehvge','f':'244e444','g':'00fhhhf1e','h':'gguhhhh','i':'40c444e','j':'404444448','k':'889aca9','l':'c44444e','m':'00qllll','n':'00uhhhh','o':'00ehhhe','p':'00uhhhugg','q':'00fhhhf11','r':'00bc888','s':'00fge1u','t':'44e4442','u':'00hhhhf','v':'00hhaa4','w':'00hhlla','x':'00ha4ah','y':'00hhhhf1e','z':'00v248v',
  'ä':'a0e1fhf','ö':'a0ehhhe','ü':'a0hhhhf','ß':'ehhmhhm','é':'24ehvge',
  '0':'4ahhha4','1':'4c4444e','2':'eh168gv','3':'v1261he','4':'26aiv22','5':'vgu11he','6':'68guhhe','7':'v124888','8':'ehhehhe','9':'ehhf12c',
@@ -58,7 +58,7 @@ def glyph(px):
 
 names, cmap, gl = ['.notdef'], {}, {'.notdef': glyph({(x, y) for x in range(2, 11) for y in range(1, 15)})}
 def add(ch, px): n = 'u%04X' % ch; names.append(n); cmap[ch] = n; gl[n] = glyph(px)
-for ch, code in G.items(): add(ord(ch), cells(code))
+for ch, code in G.items(): add(ord(ch), cells(code) | ({(x, y) for x in (4, 5, 8, 9) for y in (0, 1)} if ch in 'ÄÖÜ' else set()))
 add(0xA0, set())
 YS = [(0, 6), (6, 14), (14, 20)]
 for m in range(64):   # Blockgrafik: 2x3 Felder, Bit 0 oben links bis Bit 5 unten rechts

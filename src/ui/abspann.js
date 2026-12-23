@@ -3,7 +3,7 @@ import { el, num, money } from '../core/util.js';
 import { runs, lr, center, wrap, mosaic } from './vtext.js';
 
 const STRICH = '{c}' + '\ue00c'.repeat(40), zeit = (s) => { const m = Math.floor((s || 0) / 60), h = Math.floor(m / 60); return h ? `${h} Std. ${m % 60} Min.` : `${m} Min.`; };
-const PRAKT = [[1, 'Ma...', 'Heizkessel'], [2, '', 'Fahrstuhl'], [3, '', 'andere Fahrstuhl'], [4, '', 'Kopierer'], [5, '', 'Betriebssport'], [6, '', 'unauffindbar'], [7, 'Sebasti...', 'Scheinwerfer 7'], [8, '', 'Scheinwerfer 8'], [9, '', 'Kantine'], [10, '', 'Kantine, Nachtisch'], [11, 'Ju...', 'Wolfgang'], [12, '', 'Wolfgang'], [13, '', 'Freitag, der 13.'], [14, 'Fri...', 'Salatschüssel'], [15, '', 'Hüpfburg'], [16, '', 'Bowle'], [17, 'Jacque...', 'Stricknadeln'], [18, '', 'Teilzeit, 2 Teile'], [19, 'Maxi...', 'Reißwolf'], [20, '', 'Mettigel'], [21, '', 'Mettigel'], [22, '', 'Mettigel']];
+const PRAKT = [[1, 'Ma...', 'Heizkessel'], [2, '', 'Fahrstuhl'], [3, '', 'andere Fahrstuhl'], [4, '', 'Kopierer'], [5, '', 'Betriebssport'], [6, '', 'unauffindbar'], [7, 'Sebasti...', 'Scheinwerfer 7'], [8, '', 'Scheinwerfer 8'], [9, '', 'Kantine'], [10, '', 'Kantine, Dessert'], [11, 'Ju...', 'Wolfgang'], [12, '', 'Wolfgang'], [13, '', 'Freitag, der 13.'], [14, 'Fri...', 'Salatschüssel'], [15, '', 'Hüpfburg'], [16, '', 'Bowle'], [17, 'Jacque...', 'Stricknadeln'], [18, '', 'Teilzeit, 2 Teile'], [19, 'Maxi...', 'Reißwolf'], [20, '', 'Mettigel'], [21, '', 'Mettigel'], [22, '', 'Mettigel']];
 // Was aus allen wurde, je nachdem, was vorher passiert ist
 function schicksale(k, F) {
   const boes = F.didi === 'verraten', L = [];

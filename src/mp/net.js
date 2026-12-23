@@ -12,16 +12,33 @@ class Netz {
   sende() {} schliesse() { this.zu = true; this.alleWeg(); }
 }
 // ---- Raum der Plattform: nur Anwesenheit, die darf jeder Zuschauer senden ------------------
+// Einen eigenen Raum je Runde erlaubt die Plattform nicht jedem. Wer keinen bekommt, spielt über den Vorraum, den alle auf der Seite
+// teilen, mit dem Namen der Runde neben dem Zustand (r Runde, o ohne eigenen Raum, s Zustand). Wer einen eigenen Raum hat und im
+// Vorraum jemanden ohne sieht, sendet in beide. So passt auch eine gemischte Runde zusammen.
+async function eigener(lobby, name) {
+  if (stand.ohne || typeof lobby.join !== 'function') return null; let zuSpaet = false; const j = Promise.resolve().then(() => lobby.join(name));
+  j.then((r) => { if (zuSpaet) r.leave().catch(() => {}); }, (e) => { stand.fehler = e && e.code; if (stand.fehler === 'not_permitted') stand.ohne = true; });
+  const r = await frist(j.catch(() => null), 4000); if (!r) zuSpaet = true; return r;
+}
 class Plattform extends Netz {
   static async auf(lobby, name, cb) {
     for (let k = 1; k < 5; k++) {
-      const r = await lobby.join(raumName(name, k)), n = new Plattform(cb); n.art = 'claude'; n.r = r; n.name = raumName(name, k); let erst; const bereit = new Promise((res) => { erst = res; });
-      n.off = r.onPeers(({ joined, updated, left }) => { if (n.zu) return; for (const p of [...joined, ...updated]) { if (p.sameTab || p.kind !== 'viewer') continue; const s = p.presence && p.presence.s; if (s && typeof s === 'object') n.hat(p.peer, s); } for (const p of left) n.weg(p.peer); erst(); }, (e) => { if (!n.zu) cb.aus(e && e.code); });
-      await frist(bereit, 2500); await warte(700); if (r.peers().filter((p) => !p.sameTab && p.presence && p.presence.s).length < VOLL) { n.lobby = lobby; try { lobby.presence({ r: n.name }).catch(() => {}); } catch { /* Aushang ist Zugabe */ } return n; } n.schliesse();
+      const n = new Plattform(cb); Object.assign(n, { art: 'claude', lobby, name: raumName(name, k), wo: new Map(), ohne: new Set(), offs: [] }); n.r = await eigener(lobby, n.name); n.ruf(lobby, { r: n.name, o: n.r ? null : 1 });
+      await frist(Promise.all([[n.r, 1], [lobby, 2]].filter(([q]) => q).map(([q, w]) => new Promise((erst) => n.offs.push(n.horche(q, w, erst))))), 2500); await warte(n.r ? 700 : 1100); if (n.wo.size < VOLL) return n; n.schliesse();
     } return null;
   }
-  sende(d) { if (!this.zu) this.r.presence({ s: d }).catch(() => {}); }
-  schliesse() { if (this.zu) return; super.schliesse(); try { this.off && this.off(); this.r.leave().catch(() => {}); if (this.lobby) this.lobby.presence({ r: null }).catch(() => {}); } catch { /* schon weg */ } }
+  // w: 1 eigener Raum, 2 Vorraum. Jemand ist erst weg, wenn er in keinem von beiden mehr steht.
+  horche(q, w, erst) {
+    return q.onPeers(({ joined, updated, left }) => {
+      if (this.zu) return; for (const p of [...joined, ...updated]) { if (p.sameTab || p.kind !== 'viewer') continue; const d = p.presence || {}, hier = w === 1 || d.r === this.name; if (w === 2) { if (hier && d.o) this.ohne.add(p.peer); else this.ohne.delete(p.peer); } if (hier && d.s && typeof d.s === 'object') { this.wo.set(p.peer, this.wo.get(p.peer) | w); this.hat(p.peer, d.s); } else this.fort(p.peer, w); }
+      for (const p of left) { if (w === 2) this.ohne.delete(p.peer); this.fort(p.peer, w); } erst();
+    }, (e) => this.aus(w, e && e.code));
+  }
+  fort(id, w) { if (!this.wo.has(id)) return; const x = this.wo.get(id) & ~w; if (x) this.wo.set(id, x); else { this.wo.delete(id); this.weg(id); } }
+  aus(w, code) { if (this.zu) return; if (w === 1) { this.r = null; for (const id of [...this.wo.keys()]) this.fort(id, 1); this.ruf(this.lobby, { r: this.name, o: 1 }); } else this.taub = true; if (!this.r && this.taub) this.cb.aus(code); }
+  ruf(q, d) { try { q.presence(d).catch(() => {}); } catch { /* der nächste Zustand kommt gleich */ } }
+  sende(d) { if (this.zu) return; const vorne = !this.r || this.ohne.size > 0; if (this.r) this.ruf(this.r, { s: d }); if (vorne) this.ruf(this.lobby, { s: d }); else if (this.vorne) this.ruf(this.lobby, { s: null }); this.vorne = vorne; }
+  schliesse() { if (this.zu) return; super.schliesse(); for (const f of this.offs) f(); if (this.r) { try { this.r.leave().catch(() => {}); } catch { /* schon weg */ } } this.ruf(this.lobby, { r: null, o: null, s: null }); }
 }
 // ---- Eigener Server (server/server.js) ---------------------------------------------------------
 class Server extends Netz {
