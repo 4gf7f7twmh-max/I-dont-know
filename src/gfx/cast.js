@@ -9,6 +9,11 @@ const LOOKS = {
   business: { jacket: 0x28324e, pants: null, shirt: 0xeef0f4, tie: 0xb3151d, tieP: 'dots', stripe: 0.2, acc: ['watch'] },
   protz: { jacket: 0x5a1024, pants: 0x17131a, shirt: 0x18141c, tie: 0xd9a531, tieP: 'plain', pocket: 0xd9a531, stripe: 0.16, acc: ['watch', 'chain'], shoe: 0x2a0d10 },
   gold: { jacket: 0xb8862b, pants: 0x1a1518, shirt: 0xfaf6ea, tie: 0x16120f, tieP: 'money', lapel: 0x1a1518, pocket: 0xa3161c, acc: ['watch', 'chain'], shoe: 0x120d0b },
+  // Nur für die Enden
+  chef: { jacket: 0xb8862b, pants: 0x1a1518, shirt: 0xfaf6ea, tie: 0x16120f, tieP: 'money', lapel: 0x1a1518, pocket: 0xa3161c, acc: ['watch', 'chain', 'monocle'], shoe: 0x120d0b },
+  prakt: { jacket: 0x8f8a78, pants: 0x7a7565, shirt: 0xf4f2ea, tie: 0x3f6a3a, tieP: 'stripe', tieL: 1.12, acc: ['tag'], pocket: null, shoe: 0x4a3a2a, tired: 0.6 },
+  strick: { outfit: 'cardigan', jacket: 0xb03a5a, pants: 0x6a6458, shirt: 0xe8dcb8, tie: null, acc: [], shoe: 0x8a4a3a },
+  amt: { outfit: 'cardigan', jacket: 0x9a8a58, pants: 0x5a5646, shirt: 0xdedac8, tie: 0x6a5a3a, tieP: 'stripe', acc: ['pens'], stache: 1.35, glasses: 'square', shoe: 0x4a3a2a },
 };
 const RICO = { h: 1.0, girth: 0.98, belly: 0.08, sh: 1.10, skin: 0xe4a883, eye: 0x3f7fa6, eyeS: 1.06, lid: 0.3, hair: 'slick', hairC: 0x1f1410, stubble: 0.35, head: { w: 1.0, h: 1.02, d: 1, jaw: 0.12, chin: 0.5, cheek: 0.35, brow: 0.45, jowl: 0, fore: 0 }, nose: { w: 0.95, h: 1.05, d: 1.05, hook: 0.3, tip: 0.95 }, brow: { w: 1.08, t: 1.25, c: null, tilt: 0.35 }, mouth: { w: 1.12, lip: 0.35, c: null } };
 const RICA = { h: 0.97, girth: 0.86, belly: 0.02, chest: 0.32, sh: 0.92, hip: 1.05, arm: 0.86, leg: 0.9, neck: 1.1, fem: true, skin: 0xe9b391, eye: 0x3f8a6a, eyeS: 1.16, lid: 0.28, lash: true, hair: 'bob', hairC: 0x8c1f1a, stubble: 0, head: { w: 0.95, h: 1.0, d: 0.98, jaw: 0.24, chin: 0.38, cheek: 0.5, brow: 0.15, jowl: 0, fore: 0 }, nose: { w: 0.78, h: 0.95, d: 0.85, hook: 0.1, tip: 0.8 }, brow: { w: 1.0, t: 0.8, c: null, tilt: 0.45 }, mouth: { w: 1.0, lip: 0.85, c: 0xa01522 }, makeup: 0x4a2a5a };
