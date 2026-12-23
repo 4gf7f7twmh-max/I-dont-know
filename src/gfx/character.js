@@ -397,7 +397,8 @@ const CHAR_V = /* glsl */`attribute vec3 aMat; varying vec3 vMatP; varying vec3 
 const CHAR_F = /* glsl */`varying vec3 vMatP; varying vec3 vRest; uniform float uBlood, uFlash, uGhost; uniform vec3 uFlashC, uRim, uGlow; uniform float uRimK; uniform vec4 uWound[5];
 float cH(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float cN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(cH(i), cH(i + vec3(1,0,0)), f.x), mix(cH(i + vec3(0,1,0)), cH(i + vec3(1,1,0)), f.x), f.y), mix(mix(cH(i + vec3(0,0,1)), cH(i + vec3(1,0,1)), f.x), mix(cH(i + vec3(0,1,1)), cH(i + vec3(1,1,1)), f.x), f.y), f.z); }
-#include <common>`;
+#include <common>
+float hautK = 0.0, fein = 0.0;`;
 export function charMaterial(map) {
   const m = new THREE.MeshStandardMaterial({ map, roughness: 1, metalness: 1 });
   const u = m.userData.u = { uBlood: { value: 0 }, uFlash: { value: 0 }, uGhost: { value: 0 }, uFlashC: { value: new THREE.Color(1, 1, 1) }, uGlow: { value: new THREE.Color(0, 0, 0) }, uWound: { value: Array.from({ length: 5 }, () => new THREE.Vector4(0, -9, 0, 0)) }, uRim: RIM, uRimK: RIMK };
@@ -409,10 +410,15 @@ export function charMaterial(map) {
         float bl = 0.0; { float n = cN(vRest * 19.0) * 0.6 + cN(vRest * 47.0) * 0.4;
           if (uBlood > 0.0) bl = smoothstep(1.02 - uBlood * 0.8, 1.10 - uBlood * 0.8, n + 0.28 * cN(vRest * 5.0 + 3.0));
           for (int i = 0; i < 5; i++) { float r = uWound[i].w; if (r > 0.0) { vec3 q = vRest - uWound[i].xyz; float drip = q.y < 0.0 ? 0.55 : 1.0; q.y *= drip; float d = length(q) + (n - 0.5) * r * 0.9; bl = max(bl, smoothstep(r, r * 0.72, d)); } }
+          // Aus der Nähe: Webmuster auf Stoff, Poren und Flecken auf Haut
+          hautK = smoothstep(0.10, 0.24, diffuseColor.r - diffuseColor.b) * smoothstep(0.16, 0.32, diffuseColor.r) * (1.0 - smoothstep(0.1, 0.4, vMatP.y)); vec3 wp = vRest * 1250.0; float wf = 1.0 - smoothstep(0.7, 2.2, max(fwidth(wp.y), max(fwidth(wp.x), fwidth(wp.z))));
+          if (wf > 0.01) { float web = sin(wp.y + wp.x * 0.5) * 0.5 + sin(wp.x + wp.z - wp.y * 0.5) * 0.5, por = cN(vRest * 420.0) - 0.5; fein = mix(web * 0.5, por, hautK) * wf; diffuseColor.rgb *= 1.0 + fein * mix(0.22, 0.13, hautK); }
+          diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.96, 0.93) + (cN(vRest * 34.0) - 0.5) * vec3(0.10, 0.17, 0.15), hautK);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.002, 0.006) * (0.55 + n * 0.8), bl * 0.95); }`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(vMatP.x, 0.22, bl);')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(mix(vMatP.x - hautK * (0.10 + 0.12 * cN(vRest * 23.0)) - fein * 0.25, 0.22, bl), 0.05, 1.0);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMatP.y * (1.0 - bl);')
       .replace('#include <opaque_fragment>', `
+        { float hl = dot(reflectedLight.directDiffuse, vec3(0.3333)) / max(0.02, dot(diffuseColor.rgb, vec3(0.3333))); outgoingLight += diffuseColor.rgb * vec3(0.34, 0.05, 0.02) * hautK * (1.0 - bl) * smoothstep(0.0, 0.10, hl) * (1.0 - smoothstep(0.10, 0.55, hl)) * 0.5; } // Licht schimmert am Schattenrand rot durch die Haut
         { vec3 vd = normalize(vViewPosition); float fr = pow(1.0 - clamp(dot(vd, normal), 0.0, 1.0), 3.2); outgoingLight += uRim * uRimK * fr * (0.35 + 0.65 * clamp(normal.y * 0.6 + 0.6, 0.0, 1.0)); }
         outgoingLight += diffuseColor.rgb * vMatP.z + uGlow; outgoingLight = mix(outgoingLight, uFlashC * 1.6, uFlash);
         if (uGhost > 0.0) { if (fract(gl_FragCoord.x * 0.5 + gl_FragCoord.y * 0.25) < uGhost * 0.99) discard; }

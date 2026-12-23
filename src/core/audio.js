@@ -1,20 +1,21 @@
-// Mischpult: Effekte mit Richtung und Entfernung, Dauergeräusche, Kauderwelsch-Stimmen, Musik.
+// Mischpult: Effekte mit Richtung und Entfernung, Dauergeräusche, Stimmen vom Band (sonst Kauderwelsch), Musik.
 import { sample, loopSample } from './sfx.js';
-import { Music } from './music.js';
+import { Band, Music } from './music.js';
 import { clamp, lerp } from './util.js';
 const R = Math.random;
+const fnv = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h.toString(16); };
 const FORM = { a: [760, 1250, 2600], e: [430, 1980, 2600], i: [290, 2250, 3000], o: [440, 830, 2500], u: [320, 720, 2300], ä: [620, 1750, 2500], ö: [400, 1500, 2300], ü: [300, 1700, 2250], y: [300, 1700, 2250] };
 export class Audio {
-  constructor(game) { this.g = game; this.c = null; this.loops = {}; this.k = 1; this.cam = null; this.n = 0; this.song = null; this.lv = 0; this.last = {}; this.speaking = 0; }
+  constructor(game) { this.g = game; this.c = null; this.loops = {}; this.k = 1; this.cam = null; this.n = 0; this.song = null; this.lv = 0; this.last = {}; this.speaking = 0; this.satz = []; this.main = null; }
   // Erst nach einem Klick erlaubt der Browser Ton
   unlock() {
-    if (this.c) { if (this.c.state === 'suspended') this.c.resume().catch(() => {}); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { this.setup(new AC({ latencyHint: 'interactive' })); this.c.resume().catch(() => {}); } catch { this.c = null; }
+    if (this.c) { if (this.c.state === 'suspended') this.c.resume().catch(() => {}); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { this.setup(new AC({ latencyHint: 'interactive' })); this.c.resume().catch(() => {}); this.bank('ruf'); } catch { this.c = null; }
   }
   setup(c) {
     this.c = c; const G = (v, to) => { const g = c.createGain(); g.gain.value = v; if (to) g.connect(to); return g; }; const lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 8; lim.attack.value = 0.003; lim.release.value = 0.16; lim.knee.value = 6; this.master = G(0.9, lim); lim.connect(c.destination);
-    this.sfx = G(1, this.master); this.vox = G(1, this.master); this.mlp = c.createBiquadFilter(); this.mlp.type = 'lowpass'; this.mlp.frequency.value = 19000; this.mus = G(0.5, this.master); this.dk = G(1, this.mus); const eq = (typ, hz, db, to) => { const q = c.createBiquadFilter(); q.type = typ; q.frequency.value = hz; q.gain.value = db; q.connect(to); return q; }, eq1 = eq('lowshelf', 150, -6, eq('highshelf', 2800, 6, this.dk)); this.mlp.connect(eq1);
+    this.sfx = G(1, this.master); this.vox = G(1, this.master); this.mlp = c.createBiquadFilter(); this.mlp.type = 'lowpass'; this.mlp.frequency.value = 19000; this.mus = G(0.5, this.master); this.dk = G(1, this.mus); const eq = (typ, hz, db, to) => { const q = c.createBiquadFilter(); q.type = typ; q.frequency.value = hz; q.gain.value = db; q.connect(to); return q; }, eq1 = eq('lowshelf', 150, -6, eq('highshelf', 2800, 6, this.mlp)); this.mlp.connect(this.dk);
     const len = c.sampleRate * 1.3 | 0, ir = c.createBuffer(2, len, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let l = 0; for (let i = 0; i < len; i++) { const t = i / len; l += ((R() * 2 - 1) - l) * (0.75 - t * 0.6); d[i] = l * Math.pow(1 - t, 2.6) * (i < 300 ? i / 300 : 1); } } this.rev = c.createConvolver(); this.rev.buffer = ir; this.revG = G(0.5, this.master); this.rev.connect(this.revG); this.rs = G(0.22, this.rev); this.sfx.connect(this.rs); const vs = G(0.14, this.rev); this.vox.connect(vs);
-    const del = c.createDelay(1.5), fb = G(0.36), dl = c.createBiquadFilter(); del.delayTime.value = 0.32; dl.type = 'lowpass'; dl.frequency.value = 3200; del.connect(dl); dl.connect(fb); fb.connect(del); dl.connect(this.mlp); this.music1 = new Music(c, this.mlp, del); this.volumes(); if (this.song) { const s = this.song; this.song = null; this.music(s, this.lv); } for (const n in this.loops) { const q = this.loops[n]; if (q.on) { q.on = false; this.loop(n, true, q.v); } }
+    const del = c.createDelay(1.5), fb = G(0.36), dl = c.createBiquadFilter(); del.delayTime.value = 0.32; dl.type = 'lowpass'; dl.frequency.value = 3200; del.connect(dl); dl.connect(fb); fb.connect(del); dl.connect(eq1); this.music1 = new Band(c, this.mlp, new Music(c, eq1, del)); this.volumes(); if (this.song) { const s = this.song; this.song = null; this.music(s, this.lv); } for (const n in this.loops) { const q = this.loops[n]; if (q.on) { q.on = false; this.loop(n, true, q.v); } }
   }
   volumes() { if (!this.c) return; const o = this.g.opt, t = this.c.currentTime; this.sfx.gain.setTargetAtTime(o.sfx * 0.9, t, 0.05); this.vox.gain.setTargetAtTime(o.speech * 0.95, t, 0.05); this.mus.gain.setTargetAtTime(o.music * 0.74, t, 0.05); }
   room(k) { if (this.c) this.rs.gain.value = 0.1 + k * 0.3; }
@@ -33,12 +34,25 @@ export class Audio {
   level(l) { this.lv = l; if (this.c) this.music1.want = l; }
   mood(k) { if (!this.c) return; const t = this.c.currentTime; this.mlp.frequency.setTargetAtTime(k ? 620 : 19000, t, k ? 0.12 : 0.3); this.mlp.Q.setTargetAtTime(k ? 5 : 0.7, t, 0.2); if (k) this.loop('teppich', true, 0.9); else this.loop('teppich', false); }
   duck(k, t) { if (!this.c) return; const g = this.dk.gain, n = this.c.currentTime; g.cancelScheduledValues(n); g.setTargetAtTime(k, n, 0.08); g.setTargetAtTime(1, n + t, 0.5); }
-  pause(on) { if (!this.c) return; const t = this.c.currentTime; this.sfx.gain.setTargetAtTime(on ? 0 : this.g.opt.sfx * 0.9, t, 0.06); this.vox.gain.setTargetAtTime(on ? 0 : this.g.opt.speech * 0.95, t, 0.06); this.mlp.frequency.setTargetAtTime(on ? 520 : 19000, t, 0.12); }
+  pause(on) { if (!this.c) return; this.halten(on); const t = this.c.currentTime; this.sfx.gain.setTargetAtTime(on ? 0 : this.g.opt.sfx * 0.9, t, 0.06); this.vox.gain.setTargetAtTime(on ? 0 : this.g.opt.speech * 0.95, t, 0.06); this.mlp.frequency.setTargetAtTime(on ? 520 : 19000, t, 0.12); }
   update() { if (this.music1) this.music1.update(); }
   // ---- Stimmen ------------------------------------------------------------------
   grunt(voice, pos, k = 0.5) { this.formant(voice, pos, [{ v: R() < 0.5 ? 'a' : 'ö', d: 0.13 + k * 0.16, f: 1.25 + k * 0.5, f2: 0.75, g: 0.6 + k * 0.6 }], 0.8 + k * 0.4, true); }
-  speak(voice, text, pos, vol = 1) {
-    const d = this.duration(text, voice); if (!this.c || this.g.opt.voice === 'aus') return d; if (this.g.opt.voice === 'vorlesen' && window.speechSynthesis) { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.pitch = clamp(voice.p || 1, 0.2, 1.8); u.rate = 1.12 * (voice.r || 1); u.volume = clamp(this.g.opt.speech * vol); speechSynthesis.cancel(); speechSynthesis.speak(u); return Math.max(d, text.length * 0.062); } catch { /* dann eben Gebrabbel */ } }
+  // Aufgenommene Sätze (tools/stimmen.py): je Kapitel eine Tondatei, das Verzeichnis nennt zu jedem Satz Anfang, Länge, Dauer und Geschlecht.
+  bank(n) {
+    const B = this.banks || (this.banks = {}); if (B[n] !== undefined || this.g.opt.voice === 'aus') return B[n]; const lade = async () => { try { if (!this.idx) this.idx = fetch('stimmen/index.json').then((r) => (r.ok ? r.json() : {})); const I = (await this.idx)[n]; if (!I) return; const r = await fetch(`stimmen/${n}.mp3`); if (r.ok) this.satz.push({ I, b: await r.arrayBuffer() }); } catch { /* dann eben Kauderwelsch */ } }; return (B[n] = lade());
+  }
+  clip(voice, text) { const p = (voice && voice.p) || 1, w = p > 1.3 ? 1 : 0, k = fnv(text); for (const o of this.satz) { const L = o.I[k]; if (!L) continue; const P = L.filter((x) => x[3] === 2 || x[3] === w), Q = P.length ? P : L; return [o, Q[Math.round(p * 20) % Q.length]]; } return null; }
+  rede([o, e], pos, vol, haupt) {
+    const c = this.c, d = e[2] / 1000; if (c.state !== 'running' || (!haupt && this.speaking > 2)) return d; const [g, pan] = this.place(pos), v = vol * (haupt ? 0.55 + 0.45 * g : g * 1.1); if (v < 0.03) return d; const H = { v, pan, off: 0, d, haupt }; if (haupt) { this.main = H; this.duck(0.5, d); } this.speaking++; const p = c.decodeAudioData(o.b.slice(e[0], e[0] + e[1])); p.then((b) => { H.b = b; if (H.aus) this.speaking--; else if (!H.halt) this.los(H); }, () => { this.speaking--; }); return d;
+  }
+  los(H) { const c = this.c, s = H.s = c.createBufferSource(), a = H.a = c.createGain(); s.buffer = H.b; a.gain.value = H.v * 1.25; s.connect(a); if (H.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = H.pan * (H.haupt ? 0.35 : 0.7); a.connect(p); p.connect(this.vox); } else a.connect(this.vox); H.t = c.currentTime; s.onended = () => { if (H.halt) return; this.speaking--; if (this.main === H) this.main = null; }; s.start(0, H.off); }
+  // Lautstärke der laufenden Hauptstimme, 0 bis 1, für die Mundbewegung. -1: es spricht gerade niemand vom Band
+  pegel() { const H = this.main; if (!H || !H.b || !H.s) return -1; const D = H.b.getChannelData(0), i = (H.off + this.c.currentTime - H.t) * H.b.sampleRate | 0; let q = 0, n = 0; for (let k = i - 320; k < i + 320; k += 8) if (k >= 0 && k < D.length) { q += D[k] * D[k]; n++; } return n ? clamp(Math.sqrt(q / n) * 4.2) : 0; }
+  stopp(H) { if (!H) return; H.aus = true; if (this.main === H) this.main = null; if (H.s) { const t = this.c.currentTime; H.a.gain.setTargetAtTime(0, t, 0.02); try { H.s.stop(t + 0.12); } catch { /* schon aus */ } } }
+  halten(on) { const H = this.main; if (!H) return; if (on && !H.halt) { H.halt = true; if (H.s) { H.off += this.c.currentTime - H.t; try { H.s.stop(); } catch { /* schon aus */ } H.s = null; } } else if (!on && H.halt) { H.halt = false; if (H.b && H.off < H.b.duration) this.los(H); else if (H.b) { this.speaking--; this.main = null; } } }
+  speak(voice, text, pos, vol = 1, haupt) {
+    const d = this.duration(text, voice); if (haupt) this.stopp(this.main); if (!this.c || this.g.opt.voice === 'aus') return d; if (this.g.opt.voice !== 'brabbel') { const q = this.clip(voice, text); if (q) return this.rede(q, pos, vol, haupt); }
     const L = [], q = /\?/.test(text), x = /!/.test(text), loud = text.replace(/[^A-ZÄÖÜ]/g, '').length > text.length * 0.5, t = text.toLowerCase(); let gap = 0; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (FORM[ch]) { const nx = t[i + 1]; if (FORM[nx]) { L.push({ v: ch, v2: nx, d: 0.125, gap }); i++; } else L.push({ v: ch, d: 0.092, gap }); gap = 0; } else if (/[,.;:!?]/.test(ch)) gap += 0.16; else if (ch === ' ') gap += 0.022; else { gap += 0.026; if (/[sztfkpch]/.test(ch) && L.length) L[L.length - 1].n = ch; } } const n = L.length; L.forEach((s, i) => { const u = i / Math.max(1, n - 1); s.f = 1.16 - u * 0.26 + (R() - 0.5) * 0.2 + (x ? 0.16 * Math.sin(u * 3.1) : 0) + (q && u > 0.75 ? 0.34 * (u - 0.7) * 3 : 0); s.f2 = s.f * (0.94 + R() * 0.1); s.g = 0.8 + R() * 0.3; }); this.formant(voice, pos, L, vol * (loud || x ? 1.15 : 0.9), loud); return d;
   }
   duration(t, v) { return clamp(t.length * 0.058 / ((v && v.r) || 1) + 0.3, 0.5, 14); }
@@ -48,5 +62,5 @@ export class Audio {
     out.gain.value = v * 0.85; if (pn.pan) pn.pan.value = pan * 0.6; out.connect(pn); pn.connect(this.vox); let t = c.currentTime + 0.02; const size = 0.92 + (p - 1) * 0.32; for (const s of L) { t += (s.gap || 0) / r; const d = s.d / r, A = FORM[s.v], B = FORM[s.v2 || s.v]; for (let i = 0; i < 3; i++) { F[i].frequency.setTargetAtTime(A[i] * size, t, 0.012); if (s.v2) F[i].frequency.setTargetAtTime(B[i] * size, t + d * 0.45, 0.03); } o.frequency.setValueAtTime(base * s.f, t); o.frequency.linearRampToValueAtTime(base * (s.f2 || s.f), t + d); env.gain.setTargetAtTime(s.g, t, 0.010); env.gain.setTargetAtTime(0, t + d * 0.82, 0.016); if (s.n) { ng.gain.setValueAtTime(/[szfc]/.test(s.n) ? 0.16 : 0.24, t + d); ng.gain.setTargetAtTime(0, t + d + (/[szf]/.test(s.n) ? 0.045 : 0.008), 0.012); } t += d; }
     this.speaking++; o.start(); n.start(); o.stop(t + 0.15); n.stop(t + 0.15); o.onended = () => { this.speaking--; };
   }
-  hush() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch { /* egal */ } }
+  hush() { this.stopp(this.main); }
 }

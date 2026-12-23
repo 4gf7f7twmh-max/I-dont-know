@@ -15,10 +15,10 @@ const MAX_PER_ROOM = 8;
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg',
 };
 // Nur diese Pfade gehen raus. Alles andere im Ordner bleibt privat.
-const PUBLIC = [/^\/index\.html$/, /^\/src\//, /^\/vendor\//, /^\/css\//, /^\/fonts\//];
+const PUBLIC = [/^\/index\.html$/, /^\/src\//, /^\/vendor\//, /^\/css\//, /^\/fonts\//, /^\/stimmen\//, /^\/musik\//];
 
 const server = http.createServer((req, res) => {
   let p;

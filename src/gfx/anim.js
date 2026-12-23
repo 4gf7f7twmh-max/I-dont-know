@@ -166,7 +166,7 @@ export class Animator {
     const F = this.face, T = this.faceT, R = this.rot, b = this.ch.bones, rest = this.ch.rest, c = this.ch.cfg; for (const k of ['by', 'br', 'lid', 'jaw', 'cy', 'cx']) F[k] = damp(F[k], T[k], 11, dt);
     this.blink -= dt; if (this.blink < 0) { this.blinkT = 0.15; this.blink = 1.2 + Math.random() * 4.5; } this.blinkT = Math.max(0, this.blinkT - dt); const bl = T.cross ? 0 : this.blinkT > 0 ? Math.sin((this.blinkT / 0.15) * PI) : 0;
     const open = -0.80 + c.lid * 0.62, lid = lerp(clamp(open + F.lid * 1.1, -1.15, 1.0), 1.02, bl); R[B.lidL * 3] = lid; R[B.lidR * 3] = T.asym ? lid + 0.25 : lid;
-    if (this.talk > 0) { this.talkT = (this.talkT || 0) + dt * 13; this.talkA = damp(this.talkA || 0, 0.10 + 0.28 * Math.abs(Math.sin(this.talkT) * Math.sin(this.talkT * 0.37 + 1)), 30, dt); this.talk -= dt; } else this.talkA = damp(this.talkA || 0, 0, 18, dt);
+    if (this.talk > 0) { this.talkT = (this.talkT || 0) + dt * 13; this.talkA = damp(this.talkA || 0, this.laut >= 0 ? this.laut * 0.46 : 0.10 + 0.28 * Math.abs(Math.sin(this.talkT) * Math.sin(this.talkT * 0.37 + 1)), 30, dt); this.talk -= dt; } else this.talkA = damp(this.talkA || 0, 0, 18, dt);
     R[B.jaw * 3] += F.jaw + this.talkA * (c.mouth && c.mouth.w > 1.4 ? 1.3 : 1); const up = this.talkA * 0.010;
     b[B.browL].position.y = rest[B.browL].y + F.by + up; b[B.browR].position.y = rest[B.browR].y + F.by + up + (T.asym ? 0.009 : 0); R[B.browL * 3 + 2] = F.br; R[B.browR * 3 + 2] = -F.br;
     b[B.mcL].position.set(rest[B.mcL].x + F.cx, rest[B.mcL].y + F.cy, rest[B.mcL].z); b[B.mcR].position.set(rest[B.mcR].x - F.cx, rest[B.mcR].y + (T.asym ? F.cy * 0.2 : F.cy), rest[B.mcR].z);

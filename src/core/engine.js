@@ -90,7 +90,8 @@ uniform mat4 uViewInv, uProjInv, uProj, uView; uniform vec3 uCam;
 uniform float uBloom, uAO, uEdge, uHatch, uExposure, uSat, uContrast, uVig, uGrain, uCA, uHurt, uTrip, uFade, uFlash, uSpeed, uGray;
 uniform vec3 uTint, uShadowTint, uFadeCol, uFlashCol, uInk;
 uniform vec4 uFloor;   // Höhe, Stärke, Rauheit, Aktiv
-uniform float uEdgeFar, uFloorH;
+uniform float uEdgeFar, uFloorH, uHaze; uniform vec3 uDof; // Stärke, Schärfeebene, Blende in Pixeln
+float unsch(float z){ return clamp((abs(z - uDof.y) / max(uDof.y, 0.4) - 0.16) * (z > uDof.y ? 1.0 : 1.7), 0.0, 1.0) * uDof.x; }
 #ifndef MAX_STEPS
 #define MAX_STEPS 18
 #endif
@@ -129,6 +130,11 @@ void main(){
     vec2 dir = (vec2(0.5, 0.46) - uv) * uSpeed * 0.06; vec3 a = col;
     a += texture2D(tColor, uv + dir).rgb + texture2D(tColor, uv + dir * 2.0).rgb + texture2D(tColor, uv + dir * 3.0).rgb;
     col = mix(col, a * 0.25, smoothstep(0.12, 0.6, length(uv - 0.5)));
+  }
+  // Tiefenschärfe in Gesprächen: Scheibe aus zwölf Proben, scharfe Figuren laufen nicht in den Hintergrund aus
+  if (uDof.x > 0.02) {
+    float z0 = -viewPos(uv, d).z, k0 = unsch(z0);
+    if (k0 > 0.03) { vec3 s = col; float w = 1.0, dr = hash(gl_FragCoord.xy) * 6.283; for (int i = 0; i < 12; i++) { float r = sqrt((float(i) + 0.6) / 12.0), a = float(i) * 2.39996 + dr; vec2 q = uv + vec2(cos(a), sin(a)) * r * k0 * uDof.z * px; float zi = -viewPos(q, depthAt(q)).z, g = zi < z0 - 0.35 ? unsch(zi) : 1.0; vec3 c = min(texture2D(tColor, q).rgb, vec3(14.0)); g *= 1.0 + 0.6 * smoothstep(0.8, 4.0, max(c.r, max(c.g, c.b))); s += c * g; w += g; } col = mix(s / w, texture2D(tBlur, uv).rgb, smoothstep(0.7, 1.0, k0) * 0.45); }
   }
   bool sky = d >= 0.99999;
   vec3 V = viewPos(uv, d); vec3 W = (uViewInv * vec4(V, 1.0)).xyz;
@@ -202,7 +208,9 @@ void main(){
     col += h * 0.012 * uShadowTint;
   }
   col = mix(col, col * uInk, edge * 0.94);
-  col = mix(col, bloom, uBloom);
+  // Dunst, der das Licht der Umgebung fängt: trennt Vorder- und Hintergrund
+  if (!sky) col = mix(col, bloom * 1.12 + uShadowTint * 0.012, (1.0 - exp(-max(0.0, dist - 1.5) * 0.045)) * uHaze);
+  col = mix(col, bloom * vec3(1.05, 1.0, 0.97), uBloom);
   col *= uExposure;
   if (uFlash > 0.0) col = mix(col, uFlashCol, uFlash);
   col = aces(col * 0.86);
@@ -243,7 +251,8 @@ void main(){
   vec3 A = 0.5 * (texture2D(tSrc, vUv + dir * (1.0 / 3.0 - 0.5)).rgb + texture2D(tSrc, vUv + dir * (2.0 / 3.0 - 0.5)).rgb);
   vec3 B = A * 0.5 + 0.25 * (texture2D(tSrc, vUv - dir * 0.5).rgb + texture2D(tSrc, vUv + dir * 0.5).rgb);
   float lb = L(B);
-  gl_FragColor = vec4((lb < mn || lb > mx) ? A : B, 1.0);
+  vec3 o = (lb < mn || lb > mx) ? A : B; vec3 m0 = texture2D(tSrc, vUv).rgb; o += (m0 - 0.25 * (texture2D(tSrc, vUv + vec2(uPx.x, 0.0)).rgb + texture2D(tSrc, vUv - vec2(uPx.x, 0.0)).rgb + texture2D(tSrc, vUv + vec2(0.0, uPx.y)).rgb + texture2D(tSrc, vUv - vec2(0.0, uPx.y)).rgb)) * 0.34 * (1.0 - smoothstep(0.08, 0.3, mx - mn)); // feine Schärfung, Kanten bleiben unberührt
+  gl_FragColor = vec4(clamp(o, 0.0, 1.0), 1.0);
 }`;
 
 export const QUALITY = {
@@ -265,7 +274,7 @@ export class Engine {
     this.tri = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null); this.tri.frustumCulled = false;
     this.fsScene = new THREE.Scene(); this.fsScene.add(this.tri); this.fsScene.matrixAutoUpdate = false;
     this.fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.grade = this.defaultGrade(); this.fx = { hurt: 0, trip: 0, fade: 0, flash: 0, speed: 0, gray: 0, ca: 0 };
+    this.grade = this.defaultGrade(); this.fx = { hurt: 0, trip: 0, fade: 0, flash: 0, speed: 0, gray: 0, ca: 0, dof: 0, foc: 3 };
     this.fadeCol = new THREE.Color(0, 0, 0); this.flashCol = new THREE.Color(1, 1, 1);
     this.frameMs = 16; this.dynTimer = 0; this.dynEnabled = true;
     this._mats(); this.setQuality('mid');
@@ -285,7 +294,7 @@ export class Engine {
       tColor: v(null), tBloom: v(null), tBlur: v(null), tAO: v(null), tDepth: v(null), uRes: V2(), uTime: v(0), uPxScale: v(1),
       uViewInv: M4(), uProjInv: M4(), uProj: M4(), uView: M4(), uCam: v(new THREE.Vector3()),
       uBloom: v(0), uAO: v(1), uEdge: v(1), uHatch: v(1), uExposure: v(1), uSat: v(1), uContrast: v(1), uVig: v(1), uGrain: v(0), uCA: v(0), uHurt: v(0), uTrip: v(0), uFade: v(0), uFlash: v(0), uSpeed: v(0), uGray: v(0),
-      uTint: C(), uShadowTint: C(), uFadeCol: C(), uFlashCol: C(), uInk: C(), uFloor: v(new THREE.Vector4()), uFloorH: v(3.4), uEdgeFar: v(60),
+      uTint: C(), uShadowTint: C(), uFadeCol: C(), uFlashCol: C(), uInk: C(), uFloor: v(new THREE.Vector4()), uFloorH: v(3.4), uEdgeFar: v(60), uHaze: v(0.3), uDof: v(new THREE.Vector3(0, 3, 11)),
     });
     this.mFxaa = this._sm(FXAA_FRAG, { tSrc: v(null), uPx: V2() });
   }
@@ -337,7 +346,7 @@ export class Engine {
     u.uViewInv.value.copy(camera.matrixWorld); u.uView.value.copy(camera.matrixWorldInverse); u.uProj.value.copy(camera.projectionMatrix); u.uProjInv.value.copy(camera.projectionMatrixInverse); u.uCam.value.setFromMatrixPosition(camera.matrixWorld);
     u.uBloom.value = g.bloom; u.uAO.value = g.ao; u.uEdge.value = g.edge; u.uEdgeFar.value = g.edgeFar; u.uHatch.value = g.hatch; u.uExposure.value = g.exposure; u.uSat.value = g.sat; u.uContrast.value = g.contrast; u.uVig.value = g.vig; u.uGrain.value = g.grain;
     u.uCA.value = 0.0035 + fx.ca * 0.05; u.uHurt.value = fx.hurt; u.uTrip.value = fx.trip; u.uFade.value = fx.fade; u.uFlash.value = fx.flash; u.uSpeed.value = fx.speed; u.uGray.value = fx.gray;
-    u.uTint.value.setRGB(...g.tint); u.uShadowTint.value.setRGB(...g.shadow); u.uInk.value.setRGB(...g.ink); u.uFadeCol.value.copy(this.fadeCol); u.uFlashCol.value.copy(this.flashCol);
+    u.uHaze.value = g.haze === undefined ? 0.3 : g.haze; u.uDof.value.set(this.q.ao ? fx.dof || 0 : 0, fx.foc || 3, 11 * Math.max(0.75, this.h / 1000)); u.uTint.value.setRGB(...g.tint); u.uShadowTint.value.setRGB(...g.shadow); u.uInk.value.setRGB(...g.ink); u.uFadeCol.value.copy(this.fadeCol); u.uFlashCol.value.copy(this.flashCol);
     const f = g.floor; u.uFloorH.value = (f && f.h) || 3.4; u.uFloor.value.set(f ? f.y || 0 : 0, f ? f.k : 0, f ? f.rough : 0, f ? 1 : 0);
     this._pass(this.mComp, this.rtLdr);
     const xu = this.mFxaa.uniforms; xu.tSrc.value = this.rtLdr.texture; xu.uPx.value.set(1 / this.w, 1 / this.h); this._pass(this.mFxaa, null);

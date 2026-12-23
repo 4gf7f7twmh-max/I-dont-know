@@ -76,6 +76,7 @@ export class Game {
     if (p) this.control(); const n = Math.max(1, Math.ceil(raw * Math.min(1, k + 0.2) / 0.034)); for (let i = 0; i < n && this.level === L; i++) { L.update(dt / n); if (p) { const c = p.ctl; c.attack = c.aimEdge = c.roll = c.use = c.finish = c.gier = c.melee = false; c.weapon = null; c.next = 0; } } if (this.level !== L) return;
     if (this.story) this.story.update(dt, raw); if (this.level !== L) return; if (this.mp) this.mp.update(dt, raw); this.cam.update(dt, raw); this.hud.update(dt, raw);
     this.hurtV = damp(this.hurtV, p && !p.dead && p.hp / p.maxHp < 0.3 ? 0.36 + Math.sin(this.time * 5) * 0.08 : 0, 2.2, raw); fx.hurt = this.hurtV; fx.ca = damp(fx.ca, this.gierOn ? 0.25 : 0, 5, raw); fx.flash = Math.max(0, fx.flash - raw * 3.2); fx.trip = damp(fx.trip, this.want.trip, 1.4, raw); fx.gray = damp(fx.gray, this.want.gray, 3, raw); fx.speed = damp(fx.speed, this.want.speed + (this.gierOn ? 0.5 : 0) + (p && p.running && !this.locked ? 0.12 : 0), 5, raw);
+    const nah = this.cam.mode !== 'follow' && this.cam.look ? E.camera.position.distanceTo(this.cam.look) : 0; fx.dof = damp(fx.dof, nah > 0.3 && nah < 7 ? 1 - Math.max(0, nah - 4) / 3 : 0, 5, raw); if (nah > 0.3) fx.foc = damp(fx.foc, nah, 9, raw);
     const f = p ? p.center : this.focus || V.set(0, 0, 0); L.light(raw, this.cam.mode === 'follow' || !this.cam.look ? f : V.copy(this.cam.look), E.camera); this.audio.listen(E.camera, k);
   }
   draw(raw) { this.engine.render(this.level.scene, this.engine.camera, raw); }
