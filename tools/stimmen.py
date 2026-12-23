@@ -10,7 +10,7 @@ ROLLEN = {
     'aas': ({'M5': 1}, .97, .88, ALT), 'manni': ({'M2': 1}, .87, .97, RAUH), 'didi': ({'M1': 1}, 1.07, 1.14, ''), 'rabatz': ({'M3': 1}, 1.05, 1.1, RAUH), 'hai': ({'M5': .5, 'M3': .5}, .9, .96, ''), 'brueller': ({'M1': .6, 'M4': .4}, 1.06, 1.16, TV), 'dunst': ({'M1': .5, 'M2': .5}, 1.13, 1.12, ''),
     'prakt': ({'M1': .7, 'M3': .3}, 1.15, 1.1, ''), 'prakt-f': ({'F2': 1}, 1.05, 1.1, ''), 'torben': ({'M1': .5, 'M4': .5}, 1.12, 1.0, ''), 'stimme': ({'F1': .5, 'F2': .5}, 1.0, .98, PA), 'boehm': ({'M3': .5, 'M4': .5}, 1.03, 1.05, ''), 'gewissen': ({'M3': 1}, 1.1, .9, ''),
     'krause': ({'M3': .6, 'M2': .4}, 1.02, .96, FUNK), 'zahnarzt': ({'M5': .7, 'M1': .3}, 1.0, 1.1, FUNK), 'lehrerin': ({'F1': 1}, 1.03, 1.06, FUNK), 'pfarrer': ({'M2': 1}, .96, .9, FUNK), 'bauer': ({'M2': .6, 'M3': .4}, .9, .82, FUNK), 'azubi': ({'M1': 1}, 1.13, 1.22, FUNK), 'witwe': ({'F3': .6, 'F1': .4}, .98, .84, FUNK), 'general': ({'M5': 1}, .93, 1.08, FUNK), 'steuerberater': ({'M4': .7, 'M2': .3}, .98, .9, FUNK),
-    'm0': ({'M3': 1}, 1.0, 1.1, RAUH), 'm1': ({'M1': .6, 'M5': .4}, .97, 1.12, RAUH), 'm2': ({'M2': 1}, .93, 1.08, RAUH), 'w0': ({'F2': 1}, 1.0, 1.12, RAUH), 'alt-m': ({'M2': .5, 'M5': .5}, 1.04, .95, ALT), 'alt-w': ({'F3': .7, 'F2': .3}, 1.07, .95, ALT),
+    'm0': ({'M3': 1}, 1.0, .97, RAUH), 'm1': ({'M1': .6, 'M5': .4}, .97, 1.12, RAUH), 'm2': ({'M2': 1}, .93, 1.0, RAUH), 'w0': ({'F2': 1}, 1.0, .96, RAUH), 'alt-m': ({'M2': .5, 'M5': .5}, 1.04, .95, ALT), 'alt-w': ({'F3': .7, 'F2': .3}, 1.07, .95, ALT),
 }
 NAMEN = {'mb': 'manni', 'rb': 'rabatz', 'hb': 'hai', 'be0': 'm1', 'm1': 'm2', 'bu': 'boehm', 'op': 'boehm', 'off': 'raffke', 'em': 'nadja'}
 def fnv(s):  # wie in src/core/audio.js, ueber UTF-16
@@ -26,6 +26,7 @@ def liste(texte, mit):
         a, _, name = w.partition(':'); a = NAMEN.get(a, a)
         if a == 'prakt' or 'raktikant' in name: a = 'torben' if '23' in name else ('prakt-f' if ch == 5 else 'prakt')
         if a in ROLLEN: return [(a, 2)]
+        if a in ('ruf', 'alle'): return [('m0', 0), ('m2', 0), ('w0', 1)] + ([('raffke-m', 0), ('raffke-f', 1)] if a == 'alle' else [])
         if a == 'raffke': return [('raffke-m', 0), ('raffke-f', 1)]
         n = name.lower()
         for k in ROLLEN:
@@ -35,7 +36,7 @@ def liste(texte, mit):
     for x in D['aus']:
         ch = int(x['d'][1]) if re.match(r'k\d$', x['d']) else 0
         for r, g in rolle(x['w'], 1, 0, x['t'], ch): neu(f's{ch}' if ch else 'ruf', r, x['t'], g)
-    for k, c in D['CALLS'].items():
+    for k, c in [*D['CALLS'].items(), *D.get('CALLSW', {}).items()]:
         for t in [c['open'], c['win'], c['lose']] + [z for r in c['rounds'] for z in [r[0]] + [a[3] for a in r[1]]]: neu('tel', k, t, 2)
         for t in [c['pitch']] + [a[0] for r in c['rounds'] for a in r[1]]:
             for r, g in (('raffke-m', 0), ('raffke-f', 1)): neu('tel', r, t, g)
@@ -45,7 +46,7 @@ def liste(texte, mit):
         if isinstance(v, str): rufe(typ, v)
         elif isinstance(v, list): [durch(typ, x) for x in v]
         elif isinstance(v, dict): [durch(typ, x) for x in v.values()]
-    for typ, v in D['BARKS'].items(): durch(typ, v)
+    for typ, v in [*D['BARKS'].items(), *D.get('BARKSW', {}).items()]: durch(typ, v)
     fest = {(b, h) for b, h, _ in J}
     for f in mit:
         for z in open(f, encoding='utf-8'):
@@ -71,7 +72,7 @@ def klang(k, art, laut):
     F = [f'asetrate={int(44100 * k)}', 'aresample=24000']
     if art == ALT: F += ['vibrato=f=5.6:d=0.22', 'tremolo=f=5.2:d=0.18', 'highpass=f=130', 'equalizer=f=2600:t=q:w=1:g=2']
     if art == FUNK: F += ['highpass=f=380', 'lowpass=f=3300', 'volume=7dB', 'asoftclip=type=tanh', 'equalizer=f=1500:t=q:w=1:g=4', 'volume=-4dB']
-    elif art == PA: F += ['highpass=f=420', 'lowpass=f=4200', 'aecho=0.8:0.5:60|115:0.3|0.18', 'volume=3dB', 'asoftclip=type=tanh']
+    elif art == PA: F += ['highpass=f=420', 'lowpass=f=4200', 'aecho=0.8:0.5:60|115:0.3|0.18', 'volume=9dB', 'asoftclip=type=tanh']
     else: F += ['highpass=f=75', 'equalizer=f=220:t=q:w=1:g=-1.5', 'equalizer=f=3800:t=q:w=1.2:g=2.5']
     if art in (RAUH, TV) or laut: F += ['volume=6dB', 'asoftclip=type=atan', 'volume=-3dB']
     return ','.join(F + ['acompressor=threshold=0.12:ratio=3.2:attack=6:release=110:makeup=2', 'alimiter=limit=0.92:attack=2:release=40'])

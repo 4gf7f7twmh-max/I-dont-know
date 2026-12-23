@@ -79,7 +79,7 @@ export class Game {
     const nah = this.cam.mode !== 'follow' && this.cam.look ? E.camera.position.distanceTo(this.cam.look) : 0; fx.dof = damp(fx.dof, nah > 0.3 && nah < 7 ? 1 - Math.max(0, nah - 4) / 3 : 0, 5, raw); if (nah > 0.3) fx.foc = damp(fx.foc, nah, 9, raw);
     const f = p ? p.center : this.focus || V.set(0, 0, 0); L.light(raw, this.cam.mode === 'follow' || !this.cam.look ? f : V.copy(this.cam.look), E.camera); this.audio.listen(E.camera, k);
   }
-  draw(raw) { this.engine.render(this.level.scene, this.engine.camera, raw); }
+  draw(raw) { this.engine.dunst(this.level.rig); this.engine.render(this.level.scene, this.engine.camera, raw); }
   pause(on) { if (this.paused === on) return; this.paused = on; this.pauseDraw = true; this.audio.pause(on); this.input.flush(); }
 }
 export { WEAPONS, PARTS, lerp };

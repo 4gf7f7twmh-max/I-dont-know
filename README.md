@@ -6,7 +6,7 @@ Eine Karriere in 5,9 Sekunden. 3D-Actionspiel für den Browser, ab 18, auf Deuts
 
 31. Dezember 1999, 23:59 Uhr und 55 Sekunden: Rico Raffke (oder Rica, das entscheidest du) fliegt aus dem 44. Stock der Firma Aas & Geier in Bad Rendite. Jemand hat gestoßen. Während du fällst und unterwegs Brieftaschen mitnimmst, spielst du nach, wie es so weit kommen konnte: vom Heizungskeller, in dem man sich den ersten Job mit den Fäusten holt, über Bratwurstaktien, Geldwäsche im Schlachthof und Praktikanten-Curling bis zur Silvesterfeier ganz oben. Du haust Rentner am Telefon übers Ohr, treibst Kurse hoch und kündigst Leuten fristlos, also mit dem Tacker oder der Kettensäge. Sieben Kapitel und ein Aufschlag, der je nach deinen Entscheidungen auf sechs Arten ausgeht.
 
-Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedmaßen, viel Blut, viel Geschimpfe. In den Einstellungen gibt es weniger Blut („Kindergeburtstag“) und eine höfliche Ausdrucksweise („Kundenservice“). Alle Personen, Firmen und Maschen sind erfunden. Handlung, Figuren, Grafik, Musik und Geräusche sind für dieses Spiel gemacht, es ist kein Spiel zu einem Film.
+Das Spiel ist brutal und beleidigend, und zwar mit Absicht: abgetrennte Gliedmaßen, viel Blut, viel Geschimpfe. In den Einstellungen gibt es weniger Blut („Kindergeburtstag“) und eine höfliche Ausdrucksweise („Kundenservice“). Alle Personen, Firmen und Maschen sind erfunden. Handlung, Figuren, Grafik, Musik und Geräusche sind für dieses Spiel gemacht, es ist kein Spiel zu einem Film. Alle Stimmen sind vom Computer erzeugt, keine echte Person hat die Sätze gesprochen.
 
 <p>
 <img src="bilder/fernsehen.jpg" width="49%" alt="Kapitel 2: Moderator Bernd Brüller verkauft in seiner Sendung Wurst aus dem Internet">
@@ -57,7 +57,7 @@ Mit `npm start` spielen alle im selben Netz mit: Der Server zeigt beim Start die
 
 ## Aufbau
 
-Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen, Geräusche und Musik werden beim Start berechnet, Bild- und Tondateien braucht das Spiel keine. In `bilder` liegen nur die Aufnahmen für diese Seite. In jeder Datei steht oben, was sie macht.
+Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen und Geräusche werden beim Start berechnet. Musik (`musik`, zwölf Stücke mit je einer Grund- und einer Kampfspur) und Stimmen (`stimmen`, je Kapitel eine Datei mit Verzeichnis) sind vorab gerechnet und liegen als MP3 bei. In `bilder` liegen die Aufnahmen für diese Seite. In jeder Datei steht oben, was sie macht.
 
 - `src/core`: Renderer mit eigener Nachbearbeitung, Eingabe, Ton, Musik, Spielstand
 - `src/gfx`: Figuren, Tiere, Bewegung, Licht, Oberflächen, Stadt
@@ -67,7 +67,9 @@ Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen, Geräusche und M
 - `src/mp`: Mehrspieler
 - `src/ui`: Menü im Videotext, Anzeigen, Zeitung, Minispiele
 - `server`: Spielserver ohne Abhängigkeiten
-- `tools`: Testwerkzeug
+- `tools`: Testwerkzeug, dazu die Tonwerkstatt
+
+Musik neu rechnen: `node tools/musik.mjs musik` (braucht ffmpeg), die Noten stehen in `tools/stuecke.mjs`. Stimmen neu aufnehmen: `tools/texte.mjs` sammelt alle Sätze aus den Drehbüchern, `tools/stimmen.py` spricht sie ein und packt sie. Die Besetzung steht oben in `tools/stimmen.py`. Ändert sich ein Satz im Drehbuch, fehlt seine Aufnahme, dann hört man an dieser Stelle Kauderwelsch.
 
 ## Prüfen
 
@@ -76,3 +78,5 @@ Reine ES-Module ohne Bauschritt. Texturen, Modelle, Bewegungen, Geräusche und M
 ## Fremde Teile
 
 `vendor` enthält three.js (MIT-Lizenz), `fonts` die Schrift Sofia Sans (SIL Open Font License). Beide Lizenztexte liegen daneben. Die Videotext-Schrift ist selbst gezeichnet (`tools/makefont.py`).
+
+Die Stimmen in `stimmen` hat das Sprachmodell [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) von Supertone erzeugt (OpenRAIL-M-Lizenz). Das Modell selbst liegt nicht bei. Wer die Aufnahmen weiterverwendet, muss dazusagen, dass sie vom Computer stammen.

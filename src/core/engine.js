@@ -90,7 +90,7 @@ uniform mat4 uViewInv, uProjInv, uProj, uView; uniform vec3 uCam;
 uniform float uBloom, uAO, uEdge, uHatch, uExposure, uSat, uContrast, uVig, uGrain, uCA, uHurt, uTrip, uFade, uFlash, uSpeed, uGray;
 uniform vec3 uTint, uShadowTint, uFadeCol, uFlashCol, uInk;
 uniform vec4 uFloor;   // Höhe, Stärke, Rauheit, Aktiv
-uniform float uEdgeFar, uFloorH, uHaze; uniform vec3 uDof; // Stärke, Schärfeebene, Blende in Pixeln
+uniform float uEdgeFar, uFloorH, uHaze; uniform vec4 uLP[6]; uniform vec3 uLC[6]; uniform int uLN; uniform vec3 uDof; // Stärke, Schärfeebene, Blende in Pixeln
 float unsch(float z){ return clamp((abs(z - uDof.y) / max(uDof.y, 0.4) - 0.16) * (z > uDof.y ? 1.0 : 1.7), 0.0, 1.0) * uDof.x; }
 #ifndef MAX_STEPS
 #define MAX_STEPS 18
@@ -210,6 +210,8 @@ void main(){
   col = mix(col, col * uInk, edge * 0.94);
   // Dunst, der das Licht der Umgebung fängt: trennt Vorder- und Hintergrund
   if (!sky) col = mix(col, bloom * 1.12 + uShadowTint * 0.012, (1.0 - exp(-max(0.0, dist - 1.5) * 0.045)) * uHaze);
+  // Leuchtender Dunst um die Lampen: das Streulicht entlang des Sehstrahls hat eine geschlossene Lösung, es braucht keine Schrittfolge
+  if (uLN > 0) { vec3 rd = W - uCam; float tm = sky ? 40.0 : length(rd); rd = normalize(rd); vec3 gl = vec3(0.0); for (int i = 0; i < 6; i++) { if (i >= uLN) break; vec3 q = uCam - uLP[i].xyz; float b = dot(rd, q), s = inversesqrt(max(dot(q, q) - b * b, 0.05)); gl += uLC[i] * uLP[i].w * s * max(0.0, atan((tm + b) * s) - atan(b * s)); } col += max(gl - 0.012, vec3(0.0)) * (0.82 + 0.36 * vn(uv * vec2(5.0, 3.0) + uTime * 0.05)); }
   col = mix(col, bloom * vec3(1.05, 1.0, 0.97), uBloom);
   col *= uExposure;
   if (uFlash > 0.0) col = mix(col, uFlashCol, uFlash);
@@ -294,7 +296,7 @@ export class Engine {
       tColor: v(null), tBloom: v(null), tBlur: v(null), tAO: v(null), tDepth: v(null), uRes: V2(), uTime: v(0), uPxScale: v(1),
       uViewInv: M4(), uProjInv: M4(), uProj: M4(), uView: M4(), uCam: v(new THREE.Vector3()),
       uBloom: v(0), uAO: v(1), uEdge: v(1), uHatch: v(1), uExposure: v(1), uSat: v(1), uContrast: v(1), uVig: v(1), uGrain: v(0), uCA: v(0), uHurt: v(0), uTrip: v(0), uFade: v(0), uFlash: v(0), uSpeed: v(0), uGray: v(0),
-      uTint: C(), uShadowTint: C(), uFadeCol: C(), uFlashCol: C(), uInk: C(), uFloor: v(new THREE.Vector4()), uFloorH: v(3.4), uEdgeFar: v(60), uHaze: v(0.3), uDof: v(new THREE.Vector3(0, 3, 11)),
+      uTint: C(), uShadowTint: C(), uFadeCol: C(), uFlashCol: C(), uInk: C(), uFloor: v(new THREE.Vector4()), uFloorH: v(3.4), uEdgeFar: v(60), uHaze: v(0.3), uLP: v(Array.from({ length: 6 }, () => new THREE.Vector4())), uLC: v(Array.from({ length: 6 }, () => new THREE.Color())), uLN: v(0), uDof: v(new THREE.Vector3(0, 3, 11)),
     });
     this.mFxaa = this._sm(FXAA_FRAG, { tSrc: v(null), uPx: V2() });
   }
@@ -325,6 +327,8 @@ export class Engine {
     for (let i = 0; i < q.levels; i++) { this.down.push(mk(W, H)); if (i < q.levels - 1) this.up.push(mk(W, H)); W /= 2; H /= 2; }
     this.rtLdr = mk(w, h, { type: THREE.UnsignedByteType });
   }
+  // Die stärksten Lampen der Umgebung leuchten im Dunst
+  dunst(rig) { const u = this.mComp.uniforms, L = this._dl || (this._dl = []); L.length = 0; if (rig && this.q.ao) for (const A of [rig.slots, rig.flashes]) for (const q of A) if (q.p.intensity > 0.05) L.push(q.p); L.sort((a, b) => b.intensity - a.intensity); const n = u.uLN.value = Math.min(6, L.length); for (let i = 0; i < n; i++) { const p = L[i]; u.uLP.value[i].set(p.position.x, p.position.y, p.position.z, Math.min(40, p.intensity) * 0.0023); u.uLC.value[i].copy(p.color); } }
   _pass(mat, target) { this.tri.material = mat; this.renderer.setRenderTarget(target); this.renderer.render(this.fsScene, this.fsCam); }
   render(scene, camera = this.camera, dt = 0.016) {
     const r = this.renderer, g = this.grade, fx = this.fx; this.time += dt; r.info.reset();
